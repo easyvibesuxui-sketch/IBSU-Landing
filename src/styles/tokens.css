@@ -17,7 +17,7 @@
 
   --serif: "Source Serif 4 Variable", "Noto Serif Georgian", Georgia, serif;
   --sans: "Hanken Grotesk Variable", "Noto Sans Georgian", system-ui, sans-serif;
-  --mono: "Spline Sans Mono", ui-monospace, monospace;
+  --mono: "Spline Sans Mono", "Noto Sans Georgian", ui-monospace, monospace;
 
   --step--1: clamp(0.84rem, 0.8rem + 0.15vw, 0.94rem);
   --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
