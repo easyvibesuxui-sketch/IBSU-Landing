@@ -24,11 +24,18 @@
       { "n": "№ 04", "kicker": "The next chapter", "line": "Until the light lands where it all begins." }
     ],
     "memories": [
-      { "k": "steps", "label": "First steps" },
-      { "k": "kindergarten", "label": "Kindergarten" },
-      { "k": "school", "label": "First day of school" },
-      { "k": "sport", "label": "The first match" }
-    ]
+      { "k": "steps", "label": "First steps", "age": "Age 1" },
+      { "k": "kindergarten", "label": "Kindergarten", "age": "Age 4" },
+      { "k": "school", "label": "First day of school", "age": "Age 6" },
+      { "k": "sport", "label": "The first match", "age": "Age 10" }
+    ],
+    "memory": "Core memory",
+    "thoughts": {
+      "question": "What will I study?",
+      "boy": ["Business", "Computer Science & Architecture", "Law & State Governance"],
+      "girl": ["Medicine", "Education, Humanities & Social Sciences"]
+    },
+    "replay": "Replay the intro"
   },
   "hero": {
     "eyebrow": "International Black Sea University · Tbilisi",

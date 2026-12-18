@@ -47,7 +47,24 @@ const scrollTo = (target, offset = 0) => {
 // ── Nav state follows the story, then the background under it
 const nav = document.querySelector('.nav');
 const lightUnderNav = new Set();
-initStory({ reduced, onSiteState: (s) => { nav.dataset.phase = s; } });
+// Once the new site has spread over the view it is the page: full view, interactive, the intro's scroll locked.
+// "Replay the intro" unlocks it and goes back to the first frame.
+const replay = document.querySelector('[data-replay]');
+const screen = document.querySelector('[data-screen]');
+const site = document.querySelector('[data-site]');
+const setSiteOpen = (open) => {
+  document.documentElement.classList.toggle('site-open', open);
+  screen.setAttribute('aria-hidden', String(!open));
+  site.tabIndex = open ? 0 : -1;
+  replay.hidden = !open;
+  if (open) { lenis?.stop(); site.focus({ preventScroll: true }); } else lenis?.start();
+};
+const story = initStory({ reduced, onSiteState: (s) => { nav.dataset.phase = s; setSiteOpen(s === 'site'); } });
+replay.addEventListener('click', () => {
+  setSiteOpen(false);
+  if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
+  else window.scrollTo(0, 0);
+});
 document.querySelectorAll('.section--paper, .section--gray').forEach((sec) =>
   ScrollTrigger.create({
     trigger: sec,
@@ -167,10 +184,11 @@ if (lenis && new URLSearchParams(location.search).get('snap') !== '0') {
 }
 
 // ── Story shortcuts
-document.querySelector('[data-skip-story]').addEventListener('click', (e) => {
+document.querySelectorAll('[data-skip-story]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
+  story.loadSite();
   scrollTo('#hero-end', -innerHeight);
-});
+}));
 document.querySelectorAll('a[href^="#"]:not([data-skip-story])').forEach((a) =>
   a.addEventListener('click', (e) => {
     const id = a.getAttribute('href');

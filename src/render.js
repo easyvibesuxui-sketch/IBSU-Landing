@@ -16,11 +16,8 @@ const h = (tag, attrs = {}, children = []) => {
 const each = (key, fn) => t(key, 'en').map((item, i) => fn(item, i, `${key}.${i}`));
 const fill = (sel, nodes) => document.querySelector(sel)?.replaceChildren(...nodes);
 
-// Memory orb placement (% of stage). Kept clear of the walking figure's lane.
-const ORB_POS = [
-  ['74%', '10%'], ['6%', '14%'], ['84%', '36%'],
-  ['14%', '40%'], ['64%', '28%'], ['26%', '6%'],
-];
+// Memory card placement (% of stage), one card per resting point. Clear of the friends' lane and the captions.
+const CARD_POS = [['70%', '15%'], ['7%', '15%'], ['71%', '13%'], ['8%', '13%']];
 
 export function renderContent() {
   fill('[data-chapters]', each('story.chapters', (c, i, k) =>
@@ -29,22 +26,39 @@ export function renderContent() {
       h('p', { class: 'chapter__line', i18n: `${k}.line` }),
     ])));
 
+  // Core memories: framed photo cards with a readable caption (they replace C's glowing orbs)
   fill('[data-memories]', each('story.memories', (m, i, k) =>
-    h('figure', { class: 'orb', 'data-orb': i, style: `--x:${ORB_POS[i][0]};--y:${ORB_POS[i][1]}` }, [
-      h('div', { class: 'orb__ball' }, [
+    h('figure', { class: `card card--${i % 2 ? 'left' : 'right'}`, 'data-card': i, style: `--x:${CARD_POS[i][0]};--y:${CARD_POS[i][1]}` }, [
+      h('div', { class: 'card__photo' }, [
         Object.assign(h('img', { src: `media/memories/${m.k}.webp`, alt: '', loading: 'lazy', decoding: 'async' }), {
           onerror() { this.remove(); },
         }),
       ]),
-      h('figcaption', { i18n: `${k}.label` }),
+      h('figcaption', { class: 'card__text' }, [
+        h('span', { class: 'card__eyebrow' }, [h('b', { i18n: `${k}.age` }), h('span', { i18n: 'story.memory' })]),
+        h('span', { class: 'card__label', i18n: `${k}.label` }),
+      ]),
     ])));
 
-  fill('[data-stats]', each('why.stats', (s, i, k) =>
-    h('li', { class: 'reveal', style: `--i:${i}` }, [h('b', { i18n: `${k}.value` }), h('span', { i18n: `${k}.label` })])));
+  // "What will I study?": a thought bubble over each friend, with real IBSU schools
+  fill('[data-thoughts]', ['boy', 'girl'].map((who) =>
+    h('div', { class: `thought thought--${who}`, 'data-thought': who }, [
+      h('div', { class: 'thought__cloud' }, [
+        h('p', { class: 'thought__q', i18n: 'story.thoughts.question' }),
+        h('ul', { class: 'thought__list' }, t(`story.thoughts.${who}`, 'en').map((_, i) =>
+          h('li', { style: `--i:${i}`, i18n: `story.thoughts.${who}.${i}` }))),
+      ]),
+      h('i', { class: 'thought__dot thought__dot--1' }), h('i', { class: 'thought__dot thought__dot--2' }), h('i', { class: 'thought__dot thought__dot--3' }),
+    ])));
 
-  renderPrograms();
-  renderCalculator();
-  renderExplore();
+  // C's page sections are not part of D (the new site opens instead); render them only where they exist
+  if (document.querySelector('[data-stats]')) {
+    fill('[data-stats]', each('why.stats', (s, i, k) =>
+      h('li', { class: 'reveal', style: `--i:${i}` }, [h('b', { i18n: `${k}.value` }), h('span', { i18n: `${k}.label` })])));
+  }
+  if (document.querySelector('[data-filters]')) renderPrograms();
+  if (document.querySelector('[data-calc]')) renderCalculator();
+  if (document.querySelector('[data-explore]')) renderExplore();
 
   fill('[data-steps]', each('admission.steps', (s, i, k) =>
     h('li', { class: 'reveal', style: `--i:${i}` }, [
@@ -58,7 +72,8 @@ export function renderContent() {
       h('p', { class: 'faq__a', i18n: `${k}.a` }),
     ])));
 
-  document.querySelector('[data-year]').textContent = new Date().getFullYear();
+  const year = document.querySelector('[data-year]');
+  if (year) year.textContent = new Date().getFullYear();
 }
 
 const gel = (n) => Math.round(n).toLocaleString('en-US').replace(/,/g, '\u202f');

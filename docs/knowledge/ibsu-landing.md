@@ -373,3 +373,33 @@ B-ს ბოლო commit-ები: `0810e2f`, `c6ec0af`, `cf4d956`, `29f5b32`,
   - „creativeOnly“ გრანტი მხოლოდ შემოქმედებით პროგრამებზე ვრცელდება.
   - შედეგი: გადასახდელი თანხა და თვიური განვადება (`INSTALMENT_MONTHS`).
 - **აბიტურიენტი (entrant):** სამიზნე აუდიტორია, ანუ ის, ვინც IBSU-ში ჩაბარებას გეგმავს.
+
+---
+
+## 7. ვერსია D (2026-12-18, AIL-184 / AIL-186)
+
+- **Branch:** `claude/ibsu-landing-d` (C-დან, `b6f7163`). **Live:** https://easyvibesuxui-sketch.github.io/IBSU-Landing/d/
+- **რა არის:** ახალი IBSU საიტის პირველი ეკრანი, ინტერაქტიული პრელოადერი. ისტორია იგივეა, რაც C-ში, ბოლოს კი ახალი საიტი (Entrant 2026) იხსნება.
+- **Deploy:** A branch-ის `pages.yml` ახლა D-საც აგებს `/d/`-ზე (ისევ მხოლოდ ინფრასტრუქტურა). D-ზე push უშვებს „Rebuild Pages (D)“ workflow-ს.
+
+### რა შეიცვალა C-სთან შედარებით
+1. **ლოგო (Kling):** ოფიციალური ლოგო (`/opt/projects/knowledge/artifacts/ibsu/ibsu-logo/ibsu-logo-original.png`) Kling-ით გადაკეთდა ოქროსფერ, მანათობელ სტილზე. ფორმები და წარწერები იგივეა. ფაილები: `assets-src/d/logo-kling.png` (Kling-ის შედეგი), `logo-gold.png` (გამჭვირვალე ფონით), `public/media/snitch-body.webp` (გლობუსის ელიფსი).
+2. **სნიჩი:** ციცინათელას ნაცვლად დაფრინავს IBSU-ს ლოგო: სხეული გლობუსია, ფრთები ლოგოს ოთხ-ოთხი ზოლი, რომლებიც ფრენისას იშლება და ფარფატებს. კოდის ფენაა (`.snitch`, `story.js`), კლიპები თავიდან არ დაგენერირებულა. ციცინათელას პოზიცია ყოველ კადრზე გაზომილია: `public/media/snitch-path.json` = `[x, y, size, opacity, vx, vy]`, 605 კადრი, აგებს `scripts/d/snitch_path.py`. სნიჩი ვიდეოს რეალურ `currentTime`-ს მიჰყვება.
+3. **მოგონებები:** მრგვალი სფეროების ნაცვლად ჩარჩოიანი ქარდებია (ფოტო, ასაკი, წარწერა; მუქი მინა, ოქროსფერი ხაზი, Entrant 2026-ის ფერები). თითო ქარდი თითო გაჩერებაზეა (`CARDS = [0.225, 0.312, 0.41, 0.49]`), ამიტომ ნახევრად გამქრალი აღარაფერი ჩანს. ტელეფონზე ქარდი ვიწრო ზოლია თავების ზემოთ.
+4. **„What will you study?“:** დაფის წარწერა ვიდეოდან მოიხსნა და მის ადგილას ოქროსფერი IBSU-ს ემბლემაა. Kling-ის კრედიტი არ დახარჯულა: დაფა კადრ-კადრ ითვლება (`assets-src/d/sign-track.json`, `scripts/d/signtrack.py`) და იცვლება (`scripts/d/board.py`, `scripts/d/bake.py` → `assets-src/d/story-baked.mp4`, git-ში არ ინახება). გოგოს თმა და ხელი დაფის წინ რჩება. კითხვა ახლა ფიქრის ბუშტებშია ბიჭისა და გოგოს თავებთან: ბიჭი: Business, Computer Science & Architecture, Law & State Governance; გოგო: Medicine, Education, Humanities & Social Sciences. ბუშტები 0.6 გაჩერებაზეა, ჩაპტერი № 04 ლეპტოპის სცენაზე გადავიდა (`[0.635, 0.775]`).
+5. **ფინალი:** ZOOM-ისას სნიჩის ფრთები სწორდება და ლეპტოპის ეკრანზე ზუსტად IBSU-ს ლოგოს ემსგავსება (`DIVE = [0.85, 0.88]`). შემდეგ ეკრანში ჩაყვინთავს, ჩნდება ნათება და იქიდან მელანივით იშლება ცოცხალი ახალი საიტი (`INK = [0.875, 0.97]`, iframe `site/index.html?embed=1`). `p ≥ 0.965`-დან საიტი მთელ ეკრანზეა და მუშაობს. გვერდის სქროლი იკეტება, ჩნდება ღილაკი „Replay the intro“. სქრინშოთი და „Apply“ CTA აღარ არის. C-ის სექციები (programmes, tuition და სხვ.) D-ში აღარ არის.
+6. **ახალი საიტი:** `public/site/` = `artifacts/ibsu/ibsu-entrant-2026/index.html`-ის ასლი (`scripts/site-copy.py`): ვიდეოები ცალკე ფაილებადაა (mp4 + webm), iframe-ში საკუთარი loader აღარ ჩანს, footer-ში AI Lab-ის credit ხაზია. საიტი მხოლოდ ინგლისურადაა. D-ის ტექსტები EN და KA ენებზეა.
+
+### მედია pipeline (D)
+```bash
+python3 scripts/d/bake.py      # needs numpy + opencv-python-headless; ~90 s, streams frame by frame (buffering all frames OOMs the server)
+npm run encode                 # uses assets-src/d/story-baked.mp4 and k5/k6-baked.png when present
+python3 scripts/site-copy.py public/site "$(node -e "console.log(require('ffmpeg-static'))")"   # only if the Entrant artifact changes
+node scripts/shots.mjs <dir> http://127.0.0.1:4174/   # every resting point, desktop + mobile; checks that the site opens at the end
+```
+
+### ცნობილი საკითხები
+- ტელეფონზე 0.225–0.49 გაჩერებებზე სნიჩი კადრის გარეთაა (C-ის ციცინათელაც იქ არ ჩანდა): მობილური ჭრილი ბავშვებს მიჰყვება.
+- დაფის ჩანაცვლებისას 535–537 კადრებზე (სულ სამი კადრი) გოგოს სახელოს კიდე ოდნავ რბილია.
+- ფრენისას ციცინათელას ყვითელი ფრთა სნიჩის უკნიდან ოდნავ მოჩანს.
+- iframe-ში საიტი მხოლოდ ინგლისურადაა. KA ვერსიას ცალკე თარგმანი სჭირდება.

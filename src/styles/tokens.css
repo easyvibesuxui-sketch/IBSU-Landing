@@ -12,6 +12,14 @@
   --pop: #e0357e;     /* wayfinding: section markers, links, dots, rules */
 
   --void: #020a1c;    /* story stage — ox-blue pushed toward black */
+  /* D: the Entrant 2026 site's palette, for the cards, bubbles, snitch and the hand-over to the site */
+  --gold: #d4a53c;
+  --gold-line: rgba(212, 165, 60, .55);
+  --gold-glow: rgba(212, 165, 60, .32);
+  --gold-soft: rgba(212, 165, 60, .16);
+  --warm: #f4f0ea;
+  --warm-dim: #c8c0b4;
+  --ink-warm: #1d1810;
   --line: color-mix(in srgb, var(--ink) 12%, transparent);
   --line-inv: color-mix(in srgb, var(--paper) 18%, transparent);
 

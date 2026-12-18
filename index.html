@@ -9,26 +9,19 @@
   <link rel="preload" as="image" href="media/frames/k1.webp" />
 </head>
 <body>
-  <a class="skip-link" href="#main" data-i18n="nav.skip">Skip the story</a>
+  <a class="skip-link" href="#hero-end" data-skip-story data-i18n="nav.skip">Skip the story</a>
 
   <!-- ─────────── Nav ─────────── -->
   <header class="nav" data-phase="story" data-tone="dark">
     <a class="nav__logo" href="#top" aria-label="IBSU">
       <svg viewBox="0 0 64 40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><ellipse cx="32" cy="17" rx="13" ry="13"/><path d="M19 17h26M32 4c-5 4-5 22 0 26M32 4c5 4 5 22 0 26M21 10h22M21 24h22"/><path d="M2 12h14M2 17h13M2 22h14M48 12h14M49 17h13M48 22h14" stroke-width="1.2"/></g><text x="32" y="39" text-anchor="middle" font-family="Source Serif 4 Variable, serif" font-size="9" fill="currentColor" letter-spacing="1">IBSU</text></svg>
     </a>
-    <nav class="nav__pill nav__links" aria-label="Sections">
-      <a href="#programs" data-i18n="nav.programs">Programmes</a>
-      <a href="#admission" data-i18n="nav.admission">Admission</a>
-      <a href="#tuition" data-i18n="nav.tuition">Grants</a>
-      <a href="#explore" data-i18n="nav.explore">Explore</a>
-      <a href="#faq" data-i18n="nav.faq">FAQ</a>
-    </nav>
     <div class="nav__right">
       <button class="nav__pill nav__lang" type="button" data-lang-toggle data-i18n-attr="aria-label:nav.langLabel">
         <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M1.7 8h12.6M8 1.7c-2.2 2.2-2.2 10.4 0 12.6M8 1.7c2.2 2.2 2.2 10.4 0 12.6" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>
         <span data-i18n="nav.lang">GE</span>
       </button>
-      <a class="nav__pill nav__apply" href="#apply" data-i18n="nav.apply">Apply</a>
+      <a class="nav__pill nav__apply" href="https://ibsu.edu.ge/" data-i18n="nav.apply">Apply</a>
       <a class="nav__pill nav__skip" href="#hero-end" data-skip-story>
         <span data-i18n="nav.skip">Skip the story</span>
         <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
@@ -49,25 +42,28 @@
         <img src="media/frames/k6.webp" alt="" data-frame="5" />
       </div>
       <video class="story__video" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <!-- The IBSU snitch: the official logo's globe as the body, its stripes as fluttering wings. It covers the
+           film's firefly frame by frame (media/snitch-path.json) and rides the camera push-in. -->
+      <div class="snitch" data-snitch aria-hidden="true">
+        <i class="snitch__glow"></i>
+        <span class="snitch__wing snitch__wing--l"><i></i><i></i><i></i><i></i></span>
+        <span class="snitch__wing snitch__wing--r"><i></i><i></i><i></i><i></i></span>
+        <img class="snitch__body" src="media/snitch-body.webp" alt="" />
       </div>
-      <!-- Navy backdrop + the IBSU site screenshot, pinned to the laptop screen with a homography; the firefly's light spreads it like ink -->
+      </div>
+      <!-- The new IBSU site (live, in a frame): the snitch dives into the laptop and the site spreads from there like ink -->
       <div class="story__backdrop" data-backdrop aria-hidden="true"></div>
-      <div class="screen" data-screen aria-hidden="true"><img src="media/hero-screenshot.webp" alt="" /></div>
-      <div class="screen screen--glow" data-glow aria-hidden="true"><i class="screen__firefly" data-firefly></i></div>
+      <div class="screen" data-screen aria-hidden="true"><iframe data-site title="IBSU — Entrant 2026" tabindex="-1"></iframe></div>
+      <div class="screen__flash" data-flash aria-hidden="true"></div>
       <div class="story__grain" aria-hidden="true"></div>
       <div class="story__vignette" aria-hidden="true"></div>
 
       <div class="story__memories" data-memories></div>
+      <div class="story__thoughts" data-thoughts aria-hidden="true"></div>
 
       <div class="story__captions" data-chapters></div>
 
-      <div class="story__cta" data-cta>
-        <h1 class="sr-only" data-i18n="hero.title">Georgia’s first English-language university.</h1>
-        <a class="btn btn--yellow btn--xl" href="https://ibsu.edu.ge/">
-          <span data-i18n="hero.apply">Apply to IBSU</span>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5.5 15.5 10 11 14.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
-        </a>
-      </div>
+      <h1 class="sr-only" data-i18n="hero.title">Georgia’s first English-language university.</h1>
 
       <div class="story__hud" aria-hidden="true">
         <div class="story__age"><span data-i18n="story.age">Age</span> <b data-age>06</b></div>
@@ -79,132 +75,11 @@
   </section>
   <div id="hero-end" aria-hidden="true"></div>
 
-  <!-- ─────────── Content ─────────── -->
-  <main id="main">
-    <section class="section section--paper why" id="why">
-      <div class="wrap">
-        <header class="section__head">
-          <p class="eyebrow marker" data-i18n="why.eyebrow">Why IBSU</p>
-          <h2 class="section__title" data-i18n="why.title" data-split>Your chapter starts here.</h2>
-        </header>
-        <ul class="stats" data-stats></ul>
-      </div>
-      <figure class="why__photo" aria-hidden="true"><img src="media/campus.webp" alt="" data-parallax="-12" /></figure>
-    </section>
-
-    <section class="section section--gray programs" id="programs">
-      <div class="wrap">
-        <header class="section__head">
-          <p class="eyebrow marker" data-i18n="programs.eyebrow">Programmes</p>
-          <h2 class="section__title" data-i18n="programs.title" data-split></h2>
-          <p class="section__lede" data-i18n="programs.lede"></p>
-        </header>
-        <div class="filters" role="group" data-filters></div>
-        <ul class="programs__grid" data-programs></ul>
-        <div class="catalogue">
-          <p class="eyebrow" data-i18n="programs.catalogue"></p>
-          <a class="chip-link" href="https://ibsu.edu.ge/wp-content/uploads/2025/02/BA-PROG-IN-ENG.pdf" target="_blank" rel="noopener" data-i18n="programs.catEn"></a>
-          <a class="chip-link" href="https://ibsu.edu.ge/wp-content/uploads/2025/03/Catalogue-of-Bachelors-Programs-delivered-in-Georgian.pdf" target="_blank" rel="noopener" data-i18n="programs.catKa"></a>
-          <a class="chip-link" href="https://ibsu.edu.ge/wp-content/uploads/2025/01/Medicine-ENG.pdf" target="_blank" rel="noopener" data-i18n="programs.catMed"></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--ink admission" id="admission">
-      <div class="wrap admission__grid">
-        <header class="section__head admission__head">
-          <p class="eyebrow marker" data-i18n="admission.eyebrow">Admission</p>
-          <h2 class="section__title" data-i18n="admission.title" data-split></h2>
-          <p class="code"><span class="eyebrow" data-i18n="admission.code"></span><b>064</b></p>
-          <aside class="intl">
-            <h3 data-i18n="admission.intl.title"></h3>
-            <p data-i18n="admission.intl.body"></p>
-            <a class="link-arrow link-arrow--inv" href="https://ibsu.edu.ge/en/entrant/tuition-fees/" target="_blank" rel="noopener"><span data-i18n="admission.intl.cta"></span> →</a>
-          </aside>
-        </header>
-        <ol class="steps" data-steps></ol>
-      </div>
-    </section>
-
-    <section class="section section--paper tuition" id="tuition">
-      <div class="wrap">
-        <header class="section__head">
-          <p class="eyebrow marker" data-i18n="tuition.eyebrow"></p>
-          <h2 class="section__title" data-i18n="tuition.title" data-split></h2>
-          <p class="section__lede" data-i18n="tuition.lede"></p>
-        </header>
-        <form class="calc" data-calc onsubmit="return false">
-          <div class="calc__inputs">
-            <label class="calc__label" for="calc-program" data-i18n="tuition.program"></label>
-            <div class="select"><select id="calc-program" data-calc-program></select></div>
-            <fieldset class="calc__grants">
-              <legend class="calc__label" data-i18n="tuition.grants"></legend>
-              <div data-calc-grants></div>
-            </fieldset>
-          </div>
-          <output class="calc__result" for="calc-program" aria-live="polite">
-            <div class="calc__row"><span data-i18n="tuition.full"></span><s data-calc-full></s></div>
-            <div class="calc__row"><span data-i18n="tuition.grant"></span><b data-calc-grant></b></div>
-            <div class="calc__pay">
-              <span class="eyebrow" data-i18n="tuition.pay"></span>
-              <strong><span data-calc-pay>0</span> ₾</strong>
-              <span class="calc__per" data-i18n="tuition.year"></span>
-              <span class="calc__monthly" data-calc-monthly></span>
-            </div>
-            <p class="calc__note" data-i18n="tuition.keep"></p>
-          </output>
-        </form>
-        <a class="link-arrow" href="https://ibsu.edu.ge/entrant/calculation/" target="_blank" rel="noopener"><span data-i18n="tuition.cta"></span> →</a>
-      </div>
-    </section>
-
-    <section class="section section--blue explore" id="explore">
-      <div class="wrap">
-        <header class="section__head">
-          <p class="eyebrow marker" data-i18n="explore.eyebrow"></p>
-          <h2 class="section__title" data-i18n="explore.title" data-split></h2>
-        </header>
-        <ul class="explore__cards" data-explore></ul>
-        <div class="trainings">
-          <div class="trainings__head">
-            <h3 data-i18n="explore.trainings"></h3>
-            <a class="link-arrow link-arrow--inv" href="https://ibsu.edu.ge/entrant/seasonal-schools/" target="_blank" rel="noopener"><span data-i18n="explore.trainingsCta"></span> →</a>
-          </div>
-          <div class="marquee" aria-hidden="true"><div class="marquee__track" data-marquee></div></div>
-          <ul class="sr-only" data-trainings></ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section section--paper faq" id="faq">
-      <div class="wrap faq__grid">
-        <header class="section__head">
-          <p class="eyebrow marker" data-i18n="faq.eyebrow"></p>
-          <h2 class="section__title" data-i18n="faq.title" data-split></h2>
-        </header>
-        <div class="faq__list" data-faq></div>
-      </div>
-    </section>
-
-    <section class="section finale" id="apply">
-      <div class="finale__bg" aria-hidden="true"><img src="media/campus.webp" alt="" data-parallax="10" /></div>
-      <div class="wrap finale__inner">
-        <h2 class="finale__title" data-i18n="cta.title" data-split></h2>
-        <div class="hero__ctas">
-          <a class="btn btn--yellow btn--xl" href="https://ibsu.edu.ge/en/entrant/" target="_blank" rel="noopener" data-i18n="cta.apply"></a>
-          <a class="btn btn--ghost" href="tel:+995322800064" data-i18n="cta.contact"></a>
-        </div>
-        <p class="finale__addr eyebrow" data-i18n="cta.address"></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <span>© <span data-year></span> <span data-i18n="footer.rights"></span> · <a href="https://www.khomeriki.design/" rel="author">Designed &amp; built by Nodari Khomeriki</a></span>
-      <a href="#top" data-i18n="footer.back">Back to top</a>
-    </div>
-  </footer>
+  <!-- Shown once the site is open: back to the start of the intro -->
+  <button class="replay nav__pill" type="button" data-replay hidden>
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5M3 2.5v2.6h2.6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+    <span data-i18n="story.replay">Replay the intro</span>
+  </button>
 
   <script type="module" src="/src/main.js"></script>
 </body>
