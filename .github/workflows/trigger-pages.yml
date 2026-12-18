@@ -1,10 +1,10 @@
-name: Rebuild Pages (C)
+name: Rebuild Pages (D)
 
 # The Pages environment deploys from the default branch, so a push here asks the
-# default branch's workflow to rebuild the combined site (A at /, B at /b/, C at /c/).
+# default branch's workflow to rebuild the combined site (A at /, B at /b/, C at /c/, D at /d/).
 on:
   push:
-    branches: [claude/ibsu-landing-c]
+    branches: [claude/ibsu-landing-d]
 
 permissions:
   actions: write
