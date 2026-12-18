@@ -1,9 +1,11 @@
-/* ─── Story stage ─── */
-.story { position: relative; height: var(--story-length, 960svh); background: var(--void); }
+/* ─── Story stage ───
+   D v2: the story never scrolls. The stage is pinned to the viewport and main.js plays it from step to step. */
+html.js { overflow: hidden; overscroll-behavior: none; }
+.story { position: relative; height: 100svh; background: var(--void); }
 .story__stage {
   position: sticky; top: 0; height: 100svh; overflow: hidden;
   background: radial-gradient(120% 90% at 30% 70%, #0a1a3d 0%, var(--void) 60%);
-  isolation: isolate;
+  isolation: isolate; touch-action: none;
 }
 .story__zoom { position: absolute; inset: 0; transform-origin: 0 0; }
 .story__frames, .story__video { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -45,33 +47,48 @@
 .chapter__line .w { display: inline-block; }
 .chapter--right { left: auto; right: var(--gutter); text-align: right; }
 .chapter--right .chapter__n { justify-content: flex-end; }
+/* № 03 rests beside the memory cards (they start at 61 % of the width) */
+.chapter[data-chapter="2"] { max-width: min(640px, 57vw - var(--gutter)); }
 
-/* ─── Core memories: framed photo cards (D) ───
-   Dark glass with a thin gold rule, like the Entrant 2026 site: readable over any frame of the film. */
+/* ─── Core memories: photo cards in a Kling-made gold frame (D v2) ───
+   The frame is a 9-slice border image (media/card-frame.webp, slice 230 of 880 × 1168; scripts/d/card_frame.py) and
+   the scroll ornament from its top centre rides on top at its own aspect ratio. Photo, age and caption are HTML on
+   dark glass inside the frame's opening, so they stay sharp and readable in both languages. */
 .story__memories { position: absolute; inset: 0; pointer-events: none; }
 .card {
-  --w: clamp(176px, 15vw, 236px);
-  position: absolute; left: var(--x); top: var(--y); width: var(--w); margin: 0;
-  padding: 8px 8px 14px; border-radius: 6px;
-  background: color-mix(in srgb, #0b0a08 80%, transparent);
-  border: 1px solid var(--gold-line);
-  box-shadow: 0 24px 60px -18px rgba(0, 0, 0, .65), 0 0 0 1px rgba(0, 0, 0, .25), 0 0 40px -10px var(--gold-glow);
-  -webkit-backdrop-filter: blur(10px) saturate(1.1); backdrop-filter: blur(10px) saturate(1.1);
+  --w: clamp(140px, 11vw, 190px);
+  --fb: calc(var(--w) * 230 / 880);          /* frame border width = the 230 px corner slice, scaled */
+  position: absolute; left: var(--x); top: var(--y); width: var(--w); aspect-ratio: 880 / 1168; margin: 0;
+  display: flex; flex-direction: column;
+  padding: calc(var(--fb) * .66) calc(var(--fb) * .6) calc(var(--fb) * .7) calc(var(--fb) * .5);
+  rotate: var(--tilt, 0deg);
+  filter: drop-shadow(0 22px 34px rgba(0, 0, 0, .55)) drop-shadow(0 0 22px var(--gold-soft));
   opacity: 0; visibility: hidden; will-change: transform, opacity;
 }
-.card--left { rotate: -1.2deg; }
-.card--right { rotate: 1.2deg; }
-.card__photo { position: relative; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; background: #1a1712; }
+.card::before { /* dark glass in the frame's opening */
+  content: ""; position: absolute; z-index: 0;
+  inset: calc(var(--fb) * .58) calc(var(--fb) * .52) calc(var(--fb) * .62) calc(var(--fb) * .42);
+  background: linear-gradient(170deg, color-mix(in srgb, #17120a 92%, transparent), color-mix(in srgb, #0b0a08 94%, transparent));
+}
+.card__frame {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  border: var(--fb) solid transparent; border-image-slice: 230; border-image-repeat: stretch;
+}
+.card__crest {
+  position: absolute; z-index: 3; left: 50%; top: 0; width: calc(var(--fb) * 290 / 230); translate: -50% 0; pointer-events: none;
+}
+.card__photo { position: relative; z-index: 1; aspect-ratio: 4 / 3; overflow: hidden; background: #1a1712; box-shadow: 0 0 0 1px rgba(255, 220, 150, .25); }
 .card__photo img { width: 100%; height: 100%; object-fit: cover; filter: saturate(.95) contrast(1.04); }
 .card__photo::after { /* warm print sheen */
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(160deg, rgba(255, 236, 190, .16), transparent 45%), radial-gradient(120% 90% at 50% 110%, rgba(0, 0, 0, .28), transparent 60%);
 }
-.card__text { display: grid; gap: 6px; padding: 12px 6px 0; }
-.card__eyebrow { display: flex; gap: 10px; align-items: baseline; font: 500 .66rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--warm-dim); }
+.card__text { position: relative; z-index: 1; display: grid; gap: 5px; align-content: center; flex: 1; padding: 8px 2px 0; }
+.card__eyebrow { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: baseline; font: 500 .56rem/1.1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--warm-dim); }
 .card__eyebrow b { font-weight: 500; color: var(--gold); }
-.card__label { font: 400 1.18rem/1.15 var(--serif); color: var(--warm); letter-spacing: -.01em; }
-:lang(ka) .card__label { font-size: 1.02rem; line-height: 1.3; }
+.card__label { font: 400 1rem/1.12 var(--serif); color: var(--warm); letter-spacing: -.01em; }
+:lang(ka) .card__label { font-size: .8rem; line-height: 1.26; }
+:lang(ka) .card__eyebrow { letter-spacing: .04em; }
 
 /* ─── "What will I study?": thought bubbles over the friends (D) ─── */
 .story__thoughts { position: absolute; inset: 0; pointer-events: none; }
@@ -114,54 +131,35 @@
 .thought--girl .thought__dot--2 { left: 46px; top: -38px; }
 .thought--girl .thought__dot--3 { left: 64px; top: -52px; }
 
-/* ─── The IBSU snitch (D) ───
-   Body: the logo's globe (Kling restyle of the official logo). Wings: the logo's four stripes a side, fanned and
-   beating while it flies, settling flat during the push-in so it reads as the IBSU logo. */
-@property --beat { syntax: "<number>"; inherits: true; initial-value: 0; }
+/* ─── The IBSU snitch (D v2, Kling) ───
+   A keyed Kling loop of the golden IBSU logo with feathered wings (media/snitch-sprite.webp, one cell per frame;
+   story.js steps through the cells). The cell is pinned to the film's firefly by the globe's centre (--cx/--cy).
+   As it lands on the laptop the wings fade and the plain logo (the same artwork, media/snitch-logo.webp) remains. */
 .snitch {
-  --w: 60px; --flap: 1; --fan: 1;
-  position: absolute; left: 0; top: 0; width: var(--w); height: calc(var(--w) * .459);
-  margin: calc(var(--w) * -.2295) 0 0 calc(var(--w) * -.5);
-  opacity: 0; pointer-events: none; will-change: transform, opacity;
-  animation: beat .11s linear infinite alternate;
+  --w: 200px; --aspect: .4825; --cx: .5; --cy: .54;
+  position: absolute; left: 0; top: 0; width: var(--w); height: calc(var(--w) * var(--aspect));
+  margin: calc(var(--w) * var(--aspect) * var(--cy) * -1) 0 0 calc(var(--w) * var(--cx) * -1);
+  opacity: 0; visibility: hidden; pointer-events: none; will-change: transform, opacity;
 }
-@keyframes beat { from { --beat: -1; } to { --beat: 1; } }
-.snitch__body { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; filter: drop-shadow(0 0 calc(var(--w) * .06) rgba(255, 214, 120, .9)) drop-shadow(0 0 calc(var(--w) * .2) rgba(255, 190, 70, .55)); }
+.snitch.is-ready { visibility: visible; }
+.snitch__fly { position: absolute; inset: 0; z-index: 1; background-repeat: no-repeat; background-size: 600% 600%; }
+.snitch__logo { position: absolute; z-index: 2; left: var(--lx, 27%); top: var(--ly, 38%); width: var(--lw, 45%); height: auto; opacity: 0; }
 .snitch__glow {
-  position: absolute; left: 50%; top: 50%; width: 260%; aspect-ratio: 1; translate: -50% -50%; z-index: 0; border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 240, 200, .55) 0, rgba(255, 205, 90, .28) 22%, rgba(255, 190, 60, .1) 42%, transparent 66%);
+  position: absolute; left: calc(var(--cx) * 100%); top: calc(var(--cy) * 100%); width: 70%; aspect-ratio: 1; translate: -50% -50%; z-index: 0; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 240, 200, .38) 0, rgba(255, 205, 90, .18) 24%, rgba(255, 190, 60, .06) 44%, transparent 66%);
   mix-blend-mode: screen;
 }
-.snitch__wing {
-  position: absolute; top: 0; height: 100%; width: 52%; z-index: 1;
-  transform: rotate(calc(var(--beat) * var(--flap) * var(--dir) * 26deg));
-}
-.snitch__wing--l { --dir: 1; right: 76%; transform-origin: 100% 50%; }
-.snitch__wing--r { --dir: -1; left: 76%; transform-origin: 0% 50%; }
-.snitch__wing i {
-  position: absolute; left: 0; right: 0; height: 7.6%; border-radius: 1px;
-  background: linear-gradient(180deg, #fff1c4 0%, #f0c560 35%, #c08a2a 70%, #8b5f17 100%);
-  box-shadow: 0 0 calc(var(--w) * .05) rgba(255, 200, 90, .8);
-  transform: rotate(calc(var(--fan) * var(--a) * var(--dir)));
-}
-.snitch__wing--l i { transform-origin: 100% 50%; }
-.snitch__wing--r i { transform-origin: 0% 50%; }
-.snitch__wing i:nth-child(1) { top: 23.6%; --a: 16deg; }
-.snitch__wing i:nth-child(2) { top: 39%; --a: 6deg; }
-.snitch__wing i:nth-child(3) { top: 54.4%; --a: -5deg; }
-.snitch__wing i:nth-child(4) { top: 69.8%; --a: -15deg; }
 .snitch.is-diving .snitch__glow { background: radial-gradient(circle, rgba(255, 250, 230, .9) 0, rgba(255, 210, 100, .45) 25%, transparent 64%); }
 
 /* ─── HUD ─── */
 .story__hud {
-  position: absolute; inset: auto 0 0; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px;
-  padding: 0 var(--gutter) max(28px, env(safe-area-inset-bottom)); color: color-mix(in srgb, #fff 75%, transparent);
-  font: 500 .75rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase;
+  position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; gap: 24px;
+  padding: 0 var(--gutter) max(30px, calc(env(safe-area-inset-bottom) + 14px)); color: color-mix(in srgb, #fff 75%, transparent);
+  font: 500 .75rem/1 var(--mono); letter-spacing: .16em; text-transform: uppercase; pointer-events: none;
 }
 .story__age b { display: inline-block; min-width: 2ch; color: var(--amber); font-weight: 500; font-variant-numeric: tabular-nums; }
-.story__progress { height: 2px; background: color-mix(in srgb, #fff 16%, transparent); border-radius: 2px; overflow: hidden; }
-.story__progress i { display: block; height: 100%; width: 100%; background: var(--pop); transform-origin: left; transform: scaleX(0); }
-.story__hint { display: flex; align-items: center; gap: 10px; }
+.story__hint { display: flex; align-items: center; gap: 10px; opacity: 0; transition: opacity .5s var(--ease-out); }
+.story__hint.is-on { opacity: 1; }
 .story__hint i {
   position: relative; width: 18px; height: 28px; border: 1.5px solid currentColor; border-radius: 10px;
 }
@@ -171,46 +169,81 @@
 }
 @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(8px); opacity: 0; } 100% { opacity: 0; } }
 
+/* ─── Step indicator (1–5) ─── */
+.stepper {
+  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0; z-index: 30;
+  display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 8px; border-radius: var(--pill);
+  background: color-mix(in srgb, #0b0a08 62%, transparent); border: 1px solid var(--gold-line);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  color: var(--warm); font: 500 .7rem/1 var(--mono); letter-spacing: .12em;
+}
+.stepper__list { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.stepper button[data-step] {
+  --fill: 0;
+  display: grid; justify-items: center; gap: 5px; min-width: 34px; min-height: 36px; padding: 6px 4px 7px; border: 0; border-radius: 10px;
+  background: none; color: color-mix(in srgb, var(--warm) 55%, transparent); font: inherit; cursor: pointer;
+}
+.stepper button[data-step] b { font-weight: 500; font-variant-numeric: tabular-nums; }
+.stepper button[data-step] i {
+  display: block; width: 22px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold) calc(var(--fill) * 100%), color-mix(in srgb, #fff 22%, transparent) 0);
+}
+.stepper button.is-done { color: var(--warm); }
+.stepper button[aria-current] { color: var(--gold); }
+.stepper button[aria-current] b { text-shadow: 0 0 12px var(--gold-glow); }
+.stepper button:hover { color: var(--warm); background: color-mix(in srgb, #fff 6%, transparent); }
+.stepper button:focus-visible, .replay:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.stepper__name { min-width: 15ch; padding: 0 8px 0 4px; color: var(--warm); text-transform: uppercase; white-space: nowrap; }
+:lang(ka) .stepper__name { text-transform: none; letter-spacing: .02em; font-size: .74rem; }
+.stepper.is-moving .stepper__name { color: color-mix(in srgb, var(--warm) 60%, transparent); }
+
 /* ─── Laptop screen → the new IBSU site (live, framed) ─── */
 .story__backdrop { position: absolute; inset: 0; background: #060504; opacity: 0; pointer-events: none; }
 .screen {
-  position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; background: #060504;
+  position: absolute; inset: 0; opacity: 0; visibility: hidden; pointer-events: none; background: #071224;
   mask-repeat: no-repeat; -webkit-mask-repeat: no-repeat;
 }
 .screen.is-live { visibility: visible; }
-.screen iframe { display: block; width: 100%; height: 100%; border: 0; background: #060504; }
+.screen iframe { display: block; width: 100%; height: 100%; border: 0; background: #071224; }
 .screen__flash {
   position: absolute; left: 0; top: 0; width: 46vmin; aspect-ratio: 1; margin: -23vmin 0 0 -23vmin; border-radius: 50%;
   background: radial-gradient(circle, #fffaf0 0, rgba(255, 226, 150, .85) 18%, rgba(255, 190, 70, .35) 42%, transparent 70%);
   opacity: 0; pointer-events: none; mix-blend-mode: screen;
 }
-/* Site open: it is the page now */
-/* (overflow on html only: a hidden body would become the sticky stage's scroll container and drop it) */
-.site-open { overflow: hidden; }
+/* Site open: it is the page now; the step indicator shrinks to a corner pill with "Replay the intro" */
 .site-open .screen { position: fixed; pointer-events: auto; z-index: 20; }
 .site-open .nav { opacity: 0; visibility: hidden; }
+.site-open .stepper__name { display: none; }
 .nav { transition: opacity .4s var(--ease-out), visibility .4s; }
 .replay {
-  position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30;
-  display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; cursor: pointer;
-  background: color-mix(in srgb, #0b0a08 72%, transparent); color: var(--warm); border: 1px solid var(--gold-line);
-  font: 500 .8rem/1 var(--sans);
+  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; margin-left: 4px; cursor: pointer;
+  border: 0; border-left: 1px solid var(--gold-line); border-radius: 0 var(--pill) var(--pill) 0; background: none; color: var(--warm);
+  font: 500 .8rem/1 var(--sans); letter-spacing: 0; white-space: nowrap;
 }
 .replay[hidden] { display: none; }
 .replay svg { width: 14px; height: 14px; }
-.replay:hover { background: #0b0a08; }
-.replay:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.replay:hover { color: var(--gold); }
 
 @media (max-width: 720px) {
-  /* Phone: a compact strip card above the friends' heads (photo left, caption right) */
-  .card { --w: min(214px, 56vw); top: 74px; display: grid; grid-template-columns: 60px 1fr; gap: 10px; align-items: center; padding: 6px 10px 6px 6px; }
-  .card__photo { aspect-ratio: 1; }
-  .card__text { padding: 0; gap: 4px; }
-  .card--left { left: 14px; }
-  .card--right, .card[data-card="3"] { left: auto; right: 14px; }
-  .card__label { font-size: .98rem; }
-  :lang(ka) .card__label { font-size: .86rem; }
-  .card__eyebrow { font-size: .56rem; gap: 7px; }
+  /* Phone: at step 2 the four cards form a 2 × 2 grid of compact framed cards below the friends' faces
+     (photo left, caption right); № 03 steps aside while they are in view (story.js) */
+  .card {
+    --w: calc(50vw - 17px); --fb: 24px;
+    aspect-ratio: auto; height: 88px; top: auto; flex-direction: row; align-items: center; gap: 9px;
+    padding: 16px 15px 17px 13px; rotate: calc(var(--tilt, 0deg) * .3);
+  }
+  .card::before { inset: 14px 13px 15px 10px; }
+  .card__crest { width: 30px; }
+  .card__photo { flex: none; width: 50px; aspect-ratio: 1; }
+  .card__text { padding: 0; gap: 3px; }
+  .card__eyebrow { font-size: .5rem; letter-spacing: .1em; }
+  .card__eyebrow span { display: none; }
+  .card__label { font-size: .86rem; line-height: 1.12; }
+  :lang(ka) .card__label { font-size: .74rem; line-height: 1.25; }
+  .card[data-card="0"], .card[data-card="2"] { left: 12px; }
+  .card[data-card="1"], .card[data-card="3"] { left: auto; right: 12px; }
+  .card[data-card="0"], .card[data-card="1"] { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 160px); }
+  .card[data-card="2"], .card[data-card="3"] { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 64px); }
   /* Phone: both heads sit at the screen edges, so the bubbles stack in the middle column below them */
   .thought__cloud, :lang(ka) .thought__cloud { width: min(214px, 56vw); padding: 14px 20px 16px; }
   .thought__q { font-size: .92rem; margin-bottom: 7px; }
@@ -223,17 +256,21 @@
   :lang(ka) .thought__list li { font-size: .72rem; line-height: 1.28; }
   :lang(ka) .thought__q { font-size: .86rem; }
   .thought--girl .thought__dot--1 { left: -38px; top: 100px; }
-  .thought--girl .thought__dot--2 { left: -50px; top: 124px; }
-  .thought--girl .thought__dot--3 { left: -62px; top: 160px; }
   .thought--girl .thought__dot--2 { left: -50px; top: 128px; }
-  .story__hud { grid-template-columns: auto 1fr; }
-  .story__hint { display: none; }
+  .thought--girl .thought__dot--3 { left: -62px; top: 160px; }
+  /* Phone: age on the left, the steps on the right; the hint and the step name are left out */
+  .story__hud { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
+  .story__hint, .stepper__name { display: none; }
+  .stepper { left: auto; right: 12px; translate: none; padding: 2px 4px; }
+  .stepper button[data-step] { min-width: 30px; }
+  .stepper button[data-step] i { width: 16px; }
+  .site-open .stepper { right: 50%; translate: 50% 0; }
   .chapter--right { left: var(--gutter); right: auto; text-align: left; }
   .chapter--right .chapter__n { justify-content: flex-start; }
 }
 
-/* Reduced motion: story becomes a still sequence, no scrub */
+/* Reduced motion: story becomes a still sequence, no scrub; steps cut instead of playing */
 @media (prefers-reduced-motion: reduce) {
-  .story__grain, .story__hint i::after, .snitch, .thought__list li { animation: none; }
+  .story__grain, .story__hint i::after, .thought__list li { animation: none; }
   .thought__list li { opacity: 1; }
 }

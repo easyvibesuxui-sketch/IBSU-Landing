@@ -16,19 +16,24 @@ const h = (tag, attrs = {}, children = []) => {
 const each = (key, fn) => t(key, 'en').map((item, i) => fn(item, i, `${key}.${i}`));
 const fill = (sel, nodes) => document.querySelector(sel)?.replaceChildren(...nodes);
 
-// Memory card placement (% of stage), one card per resting point. Clear of the friends' lane and the captions.
-const CARD_POS = [['70%', '15%'], ['7%', '15%'], ['71%', '13%'], ['8%', '13%']];
+// Memory cards at step 2 (% of stage): a loose 2 × 2 collage of framed photos on the shelves, lower right, clear of
+// the friends' faces, the caption and the snitch (it rests up at ≈70–77 % / 25 % here). [left, top, tilt].
+// On a phone they become a 2 × 2 grid of compact cards below the friends' faces (story.css).
+const CARD_POS = [['61%', '36%', -3], ['78%', '34%', 2.5], ['63%', '63%', 2], ['80%', '61%', -2.5]];
 
 export function renderContent() {
+  // № 01 sits right (the friends read on the left); the rest sit left, clear of the memory cards
   fill('[data-chapters]', each('story.chapters', (c, i, k) =>
-    h('div', { class: `chapter${i % 2 ? '' : ' chapter--right'}`, 'data-chapter': i }, [
+    h('div', { class: `chapter${i ? '' : ' chapter--right'}`, 'data-chapter': i }, [
       h('p', { class: 'chapter__n eyebrow' }, [h('b', { i18n: `${k}.n` }), h('span', { i18n: `${k}.kicker` })]),
       h('p', { class: 'chapter__line', i18n: `${k}.line` }),
     ])));
 
-  // Core memories: framed photo cards with a readable caption (they replace C's glowing orbs)
+  // Core memories: framed photo cards (frame artwork: Kling, 9-slice border image) with a readable HTML caption
   fill('[data-memories]', each('story.memories', (m, i, k) =>
-    h('figure', { class: `card card--${i % 2 ? 'left' : 'right'}`, 'data-card': i, style: `--x:${CARD_POS[i][0]};--y:${CARD_POS[i][1]}` }, [
+    h('figure', { class: 'card', 'data-card': i, style: `--x:${CARD_POS[i][0]};--y:${CARD_POS[i][1]};--tilt:${CARD_POS[i][2]}deg` }, [
+      h('span', { class: 'card__frame', 'aria-hidden': 'true', style: 'border-image-source:url(media/card-frame.webp)' }),
+      h('img', { class: 'card__crest', src: 'media/card-crest.webp', alt: '', 'aria-hidden': 'true' }),
       h('div', { class: 'card__photo' }, [
         Object.assign(h('img', { src: `media/memories/${m.k}.webp`, alt: '', loading: 'lazy', decoding: 'async' }), {
           onerror() { this.remove(); },

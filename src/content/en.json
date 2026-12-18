@@ -15,7 +15,7 @@
     "langLabel": "Switch to Georgian"
   },
   "story": {
-    "scroll": "Scroll to begin",
+    "scroll": "Scroll or press ↓",
     "age": "Age",
     "chapters": [
       { "n": "№ 01", "kicker": "The first page", "line": "Every story starts with a page you share." },
@@ -35,7 +35,10 @@
       "boy": ["Business", "Computer Science & Architecture", "Law & State Governance"],
       "girl": ["Medicine", "Education, Humanities & Social Sciences"]
     },
-    "replay": "Replay the intro"
+    "replay": "Replay the intro",
+    "stepsLabel": "Story steps",
+    "stepOf": "Step {n} of {total}",
+    "steps": ["The first page", "Core memories", "What will I study?", "Into the laptop", "Study at IBSU"]
   },
   "hero": {
     "eyebrow": "International Black Sea University · Tbilisi",
