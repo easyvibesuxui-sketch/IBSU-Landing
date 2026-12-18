@@ -37,8 +37,9 @@ for (const [name, vp] of [['d', { width: 1440, height: 900 }], ['m', { width: 39
   // At the end the new site is open (full view, live) and the intro can be replayed
   const open = await page.evaluate(() => document.documentElement.classList.contains('site-open') && !document.querySelector('[data-replay]').hidden);
   if (!open) errors.push(name + ': the site did not open at the end');
-  const hero = await page.frameLocator('[data-site]').locator('.hero__title').isVisible().catch(() => false);
-  if (!hero) errors.push(name + ': the Study at IBSU hero is not visible in the frame');
+  // the IBSU home page (SITE_URL in src/story.js) is loaded in the frame and its headline is on screen
+  const hero = await page.frameLocator('[data-site]').locator('h1').first().isVisible().catch(() => false);
+  if (!hero) errors.push(name + ': the IBSU home page headline is not visible in the frame');
   await page.close();
 }
 console.log(errors.join('\n') || 'no errors');

@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Language Center — IBSU</title>
+<meta name="description" content="The IBSU Foreign Language Center — ten languages taught by native-speaker faculty in small, credit-bearing groups, plus Georgian as a foreign language for international students.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>html{background:#e9e6e0;}body{background:transparent;}</style>
+<style id="lang">
+  section[id]{ scroll-margin-top:92px; }
+
+  /* ---- Hero: solid yellow band + floating image card ---- */
+  .lhero{ background:var(--ox-blue); padding-top:118px; }
+  .lhero .crumbs{ display:flex; align-items:center; gap:9px; font-family:var(--mono); font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:#9fb4d0; padding-top:6px; }
+  .lhero .crumbs a{ color:#9fb4d0; }
+  .lhero .crumbs span{ opacity:.5; }
+  .lhero-head{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(22px,3vw,56px); align-items:end; padding:26px 0 36px; }
+  .lhero-kicker{ display:block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#9fb4d0; margin-bottom:12px; }
+  .lhero-head h1{ font-size:clamp(28px,4vw,40px); line-height:.98; letter-spacing:-.022em; color:#fff; font-weight:600; }
+  .lhero-head h1 em{ font-style:italic; color:var(--yellow); }
+  html.ge .lhero-head h1{ font-size:clamp(28px,4vw,40px); line-height:1.15; letter-spacing:-.005em; }
+  html.ge .lhero-head h1 em{ font-style:normal; }
+  .lhero-lead{ text-align:right; }
+  @media (max-width:860px){ .lhero-lead{ text-align:left; } .lhero-lead p{ margin-left:0; } }
+  .lhero-lead p{ font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#cdddf0; max-width:46ch; }
+  .lhero-card{ position:relative; z-index:2; border-radius:16px; overflow:hidden; box-shadow:0 34px 80px -34px rgba(0,33,71,.5); margin-bottom:-118px; }
+  .lhero-card img{ width:100%; height:clamp(280px,40vw,560px); object-fit:cover; display:block; }
+  .lhero-card .greet{ position:absolute; left:clamp(22px,2.4vw,40px); bottom:clamp(20px,2.2vw,34px); z-index:2; display:flex; flex-wrap:wrap; gap:7px 9px; max-width:80%; }
+  .lhero-card .greet span{ font-family:var(--serif); font-weight:600; font-size:clamp(15px,1.3vw,21px); color:#fff; background:rgba(3,17,40,.42); backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.22); border-radius:30px; padding:5px 14px; line-height:1; }
+  .lhero-card::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(3,17,40,.6) 0%, rgba(3,17,40,.12) 42%, transparent 70%); }
+  .lhero + .section{ padding-top:clamp(160px,16vw,200px); }
+  @media (max-width:860px){ .lhero-head{ grid-template-columns:1fr; align-items:start; gap:18px; } .lhero-card{ margin-bottom:-72px; } .lhero + .section{ padding-top:clamp(108px,18vw,140px); } .lhero-card .greet{ display:none; } }
+
+  /* ---- Section lede ---- */
+  .lede{ max-width:88ch; font-size:clamp(16px,1.25vw,20px); line-height:1.6; color:var(--ink); }
+  .lede.on-blue{ color:#cdddf0; }
+  .about-grid{ display:grid; grid-template-columns:1.35fr 1fr; gap:clamp(28px,4vw,64px); align-items:start; }
+  .about-grid p + p{ margin-top:16px; }
+  .about-note{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:clamp(24px,2.2vw,32px); }
+  .about-note .an-k{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--mute); }
+  .about-note .an-name{ font-family:var(--serif); font-weight:600; font-size:clamp(20px,1.7vw,26px); color:var(--ox-blue); margin-top:10px; line-height:1.1; }
+  .about-note .an-role{ font-size:14.5px; color:var(--mute); margin-top:6px; line-height:1.45; }
+  .about-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:30px; }
+  .ast{ background:#fff; border:1px solid var(--line); border-radius:13px; padding:20px 22px; }
+  .ast b{ font-family:var(--serif); font-weight:600; font-size:clamp(30px,3vw,42px); color:var(--ox-blue); line-height:1; display:block; }
+  .ast span{ display:block; margin-top:9px; font-size:13.5px; color:var(--mute); line-height:1.4; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+  @media (max-width:560px){ .about-stats{ grid-template-columns:1fr; } }
+
+  /* ---- Language Center: featured Georgian card + world-language grid ---- */
+  .lang-wrap{ display:grid; grid-template-columns:1.02fr 2fr; gap:16px; align-items:stretch; }
+  .lang-feat{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; background:var(--ox-blue); color:#fff; border-radius:16px; padding:clamp(26px,2.4vw,38px); overflow:hidden; transition:transform .25s ease, box-shadow .25s ease; }
+  .lang-feat::after{ content:""; position:absolute; left:0; bottom:0; width:100%; height:6px; background:var(--yellow); }
+  .lang-feat:hover{ transform:translateY(-4px); box-shadow:0 26px 56px -28px rgba(0,33,71,.55); }
+  .lf-glyph{ font-family:var(--serif); font-weight:600; font-size:clamp(36px,4vw,56px); line-height:.96; color:var(--yellow); letter-spacing:-.01em; margin-bottom:auto; }
+  .lf-tag{ display:block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#9fb4d0; margin-top:26px; }
+  .lang-feat h3{ font-size:clamp(22px,1.9vw,29px); color:#fff; line-height:1.08; margin-top:9px; letter-spacing:-.012em; }
+  .lang-feat p{ font-size:14.5px; color:#cdddf0; line-height:1.55; margin-top:11px; max-width:38ch; }
+  .lf-go{ display:inline-flex; align-items:center; gap:9px; margin-top:18px; font-weight:700; font-size:13.5px; color:var(--yellow); }
+  .lf-go svg{ width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:transform .25s; }
+  .lang-feat:hover .lf-go svg{ transform:translateX(4px); }
+  html.ge .lf-tag{ font-size:10px; font-weight:500; }
+
+  .lang-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .lang-tile{ position:relative; display:flex; flex-direction:column; justify-content:space-between; gap:18px; min-height:124px; background:#fff; border:1px solid var(--line); border-radius:13px; padding:18px 20px; transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+  .lang-tile:hover{ transform:translateY(-4px); border-color:var(--ox-blue); box-shadow:0 22px 44px -28px rgba(0,33,71,.42); }
+  .lt-hi{ font-family:var(--serif); font-weight:600; font-size:clamp(23px,1.9vw,29px); color:var(--ox-blue); line-height:1; letter-spacing:-.01em; }
+  .lt-row{ display:flex; align-items:baseline; justify-content:space-between; gap:10px; }
+  .lt-name{ font-weight:600; font-size:15.5px; color:var(--ink); letter-spacing:-.005em; }
+  .lang-tile .lt-code{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.12em; color:var(--mute); }
+  .lt-arr{ position:absolute; top:16px; right:18px; width:16px; height:16px; stroke:var(--mute); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; opacity:0; transform:translate(-3px,3px); transition:opacity .22s, transform .22s, stroke .22s; }
+  .lang-tile:hover .lt-arr{ opacity:1; transform:none; stroke:var(--ox-blue); }
+  html.ge .lt-name{ font-size:14px; }
+  @media (max-width:1100px){ .lang-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:900px){ .lang-wrap{ grid-template-columns:1fr; } }
+  @media (max-width:560px){ .lang-grid{ grid-template-columns:1fr; } }
+
+  /* ---- Approach: how the center teaches ---- */
+  .appr{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .appr-card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:clamp(22px,2vw,30px); display:flex; flex-direction:column; }
+  .appr-ico{ width:42px; height:42px; color:var(--pop-d); }
+  .appr-ico svg{ width:100%; height:100%; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .appr-card h3{ font-size:clamp(18px,1.4vw,21px); color:var(--ox-blue); margin-top:18px; line-height:1.14; letter-spacing:-.01em; }
+  .appr-card p{ font-size:14px; color:var(--mute); margin-top:10px; line-height:1.55; }
+  @media (max-width:900px){ .appr{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .appr{ grid-template-columns:1fr; } }
+
+  /* ---- Clubs / projects ---- */
+  .clubs{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .club{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:clamp(240px,24vw,320px); border-radius:16px; overflow:hidden; padding:clamp(26px,2.4vw,38px); color:#fff; }
+  .club img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .club::after{ content:""; position:absolute; inset:0; z-index:0; background:linear-gradient(to top, rgba(3,17,40,.9) 0%, rgba(3,17,40,.5) 46%, rgba(3,17,40,.18) 100%); }
+  .club > *{ position:relative; z-index:1; }
+  .club .cl-tag{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--yellow); }
+  .club h3{ font-size:clamp(22px,2vw,30px); color:#fff; margin-top:9px; line-height:1.08; letter-spacing:-.012em; }
+  .club p{ font-size:14.5px; color:#dbe6f3; margin-top:11px; line-height:1.55; max-width:44ch; }
+  html.ge .cl-tag{ font-size:10px; font-weight:500; }
+  @media (max-width:760px){ .clubs{ grid-template-columns:1fr; } }
+
+  /* ---- Contact ---- */
+  .contact-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(26px,4vw,60px); align-items:start; }
+  .cinfo{ display:grid; gap:1px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.16); border-radius:14px; overflow:hidden; }
+  .crow{ background:var(--ox-blue); padding:20px clamp(22px,2vw,28px); display:grid; grid-template-columns:120px 1fr; gap:18px; align-items:baseline; }
+  .crow .ck{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#9fb4d0; }
+  .crow .cv{ font-size:clamp(15px,1.1vw,17px); color:#fff; line-height:1.45; }
+  .crow .cv a{ color:#fff; border-bottom:1px solid rgba(255,255,255,.35); }
+  .crow .cv a:hover{ color:var(--yellow); border-color:var(--yellow); }
+  .contact-lead h2{ color:#fff; font-size:clamp(24px,2.4vw,36px); line-height:1.1; letter-spacing:-.015em; }
+  .contact-lead p{ color:#cdddf0; font-size:clamp(15px,1.15vw,18px); line-height:1.55; margin-top:16px; max-width:48ch; }
+  html.ge .crow{ grid-template-columns:130px 1fr; }
+  html.ge .crow .ck{ font-size:10px; }
+  @media (max-width:760px){ .contact-grid{ grid-template-columns:1fr; } .crow{ grid-template-columns:108px 1fr; } }
+</style>
+</head>
+<body class="lang-page">
+
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="Entrant.html" class="pill-link">Apply</a>
+      <span class="sep"></span>
+      <button data-menu-target="study" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, or search for undergraduate courses (first degrees) or graduate courses (after your first degree).</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="Programs.html">Programs</a><a href="Schools.html">Schools</a><a href="Entrant.html">Applicants</a></div>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="lhero" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="Programs.html">Study</a><span>/</span>Language Center</nav>
+    <div class="lhero-head">
+      <div>
+        <span class="lhero-kicker" data-reveal>IBSU · Study</span>
+        <h1 data-reveal>Ten languages,<br>one <em>center</em></h1>
+      </div>
+      <div class="lhero-lead" data-reveal>
+        <p>An independent unit teaching foreign languages across every IBSU program — modern methods, native-speaker faculty, and credit-bearing courses for Georgian and international students alike.</p>
+      </div>
+    </div>
+    <div class="lhero-card" data-reveal>
+      <img src="assets/photos/group.png" alt="Students in a language seminar at IBSU">
+      <div class="greet">
+        <span>გამარჯობა</span><span>Hello</span><span>Hallo</span><span>Bonjour</span><span lang="ru">Привет</span><span lang="zh">你好</span><span lang="ar" dir="rtl">مرحبا</span><span lang="ko">안녕</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT THE CENTER ===================== -->
+<section class="section" id="about" data-screen-label="About the Center">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>About the center</h2>
+    </div>
+    <div class="about-grid">
+      <div data-reveal>
+        <p class="lede">The Foreign Language Center operates as an independent structural unit, with one core mission: teaching foreign languages across every relevant degree program at the University.</p>
+        <p class="lede" style="margin-top:18px;">It equips students with modern, standards-based language skills, continuously renewing its courses and teaching methods. The center also looks after the professional development of its lecturers and builds the teaching materials and facilities the work depends on.</p>
+        <div class="about-stats" data-reveal>
+          <div class="ast"><b>10</b><span>languages taught</span></div>
+          <div class="ast"><b>30+</b><span>lecturers across all directions</span></div>
+          <div class="ast"><b>1995</b><span>teaching languages since</span></div>
+        </div>
+      </div>
+      <aside class="about-note" data-reveal>
+        <span class="an-k">Head of the center</span>
+        <div class="an-name">Ekaterine Archvadze</div>
+        <div class="an-role">Affiliated associate professor — leading the Foreign Language Center and its English-language direction.</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LANGUAGES ===================== -->
+<section class="section yellow" id="languages" data-screen-label="Languages">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>The languages</h2>
+      <a class="pill" href="Programs.html#languages">Back to Study</a>
+    </div>
+    <p data-reveal class="lede" style="margin:-14px 0 28px;">Ten languages taught in small groups by native-speaker faculty — plus Georgian as a foreign language for international students settling into life in Tbilisi.</p>
+    <div class="lang-wrap" data-reveal>
+      <a class="lang-feat" href="#georgian">
+        <span class="lf-glyph">გამარჯობა</span>
+        <span class="lf-tag">For international students</span>
+        <h3>Georgian as a foreign language</h3>
+        <p>Learn Georgian from the alphabet up — built for newcomers settling into life in Tbilisi.</p>
+        <span class="lf-go">Start with Georgian</span>
+      </a>
+      <div class="lang-grid">
+        <a class="lang-tile" href="#languages"><span class="lt-hi">Hello</span><span class="lt-row"><span class="lt-name">English</span><span class="lt-code">EN</span></span><svg class="lt-arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="lang-tile" href="#languages"><span class="lt-hi">Hallo</span><span class="lt-row"><span class="lt-name">German</span><span class="lt-code">DE</span></span><svg class="lt-arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="lang-tile" href="#languages"><span class="lt-hi">Bonjour</span><span class="lt-row"><span class="lt-name">French</span><span class="lt-code">FR</span></span><svg class="lt-arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="lang-tile" href="#languages"><span class="lt-hi">Hola</span><span class="lt-row"><span class="lt-name">Spanish</span><span class="lt-code">ES</span></span><svg class="lt-arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="lang-tile" href="#languages"><span class="lt-hi" lang="ru">Привет</span><span class="lt-row"><span class="lt-name">Russian</span><span class="lt-code">RU</span></span><svg class="lt-arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="lang-tile" href="#languages"><span class="lt-hi">Merhaba</span><span class="lt-row"><span class="lt-name">Turkish</span><span class="lt-code">TR</span></span><svg class="lt-arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="lang-tile" href="#languages"><span class="lt-hi" lang="zh">你好</span><span class="lt-row"><span class="lt-name">Chinese</span><span class="lt-code">ZH</span></span><svg class="lt-arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="lang-tile" href="#languages"><span class="lt-hi" lang="ar" dir="rtl">مرحبا</span><span class="lt-row"><span class="lt-name">Arabic</span><span class="lt-code">AR</span></span><svg class="lt-arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="lang-tile" href="#languages"><span class="lt-hi" lang="ko">안녕</span><span class="lt-row"><span class="lt-name">Korean</span><span class="lt-code">KO</span></span><svg class="lt-arr" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GEORGIAN AS A FOREIGN LANGUAGE (split) ===================== -->
+<section class="section" id="georgian" data-screen-label="Georgian as a Foreign Language">
+  <div class="container">
+    <div class="adm-split" data-reveal>
+      <div class="adm-img"><img src="assets/photos/audience.png" alt="Georgian language class for international students"></div>
+      <div class="adm-panel">
+        <span class="lf-tag" style="color:var(--yellow);">For international students</span>
+        <h2>Georgian, from the alphabet up</h2>
+        <p>International students learn Georgian as a foreign language — the script, everyday speech and the cultural footing to settle into life in Tbilisi. Taught for complete newcomers and built into the rhythm of your degree.</p>
+        <a href="Entrant.html" class="btn">Talk to admissions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APPROACH ===================== -->
+<section class="section gray" id="approach" data-screen-label="How We Teach">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>How the center teaches</h2>
+    </div>
+    <div class="appr">
+      <div class="appr-card" data-reveal>
+        <span class="appr-ico"><svg viewBox="0 0 48 48"><circle cx="16" cy="17" r="6"/><circle cx="33" cy="20" r="5"/><path d="M5 40c0-6 5-10 11-10s11 4 11 10M27 38c.6-4.6 4.6-8 9-8 4 0 7.4 2.6 8.6 6.4"/></svg></span>
+        <h3>Small groups</h3>
+        <p>Courses run in small groups led by lecturers who are native or near-native speakers of the language.</p>
+      </div>
+      <div class="appr-card" data-reveal data-reveal-delay="1">
+        <span class="appr-ico"><svg viewBox="0 0 48 48"><path d="M8 10h26a4 4 0 0 1 4 4v22a4 4 0 0 0-4-4H8Z"/><path d="M40 10h0a4 4 0 0 1 0 0v22"/><path d="M14 18h14M14 24h10"/></svg></span>
+        <h3>Credit-bearing courses</h3>
+        <p>Language study carries academic credit inside your degree — it counts toward the program, not alongside it.</p>
+      </div>
+      <div class="appr-card" data-reveal data-reveal-delay="2">
+        <span class="appr-ico"><svg viewBox="0 0 48 48"><path d="M10 6h28v36l-14-7-14 7Z"/><path d="M18 19l4 4 8-8"/></svg></span>
+        <h3>Unified assessment</h3>
+        <p>Since 2023–24 the center uses unified exam tests, giving every student equal footing at each stage of learning and assessment.</p>
+      </div>
+      <div class="appr-card" data-reveal data-reveal-delay="3">
+        <span class="appr-ico"><svg viewBox="0 0 48 48"><path d="M24 6a18 18 0 1 1-12.7 5.3"/><path d="M11 6v6h6"/><path d="M24 14v10l7 4"/></svg></span>
+        <h3>Always updating</h3>
+        <p>Courses, materials and teaching methods are renewed continuously to meet current international standards.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "Study":"სწავლა",
+  "Language Center":"ენების ცენტრი",
+  "Ten languages,":"ათი ენა,",
+  "one":"ერთი",
+  "center":"ცენტრი",
+  "An independent unit teaching foreign languages across every IBSU program — modern methods, native-speaker faculty, and credit-bearing courses for Georgian and international students alike.":"დამოუკიდებელი სტრუქტურული ერთეული, რომელიც უცხო ენებს ასწავლის IBSU-ის ყველა პროგრამაზე — თანამედროვე მეთოდები, ენის მატარებელი ლექტორები და საკრედიტო კურსები ქართველი და უცხოელი სტუდენტებისთვის.",
+  "About the center":"ცენტრის შესახებ",
+  "The Foreign Language Center operates as an independent structural unit, with one core mission: teaching foreign languages across every relevant degree program at the University.":"უცხო ენების ცენტრი ფუნქციონირებს როგორც დამოუკიდებელი სტრუქტურული ერთეული, რომლის ძირითადი მისიაა უცხო ენების სწავლება უნივერსიტეტის ყველა შესაბამის საგანმანათლებლო პროგრამაზე.",
+  "It equips students with modern, standards-based language skills, continuously renewing its courses and teaching methods. The center also looks after the professional development of its lecturers and builds the teaching materials and facilities the work depends on.":"ცენტრი სტუდენტებს თანამედროვე, საერთაშორისო სტანდარტებზე დაფუძნებულ ენობრივ უნარებს უყალიბებს და მუდმივად ანახლებს კურსებსა და სწავლების მეთოდებს. ასევე ზრუნავს ლექტორების პროფესიულ განვითარებაზე და ქმნის სასწავლო მასალებსა და ინფრასტრუქტურას.",
+  "languages taught":"ისწავლება ენა",
+  "lecturers across all directions":"ლექტორი ყველა მიმართულებაზე",
+  "teaching languages since":"ენებს ასწავლის",
+  "Head of the center":"ცენტრის ხელმძღვანელი",
+  "Ekaterine Archvadze":"ეკატერინე არჩვაძე",
+  "Affiliated associate professor — leading the Foreign Language Center and its English-language direction.":"აფილირებული ასოცირებული პროფესორი — ხელმძღვანელობს უცხო ენების ცენტრსა და მის ინგლისური ენის მიმართულებას.",
+  "The languages":"ენები",
+  "Back to Study":"სწავლის გვერდზე დაბრუნება",
+  "Ten languages taught in small groups by native-speaker faculty — plus Georgian as a foreign language for international students settling into life in Tbilisi.":"ათი ენა ისწავლება მცირე ჯგუფებში ენის მატარებელ ლექტორებთან — და ქართული როგორც უცხო ენა უცხოელი სტუდენტებისთვის, რომლებიც თბილისში იწყებენ ცხოვრებას.",
+  "For international students":"უცხოელი სტუდენტებისთვის",
+  "Georgian as a foreign language":"ქართული როგორც უცხო ენა",
+  "Learn Georgian from the alphabet up — built for newcomers settling into life in Tbilisi.":"ისწავლე ქართული ანბანიდან — კურსი შექმნილია მათთვის, ვინც თბილისში ახლად ჩამოვიდა.",
+  "Start with Georgian":"დაიწყე ქართულით",
+  "English":"ინგლისური",
+  "German":"გერმანული",
+  "French":"ფრანგული",
+  "Spanish":"ესპანური",
+  "Russian":"რუსული",
+  "Turkish":"თურქული",
+  "Chinese":"ჩინური",
+  "Arabic":"არაბული",
+  "Korean":"კორეული",
+  "Georgian, from the alphabet up":"ქართული — ანბანიდან დაწყებული",
+  "International students learn Georgian as a foreign language — the script, everyday speech and the cultural footing to settle into life in Tbilisi. Taught for complete newcomers and built into the rhythm of your degree.":"უცხოელი სტუდენტები სწავლობენ ქართულს როგორც უცხო ენას — დამწერლობა, ყოველდღიური მეტყველება და კულტურული საფუძველი თბილისში ცხოვრებისთვის. კურსი დამწყებთათვისაა და თქვენი პროგრამის რიტმშია ჩაშენებული.",
+  "Talk to admissions":"დაუკავშირდი მიღების სამსახურს",
+  "How the center teaches":"როგორ ასწავლის ცენტრი",
+  "Small groups":"მცირე ჯგუფები",
+  "Courses run in small groups led by lecturers who are native or near-native speakers of the language.":"კურსები მიმდინარეობს მცირე ჯგუფებში, ლექტორებთან, რომლებიც ენის მატარებლები ან მასთან მიახლოებული დონის მფლობელები არიან.",
+  "Credit-bearing courses":"საკრედიტო კურსები",
+  "Language study carries academic credit inside your degree — it counts toward the program, not alongside it.":"ენის შესწავლა აკადემიურ კრედიტს იძლევა შენი პროგრამის ფარგლებში — ის პროგრამაში ითვლება და არა მის პარალელურად.",
+  "Unified assessment":"ერთიანი შეფასება",
+  "Since 2023–24 the center uses unified exam tests, giving every student equal footing at each stage of learning and assessment.":"2023–24 წლიდან ცენტრი იყენებს ერთიან საგამოცდო ტესტებს, რაც ყველა სტუდენტს თანაბარ პირობებს უქმნის სწავლისა და შეფასების ყველა ეტაპზე.",
+  "Always updating":"მუდმივი განახლება",
+  "Courses, materials and teaching methods are renewed continuously to meet current international standards.":"კურსები, მასალები და სწავლების მეთოდები მუდმივად ახლდება საერთაშორისო სტანდარტების შესაბამისად."
+});</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');
+  var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

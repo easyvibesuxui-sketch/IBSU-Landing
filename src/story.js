@@ -1,9 +1,10 @@
 import { gsap } from 'gsap';
 
 // The site that opens after the snitch dives into the laptop (step 5). Change only this value to point the
-// ending at another site, e.g. 'site-v2/index.html' once the owner's Claude Design IBSU export is hosted.
-// '?embed=1' tells the site it is inside the intro; sites that ignore it still work.
-export const SITE_URL = 'site/index.html?embed=1';
+// ending at another site. 'ibsu/' is the owner's Claude Design IBSU site (AIL-187); 'site/' is the earlier
+// Study at IBSU placeholder, kept for reference. '?embed=1' tells a site it is inside the intro; sites that
+// ignore it still work.
+export const SITE_URL = 'ibsu/index.html?embed=1';
 
 // Story timeline, as fractions of the whole story (0 → 1). The story no longer scrolls: main.js moves p from
 // one of the five steps below to the next and calls render(p) on every frame.
@@ -94,7 +95,7 @@ export function initStory({ reduced, onSiteState }) {
     else img.addEventListener('error', hide, { once: true });
   });
 
-  // The new site (Study at IBSU) loads once the story gets close to its end (or on "Skip"). Its hero waits for
+  // The new site (SITE_URL) loads once the story gets close to its end (or on "Skip"). Its hero waits for
   // 'ibsu:reveal' so the title rises while the ink spreads; 'ibsu:hold' resets it when the intro is replayed.
   const loadSite = () => { if (!site.src) site.src = SITE_URL; };
   let revealed = false;

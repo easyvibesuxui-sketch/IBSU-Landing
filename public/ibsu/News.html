@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News — IBSU</title>
+<meta name="description" content="The IBSU newsroom — university news, school stories, international and scientific news, announcements, the events calendar and IBSU in the media.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="stylesheet" href="news.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>html{background:#e9e6e0;}body{background:transparent;}
+
+/* ---- Section hero: solid blue band + big image card (matches the Study page) ---- */
+.shero{ background:var(--ox-blue); padding-top:118px; }
+.shero-head{ display:grid; grid-template-columns:auto 1fr; gap:clamp(20px,3vw,48px); align-items:center; padding:32px 0; }
+.shero-kicker{ display:block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#9fb4d0; margin-bottom:6px; }
+.shero-head h1{ font-size:clamp(28px,4vw,40px); line-height:1; letter-spacing:-.02em; color:var(--yellow); font-weight:600; }
+html.ge .shero-head h1{ font-size:clamp(28px,4vw,40px); }
+.shero-lead{ justify-self:end; }
+  @media (max-width:860px){ .shero-lead{ justify-self:start; align-items:flex-start; text-align:left; } .shero-lead p{ text-align:left; margin-left:0; } .shero-jump, .shero-meta{ justify-content:flex-start; } }
+.shero-lead p{ font-size:clamp(13px,1vw,15px); line-height:1.5; color:#cdddf0; max-width:72ch; font-weight:500; text-align:right; }
+
+.shero-card{ position:relative; z-index:2; border-radius:16px; overflow:hidden; box-shadow:0 34px 80px -34px rgba(0,33,71,.5); margin-bottom:-118px; }
+.shero-card img{ width:100%; height:clamp(300px,42vw,560px); object-fit:cover; display:block; }
+.shero-card .sc-scrim{ position:absolute; inset:0; background:linear-gradient(0deg,rgba(0,17,40,.88) 0%,rgba(0,17,40,.5) 36%,rgba(0,17,40,0) 64%); }
+.shero-feature{ position:absolute; left:0; right:0; bottom:0; padding:clamp(26px,3.4vw,54px); color:#fff; }
+.shero-feature .tag-date{ margin-bottom:10px; }
+.shero-card{ position:relative; }
+.shero-card .shero-date{ position:absolute; top:clamp(26px,3.4vw,54px); left:clamp(26px,3.4vw,54px); z-index:2; background:var(--amber); color:#fff; font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; padding:7px 13px; border-radius:8px; box-shadow:0 6px 18px -8px rgba(0,0,0,.6); }
+html.ge .shero-card .shero-date{ letter-spacing:.01em; text-transform:none; }
+.shero-feature h2{ font-size:clamp(24px,2.9vw,44px); font-weight:600; line-height:1.08; color:#fff; max-width:24ch; }
+.shero-feature .btn{ margin-top:22px; }
+.shero + .section{ padding-top:clamp(168px,17vw,206px); }
+@media (max-width:820px){
+  .shero-card{ margin-bottom:-72px; }
+  .shero + .section{ padding-top:clamp(112px,20vw,148px); }
+}
+
+
+@media (max-width:560px){
+  .shero-lead p{ display:none; }
+}
+html.ge .shero-kicker{ font-size:10px; font-weight:500; }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="Entrant.html#start" class="pill-link">Apply</a>
+      <span class="sep"></span>
+      <button data-menu-target="news" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, news, announcements and events.</p>
+    <div class="so-field"><input type="search" placeholder="Search news &amp; the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="News-IBSU.html">University news</a><a href="Announcements.html">Announcements</a><a href="Events.html">Events</a></div>
+  </div>
+</div>
+
+<!-- ===================== SECTION HERO (solid band + big image card — matches Study) ===================== -->
+<section class="shero" data-screen-label="Hero">
+  <div class="container">
+    <div class="shero-head">
+      <div>
+        <span class="shero-kicker" data-reveal>IBSU · News</span>
+        <h1 data-reveal>News</h1>
+      </div>
+      <div class="shero-lead" data-reveal>
+        <p>Stories, features and announcements from across the University — five desks, the events calendar, announcements and IBSU in the media, all in one newsroom.</p>
+      </div>
+    </div>
+    <div class="shero-card" data-reveal>
+      <img src="assets/photos/hero-meeting.jpg" alt="IBSU campus">
+      <div class="sc-scrim"></div>
+      <span class="shero-date">20 May 2026 · Featured</span>
+      <div class="shero-feature">
+        <h2>At IRCEELT 2026, IBSU hosts the conversation on rethinking how we learn</h2>
+        <a href="NewsPost.html" class="btn">Read the story <svg class="arr" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== THE DESKS (5 news feeds) ===================== -->
+<section class="section" id="desks" data-screen-label="News desks">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Across the newsroom</h2>
+      <a class="pill" href="News-IBSU.html">All university news</a>
+    </div>
+    <p class="sec-lede" data-reveal>Five desks, one newsroom. University-wide stories, school news colour-coded across all five schools, international and scientific news, and student life — each opens onto its own feed.</p>
+    <div class="desks">
+      <a class="desk" href="News-IBSU.html" data-reveal style="--dk:var(--ox-mid);">
+        <span class="dk-img"><img src="assets/photos/audience.png" alt=""></span>
+        <span class="dk-ico"><svg viewBox="0 0 40 40"><rect x="5" y="8" width="26" height="24" rx="2"/><path d="M31 14h4v15a3 3 0 0 1-3 3H8"/><path d="M11 15h14M11 21h14M11 27h8"/></svg></span>
+        <span class="dk-k">University-wide</span>
+        <h3>IBSU news</h3>
+        <p>The main university feed — ceremonies, achievements, accreditation and milestones.</p>
+        <span class="dk-go">Open feed <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="desk" href="News-Schools.html" data-reveal data-reveal-delay="1" style="--dk:var(--pop);">
+        <span class="dk-img"><img src="assets/photos/group.png" alt=""></span>
+        <span class="dk-ico"><svg viewBox="0 0 40 40"><path d="M4 14 20 7l16 7-16 7Z"/><path d="M11 17.5V25c0 2.4 18 2.4 18 0v-7.5"/><path d="M36 14v8"/></svg></span>
+        <span class="dk-k">Five schools</span>
+        <h3>School news</h3>
+        <p>Business, Law, Education &amp; Humanities, Computing &amp; Architecture and Medicine.</p>
+        <span class="dk-go">Open feed <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="desk" href="News-International.html" data-reveal data-reveal-delay="2" style="--dk:var(--amber);">
+        <span class="dk-img"><img src="assets/photos/erasmus.png" alt=""></span>
+        <span class="dk-ico"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c5 4 7.5 9 7.5 15S25 31 20 35c-5-4-7.5-9-7.5-15S15 9 20 5Z"/></svg></span>
+        <span class="dk-k">Beyond Georgia</span>
+        <h3>International news</h3>
+        <p>Erasmus+, partnerships, memoranda, delegations and global conferences.</p>
+        <span class="dk-go">Open feed <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="desk" href="News-Scientific.html" data-reveal style="--dk:var(--sch-cs);">
+        <span class="dk-img"><img src="assets/photos/model.png" alt=""></span>
+        <span class="dk-ico"><svg viewBox="0 0 40 40"><path d="M16 5v10L7 31a3 3 0 0 0 2.7 4.5h20.6A3 3 0 0 0 33 31l-9-16V5"/><path d="M13 5h14M14 23h12"/></svg></span>
+        <span class="dk-k">Research &amp; discovery</span>
+        <h3>Scientific news</h3>
+        <p>Conferences, research output, doctoral milestones and the journals.</p>
+        <span class="dk-go">Open feed <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="desk" href="News-Student.html" data-reveal data-reveal-delay="1" style="--dk:var(--sch-medicine);">
+        <span class="dk-img"><img src="assets/photos/woman-green.png" alt=""></span>
+        <span class="dk-ico"><svg viewBox="0 0 40 40"><circle cx="20" cy="13" r="7"/><path d="M7 34c0-7.2 5.8-12 13-12s13 4.8 13 12"/></svg></span>
+        <span class="dk-k">Campus life</span>
+        <h3>Student news</h3>
+        <p>Clubs, competitions, volunteering and stories from the student body.</p>
+        <span class="dk-go">Open feed <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LATEST NEWS ===================== -->
+<section class="section yellow" id="latest" data-screen-label="Latest news">
+  <div class="container">
+    <div class="shead" data-reveal><h2>Latest news</h2><a class="pill" href="News-IBSU.html">View all news</a></div>
+    <div class="grid4">
+      <div class="card news" data-reveal data-school="cs">
+        <a class="c-img" href="NewsPost.html"><img src="assets/photos/man-navy.png" alt=""><span class="badges"><span class="b-date">27 Feb 2026</span><span class="b-read">4 min</span></span></a>
+        <h3><a href="NewsPost.html">An IBSU student's international experience on MIT's StartMIT program</a></h3>
+        <div class="tags"><span class="school">Computing</span><span>MIT</span></div>
+      </div>
+      <div class="card news" data-reveal data-reveal-delay="1" data-school="eduhum">
+        <a class="c-img" href="NewsPost.html"><img src="assets/photos/audience.png" alt=""><span class="badges"><span class="b-date">27 Aug 2025</span><span class="b-read">3 min</span></span></a>
+        <h3><a href="NewsPost.html">IBSU's education programs receive full accreditation</a></h3>
+        <div class="tags"><span class="school">Education</span><span>Accreditation</span></div>
+      </div>
+      <div class="card news" data-reveal data-reveal-delay="2" data-school="eduhum">
+        <a class="c-img" href="NewsPost.html"><img src="assets/photos/group.png" alt=""><span class="badges"><span class="b-date">16 Jun 2025</span><span class="b-read">4 min</span></span></a>
+        <h3><a href="NewsPost.html">IBSU hosts its 4th International Multidisciplinary Student Conference</a></h3>
+        <div class="tags"><span>Conference</span><span>Students</span></div>
+      </div>
+      <div class="card news" data-reveal data-reveal-delay="3" data-school="law">
+        <a class="c-img" href="NewsPost.html"><img src="assets/photos/man-check.png" alt=""><span class="badges"><span class="b-date">14 May 2025</span><span class="b-read">3 min</span></span></a>
+        <h3><a href="NewsPost.html">IBSU signs a memorandum with Université Paris 1 Panthéon-Sorbonne</a></h3>
+        <div class="tags"><span class="school">Law</span><span>Partnership</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ANNOUNCEMENTS ===================== -->
+<section class="section gray" id="announcements" data-screen-label="Announcements">
+  <div class="container">
+    <div class="shead" data-reveal><h2>Announcements</h2><a class="pill" href="Announcements.html">All announcements</a></div>
+    <p class="sec-lede" data-reveal>Official notices — admission and academic competitions, doctoral defences, exchange-program calls and more.</p>
+    <div class="feedlist" data-reveal>
+      <a class="frow" href="Announcements.html#defences">
+        <span class="fr-date"><b>24</b> Jun 2026</span>
+        <span class="fr-main">
+          <span class="fr-tags"><span class="fr-tag">Doctoral defence</span><span class="fr-tag outlet">Computer Science</span></span>
+          <h3>Public defence of a doctoral dissertation in Computer Science</h3>
+        </span>
+        <span class="fr-go"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="frow" href="Announcements.html#competitions">
+        <span class="fr-date"><b>18</b> Jun 2026</span>
+        <span class="fr-main">
+          <span class="fr-tags"><span class="fr-tag amber">Academic competition</span></span>
+          <h3>Results of the academic-staff competition — School of Business</h3>
+        </span>
+        <span class="fr-go"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="frow" href="Announcements.html#exchange">
+        <span class="fr-date"><b>10</b> Jun 2026</span>
+        <span class="fr-main">
+          <span class="fr-tags"><span class="fr-tag">Exchange</span><span class="fr-tag outlet">Erasmus+</span></span>
+          <h3>Open call: Erasmus+ student mobility for the 2026–27 academic year</h3>
+        </span>
+        <span class="fr-go"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EVENTS & CALENDAR ===================== -->
+<section class="section" id="events" data-screen-label="Events &amp; calendar">
+  <div class="container">
+    <div class="shead" data-reveal><h2>Events &amp; calendar</h2><a class="pill" href="Events.html">Full events calendar</a></div>
+    <p class="sec-lede" data-reveal>What's on across campus — lectures, conferences, workshops and open days.</p>
+    <div class="evgrid" data-reveal>
+      <a class="evcard" href="Events.html">
+        <span class="ev-img"><img src="assets/photos/stickers.png" alt=""><span class="ev-cal"><span class="m">Jun</span><span class="d">05</span></span></span>
+        <span class="ev-body">
+          <span class="ev-when">Fri 05 Jun · 13:00–15:00</span>
+          <h3>Street Art at IBSU</h3>
+          <p>Painting the IBSU wall with the best sketches from the "Transforming the Future" project, alongside professional artists.</p>
+          <span class="ev-more">Details <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </span>
+      </a>
+      <a class="evcard" href="Events.html">
+        <span class="ev-img"><img src="assets/photos/desk-blue.png" alt=""><span class="ev-cal"><span class="m">Jun</span><span class="d">06</span></span></span>
+        <span class="ev-body">
+          <span class="ev-when">Sat 06 – Sun 07 Jun · 14:00–17:00</span>
+          <h3>First Steps in Architecture</h3>
+          <p>A workshop for school students in grades X–XII, led by IBSU's architecture students.</p>
+          <span class="ev-more">Details <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </span>
+      </a>
+      <a class="evcard" href="Events.html">
+        <span class="ev-img"><img src="assets/photos/audience.png" alt=""><span class="ev-cal"><span class="m">Jun</span><span class="d">08</span></span></span>
+        <span class="ev-body">
+          <span class="ev-when">Mon 08 Jun · 10:00</span>
+          <h3>16th International American Studies Conference</h3>
+          <p>Marking 250 years of the US Declaration of Independence, organised by the School of Education, Humanities &amp; Social Sciences.</p>
+          <span class="ev-more">Details <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== IBSU IN THE MEDIA ===================== -->
+<section class="section" id="media" data-screen-label="IBSU in the media">
+  <div class="container">
+    <div class="shead" data-reveal><h2>IBSU in the media</h2><a class="pill" href="IBSU-Media.html">All media coverage</a></div>
+    <p class="sec-lede" data-reveal>How Georgia's press covers IBSU — interviews, features and reports from across the national media.</p>
+    <div class="feedlist" data-reveal>
+      <a class="frow" href="IBSU-Media.html">
+        <span class="fr-date"><b>27</b> Feb 2026</span>
+        <span class="fr-main">
+          <span class="fr-tags"><span class="fr-tag outlet">Entrepreneur Georgia</span><span class="fr-tag">MIT</span></span>
+          <h3>An IBSU student's international experience on MIT's StartMIT program</h3>
+          <span class="fr-ex">Computer-science student Ani Merabishvili travelled to the US on a full scholarship under the IBSU–MIT partnership.</span>
+        </span>
+        <span class="fr-go"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="frow" href="IBSU-Media.html">
+        <span class="fr-date"><b>27</b> Oct 2025</span>
+        <span class="fr-main">
+          <span class="fr-tags"><span class="fr-tag outlet">edu.aris.ge</span><span class="fr-tag">Interview</span></span>
+          <h3>Rector Gia Kavtelishvili on IBSU's future plans and vision for development</h3>
+        </span>
+        <span class="fr-go"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="frow" href="IBSU-Media.html">
+        <span class="fr-date"><b>27</b> Aug 2025</span>
+        <span class="fr-main">
+          <span class="fr-tags"><span class="fr-tag outlet">IPN</span><span class="fr-tag amber">Accreditation</span></span>
+          <h3>IBSU's education-direction programs receive full accreditation</h3>
+        </span>
+        <span class="fr-go"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "University news":"საუნივერსიტეტო სიახლეები","Events":"ღონისძიებები","In the media":"მედიაში",
+  "Search news & the University website…":"მოძებნე სიახლეები და საიტი…","Announcements":"განცხადებები",
+  "20 May 2026 · Featured":"20 მაისი 2026 · რჩეული",
+  "IBSU · News":"IBSU · სიახლეები",
+  "Stories, features and announcements from across the University — five desks, the events calendar, announcements and IBSU in the media, all in one newsroom.":"ამბები, ისტორიები და განცხადებები მთელი უნივერსიტეტიდან — ხუთი განყოფილება, ღონისძიებების კალენდარი, განცხადებები და IBSU მედიაში, ერთ ნიუსრუმში.",
+  "At IRCEELT 2026, IBSU hosts the conversation on rethinking how we learn":"IRCEELT 2026-ზე IBSU მასპინძლობს საუბარს იმაზე, თუ როგორ ვსწავლობთ ხელახლა",
+  "Keynote speaker Professor Catherine Heitmanek opened the International Research Conference on Education, English Language Teaching and Translation with a call to reimagine the learning process — one of dozens of stories from across the IBSU newsroom this term.":"მთავარმა მომხსენებელმა, პროფესორმა კეტრინ ჰეიტმანეკმა, განათლების, ინგლისური ენის სწავლებისა და თარგმანის საერთაშორისო კონფერენცია სასწავლო პროცესის ხელახალი გააზრების მოწოდებით გახსნა — ერთ-ერთი ათეულობით ამბავი IBSU-ს ნიუსრუმიდან ამ სემესტრში.",
+  "Read the story":"წაიკითხე ამბავი",
+  "Across the newsroom":"ნიუსრუმის გასწვრივ","All university news":"ყველა საუნივერსიტეტო სიახლე",
+  "Five desks, one newsroom. University-wide stories, school news colour-coded across all five schools, international and scientific news, and student life — each opens onto its own feed.":"ხუთი განყოფილება, ერთი ნიუსრუმი. საუნივერსიტეტო ამბები, სკოლების სიახლეები ხუთივე სკოლის ფერებით, საერთაშორისო და სამეცნიერო სიახლეები და სტუდენტური ცხოვრება — თითოეული საკუთარ ნაკადს ხსნის.",
+  "University-wide":"საუნივერსიტეტო","IBSU news":"IBSU სიახლეები",
+  "The main university feed — ceremonies, achievements, accreditation and milestones.":"მთავარი საუნივერსიტეტო ნაკადი — ცერემონიები, მიღწევები, აკრედიტაცია და ეტაპები.",
+  "Open feed":"გახსენი ნაკადი","Five schools":"ხუთი სკოლა","School news":"სკოლების სიახლეები",
+  "Business, Law, Education & Humanities, Computing & Architecture and Medicine.":"ბიზნესი, სამართალი, განათლება და ჰუმანიტარია, კომპიუტერული მეცნიერება და არქიტექტურა, მედიცინა.",
+  "Beyond Georgia":"საქართველოს მიღმა","International news":"საერთაშორისო სიახლეები",
+  "Erasmus+, partnerships, memoranda, delegations and global conferences.":"Erasmus+, პარტნიორობები, მემორანდუმები, დელეგაციები და გლობალური კონფერენციები.",
+  "Research & discovery":"კვლევა და აღმოჩენა","Scientific news":"სამეცნიერო სიახლეები",
+  "Conferences, research output, doctoral milestones and the journals.":"კონფერენციები, კვლევითი შედეგები, სადოქტორო ეტაპები და ჟურნალები.",
+  "Campus life":"კამპუსის ცხოვრება","Student news":"სტუდენტური სიახლეები",
+  "Clubs, competitions, volunteering and stories from the student body.":"კლუბები, კონკურსები, მოხალისეობა და ამბები სტუდენტებისგან.",
+  "Print & archive":"ბეჭდური და არქივი","IBSU newspaper":"IBSU გაზეთი",
+  "The university paper — every issue, with covers and full PDF editions.":"საუნივერსიტეტო გაზეთი — ყველა ნომერი, ყდებითა და სრული PDF გამოცემებით.",
+  "Browse issues":"დაათვალიერე ნომრები",
+  "Latest news":"უახლესი სიახლეები","View all news":"ნახე ყველა სიახლე",
+  "Computing":"კომპიუტერული","Education":"განათლება","Law":"სამართალი","Conference":"კონფერენცია","Students":"სტუდენტები","Partnership":"პარტნიორობა","Accreditation":"აკრედიტაცია",
+  "An IBSU student's international experience on MIT's StartMIT program":"IBSU-ს სტუდენტის საერთაშორისო გამოცდილება MIT-ის StartMIT პროგრამაზე",
+  "Computer-science student Ani Merabishvili travelled to the US on a full scholarship under the IBSU–MIT partnership.":"კომპიუტერული მეცნიერების სტუდენტი ანი მერაბიშვილი აშშ-ში სრული სტიპენდიით გაემგზავრა IBSU–MIT-ის პარტნიორობის ფარგლებში.",
+  "IBSU's education programs receive full accreditation":"IBSU-ს განათლების პროგრამებმა სრული აკრედიტაცია მიიღო",
+  "IBSU hosts its 4th International Multidisciplinary Student Conference":"IBSU-მ მე-4 საერთაშორისო მულტიდისციპლინურ სტუდენტურ კონფერენციას უმასპინძლა",
+  "IBSU signs a memorandum with Université Paris 1 Panthéon-Sorbonne":"IBSU-მ მემორანდუმი გააფორმა პარიზის 1 პანთეონ-სორბონის უნივერსიტეტთან",
+  "All announcements":"ყველა განცხადება",
+  "Official notices — admission and academic competitions, doctoral defences, exchange-program calls and more.":"ოფიციალური განცხადებები — მისაღები და აკადემიური კონკურსები, სადოქტორო დაცვები, გაცვლითი პროგრამების კონკურსები და სხვა.",
+  "Doctoral defence":"სადოქტორო დაცვა","Computer Science":"კომპიუტერული მეცნიერება",
+  "Public defence of a doctoral dissertation in Computer Science":"სადოქტორო დისერტაციის საჯარო დაცვა კომპიუტერულ მეცნიერებაში",
+  "Academic competition":"აკადემიური კონკურსი",
+  "Results of the academic-staff competition — School of Business":"აკადემიური პერსონალის კონკურსის შედეგები — ბიზნესის სკოლა",
+  "Exchange":"გაცვლა",
+  "Open call: Erasmus+ student mobility for the 2026–27 academic year":"ღია კონკურსი: Erasmus+ სტუდენტური მობილობა 2026–27 სასწავლო წლისთვის",
+  "Events & calendar":"ღონისძიებები და კალენდარი","Full events calendar":"სრული ღონისძიებების კალენდარი",
+  "What's on across campus — lectures, conferences, workshops and open days.":"რა ხდება კამპუსზე — ლექციები, კონფერენციები, ვორქშოფები და ღია კარის დღეები.",
+  "Street Art at IBSU":"Street Art IBSU-ში",
+  "Painting the IBSU wall with the best sketches from the \"Transforming the Future\" project, alongside professional artists.":"IBSU-ს კედლის მოხატვა პროექტ „მომავლის ტრანსფორმაციის“ საუკეთესო ესკიზებით, პროფესიონალ ხელოვანებთან ერთად.",
+  "Details":"დეტალები",
+  "First Steps in Architecture":"პირველი ნაბიჯი არქიტექტურაში",
+  "A workshop for school students in grades X–XII, led by IBSU's architecture students.":"ვორქშოფი X–XII კლასის მოსწავლეებისთვის, IBSU-ს არქიტექტურის სტუდენტების ხელმძღვანელობით.",
+  "16th International American Studies Conference":"ამერიკისმცოდნეობის მე-16 საერთაშორისო კონფერენცია",
+  "Marking 250 years of the US Declaration of Independence, organised by the School of Education, Humanities & Social Sciences.":"აშშ-ის დამოუკიდებლობის დეკლარაციის 250 წლისთავისადმი მიძღვნილი, განათლების, ჰუმანიტარულ და სოციალურ მეცნიერებათა სკოლის ორგანიზებით.",
+  "Open the academic calendar":"გახსენი აკადემიური კალენდარი",
+  "Scientific journals":"სამეცნიერო ჟურნალები","All six journals":"ექვსივე ჟურნალი",
+  "IBSU publishes six peer-reviewed academic journals across law, education, the humanities, business, technology and the social sciences.":"IBSU გამოსცემს ექვს რეცენზირებად სამეცნიერო ჟურნალს — სამართალში, განათლებაში, ჰუმანიტარიაში, ბიზნესში, ტექნოლოგიასა და სოციალურ მეცნიერებებში.",
+  "Contemporary Law Journal":"თანამედროვე სამართლის ჟურნალი",
+  "Peer-reviewed scholarship on contemporary legal questions.":"რეცენზირებადი ნაშრომები თანამედროვე სამართლის საკითხებზე.",
+  "Journal of Education in Black Sea Region":"შავი ზღვის რეგიონის განათლების ჟურნალი",
+  "Research in education across the Black Sea region.":"კვლევები განათლების შესახებ შავი ზღვის რეგიონში.",
+  "Business Journal":"ბიზნესის ჟურნალი",
+  "Studies in management, economics and entrepreneurship.":"კვლევები მენეჯმენტში, ეკონომიკასა და მეწარმეობაში.",
+  "Visit journal":"ეწვიე ჟურნალს",
+  "IBSU in the media":"IBSU მედიაში","All media coverage":"მთელი მედია-გაშუქება",
+  "How Georgia's press covers IBSU — interviews, features and reports from across the national media.":"როგორ აშუქებს ქართული პრესა IBSU-ს — ინტერვიუები, სტატიები და რეპორტაჟები ეროვნული მედიიდან.",
+  "Rector Gia Kavtelishvili on IBSU's future plans and vision for development":"რექტორი გია კავთელიშვილი IBSU-ს სამომავლო გეგმებსა და განვითარების ხედვაზე",
+  "IBSU's education-direction programs receive full accreditation":"IBSU-ს განათლების მიმართულების პროგრამებმა სრული აკრედიტაცია მიიღო",
+  "Interview":"ინტერვიუ","MIT":"MIT",
+  "News":"სიახლეები","More from News":"სხვა სიახლეებიდან","Quick links":"სწრაფი ბმულები",
+  "Events calendar":"ღონისძიებების კალენდარი","Academic calendar":"აკადემიური კალენდარი",
+  "About IBSU":"IBSU-ს შესახებ","Programs":"პროგრამები","Jobs and vacancies":"სამსახური და ვაკანსიები","Map & contact":"რუკა და კონტაქტი","Any questions?":"გაქვს კითხვები?","Connect with us":"დაგვიკავშირდი"
+});</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');
+  var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

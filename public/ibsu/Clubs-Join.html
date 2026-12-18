@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join — IBSU Student Clubs</title>
+<meta name="description" content="Join an IBSU student club, apply to run an activity, or request equipment — all in one place.">
+<link rel="stylesheet" href="clubs.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>
+  .join-wide{max-width:760px;margin:0 auto;position:static;}
+  .form-tabs{display:flex;flex-wrap:wrap;gap:9px;justify-content:center;margin-bottom:30px;}
+</style>
+</head>
+<body data-here="clubs">
+
+<section class="sub-hero" data-screen-label="Join hero">
+  <div class="hgrid"></div>
+  <div class="sh-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="Clubs.html" data-en="Home" data-ge="მთავარი">Home</a><span>/</span><span data-en="Join" data-ge="გაწევრიანება">Join</span></nav>
+    <h1 data-reveal data-en="Get <em>involved</em>" data-ge="<em>ჩაერთე</em>">Get <em>involved</em></h1>
+    <p class="sh-lead" data-reveal data-en="Join a club, apply to run an activity, or request equipment for your event. Pick a form and go." data-ge="გაწევრიანდი კლუბში, შეიტანე განაცხადი აქტივობაზე ან მოითხოვე ინვენტარი. აირჩიე ფორმა და დაიწყე.">Join a club, apply to run an activity, or request equipment for your event. Pick a form and go.</p>
+  </div>
+</section>
+
+<!-- pick a club -->
+<section class="sec band" data-screen-label="Pick a club">
+  <div class="wrap">
+    <div class="sec-head"><div class="sh-l"><span class="ey" data-en="Step one" data-ge="ნაბიჯი პირველი">Step one</span><h2 data-en="Pick your club" data-ge="აირჩიე კლუბი">Pick your club</h2><p data-en="Tap a club to see what it does and join straight from its page — or use the quick form below." data-ge="დააჭირე კლუბს, რომ ნახო რას აკეთებს და გაწევრიანდე პირდაპირ მისი გვერდიდან — ან გამოიყენე სწრაფი ფორმა ქვემოთ.">Tap a club to see what it does and join straight from its page — or use the quick form below.</p></div></div>
+    <div class="club-grid" data-feed="club-grid"></div>
+  </div>
+</section>
+
+<!-- quick join form -->
+<section class="sec" id="join" data-screen-label="Quick join">
+  <div class="wrap">
+    <aside class="join-card join-wide" data-reveal>
+      <span class="jc-tag"><i></i><span data-en="Quick join" data-ge="სწრაფი გაწევრიანება">Quick join</span></span>
+      <h2 data-en="Join a club" data-ge="გაწევრიანდი კლუბში">Join a club</h2>
+      <p data-en="Already know which one? Fill this in and the club president will be in touch within a few days." data-ge="უკვე იცი რომელი? შეავსე და კლუბის პრეზიდენტი რამდენიმე დღეში დაგიკავშირდება.">Already know which one? Fill this in and the club president will be in touch within a few days.</p>
+      <form class="join-form" id="joinForm" novalidate>
+        <div class="jf-field"><label for="jClub" data-en="Which club? <span class='req'>*</span>" data-ge="რომელი კლუბი? <span class='req'>*</span>">Which club? *</label><select id="jClub" name="club" required></select></div>
+        <div class="jf-row">
+          <div class="jf-field"><label for="jName" data-en="Full name <span class='req'>*</span>" data-ge="სახელი და გვარი <span class='req'>*</span>">Full name *</label><input type="text" id="jName" required placeholder="..."></div>
+          <div class="jf-field"><label for="jEmail" data-en="Student email <span class='req'>*</span>" data-ge="სტუდენტური ელფოსტა <span class='req'>*</span>">Student email *</label><input type="email" id="jEmail" required placeholder="you@ibsu.edu.ge"></div>
+        </div>
+        <div class="jf-row">
+          <div class="jf-field"><label for="jFaculty" data-en="Faculty / school" data-ge="ფაკულტეტი / სკოლა">Faculty / school</label>
+            <select id="jFaculty"><option value="business" data-en="Business" data-ge="ბიზნესი">Business</option><option value="law" data-en="Law" data-ge="სამართალი">Law</option><option value="eduhum" data-en="Education & Humanities" data-ge="განათლება და ჰუმანიტარია">Education &amp; Humanities</option><option value="cs" data-en="Computing & Architecture" data-ge="კომპიუტინგი და არქიტექტურა">Computing &amp; Architecture</option><option value="medicine" data-en="Medicine" data-ge="მედიცინა">Medicine</option></select>
+          </div>
+          <div class="jf-field"><label for="jYear" data-en="Course / year" data-ge="კურსი / წელი">Course / year</label>
+            <select id="jYear"><option value="1" data-en="1st year" data-ge="1-ლი კურსი">1st year</option><option value="2" data-en="2nd year" data-ge="მე-2 კურსი">2nd year</option><option value="3" data-en="3rd year" data-ge="მე-3 კურსი">3rd year</option><option value="4" data-en="4th year" data-ge="მე-4 კურსი">4th year</option><option value="ma" data-en="Master's" data-ge="მაგისტრატურა">Master's</option><option value="phd" data-en="Doctorate" data-ge="დოქტორანტურა">Doctorate</option></select>
+          </div>
+        </div>
+        <div class="jf-field"><label data-en="Days you're free" data-ge="ხელმისაწვდომი დღეები">Days you're free</label>
+          <div class="jf-days" id="jDays">
+            <span class="jf-day" data-d="mon" data-en="Mon" data-ge="ორშ">Mon</span><span class="jf-day" data-d="tue" data-en="Tue" data-ge="სამ">Tue</span><span class="jf-day" data-d="wed" data-en="Wed" data-ge="ოთხ">Wed</span><span class="jf-day" data-d="thu" data-en="Thu" data-ge="ხუთ">Thu</span><span class="jf-day" data-d="fri" data-en="Fri" data-ge="პარ">Fri</span><span class="jf-day" data-d="sat" data-en="Sat" data-ge="შაბ">Sat</span><span class="jf-day" data-d="sun" data-en="Sun" data-ge="კვი">Sun</span>
+          </div>
+        </div>
+        <div class="jf-field"><label for="jWhy" data-en="Why do you want to join? <span class='req'>*</span>" data-ge="რატომ გინდა გაწევრიანება? <span class='req'>*</span>">Why do you want to join? *</label><textarea id="jWhy" required placeholder="..."></textarea></div>
+        <button type="submit" class="btn"><span data-en="Send application" data-ge="გააგზავნე განაცხადი">Send application</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="join-done" id="joinDone"><div class="ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><h3 data-en="You're in" data-ge="შემოგვიერთდი">You're in</h3><p data-en="Thanks! The club president will reach out by email within a few days." data-ge="მადლობა! კლუბის პრეზიდენტი რამდენიმე დღეში ელფოსტით დაგიკავშირდება.">Thanks! The club president will reach out by email within a few days.</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- activity application -->
+<section class="sec band" id="activity" data-screen-label="Activity application">
+  <div class="wrap">
+    <aside class="join-card join-wide" data-reveal>
+      <span class="jc-tag"><i></i><span data-en="Activity application" data-ge="აქტივობის განაცხადი">Activity application</span></span>
+      <h2 data-en="Run an activity" data-ge="ჩაატარე აქტივობა">Run an activity</h2>
+      <p data-en="Planning an event with your club? Submit the details and Student Affairs will book the space and budget." data-ge="გეგმავ ღონისძიებას შენი კლუბით? შეიტანე დეტალები და სტუდენტურ საქმეთა ოფისი დაჯავშნის სივრცესა და ბიუჯეტს.">Planning an event with your club? Submit the details and Student Affairs will book the space and budget.</p>
+      <form class="join-form" id="actForm" novalidate>
+        <div class="jf-field"><label for="aClub" data-en="Club" data-ge="კლუბი">Club</label><select id="aClub" name="aclub"></select></div>
+        <div class="jf-row"><div class="jf-field"><label for="aTitle" data-en="Activity title <span class='req'>*</span>" data-ge="აქტივობის სათაური <span class='req'>*</span>">Activity title *</label><input type="text" id="aTitle" required placeholder="..."></div><div class="jf-field"><label for="aDate" data-en="Date" data-ge="თარიღი">Date</label><input type="date" id="aDate"></div></div>
+        <div class="jf-field"><label for="aDesc" data-en="What's the plan? <span class='req'>*</span>" data-ge="რა არის გეგმა? <span class='req'>*</span>">What's the plan? *</label><textarea id="aDesc" required placeholder="..."></textarea></div>
+        <button type="submit" class="btn"><span data-en="Submit application" data-ge="გააგზავნე განაცხადი">Submit application</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="join-done" id="actDone"><div class="ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><h3 data-en="Submitted" data-ge="გაიგზავნა">Submitted</h3><p data-en="Student Affairs will review your activity and reply soon." data-ge="სტუდენტურ საქმეთა ოფისი განიხილავს შენს აქტივობას და მალე გიპასუხებს.">Student Affairs will review your activity and reply soon.</p></div>
+    </aside>
+  </div>
+</section>
+
+<!-- goods request -->
+<section class="sec" id="goods" data-screen-label="Goods request">
+  <div class="wrap">
+    <aside class="join-card join-wide" data-reveal>
+      <span class="jc-tag"><i></i><span data-en="Goods request" data-ge="საქონლის მოთხოვნა">Goods request</span></span>
+      <h2 data-en="Request equipment" data-ge="მოითხოვე ინვენტარი">Request equipment</h2>
+      <p data-en="Need balls, a projector, costumes or print? Tell us what your club needs and when." data-ge="გჭირდება ბურთები, პროექტორი, კოსტიუმები თუ ბეჭდვა? გვითხარი რა სჭირდება შენს კლუბს და როდის.">Need balls, a projector, costumes or print? Tell us what your club needs and when.</p>
+      <form class="join-form" id="goodsForm" novalidate>
+        <div class="jf-field"><label for="gClub" data-en="Club" data-ge="კლუბი">Club</label><select id="gClub" name="gclub"></select></div>
+        <div class="jf-field"><label for="gItems" data-en="What do you need? <span class='req'>*</span>" data-ge="რა გჭირდება? <span class='req'>*</span>">What do you need? *</label><textarea id="gItems" required placeholder="..."></textarea></div>
+        <div class="jf-field"><label for="gWhen" data-en="Needed by" data-ge="საჭიროა">Needed by</label><input type="date" id="gWhen"></div>
+        <button type="submit" class="btn"><span data-en="Send request" data-ge="გააგზავნე მოთხოვნა">Send request</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+      </form>
+      <div class="join-done" id="goodsDone"><div class="ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><h3 data-en="Request sent" data-ge="მოთხოვნა გაიგზავნა">Request sent</h3><p data-en="We'll confirm availability by email." data-ge="ხელმისაწვდომობას ელფოსტით დაგიდასტურებთ.">We'll confirm availability by email.</p></div>
+    </aside>
+  </div>
+</section>
+
+<script src="clubs-data.js?v=1"></script>
+<script src="clubs-feed.js?v=1"></script>
+<script>
+(function(){
+  var D=window.ClubsData;
+  function ge(){return document.documentElement.classList.contains('ge');}
+  function t(o,k){return o[k+(ge()?'_ge':'_en')]||'';}
+  function fillClubSelects(){
+    var preset=(location.search.match(/club=([\w-]+)/)||[])[1];
+    ['jClub','aClub','gClub'].forEach(function(id){
+      var sel=document.getElementById(id); if(!sel)return;
+      var cur=sel.value;
+      sel.innerHTML=D.CLUBS.map(function(c){return '<option value="'+c.slug+'">'+t(c,'name')+'</option>';}).join('');
+      if(cur)sel.value=cur; else if(preset&&id==='jClub')sel.value=preset;
+    });
+  }
+  fillClubSelects();
+  document.addEventListener('clubs-lang',fillClubSelects);
+
+  // day chips
+  var days=document.getElementById('jDays');
+  if(days)days.addEventListener('click',function(e){var d=e.target.closest('.jf-day');if(d)d.classList.toggle('on');});
+
+  function wire(formId,doneId){
+    var f=document.getElementById(formId);
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!f.checkValidity()){f.reportValidity();return;}
+      f.style.display='none';
+      document.getElementById(doneId).style.display='block';
+      f.parentElement.scrollTo&&0;
+    });
+  }
+  wire('joinForm','joinDone');wire('actForm','actDone');wire('goodsForm','goodsDone');
+})();
+</script>
+<script src="clubs-chrome.js?v=1"></script>
+</body>
+</html>

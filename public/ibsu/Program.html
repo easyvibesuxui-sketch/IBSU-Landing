@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business Administration — Management — IBSU</title>
+<meta name="description" content="Bachelor of Business Administration in Management at IBSU — a four-year, Georgian-taught program in the School of Business. Objective, curriculum, careers, admission and tuition.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>
+  html{background:#e9e6e0;}
+  body{background:transparent;}
+</style>
+<style id="program">
+  /* ---------- Compact navy hero (mirrors Catalog) ---------- */
+  .prog-hero{ background:var(--ox-blue); color:#fff; padding:118px 0 clamp(38px,4.4vw,60px); position:relative; overflow:hidden;
+    /* bachelor accent */ --lc:#e6a700; --lc-soft:#fff8e1; --lc-ink:#ffcb2e; }
+  .prog-hero .crumbs{ display:flex; align-items:center; gap:9px; font-family:var(--mono); font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:#9fb4d0; margin-bottom:22px; flex-wrap:wrap; }
+  .prog-hero .crumbs a{ color:#9fb4d0; transition:color .2s; }
+  .prog-hero .crumbs a:hover{ color:#fff; }
+  .prog-hero .crumbs span{ opacity:.5; }
+  html.ge .prog-hero .crumbs{ letter-spacing:.04em; font-weight:500; }
+
+  .prog-tags{ display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-bottom:20px; }
+  .ptag{ display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11.5px; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
+    border-radius:30px; padding:7px 14px; border:1px solid rgba(255,255,255,.26); color:#dce6f2; }
+  .ptag .dot{ width:9px; height:9px; border-radius:50%; background:var(--lc); box-shadow:0 0 0 3px color-mix(in srgb, var(--lc) 30%, transparent); }
+  .ptag.lvl{ background:color-mix(in srgb, var(--lc) 18%, transparent); border-color:color-mix(in srgb, var(--lc) 50%, transparent); color:#fff; }
+  .ptag.langtag{ color:#dce6f2; }
+  html.ge .ptag{ letter-spacing:.02em; font-size:10.5px; }
+
+  .prog-hero h1{ font-size:clamp(28px,4vw,40px); line-height:1.04; letter-spacing:-.02em; color:#fff; max-width:none; white-space:nowrap; }
+  .prog-hero h1 em{ font-style:italic; color:var(--lc-ink); }
+  html.ge .prog-hero h1{ font-size:clamp(28px,4vw,40px); max-width:none; }
+  @media (max-width:680px){ .prog-hero h1{ white-space:normal; } }
+  .prog-hero .lead{ font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#cdddf0; max-width:none; font-weight:500; margin-top:22px; text-wrap:balance; }
+  html.ge .prog-hero .lead{ font-size:clamp(14px,1vw,16px); }
+
+  /* ---------- Body: main + sticky sidebar ---------- */
+  .prog-body{ display:grid; grid-template-columns:1fr 360px; gap:clamp(36px,4.4vw,72px); align-items:start; }
+  .section.gray{ padding:clamp(40px,4.4vw,64px) 0; }
+  @media (max-width:980px){ .prog-body{ grid-template-columns:1fr; gap:8px; } }
+
+  .pb-block{ scroll-margin-top:96px; }
+  .pb-block + .pb-block{ margin-top:clamp(36px,4vw,56px); padding-top:clamp(34px,3.6vw,50px); border-top:1px solid var(--line); }
+  .pb-block > h2{ font-size:clamp(22px,2.3vw,30px); position:relative; padding-left:18px; margin-bottom:22px; color:var(--ink); }
+  .pb-block > h2::before{ content:""; position:absolute; left:0; top:.12em; bottom:.12em; width:5px; border-radius:3px; background:var(--pop-d); }
+  html.ge .pb-block > h2{ font-size:clamp(20px,2vw,27px); }
+  .pb-block p{ font-size:clamp(15.5px,1.12vw,17.5px); line-height:1.62; color:var(--mute); max-width:88ch; }
+  .pb-block p + p{ margin-top:16px; }
+
+  .prog-figure{ border-radius:14px; overflow:hidden; margin-bottom:clamp(30px,3.4vw,46px); position:relative; }
+  .prog-figure img{ width:100%; height:clamp(260px,32vw,420px); object-fit:cover; display:block; filter:saturate(.95) contrast(1.07); }
+
+  /* checklist (what you'll study / admission) */
+  .pb-list{ list-style:none; padding:0; margin:6px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:13px 30px; }
+  @media (max-width:680px){ .pb-list{ grid-template-columns:1fr; } }
+  .pb-list li{ position:relative; padding-left:30px; font-size:clamp(15px,1.05vw,16.5px); line-height:1.5; color:var(--ink); }
+  .pb-list li::before{ content:""; position:absolute; left:0; top:2px; width:19px; height:19px; border-radius:50%;
+    background:var(--tint-yellow); border:1.5px solid color-mix(in srgb, var(--yellow) 60%, var(--line)); }
+  .pb-list li::after{ content:""; position:absolute; left:6px; top:8px; width:7px; height:4px; border-left:2px solid #b07d00; border-bottom:2px solid #b07d00; transform:rotate(-45deg); }
+  .pb-list.plain li::before{ background:#fff; border-color:var(--line); }
+  .pb-list.plain li::after{ border-color:var(--pop-d); }
+
+  /* awarded qualification callout */
+  .pb-callout{ margin-top:8px; background:var(--gray); border-left:5px solid var(--pop-d); border-radius:0 14px 14px 0; padding:22px 26px; text-align:left; }
+  .pb-callout p{ margin:0; color:var(--ink); font-size:clamp(15px,1.08vw,17px); text-align:left; }
+  .pb-callout p strong{ font-family:var(--serif); font-weight:600; }
+
+  /* ---------- Sticky "At a glance" + apply card ---------- */
+  .glance{ position:sticky; top:96px; display:flex; flex-direction:column; gap:16px; }
+  @media (max-width:980px){ .glance{ position:static; margin-top:38px; } }
+  .glance-card{ background:var(--ox-blue); color:#fff; border-radius:16px; padding:clamp(24px,2vw,30px); box-shadow:0 26px 60px -34px rgba(0,33,71,.6); }
+  .glance-card h3{ font-family:var(--mono); font-weight:500; font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:#9fb4d0; margin-bottom:18px; }
+  html.ge .glance-card h3{ letter-spacing:.04em; font-size:10.5px; }
+  .glance-card dl{ margin:0; display:flex; flex-direction:column; }
+  .glance-row{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:12px 0; border-top:1px solid rgba(255,255,255,.13); }
+  .glance-row:first-child{ border-top:none; }
+  .glance-row dt{ font-size:13.5px; color:#9fb4d0; flex:none; }
+  .glance-row dd{ margin:0; text-align:right; font-family:var(--serif); font-weight:600; font-size:16px; color:#fff; }
+  .glance-row dd em{ font-style:italic; color:var(--yellow); }
+  html.ge .glance-row dt{ font-size:12.5px; }
+  html.ge .glance-row dd{ font-size:15px; }
+  .glance-card .btn{ width:100%; justify-content:center; margin-top:22px; }
+  .glance-pdf{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:11px;
+    border:1.5px solid rgba(255,255,255,.32); border-radius:44px; padding:13px 20px; font-weight:600; font-size:14px; color:#fff; transition:background .2s,border-color .2s; }
+  .glance-pdf:hover{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.5); }
+  .glance-pdf svg{ width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+
+  .coord-card{ border:1.5px solid var(--line); border-radius:16px; padding:22px 24px; background:#fff; }
+  .coord-card h3{ font-family:var(--mono); font-weight:500; font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--mute-2); margin-bottom:14px; }
+  html.ge .coord-card h3{ letter-spacing:.04em; font-size:10.5px; }
+  .coord-card .cc-name{ font-family:var(--serif); font-weight:600; font-size:18px; color:var(--ox-blue); }
+  .coord-card .cc-role{ font-size:13.5px; color:var(--mute); margin-top:3px; }
+  .coord-card .cc-meta{ margin-top:14px; display:flex; flex-direction:column; gap:8px; font-size:14px; }
+  .coord-card .cc-meta a{ color:var(--ox-mid); text-decoration:underline; text-underline-offset:2px; }
+  .coord-card .cc-meta span{ color:var(--mute); }
+
+  /* ---------- Similar programs ---------- */
+  .sim-grid{ display:flex; flex-direction:column; }
+  .simrow{ display:grid; grid-template-columns:1fr 230px 150px 28px; gap:18px; align-items:center; position:relative;
+    padding:20px 22px; border-top:1px solid var(--line); background:#fff; transition:background .18s; --lc:#e6a700; --lc-soft:#fff8e1; --lc-ink:#7a5a00; }
+  .simrow:last-child{ border-bottom:1px solid var(--line); }
+  .simrow::before{ content:""; position:absolute; left:0; top:-1px; bottom:0; width:4px; background:var(--lc); opacity:0; transition:opacity .18s; }
+  .simrow:hover{ background:var(--lc-soft); }
+  .simrow:hover::before{ opacity:1; }
+  .simrow .sr-nm{ font-family:var(--serif); font-weight:600; font-size:clamp(16px,1.25vw,19px); color:var(--ox-blue); line-height:1.18; letter-spacing:-.01em; }
+  .simrow:hover .sr-nm{ color:var(--lc-ink); }
+  .simrow .sr-school{ font-size:14px; color:var(--mute); }
+  .simrow .sr-langs{ display:flex; gap:6px; flex-wrap:wrap; }
+  .simrow .lang-tag{ display:inline-flex; align-items:center; font-size:12.5px; font-weight:600; border-radius:30px; padding:5px 13px; white-space:nowrap; border:1px solid transparent; }
+  .simrow .lang-tag.ge{ background:#fff; color:#cf2230; border-color:#f0c4c8; }
+  .simrow .lang-tag.en{ background:#fff; color:#0a2472; border-color:#cdd6ea; }
+  .simrow .sr-go{ justify-self:end; width:24px; height:24px; display:grid; place-items:center; color:var(--mute-2); transition:transform .2s,color .2s; }
+  .simrow .sr-go svg{ width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  .simrow:hover .sr-go{ color:var(--lc-ink); transform:translateX(4px); }
+  .sr-meta-mob{ display:none; }
+  @media (max-width:820px){
+    .simrow{ grid-template-columns:1fr 24px; gap:9px 14px; }
+    .simrow .sr-nm{ grid-column:1; }
+    .simrow .sr-go{ grid-column:2; grid-row:1 / span 2; align-self:center; }
+    .sr-meta-mob{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; grid-column:1; }
+    .simrow .sr-school.desk, .simrow .sr-langs.desk{ display:none; }
+    .sr-meta-mob .sr-langs{ order:1; }
+    .sr-meta-mob .sr-school{ order:2; font-size:13px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="Entrant.html" class="pill-link">Apply</a>
+      <span class="sep"></span>
+      <button data-menu-target="study" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, or search for undergraduate courses (first degrees) or graduate courses (after your first degree).</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="Programs.html">Programs</a><a href="Schools.html">Schools</a><a href="Entrant.html">Applicants</a></div>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="prog-hero" data-screen-label="Program Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="Programs.html">Study</a><span>/</span><a href="Catalog.html">Programs</a><span>/</span><a href="Schools.html#business">School of Business</a>
+    </nav>
+    <div class="prog-tags">
+      <span class="ptag lvl"><span class="dot"></span>Bachelor&rsquo;s degree</span>
+      <span class="ptag langtag">Georgian-taught</span>
+      <span class="ptag">240 ECTS · 4 years</span>
+    </div>
+    <h1>Business Administration <em>— Management</em></h1>
+    <p class="lead">A four-year Georgian-taught bachelor in the School of Business — the management track builds planners, organisers and team leaders for companies, public bodies and ventures of their own.</p>
+  </div>
+</section>
+
+<!-- ===================== BODY ===================== -->
+<section class="section gray" data-screen-label="Program body">
+  <div class="container">
+    <div class="prog-body">
+
+      <!-- ---------- MAIN ---------- -->
+      <div class="prog-main">
+        <div class="prog-figure">
+          <img src="assets/photos/man-navy.png" alt="Management students in seminar at the School of Business">
+        </div>
+
+        <div class="pb-block" id="objective">
+          <h2>Program objective</h2>
+          <p>The Management program prepares specialists who can plan, organise, lead and control the work of a modern organisation. It builds a firm grounding in economics, accounting and quantitative methods, then layers the practical disciplines of management — strategy, operations, marketing and people — on top.</p>
+          <p>Teaching is case-driven and seminar-based, with class sizes kept small so discussion stays at the centre. From the second year students work on live business problems brought in by Tbilisi companies, so graduates leave with judgement and a portfolio, not only a transcript.</p>
+        </div>
+
+        <div class="pb-block" id="study">
+          <h2>What you will study</h2>
+          <p>The curriculum spans 240 ECTS across four years — a shared business core, a management specialisation, free electives and a final project.</p>
+          <ul class="pb-list">
+            <li>Principles of management &amp; organisational theory</li>
+            <li>Microeconomics &amp; macroeconomics</li>
+            <li>Financial &amp; managerial accounting</li>
+            <li>Marketing &amp; market research</li>
+            <li>Human-resource &amp; organisational behaviour</li>
+            <li>Operations &amp; project management</li>
+            <li>Business statistics &amp; quantitative methods</li>
+            <li>Business law, ethics &amp; corporate governance</li>
+            <li>Strategic management &amp; entrepreneurship</li>
+            <li>Bachelor&rsquo;s thesis &amp; supervised practicum</li>
+          </ul>
+        </div>
+
+        <div class="pb-block" id="careers">
+          <h2>Employment &amp; career opportunities</h2>
+          <p>Graduates take up roles as managers and team leads, project and operations coordinators, HR and marketing specialists, business and financial analysts, and entrepreneurs founding their own ventures — across private companies, public institutions and the non-profit sector.</p>
+          <p>The degree is also a direct route into master&rsquo;s study at IBSU in Management, Marketing, Finance or Management &amp; Information Technologies.</p>
+        </div>
+
+        <div class="pb-block" id="admission">
+          <h2>Admission prerequisites</h2>
+          <ul class="pb-list plain">
+            <li>National unified entrance examinations, per the annual admission rule</li>
+            <li>Required and elective subjects set by the Business faculty</li>
+            <li>Internal transfer &amp; mobility per the credit-recognition rule</li>
+            <li>For international applicants — see Admission (Foreigners)</li>
+          </ul>
+        </div>
+
+        <div class="pb-block" id="qualification">
+          <h2>Awarded qualification</h2>
+          <div class="pb-callout">
+            <p><strong>Bachelor of Business Administration</strong> in Management, in accordance with the National Qualifications Framework, level 6.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- SIDEBAR ---------- -->
+      <aside class="glance" aria-label="Program at a glance">
+        <div class="glance-card">
+          <h3>At a glance</h3>
+          <dl>
+            <div class="glance-row"><dt>Degree level</dt><dd>Bachelor&rsquo;s</dd></div>
+            <div class="glance-row"><dt>School</dt><dd>Business</dd></div>
+            <div class="glance-row"><dt>Language</dt><dd>Georgian</dd></div>
+            <div class="glance-row"><dt>Duration</dt><dd>4 years</dd></div>
+            <div class="glance-row"><dt>Credits</dt><dd>240 ECTS</dd></div>
+            <div class="glance-row"><dt>Qualification</dt><dd>BBA, NQF 6</dd></div>
+            <div class="glance-row"><dt>Tuition · year</dt><dd><em>&#8382; 2,250</em></dd></div>
+          </dl>
+          <a href="Entrant.html" class="btn">Apply / enquire →</a>
+          <a href="#" class="glance-pdf"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 14h6M9 17h4"/></svg>Program PDF</a>
+        </div>
+        <div class="coord-card">
+          <h3>Program coordinator</h3>
+          <div class="cc-name">Dr. M. Lomidze</div>
+          <div class="cc-role">School of Business · Management</div>
+          <div class="cc-meta">
+            <a href="mailto:business@ibsu.edu.ge">business@ibsu.edu.ge</a>
+            <span>Room 214 · +995 32 259 5005</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SIMILAR PROGRAMS ===================== -->
+<section class="section" data-screen-label="Similar programs">
+  <div class="container">
+    <div class="shead">
+      <h2>Similar programs</h2>
+      <a class="pill" href="Catalog.html">All 50 programs</a>
+    </div>
+    <div class="sim-grid">
+      <a class="simrow" href="Program.html">
+        <span class="sr-nm">Business Administration — Marketing</span>
+        <span class="sr-school desk">School of Business</span>
+        <span class="sr-langs desk"><span class="lang-tag ge">Georgian</span></span>
+        <span class="sr-meta-mob"><span class="sr-langs"><span class="lang-tag ge">Georgian</span></span><span class="sr-school">School of Business</span></span>
+        <span class="sr-go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="simrow" href="Program.html">
+        <span class="sr-nm">Business Administration — Finances</span>
+        <span class="sr-school desk">School of Business</span>
+        <span class="sr-langs desk"><span class="lang-tag ge">Georgian</span></span>
+        <span class="sr-meta-mob"><span class="sr-langs"><span class="lang-tag ge">Georgian</span></span><span class="sr-school">School of Business</span></span>
+        <span class="sr-go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="simrow" href="Program.html">
+        <span class="sr-nm">Business Administration — Accounting &amp; Audit</span>
+        <span class="sr-school desk">School of Business</span>
+        <span class="sr-langs desk"><span class="lang-tag ge">Georgian</span></span>
+        <span class="sr-meta-mob"><span class="sr-langs"><span class="lang-tag ge">Georgian</span></span><span class="sr-school">School of Business</span></span>
+        <span class="sr-go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="simrow" href="Program.html">
+        <span class="sr-nm">Business Administration — Tourism</span>
+        <span class="sr-school desk">School of Business</span>
+        <span class="sr-langs desk"><span class="lang-tag ge">Georgian</span></span>
+        <span class="sr-meta-mob"><span class="sr-langs"><span class="lang-tag ge">Georgian</span></span><span class="sr-school">School of Business</span></span>
+        <span class="sr-go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="simrow" href="Program.html">
+        <span class="sr-nm">Economics</span>
+        <span class="sr-school desk">School of Business</span>
+        <span class="sr-langs desk"><span class="lang-tag ge">Georgian</span></span>
+        <span class="sr-meta-mob"><span class="sr-langs"><span class="lang-tag ge">Georgian</span></span><span class="sr-school">School of Business</span></span>
+        <span class="sr-go"><svg viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== APPLY ===================== -->
+<section class="section gray" id="apply" data-screen-label="Apply">
+  <div class="container">
+    <div class="adm-split" data-reveal>
+      <div class="adm-img"><img src="assets/photos/group.png" alt=""></div>
+      <div class="adm-panel">
+        <h2>Ready to manage what comes next?</h2>
+        <p>Tell us a little about yourself and an admissions officer from the School of Business will get back to you — usually within two working days, always with a name attached.</p>
+        <a href="Entrant.html" class="btn">Apply or request information</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<!-- ===================== PAGE-SCOPED TRANSLATIONS (loaded before i18n.js) ===================== -->
+<script>
+window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  /* hero */
+  "Business Administration":"ბიზნესის ადმინისტრირება",
+  "— Management":"— მენეჯმენტი",
+  "School of Business":"ბიზნესის სკოლა",
+  "Bachelor’s degree":"საბაკალავრო ხარისხი",
+  "Georgian-taught":"ქართულენოვანი",
+  "240 ECTS · 4 years":"240 ECTS · 4 წელი",
+  "A four-year Georgian-taught bachelor in the School of Business — the management track builds planners, organisers and team leaders for companies, public bodies and ventures of their own.":"ოთხწლიანი ქართულენოვანი ბაკალავრიატი ბიზნესის სკოლაში — მენეჯმენტის მიმართულება ამზადებს დამგეგმავებს, ორგანიზატორებსა და გუნდის ლიდერებს კომპანიების, საჯარო დაწესებულებებისა და საკუთარი წამოწყებებისთვის.",
+  /* objective */
+  "Program objective":"პროგრამის მიზანი",
+  "The Management program prepares specialists who can plan, organise, lead and control the work of a modern organisation. It builds a firm grounding in economics, accounting and quantitative methods, then layers the practical disciplines of management — strategy, operations, marketing and people — on top.":"მენეჯმენტის პროგრამა ამზადებს სპეციალისტებს, რომლებსაც შეუძლიათ თანამედროვე ორგანიზაციის საქმიანობის დაგეგმვა, ორგანიზება, ხელმძღვანელობა და კონტროლი. ის ამყარებს მტკიცე საფუძველს ეკონომიკაში, ბუღალტერიასა და რაოდენობრივ მეთოდებში, შემდეგ კი ამატებს მენეჯმენტის პრაქტიკულ დისციპლინებს — სტრატეგია, ოპერაციები, მარკეტინგი და ადამიანური რესურსები.",
+  "Teaching is case-driven and seminar-based, with class sizes kept small so discussion stays at the centre. From the second year students work on live business problems brought in by Tbilisi companies, so graduates leave with judgement and a portfolio, not only a transcript.":"სწავლება ეფუძნება ქეისებსა და სემინარებს, ჯგუფები მცირეა, რომ დისკუსია ცენტრში დარჩეს. მეორე წლიდან სტუდენტები მუშაობენ თბილისის კომპანიების რეალურ ბიზნეს-ამოცანებზე, ასე რომ კურსდამთავრებულები გადიან გამოცდილებითა და პორტფოლიოთი, და არა მხოლოდ ჩანაწერით.",
+  /* study */
+  "What you will study":"რას ისწავლი",
+  "The curriculum spans 240 ECTS across four years — a shared business core, a management specialisation, free electives and a final project.":"სასწავლო გეგმა მოიცავს 240 ECTS-ს ოთხი წლის განმავლობაში — საერთო ბიზნეს-ბირთვი, მენეჯმენტის სპეციალიზაცია, თავისუფალი არჩევითი საგნები და დასკვნითი პროექტი.",
+  "Principles of management & organisational theory":"მენეჯმენტის პრინციპები და ორგანიზაციის თეორია",
+  "Microeconomics & macroeconomics":"მიკროეკონომიკა და მაკროეკონომიკა",
+  "Financial & managerial accounting":"ფინანსური და მმართველობითი ბუღალტერია",
+  "Marketing & market research":"მარკეტინგი და ბაზრის კვლევა",
+  "Human-resource & organisational behaviour":"ადამიანური რესურსები და ორგანიზაციული ქცევა",
+  "Operations & project management":"ოპერაციებისა და პროექტების მართვა",
+  "Business statistics & quantitative methods":"ბიზნეს-სტატისტიკა და რაოდენობრივი მეთოდები",
+  "Business law, ethics & corporate governance":"ბიზნეს-სამართალი, ეთიკა და კორპორაციული მართვა",
+  "Strategic management & entrepreneurship":"სტრატეგიული მენეჯმენტი და მეწარმეობა",
+  "Bachelor’s thesis & supervised practicum":"საბაკალავრო ნაშრომი და ზედამხედველობითი პრაქტიკა",
+  /* careers */
+  "Employment & career opportunities":"დასაქმება და კარიერული შესაძლებლობები",
+  "Graduates take up roles as managers and team leads, project and operations coordinators, HR and marketing specialists, business and financial analysts, and entrepreneurs founding their own ventures — across private companies, public institutions and the non-profit sector.":"კურსდამთავრებულები მუშაობენ მენეჯერებად და გუნდის ლიდერებად, პროექტებისა და ოპერაციების კოორდინატორებად, HR და მარკეტინგის სპეციალისტებად, ბიზნეს- და ფინანსურ ანალიტიკოსებად და მეწარმეებად, რომლებიც საკუთარ წამოწყებებს აარსებენ — კერძო კომპანიებში, საჯარო დაწესებულებებსა და არაკომერციულ სექტორში.",
+  "The degree is also a direct route into master’s study at IBSU in Management, Marketing, Finance or Management & Information Technologies.":"ხარისხი ასევე პირდაპირი გზაა IBSU-ის მაგისტრატურისკენ მენეჯმენტში, მარკეტინგში, ფინანსებში ან მენეჯმენტსა და საინფორმაციო ტექნოლოგიებში.",
+  /* admission */
+  "Admission prerequisites":"მიღების წინაპირობები",
+  "National unified entrance examinations, per the annual admission rule":"ეროვნული ერთიანი მისაღები გამოცდები, ყოველწლიური მიღების წესის მიხედვით",
+  "Required and elective subjects set by the Business faculty":"ბიზნესის ფაკულტეტის მიერ განსაზღვრული სავალდებულო და არჩევითი საგნები",
+  "Internal transfer & mobility per the credit-recognition rule":"შიდა მობილობა და გადასვლა კრედიტების აღიარების წესის მიხედვით",
+  "For international applicants — see Admission (Foreigners)":"საერთაშორისო აპლიკანტებისთვის — იხილე მიღება (უცხოელები)",
+  /* qualification */
+  "Awarded qualification":"მისანიჭებელი კვალიფიკაცია",
+  "in Management, in accordance with the National Qualifications Framework, level 6.":"მენეჯმენტში, ეროვნული საკვალიფიკაციო ჩარჩოს მიხედვით, დონე 6.",
+  "Bachelor of Business Administration":"ბიზნესის ადმინისტრირების ბაკალავრი",
+  /* glance */
+  "At a glance":"მოკლედ",
+  "Degree level":"ხარისხის საფეხური",
+  "Bachelor’s":"ბაკალავრი",
+  "School":"სკოლა",
+  "Business":"ბიზნესი",
+  "Language":"ენა",
+  "Georgian":"ქართული",
+  "Duration":"ხანგრძლივობა",
+  "4 years":"4 წელი",
+  "Credits":"კრედიტები",
+  "240 ECTS":"240 ECTS",
+  "Qualification":"კვალიფიკაცია",
+  "BBA, NQF 6":"BBA, NQF 6",
+  "Tuition · year":"საფასური · წელი",
+  "Apply / enquire →":"ჩაბარება / მოთხოვნა →",
+  "Program PDF":"პროგრამის PDF",
+  "Program coordinator":"პროგრამის კოორდინატორი",
+  "Dr. M. Lomidze":"დოქტ. მ. ლომიძე",
+  "School of Business · Management":"ბიზნესის სკოლა · მენეჯმენტი",
+  "Room 214 · +995 32 259 5005":"ოთახი 214 · +995 32 259 5005",
+  /* similar */
+  "Similar programs":"მსგავსი პროგრამები",
+  "All 50 programs":"ყველა 50 პროგრამა",
+  "Business Administration — Marketing":"ბიზნესის ადმინისტრირება — მარკეტინგი",
+  "Business Administration — Finances":"ბიზნესის ადმინისტრირება — ფინანსები",
+  "Business Administration — Accounting & Audit":"ბიზნესის ადმინისტრირება — ბუღალტერია და აუდიტი",
+  "Business Administration — Tourism":"ბიზნესის ადმინისტრირება — ტურიზმი",
+  "Economics":"ეკონომიკა",
+  "Georgian":"ქართული",
+  "English":"ინგლისური",
+  /* apply */
+  "Ready to manage what comes next?":"მზად ხარ მართო ის, რაც შემდეგ მოდის?",
+  "Tell us a little about yourself and an admissions officer from the School of Business will get back to you — usually within two working days, always with a name attached.":"მოგვიყევი ცოტა შენ შესახებ და ბიზნესის სკოლის მიღების ოფიცერი დაგიკავშირდება — როგორც წესი, ორ სამუშაო დღეში, ყოველთვის კონკრეტული სახელით.",
+  "Apply or request information":"ჩააბარე ან მოითხოვე ინფორმაცია"
+});
+</script>
+
+<!-- ===================== SHARED i18n + CHROME BEHAVIOUR ===================== -->
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  /* header solid on scroll */
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* search overlay */
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+
+  /* language toggle (single button) */
+  var langToggle=document.getElementById('langToggle');
+  var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){
+    var ge=(l==='ge');
+    document.documentElement.lang=ge?'ka':'en';
+    document.documentElement.classList.toggle('ge',ge);
+    if(langToggle){langToggle.dataset.lang=l;}
+    if(ltCode){ltCode.textContent=ge?'EN':'GE';}
+    if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);
+    try{localStorage.setItem('ibsu-lang',l);}catch(e){}
+  }
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+
+  /* reveal (opacity only) */
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    setTimeout(function(){revealEls.forEach(reveal);},2000);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

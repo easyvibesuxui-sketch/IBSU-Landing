@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gravity Clubs — Design System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Georgian face — Helvetica Neue LT GEO (matches the Study page) */
+@font-face{font-family:"Helvetica Neue LT GEO";src:url("assets/fonts/HelveticaNeueLTGEO-45Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap;}
+@font-face{font-family:"Helvetica Neue LT GEO";src:url("assets/fonts/HelveticaNeueLTGEO-55Roman.otf") format("opentype");font-weight:400 500;font-style:normal;font-display:swap;}
+@font-face{font-family:"Helvetica Neue LT GEO";src:url("assets/fonts/HelveticaNeueLTGEO-75Bold.otf") format("opentype");font-weight:600 800;font-style:normal;font-display:swap;}
+
+:root{
+  --ink:#0e0f13; --ink-2:#16181f; --ink-3:#1d2129;
+  --paper:#f4f4f1; --paper-2:#ebebe6; --card:#ffffff; --fg:#0e0f13;
+  --mute:#5a5e68; --mute-2:#8b8f99; --line:rgba(14,15,19,.12); --line-d:rgba(255,255,255,.14);
+  --volt:#d8ff33; --volt-d:#b9e80f; --magenta:#ff2e7e; --blue:#2f6bff;
+  --orange:#ff5a1f; --teal:#11c5a8; --violet:#8b5cff; --gold:#ffb627; --green:#21c161;
+  --display:"Archivo","Helvetica Neue LT GEO",system-ui,sans-serif;
+  --sans:"Hanken Grotesk","Helvetica Neue LT GEO",system-ui,sans-serif;
+  --mono:"Spline Sans Mono","Helvetica Neue LT GEO",ui-monospace,monospace;
+  --maxw:1240px; --gut:clamp(18px,4vw,64px); --radius:18px;
+}
+[data-lang="ka"]{ --display:"Helvetica Neue LT GEO",system-ui,sans-serif; --sans:"Helvetica Neue LT GEO",system-ui,sans-serif; }
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;}
+body{font-family:var(--sans);color:var(--fg);background:var(--paper);font-size:16px;line-height:1.55;}
+::selection{background:var(--volt);color:#0e0f13;}
+h1,h2,h3,h4{font-family:var(--display);font-weight:800;line-height:0.98;letter-spacing:-0.02em;}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-inline:var(--gut);}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:60;background:var(--ink);color:#fff;}
+.topbar .row{display:flex;align-items:center;gap:16px;height:54px;}
+.topbar .brand{font-family:var(--display);font-weight:900;font-size:18px;letter-spacing:-0.02em;text-transform:uppercase;}
+.topbar .brand em{color:var(--volt);font-style:normal;}
+.topbar .brand span{font-family:var(--mono);font-weight:500;font-size:10px;letter-spacing:0.22em;margin-left:8px;color:var(--mute-2);}
+.spacer{flex:1;}
+.jump{display:flex;gap:2px;}
+.jump a{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:#a9adb6;padding:6px 10px;border-radius:20px;text-decoration:none;transition:color .2s,background .2s;}
+.jump a:hover{background:var(--volt);color:var(--ink);}
+.lang-btn{font-family:var(--display);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:0.02em;background:var(--volt);color:var(--ink);border:none;border-radius:30px;padding:9px 16px;cursor:pointer;transition:background .2s;}
+.lang-btn:hover{background:var(--volt-d);}
+@media(max-width:800px){.jump{display:none;}}
+
+/* masthead */
+.mast{background:var(--ink);color:#fff;padding:clamp(44px,7vh,82px) 0 clamp(36px,5vh,62px);position:relative;overflow:hidden;}
+.mast::after{content:"";position:absolute;right:-60px;top:-60px;width:280px;height:280px;background:var(--volt);opacity:0.12;border-radius:50%;filter:blur(10px);}
+.kick{font-family:var(--mono);font-size:12px;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--volt);display:flex;align-items:center;gap:12px;}
+.kick::before{content:"";width:30px;height:2px;background:var(--volt);}
+.mast h1{font-size:clamp(38px,6.4vw,86px);line-height:0.94;text-transform:uppercase;margin-top:16px;max-width:16ch;}
+.mast h1 em{color:var(--volt);font-style:normal;}
+.mast p{margin-top:18px;max-width:74ch;font-size:clamp(15px,1.3vw,18px);color:#c4c7cd;line-height:1.55;}
+.mast .meta{margin-top:30px;display:flex;flex-wrap:wrap;gap:0;border-top:1px solid var(--line-d);}
+.mast .meta div{padding:14px 24px 14px 0;margin-right:24px;border-right:1px solid var(--line-d);}
+.mast .meta div:last-child{border-right:none;margin-right:0;}
+.mast .meta .k{font-family:var(--mono);font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--mute-2);}
+.mast .meta .v{margin-top:6px;font-family:var(--display);font-weight:700;font-size:15px;}
+
+/* sections */
+.sec{padding:clamp(36px,5vh,60px) 0;border-bottom:1px solid var(--line);}
+.sec-head{display:grid;grid-template-columns:70px 1fr;gap:22px;align-items:start;margin-bottom:30px;}
+.sec-num{font-family:var(--display);font-weight:900;font-size:clamp(30px,3vw,44px);line-height:1;color:var(--ink);opacity:0.16;}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--magenta);font-weight:500;margin-bottom:12px;}
+.sec-head h2{font-size:clamp(24px,3vw,40px);line-height:1;text-transform:uppercase;color:var(--ink);}
+.sec-head .desc{margin-top:12px;max-width:80ch;font-size:15px;line-height:1.55;color:var(--mute);}
+.subhead{display:flex;align-items:baseline;gap:12px;margin:30px 0 16px;}
+.subhead h3{font-family:var(--display);font-weight:800;font-size:16px;text-transform:uppercase;letter-spacing:0.01em;color:var(--ink);}
+.subhead .tag{font-family:var(--mono);font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--mute-2);}
+@media(max-width:640px){.sec-head{grid-template-columns:1fr;gap:6px;}}
+
+/* colour */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;}
+.sw{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;}
+.sw .chip{height:64px;}
+.sw .chip.bd{box-shadow:inset 0 0 0 1px var(--line);}
+.sw .m{padding:11px 13px 13px;}
+.sw .nm{font-family:var(--display);font-weight:700;font-size:13px;text-transform:uppercase;color:var(--ink);}
+.sw .tk{font-family:var(--mono);font-size:11px;color:var(--mute);margin-top:5px;word-break:break-all;}
+.sw .hx{font-family:var(--mono);font-size:11px;letter-spacing:0.05em;color:var(--magenta);margin-top:5px;text-transform:uppercase;}
+.club-dots{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+.club-dots .cd{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:30px;padding:8px 14px 8px 10px;font-family:var(--mono);font-size:11px;letter-spacing:0.04em;text-transform:uppercase;color:var(--ink);}
+.club-dots .cd i{width:16px;height:16px;border-radius:50%;}
+
+/* type */
+.specimen{border:1px solid var(--line);border-radius:16px;padding:clamp(22px,3vw,34px);background:#fff;}
+.specimen .big{font-family:var(--display);font-weight:900;font-size:clamp(56px,10vw,132px);line-height:0.85;text-transform:uppercase;letter-spacing:-0.03em;color:var(--ink);}
+.specimen .big em{color:var(--volt);font-style:normal;-webkit-text-stroke:2px var(--ink);}
+.specimen .fam{margin-top:12px;font-family:var(--mono);font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:var(--magenta);}
+.specimen .alpha{margin-top:6px;font-size:clamp(16px,2vw,24px);line-height:1.35;color:var(--mute);}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px;}
+@media(max-width:640px){.duo{grid-template-columns:1fr;}}
+.scale{margin-top:26px;border-top:1px solid var(--line);}
+.scale-row{display:grid;grid-template-columns:150px 1fr;gap:24px;align-items:baseline;padding:15px 0;border-bottom:1px solid var(--line);}
+.scale-row .spec{font-family:var(--mono);font-size:11px;color:var(--mute-2);}
+.scale-row .spec b{display:block;font-family:var(--display);font-weight:800;color:var(--ink);font-size:12px;text-transform:uppercase;margin-bottom:5px;}
+.scale-row .samp{color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+@media(max-width:640px){.scale-row{grid-template-columns:1fr;gap:6px;}}
+
+/* spacing/radius */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:8px;}
+.info{border:1px solid var(--line);border-radius:14px;padding:20px;background:#fff;}
+.info .l{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--magenta);}
+.info .v{margin-top:9px;font-family:var(--display);font-weight:800;font-size:24px;text-transform:uppercase;color:var(--ink);}
+.info .d{margin-top:8px;font-size:13px;line-height:1.5;color:var(--mute);}
+.info code{font-family:var(--mono);font-size:12px;background:var(--paper-2);padding:2px 6px;border-radius:4px;}
+
+/* preview */
+.preview{border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:18px;}
+.stage{padding:clamp(24px,3.5vw,44px);display:flex;flex-wrap:wrap;gap:16px;align-items:center;}
+.stage.light{background:#fff;}
+.stage.dark{background:var(--ink);}
+.stage.band{background:var(--paper-2);}
+.cap{padding:12px 18px;border-top:1px solid var(--line);background:#fff;font-family:var(--mono);font-size:11px;letter-spacing:0.04em;color:var(--mute);}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:11px;font-family:var(--display);font-weight:800;font-size:14px;letter-spacing:-0.01em;text-transform:uppercase;background:var(--volt);color:#0e0f13;padding:14px 24px;border-radius:40px;border:none;cursor:pointer;transition:transform .18s,background .18s;}
+.btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;}
+.btn:hover{background:var(--volt-d);transform:translateY(-2px);}
+.btn:hover svg{transform:translateX(3px);}
+.btn.ghost{background:transparent;color:#0e0f13;box-shadow:inset 0 0 0 2px var(--ink);}
+.btn.ghost:hover{background:var(--ink);color:#fff;}
+.btn.mag{background:var(--magenta);color:#fff;}
+.btn.mag:hover{background:#ff4a8f;}
+.stage.dark .btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.4);}
+.stage.dark .btn.ghost:hover{background:#fff;color:#0e0f13;}
+
+/* club card */
+.demo-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;}
+.club-card{border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--line);}
+.club-card .cimg{position:relative;aspect-ratio:16/10;background:repeating-linear-gradient(135deg,#e2e2dc,#e2e2dc 9px,#ececE6 9px,#ececE6 18px);}
+.club-card .cimg::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:5px;background:var(--cc,var(--volt));}
+.club-card .cb{padding:18px 20px 22px;}
+.club-card .ctag{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink);}
+.club-card .ctag i{width:9px;height:9px;border-radius:50%;background:var(--cc,var(--volt));}
+.club-card h4{font-family:var(--display);font-weight:800;font-size:22px;text-transform:uppercase;color:var(--ink);margin-top:10px;line-height:0.98;}
+.club-card p{font-size:13.5px;color:var(--mute);margin-top:9px;line-height:1.5;}
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip-tag{font-family:var(--mono);font-size:11px;letter-spacing:0.05em;text-transform:uppercase;background:var(--ink);color:var(--volt);border-radius:30px;padding:7px 13px;}
+.chip-tag.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);}
+
+/* footer */
+.foot{padding:clamp(40px,7vh,72px) 0;background:var(--ink);color:#fff;}
+.foot .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center;}
+.foot .brand{font-family:var(--display);font-weight:900;font-size:20px;text-transform:uppercase;letter-spacing:-0.02em;}
+.foot .brand em{color:var(--volt);font-style:normal;}
+.foot .legal{font-family:var(--mono);font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--mute-2);}
+.arr{width:1em;height:1em;flex:none;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap row">
+    <div class="brand">GRA<em>V</em>ITY<span data-en="Design System" data-ge="დიზაინ სისტემა">Design System</span></div>
+    <div class="spacer"></div>
+    <nav class="jump">
+      <a href="#colour" data-en="Colour" data-ge="ფერი">Colour</a>
+      <a href="#type" data-en="Type" data-ge="ტიპოგრაფია">Type</a>
+      <a href="#buttons" data-en="Buttons" data-ge="ღილაკები">Buttons</a>
+      <a href="#cards" data-en="Cards" data-ge="ბარათები">Cards</a>
+    </nav>
+    <button class="lang-btn" id="langBtn"><span id="langLabel">ქართული</span></button>
+  </div>
+</div>
+
+<header class="mast">
+  <div class="wrap">
+    <div class="kick" data-en="IBSU Student Clubs" data-ge="IBSU სტუდენტური კლუბები">IBSU Student Clubs</div>
+    <h1 data-en="Kinetic. Loud. Built to <em>move.</em>" data-ge="კინეტიკური. ხმამაღალი. <em>მოძრაობისთვის.</em>">Kinetic. Loud. Built to <em>move.</em></h1>
+    <p data-en="Gravity is the standalone system for IBSU's student clubs — an athletic, high-energy skin on near-black grounds with a single volt-lime action colour and a rotating set of club hues." data-ge="Gravity არის IBSU-ის სტუდენტური კლუბების დამოუკიდებელი სისტემა — სპორტული, მაღალი ენერგიის იერი შავთან ახლო ფონებზე, ერთი volt-lime მოქმედების ფერითა და კლუბების მბრუნავი პალიტრით.">Gravity is the standalone system for IBSU's student clubs — an athletic, high-energy skin on near-black grounds with a single volt-lime action colour and a rotating set of club hues.</p>
+    <div class="meta">
+      <div><div class="k" data-en="Display" data-ge="სათაურები">Display</div><div class="v">Archivo · 800/900</div></div>
+      <div><div class="k" data-en="Body / mono" data-ge="ტექსტი / mono">Body / mono</div><div class="v">Hanken · Spline Mono</div></div>
+      <div><div class="k" data-en="Action" data-ge="მოქმედება">Action</div><div class="v">Volt #D8FF33</div></div>
+      <div><div class="k" data-en="Radius" data-ge="რადიუსი">Radius</div><div class="v">18px · 40px pills</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- COLOUR -->
+<section class="sec" id="colour">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div>
+        <div class="eyebrow" data-en="Colour" data-ge="ფერი">Colour</div>
+        <h2 data-en="Near-black grounds, one electric action colour" data-ge="შავთან ახლო ფონები, ერთი ელექტრო ფერი">Near-black grounds, one electric action colour</h2>
+        <p class="desc" data-en="The system runs on an off-white page and near-black ink. Volt-lime is the single action colour — every primary button, hover and selection. Each club then carries its own hue from a rotating set of nine." data-ge="სისტემა მუშაობს ღია-თეთრ გვერდსა და შავთან ახლო მელანზე. Volt-lime ერთადერთი მოქმედების ფერია — ყველა მთავარი ღილაკი, hover და მონიშვნა. თითოეულ კლუბს კი აქვს საკუთარი ფერი ცხრიდან.">The system runs on an off-white page and near-black ink. Volt-lime is the single action colour — every primary button, hover and selection. Each club carries its own hue from a rotating set of nine.</p>
+      </div>
+    </div>
+    <div class="subhead"><h3 data-en="Grounds &amp; action" data-ge="ფონები და მოქმედება">Grounds &amp; action</h3></div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#0e0f13"></div><div class="m"><div class="nm" data-en="Ink" data-ge="მელანი">Ink</div><div class="tk">--ink</div><div class="hx">#0E0F13</div></div></div>
+      <div class="sw"><div class="chip" style="background:#16181f"></div><div class="m"><div class="nm" data-en="Ink raised" data-ge="მუქი ზედაპირი">Ink 2</div><div class="tk">--ink-2</div><div class="hx">#16181F</div></div></div>
+      <div class="sw"><div class="chip bd" style="background:#f4f4f1"></div><div class="m"><div class="nm" data-en="Paper" data-ge="ქაღალდი">Paper</div><div class="tk">--paper</div><div class="hx">#F4F4F1</div></div></div>
+      <div class="sw"><div class="chip" style="background:#d8ff33"></div><div class="m"><div class="nm" data-en="Volt (action)" data-ge="Volt (მოქმედება)">Volt</div><div class="tk">--volt</div><div class="hx">#D8FF33</div></div></div>
+      <div class="sw"><div class="chip" style="background:#ff2e7e"></div><div class="m"><div class="nm" data-en="Magenta" data-ge="მაჯენტა">Magenta</div><div class="tk">--magenta</div><div class="hx">#FF2E7E</div></div></div>
+      <div class="sw"><div class="chip" style="background:#5a5e68"></div><div class="m"><div class="nm" data-en="Muted" data-ge="მიმქრალი">Muted</div><div class="tk">--mute</div><div class="hx">#5A5E68</div></div></div>
+    </div>
+    <div class="subhead"><h3 data-en="Club hues" data-ge="კლუბების ფერები">Club hues</h3><span class="tag" data-en="one per club" data-ge="თითო კლუბზე">one per club</span></div>
+    <div class="club-dots">
+      <span class="cd"><i style="background:#2f6bff"></i>Blue · #2F6BFF</span>
+      <span class="cd"><i style="background:#ff5a1f"></i>Orange · #FF5A1F</span>
+      <span class="cd"><i style="background:#11c5a8"></i>Teal · #11C5A8</span>
+      <span class="cd"><i style="background:#8b5cff"></i>Violet · #8B5CFF</span>
+      <span class="cd"><i style="background:#ffb627"></i>Gold · #FFB627</span>
+      <span class="cd"><i style="background:#21c161"></i>Green · #21C161</span>
+    </div>
+  </div>
+</section>
+
+<!-- TYPE -->
+<section class="sec" id="type">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div>
+        <div class="eyebrow" data-en="Typography" data-ge="ტიპოგრაფია">Typography</div>
+        <h2 data-en="Heavy uppercase Archivo, humanist body" data-ge="მძიმე მთავრული Archivo, ჰუმანისტური ტექსტი">Heavy uppercase Archivo, humanist body</h2>
+        <p class="desc" data-en="Archivo at 800–900 carries every headline in tight uppercase. Hanken Grotesk handles body copy; Spline Sans Mono sets kickers and meta. Helvetica Neue LT GEO carries Georgian." data-ge="Archivo 800–900 წონით ატარებს ყველა სათაურს მჭიდრო მთავრულით. Hanken Grotesk — ტექსტი; Spline Sans Mono — kicker-ები და მეტა. ქართულს ატარებს Helvetica Neue LT GEO.">Archivo at 800–900 carries every headline in tight uppercase. Hanken Grotesk handles body copy; Spline Sans Mono sets kickers and meta.</p>
+      </div>
+    </div>
+    <div class="specimen">
+      <div class="big">GRA<em>V</em>ITY</div>
+      <div class="fam">Archivo — display 800 / 900</div>
+      <div class="alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 · აბგდევზთიკ</div>
+    </div>
+    <div class="duo">
+      <div class="specimen" style="display:flex;flex-direction:column;justify-content:center">
+        <div class="big" style="font-family:var(--sans);font-weight:700;font-size:clamp(40px,6vw,72px);text-transform:none;-webkit-text-stroke:0">Aa</div>
+        <div class="fam">Hanken Grotesk — body</div>
+        <div class="alpha" style="font-family:var(--sans);font-size:16px">Join a club, find your season.</div>
+      </div>
+      <div class="specimen" style="display:flex;flex-direction:column;justify-content:center">
+        <div class="big" style="font-family:var(--mono);font-weight:500;font-size:clamp(40px,6vw,72px);text-transform:none;-webkit-text-stroke:0">A0</div>
+        <div class="fam">Spline Sans Mono — kickers</div>
+        <div class="alpha" style="font-family:var(--mono);font-size:14px;letter-spacing:0.14em;text-transform:uppercase">№ 03 · SEASON</div>
+      </div>
+    </div>
+    <div class="scale">
+      <div class="scale-row"><div class="spec"><b>Display</b>clamp 38–86px</div><div class="samp" style="font-family:var(--display);font-weight:900;font-size:clamp(30px,5vw,56px);text-transform:uppercase;letter-spacing:-0.02em">Move your season</div></div>
+      <div class="scale-row"><div class="spec"><b>Heading</b>clamp 24–40px</div><div class="samp" style="font-family:var(--display);font-weight:800;font-size:clamp(22px,3vw,34px);text-transform:uppercase">Twelve clubs, one court</div></div>
+      <div class="scale-row"><div class="spec"><b>Body</b>16px</div><div class="samp" style="font-family:var(--sans);font-size:16px;color:var(--mute);white-space:normal">Weekly training, matches and a full season of culture and competition.</div></div>
+      <div class="scale-row"><div class="spec"><b>Kicker</b>12px mono</div><div class="samp" style="font-family:var(--mono);font-size:12px;letter-spacing:0.2em;text-transform:uppercase;color:var(--magenta)">№ 01 · Kicker &amp; meta</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BUTTONS -->
+<section class="sec" id="buttons">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <div>
+        <div class="eyebrow" data-en="Buttons &amp; chips" data-ge="ღილაკები და ჩიპები">Buttons &amp; chips</div>
+        <h2 data-en="Uppercase volt pills that lift on hover" data-ge="მთავრული volt pill-ები, რომლებიც hover-ზე იწევა">Uppercase volt pills that lift on hover</h2>
+        <p class="desc" data-en="Primary buttons are volt pills in heavy uppercase; ghost buttons use a 2px inset border. Magenta is reserved for high-energy secondary actions. Chips carry tags and filters." data-ge="მთავარი ღილაკები volt pill-ებია მძიმე მთავრულით; ghost ღილაკებს 2px inset ჩარჩო აქვთ. მაჯენტა მაღალენერგიული მეორეხარისხოვანი მოქმედებებისთვისაა.">Primary buttons are volt pills in heavy uppercase; ghost buttons use a 2px inset border. Magenta is reserved for high-energy secondary actions.</p>
+      </div>
+    </div>
+    <div class="preview">
+      <div class="stage light">
+        <button class="btn" data-en="Join a club" data-ge="შემოგვიერთდი">Join a club <svg viewBox="0 0 24 24" class="arr"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <button class="btn ghost" data-en="See the season" data-ge="ნახე სეზონი">See the season</button>
+        <button class="btn mag" data-en="Sign up" data-ge="რეგისტრაცია">Sign up</button>
+      </div>
+      <div class="cap">.btn (volt) · .btn.ghost · .btn.mag</div>
+    </div>
+    <div class="preview">
+      <div class="stage dark">
+        <button class="btn" data-en="Join a club" data-ge="შემოგვიერთდი">Join a club</button>
+        <button class="btn ghost" data-en="See the season" data-ge="ნახე სეზონი">See the season</button>
+      </div>
+      <div class="cap" data-en="Buttons on the near-black ground" data-ge="ღილაკები შავთან ახლო ფონზე">Buttons on the near-black ground</div>
+    </div>
+    <div class="preview">
+      <div class="stage band">
+        <div class="chips">
+          <span class="chip-tag">Basketball</span>
+          <span class="chip-tag line" data-en="Debate" data-ge="დებატები">Debate</span>
+          <span class="chip-tag line" data-en="Chess" data-ge="ჭადრაკი">Chess</span>
+          <span class="chip-tag line" data-en="Volleyball" data-ge="ფრენბურთი">Volleyball</span>
+        </div>
+      </div>
+      <div class="cap">.chip-tag (filled / line)</div>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="sec" id="cards" style="border-bottom:none">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div>
+        <div class="eyebrow" data-en="Club cards" data-ge="კლუბის ბარათები">Club cards</div>
+        <h2 data-en="Each club colour-coded, corner to corner" data-ge="თითო კლუბი ფერით კოდირებული">Each club colour-coded, corner to corner</h2>
+        <p class="desc" data-en="A club card pairs a 16:10 image with a colour bar, a dotted tag, a heavy uppercase name and a short line. The accent colour drives the bar, the dot and hover states." data-ge="კლუბის ბარათი აწყვილებს 16:10 სურათს ფერად ზოლთან, წერტილოვან ტეგთან, მძიმე მთავრულ სახელთან და მოკლე ხაზთან. აქცენტის ფერი მართავს ზოლს, წერტილსა და hover-ს.">A club card pairs a 16:10 image with a colour bar, a dotted tag, a heavy uppercase name and a short line.</p>
+      </div>
+    </div>
+    <div class="demo-cards">
+      <div class="club-card" style="--cc:#ff5a1f">
+        <div class="cimg"></div>
+        <div class="cb"><span class="ctag"><i></i><span data-en="Sport" data-ge="სპორტი">Sport</span></span><h4>Basketball</h4><p data-en="Weekly training, a home league and inter-university games." data-ge="ყოველკვირეული ვარჯიში, საშინაო ლიგა და შიდასაუნივერსიტეტო თამაშები.">Weekly training, a home league and inter-university games.</p></div>
+      </div>
+      <div class="club-card" style="--cc:#8b5cff">
+        <div class="cimg"></div>
+        <div class="cb"><span class="ctag"><i></i><span data-en="Culture" data-ge="კულტურა">Culture</span></span><h4 data-en="Debate" data-ge="დებატები">Debate</h4><p data-en="Rhetoric, tournaments and a Model UN season each spring." data-ge="რიტორიკა, ტურნირები და Model UN ყოველ გაზაფხულს.">Rhetoric, tournaments and a Model UN season each spring.</p></div>
+      </div>
+      <div class="club-card" style="--cc:#11c5a8">
+        <div class="cimg"></div>
+        <div class="cb"><span class="ctag"><i></i><span data-en="Mind" data-ge="ინტელექტი">Mind</span></span><h4 data-en="Chess" data-ge="ჭადრაკი">Chess</h4><p data-en="Open board nights, a campus ladder and rated weekend events." data-ge="ღია სათამაშო საღამოები, კამპუსის კიბე და შაბათ-კვირის ტურნირები.">Open board nights, a campus ladder and rated weekend events.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap row">
+    <div class="brand">GRA<em>V</em>ITY CLUBS</div>
+    <div class="legal" data-en="Standalone system · clubs.css" data-ge="დამოუკიდებელი სისტემა · clubs.css">Standalone system · clubs.css</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var lang='en',btn=document.getElementById('langBtn'),label=document.getElementById('langLabel');
+  function apply(){
+    document.documentElement.setAttribute('data-lang',lang);
+    document.querySelectorAll('[data-en]').forEach(function(el){var v=el.getAttribute('data-'+(lang==='en'?'en':'ge'));if(v!=null)el.innerHTML=v;});
+    label.textContent=lang==='en'?'ქართული':'English';
+    document.documentElement.lang=lang==='en'?'en':'ka';
+  }
+  btn.addEventListener('click',function(){lang=lang==='en'?'ka':'en';apply();});
+})();
+</script>
+
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><rect width="100" height="100" fill="#0e0f13"/><circle cx="50" cy="42" r="20" fill="#d8ff33"/><rect x="26" y="70" width="48" height="8" rx="4" fill="#ff2e7e"/></svg>
+</template>
+
+<section id="dsx-index" aria-label="Design system references"><style>#dsx-index{background:#0c0c0f;color:#f2efe9;font-family:"Hanken Grotesk",system-ui,sans-serif;padding:26px clamp(18px,4vw,64px) 34px}#dsx-index .lb{font-family:"Spline Sans Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7f7a70;margin:0 auto 12px;max-width:1280px}#dsx-index .lks{display:flex;flex-wrap:wrap;gap:8px;max-width:1280px;margin:0 auto}#dsx-index a{font-size:13px;font-weight:600;color:#b9b2a6;border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:8px 15px;text-decoration:none;transition:color .2s,border-color .2s,background .2s}#dsx-index a:hover{color:#0c0c0f;background:#f2efe9;border-color:#f2efe9}#dsx-index a[aria-current]{color:#0c0c0f;background:#b9b2a6;border-color:#b9b2a6}</style><div class="lb">Design system references</div><div class="lks"><a href="Design System v2.html">IBSU Design + Hall</a><a href="Design System.html">IBSU Design (v1)</a><a href="Design System - Media.html">Media Centre</a><a href="Design System - Clubs.html" aria-current="page">Gravity Clubs</a><a href="Design System - Conf.html">Conferences</a><a href="Design System - Journal.html">Journals</a><a href="Design System - Quiz.html">Quiz</a><a href="Site Architecture.html">Site Architecture</a></div></section>
+</body>
+</html>

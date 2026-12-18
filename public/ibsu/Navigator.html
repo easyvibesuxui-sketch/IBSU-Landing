@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBSU Navigator — IBSU</title>
+<meta name="description" content="The IBSU Navigator — a library of short guides for future students. Three recurring series: the IBSU advantage of each program, the anatomy of a profession, and where each diploma gets you hired.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>html{background:#e9e6e0;}body{background:transparent;}</style>
+<style id="navigator">
+  section[id]{ scroll-margin-top:92px; }
+
+  /* ---- Hero: navy band + floating image card ---- */
+  .lhero{ background:var(--ox-blue); padding-top:118px; }
+  .lhero .crumbs{ display:flex; align-items:center; gap:9px; font-family:var(--mono); font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:#9fb4d0; padding-top:6px; }
+  .lhero .crumbs a{ color:#9fb4d0; }
+  .lhero .crumbs span{ opacity:.5; }
+  .lhero-head{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(22px,3vw,56px); align-items:end; padding:26px 0 36px; }
+  .lhero-kicker{ display:block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#9fb4d0; margin-bottom:12px; }
+  .lhero-head h1{ font-size:clamp(28px,4vw,40px); line-height:.98; letter-spacing:-.022em; color:#fff; font-weight:600; }
+  .lhero-head h1 em{ font-style:italic; color:var(--yellow); }
+  html.ge .lhero-head h1{ font-size:clamp(28px,4vw,40px); line-height:1.15; letter-spacing:-.005em; }
+  html.ge .lhero-head h1 em{ font-style:normal; }
+  .lhero-lead{ text-align:right; }
+  @media (max-width:860px){ .lhero-lead{ text-align:left; } .lhero-lead p{ margin-left:0; } }
+  .lhero-lead p{ font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#cdddf0; max-width:48ch; margin-left:auto; }
+  .lhero-card{ position:relative; z-index:2; border-radius:16px; overflow:hidden; box-shadow:0 34px 80px -34px rgba(0,33,71,.5); margin-bottom:-118px; }
+  .lhero-card img{ width:100%; height:clamp(280px,40vw,520px); object-fit:cover; display:block; }
+  .lhero-card .hl{ position:absolute; left:clamp(22px,2.4vw,40px); bottom:clamp(20px,2.2vw,34px); z-index:2; display:flex; flex-wrap:wrap; gap:7px 9px; max-width:84%; }
+  .lhero-card .hl span{ font-family:var(--sans); font-weight:600; font-size:clamp(12.5px,1vw,15px); color:#fff; background:rgba(3,17,40,.42); backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.22); border-radius:30px; padding:6px 15px; line-height:1; }
+  .lhero-card::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(3,17,40,.62) 0%, rgba(3,17,40,.12) 42%, transparent 70%); }
+  .lhero + .section{ padding-top:clamp(160px,16vw,200px); }
+  @media (max-width:860px){ .lhero-head{ grid-template-columns:1fr; align-items:start; gap:18px; } .lhero-card{ margin-bottom:-72px; } .lhero + .section{ padding-top:clamp(108px,18vw,140px); } .lhero-card .hl{ display:none; } }
+
+  .lede{ max-width:88ch; font-size:clamp(16px,1.25vw,20px); line-height:1.6; color:var(--ink); }
+
+  /* ---- Intro grid: lede + three series cards ---- */
+  .nv-intro{ display:grid; grid-template-columns:1fr; gap:clamp(26px,3vw,40px); }
+  .nv-series{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .nv-scard{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:clamp(24px,2.2vw,32px); position:relative; overflow:hidden; }
+  .nv-s-ic{ display:grid; place-items:center; width:52px; height:52px; border-radius:14px; background:var(--acc-soft); color:var(--acc-d); margin-bottom:18px; }
+  .nv-s-ic svg{ width:27px; height:27px; }
+  .nv-scard .nv-s-n{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--mute-2); }
+  .nv-scard h3{ font-size:clamp(19px,1.7vw,25px); color:var(--ox-blue); line-height:1.12; margin-top:12px; letter-spacing:-.01em; }
+  .nv-scard p{ font-size:14px; color:var(--mute); margin-top:11px; line-height:1.55; }
+  .nv-scard .nv-s-tag{ display:inline-flex; align-items:center; gap:8px; margin-top:18px; font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--acc-d); }
+  .nv-acc-navy{ --acc:var(--ox-mid); --acc-d:var(--ox-blue); --acc-soft:#eaf1fb; }
+  .nv-acc-amber{ --acc:var(--yellow); --acc-d:#a8761a; --acc-soft:#fdf4dd; }
+  .nv-acc-pink{ --acc:#e0357e; --acc-d:#b32363; --acc-soft:#fce8f1; }
+  @media (max-width:860px){ .nv-series{ grid-template-columns:1fr; } }
+
+  /* ---- Library controls ---- */
+  .nv-controls{ display:grid; grid-template-columns:1fr auto; gap:18px 22px; align-items:center; margin-bottom:8px; }
+  .nv-search{ position:relative; }
+  .nv-search svg{ position:absolute; left:18px; top:50%; transform:translateY(-50%); width:19px; height:19px; stroke:var(--mute-2); fill:none; stroke-width:1.7; }
+  .nv-search input{ width:100%; -webkit-appearance:none; appearance:none; background:#fff; border:1px solid var(--line); border-radius:40px; padding:15px 20px 15px 48px; font-family:var(--sans); font-size:15.5px; color:var(--ink); }
+  .nv-search input:focus{ outline:none; border-color:var(--ox-blue); box-shadow:0 0 0 3px rgba(0,33,71,.08); }
+  .nv-subject-wrap{ position:relative; min-width:230px; }
+  .nv-subject-wrap select{ -webkit-appearance:none; appearance:none; width:100%; background:#fff; border:1px solid var(--line); border-radius:40px; padding:15px 44px 15px 20px; font-family:var(--sans); font-size:15px; font-weight:500; color:var(--ink); cursor:pointer; }
+  .nv-subject-wrap::after{ content:""; position:absolute; right:20px; top:50%; width:9px; height:9px; border-right:2px solid var(--mute); border-bottom:2px solid var(--mute); transform:translateY(-65%) rotate(45deg); pointer-events:none; }
+  .nv-subject-wrap select:focus{ outline:none; border-color:var(--ox-blue); }
+
+  .nv-tabs{ display:flex; flex-wrap:wrap; gap:9px; margin:22px 0 18px; }
+  .nv-tab{ display:inline-flex; align-items:center; gap:8px; background:#fff; border:1.5px solid var(--line); border-radius:40px; padding:10px 18px 10px 15px; font-family:var(--sans); font-weight:600; font-size:13.5px; color:var(--ox-blue); cursor:pointer; transition:background .2s,color .2s,border-color .2s; }
+  .nv-tab .nv-ic{ width:16px; height:16px; flex:none; color:var(--acc-d,var(--ox-mid)); }
+  .nv-tab:hover{ border-color:var(--ox-blue); }
+  .nv-tab.on{ background:var(--ox-blue); color:#fff; border-color:var(--ox-blue); }
+  .nv-tab.on .nv-ic{ color:#fff; }
+
+  .nv-count{ font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute-2); margin-bottom:18px; }
+
+  /* ---- Card grid ---- */
+  .nv-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .nv-card{ display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:16px; padding:clamp(22px,2vw,28px); cursor:pointer; transition:border-color .2s,transform .2s,box-shadow .2s; text-align:left; }
+  .nv-card:hover{ border-color:var(--ox-blue); transform:translateY(-3px); box-shadow:0 22px 44px -28px rgba(0,33,71,.45); }
+  .nv-card:focus-visible{ outline:2px solid var(--ox-blue); outline-offset:3px; }
+  .nv-card-top{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:16px; }
+  .nv-badge{ display:inline-flex; align-items:center; gap:6px; font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:.06em; text-transform:uppercase; color:var(--acc-d,var(--ox-blue)); background:var(--acc-soft,rgba(0,33,71,.07)); border-radius:30px; padding:5px 11px 5px 9px; line-height:1.1; }
+  .nv-badge .nv-ic{ width:13px; height:13px; flex:none; }
+  .nv-acc-amber .nv-badge,.nv-badge.nv-acc-amber{ color:#a8761a; }
+  .nv-subj{ font-size:12.5px; font-weight:600; color:var(--mute); }
+  .nv-card h3{ font-size:clamp(18px,1.5vw,22px); color:var(--ox-blue); line-height:1.16; letter-spacing:-.01em; }
+  .nv-card p{ font-size:14px; color:var(--mute); margin-top:11px; line-height:1.55; flex:1; }
+  .nv-read{ margin-top:18px; display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:13px; color:var(--ox-mid); }
+  .nv-read svg{ width:15px; height:15px; transition:transform .2s; }
+  .nv-card:hover .nv-read svg{ transform:translateX(4px); }
+  @media (max-width:980px){ .nv-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:620px){ .nv-grid{ grid-template-columns:1fr; } .nv-controls{ grid-template-columns:1fr; } .nv-subject-wrap{ min-width:0; } }
+
+  .nv-empty{ background:#fff; border:1px dashed var(--line); border-radius:16px; padding:54px 28px; text-align:center; }
+  .nv-empty p{ font-size:16px; color:var(--mute); }
+  #nvClear{ margin-top:18px; display:inline-flex; align-items:center; background:var(--ox-blue); color:#fff; border:none; border-radius:40px; padding:11px 22px; font-family:var(--sans); font-weight:600; font-size:14px; cursor:pointer; }
+
+  /* ---- Reader overlay ---- */
+  body.nv-lock{ overflow:hidden; }
+  .nv-reader{ position:fixed; inset:0; z-index:1200; background:rgba(3,17,40,.5); backdrop-filter:blur(4px); opacity:0; pointer-events:none; transition:opacity .3s; display:flex; justify-content:flex-end; }
+  .nv-reader.open{ opacity:1; pointer-events:auto; }
+  .nv-reader-panel{ position:relative; background:#fbfaf7; width:min(620px,100%); height:100%; box-shadow:-40px 0 90px -36px rgba(0,0,0,.55); transform:translateX(100%); transition:transform .36s cubic-bezier(.22,.61,.36,1); overflow-y:auto; -webkit-overflow-scrolling:touch; }
+  .nv-reader.open .nv-reader-panel{ transform:none; }
+  .nv-close{ position:absolute; top:18px; right:18px; z-index:3; width:40px; height:40px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--line); background:rgba(255,255,255,.85); backdrop-filter:blur(4px); color:var(--ox-blue); cursor:pointer; transition:background .2s,border-color .2s; }
+  .nv-close svg{ width:18px; height:18px; }
+  .nv-close:hover{ background:#fff; border-color:var(--ox-blue); }
+  .nv-reader-body{ padding:clamp(26px,3vw,46px) clamp(24px,3vw,48px) clamp(40px,5vw,64px); }
+  .nv-back{ display:inline-flex; align-items:center; gap:9px; background:none; border:none; cursor:pointer; font-family:var(--sans); font-weight:600; font-size:13.5px; color:var(--mute); padding:0; margin-bottom:24px; transition:color .2s; }
+  .nv-back svg{ width:16px; height:16px; }
+  .nv-back:hover{ color:var(--ox-blue); }
+  .nv-art-head{ border-bottom:1px solid var(--line); padding-bottom:24px; }
+  .nv-art-meta{ display:flex; flex-wrap:wrap; align-items:center; gap:11px; margin-bottom:18px; }
+  .nv-article h1{ font-size:clamp(26px,3.4vw,42px); color:var(--ox-blue); line-height:1.04; letter-spacing:-.02em; font-weight:600; }
+  .nv-art-ex{ font-size:clamp(15.5px,1.4vw,18.5px); color:var(--mute); line-height:1.5; margin-top:16px; max-width:60ch; }
+  .nv-art-body{ padding-top:26px; }
+  .nv-art-body p{ font-size:clamp(15.5px,1.25vw,17.5px); line-height:1.62; color:var(--ink); }
+  .nv-art-body p + p{ margin-top:16px; }
+  .nv-art-body h3{ font-family:var(--serif); font-weight:600; font-size:clamp(18px,1.7vw,22px); color:var(--ox-blue); margin-top:30px; letter-spacing:-.01em; }
+  .nv-list{ list-style:none; margin-top:16px; display:grid; gap:11px; }
+  .nv-list li{ position:relative; padding-left:26px; font-size:clamp(15px,1.2vw,17px); line-height:1.55; color:var(--ink); }
+  .nv-list li::before{ content:""; position:absolute; left:4px; top:.62em; width:8px; height:8px; border-radius:50%; background:var(--yellow); }
+  .nv-art-cta{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:34px; padding-top:28px; border-top:1px solid var(--line); }
+  .nv-art-cta .btn{ margin-top:0; }
+  .nv-ghost{ display:inline-flex; align-items:center; justify-content:center; font-weight:600; font-size:14px; color:var(--ox-blue); background:#fff; border:1.5px solid var(--line); border-radius:44px; padding:15px 22px; line-height:1.2; transition:border-color .2s,background .2s; }
+  .nv-ghost:hover{ border-color:var(--ox-blue); background:#f3f6fb; }
+  @media (max-width:520px){ .nv-art-cta{ flex-direction:column; align-items:stretch; } .nv-art-cta .btn,.nv-ghost{ justify-content:center; } }
+  .nv-related{ margin-top:36px; }
+  .nv-rel-k{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.13em; text-transform:uppercase; color:var(--mute-2); }
+  .nv-rel-grid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  .nv-rel-card{ display:flex; flex-direction:column; align-items:flex-start; gap:10px; text-align:left; background:#fff; border:1px solid var(--line); border-radius:13px; padding:18px; cursor:pointer; transition:border-color .2s; }
+  .nv-rel-card:hover{ border-color:var(--ox-blue); }
+  .nv-rel-card b{ font-family:var(--serif); font-weight:600; font-size:15.5px; color:var(--ox-blue); line-height:1.2; }
+  @media (max-width:560px){ .nv-rel-grid{ grid-template-columns:1fr; } }
+
+  /* ---- Closing CTA strip ---- */
+  .nv-cta{ display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(24px,4vw,56px); align-items:center; }
+  .nv-cta h2{ color:#fff; }
+  .nv-cta p{ color:#cdddf0; font-size:clamp(15px,1.15vw,18px); line-height:1.55; margin-top:16px; max-width:46ch; }
+  .nv-cta-acts{ display:flex; flex-wrap:wrap; gap:12px; }
+  .nv-cta-acts .btn.ghost{ background:transparent; border:1.5px solid rgba(255,255,255,.4); color:#fff; }
+  .nv-cta-acts .btn.ghost:hover{ background:rgba(255,255,255,.1); border-color:#fff; }
+  @media (max-width:760px){ .nv-cta{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body class="navigator-page">
+
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="Entrant.html" class="pill-link">Apply</a>
+      <span class="sep"></span>
+      <button data-menu-target="applicants" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, or search for undergraduate courses (first degrees) or graduate courses (after your first degree).</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="Programs.html">Programs</a><a href="Catalog.html">Catalog</a><a href="Entrant.html">Applicants</a></div>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="lhero" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="Entrant.html">Applicants</a><span>/</span>IBSU Navigator</nav>
+    <div class="lhero-head">
+      <div>
+        <span class="lhero-kicker" data-reveal>IBSU · Navigator</span>
+        <h1 data-reveal>Choosing is easier<br>when someone <em>explains</em></h1>
+      </div>
+      <div class="lhero-lead" data-reveal>
+        <p>The Navigator is a growing library of short, honest guides for future students — what makes each IBSU program worth choosing, what a profession really asks of you, and where the diploma gets you hired.</p>
+      </div>
+    </div>
+    <div class="lhero-card" data-reveal>
+      <img src="assets/photos/hero-meeting.jpg" alt="IBSU students talking through their study options">
+      <div class="hl">
+        <span>Program advantage</span><span>Anatomy of a profession</span><span>Where you'll get hired</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INTRO + SERIES ===================== -->
+<section class="section" id="about" data-screen-label="What the Navigator is">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>What the Navigator is</h2>
+      <a class="pill" href="Catalog.html">Open the catalog</a>
+    </div>
+    <div class="nv-intro">
+      <p class="lede" data-reveal>Before you weigh exam scores and tuition, it helps to understand the field itself — the work, the temperament it rewards, and where it leads. The Navigator answers those questions one program at a time, in three recurring series.</p>
+      <div class="nv-series" data-reveal>
+        <article class="nv-scard nv-acc-navy">
+          <span class="nv-s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 14.6 8l6 .9-4.3 4.2 1 6L12 16.5 6.7 19l1-6L3.4 8.9l6-.9L12 2.5Z"/></svg></span>
+          <span class="nv-s-n">Series 01</span>
+          <h3>Program advantage</h3>
+          <p>Why this program is worth choosing at IBSU specifically — the teaching, the practice and the edge it gives you.</p>
+          <span class="nv-s-tag">The IBSU advantage</span>
+        </article>
+        <article class="nv-scard nv-acc-amber">
+          <span class="nv-s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3.4"/><path d="M5.5 20c0-3.6 2.9-6.2 6.5-6.2S18.5 16.4 18.5 20"/><path d="M19.5 8.5v4M17.5 10.5h4"/></svg></span>
+          <span class="nv-s-n">Series 02</span>
+          <h3>Anatomy of a profession</h3>
+          <p>The traits, daily reality and mindset a profession demands — so you can picture yourself in it before you commit.</p>
+          <span class="nv-s-tag">Character &amp; reality</span>
+        </article>
+        <article class="nv-scard nv-acc-pink">
+          <span class="nv-s-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M8.5 7.5V6a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v1.5M3 13h18"/></svg></span>
+          <span class="nv-s-n">Series 03</span>
+          <h3>Where you'll get hired</h3>
+          <p>The fields, roles and sectors each diploma opens — a clear map from program to career.</p>
+          <span class="nv-s-tag">Career paths</span>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LIBRARY ===================== -->
+<section class="section gray" id="library" data-screen-label="Guide library">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Browse the guides</h2>
+    </div>
+    <div class="nv-controls" data-reveal>
+      <div class="nv-search">
+        <svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg>
+        <input type="search" id="nvSearch" placeholder="Search by subject, profession, keyword…" aria-label="Search guides">
+      </div>
+      <div class="nv-subject-wrap">
+        <select id="nvSubject" aria-label="Filter by subject"></select>
+      </div>
+    </div>
+    <div class="nv-tabs" id="nvSeriesTabs" role="group" aria-label="Filter by series" data-reveal></div>
+    <div class="nv-count" id="nvCount" data-reveal></div>
+    <div class="nv-grid" id="nvGrid" data-reveal></div>
+    <div class="nv-empty" id="nvEmpty" hidden>
+      <p id="nvEmptyTxt">No guides match your filters yet.</p>
+      <button id="nvClear">Clear filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="section blue" id="next" data-screen-label="Next steps">
+  <div class="container">
+    <div class="nv-cta" data-reveal>
+      <div>
+        <h2 style="font-size:clamp(26px,2.8vw,42px);line-height:1.06;">Found the field? Take the next step</h2>
+        <p>Open the full program catalog to compare curricula, language and tuition — or register for the Choose-a-Profession tests if you're still narrowing things down.</p>
+      </div>
+      <div class="nv-cta-acts">
+        <a href="Catalog.html" class="btn">Browse the catalog <svg class="arr" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a href="Entrant.html#choose-profession" class="btn ghost">Choose a profession</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== READER ===================== -->
+<div class="nv-reader" id="nvReader" role="dialog" aria-modal="true" aria-label="Navigator guide" aria-hidden="true">
+  <div class="nv-reader-panel">
+    <button class="nv-close" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 6 18 18 M18 6 6 18"/></svg>
+    </button>
+    <div class="nv-reader-body" id="nvReaderBody"></div>
+  </div>
+</div>
+
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>
+/* page-specific Georgian dictionary — merged into the global i18n layer.
+   Keys must match individual TEXT NODES (headline fragments split by <br>/<em>). */
+window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "Study":"სწავლა","Entrant":"აბიტურიენტები","International Relations":"საერთაშორისო ურთიერთობები",
+  "Search":"ძებნა","Apply":"განაცხადი","Menu":"მენიუ","Applicants":"აბიტურიენტები","IBSU Navigator":"IBSU ნავიგატორი",
+  "IBSU · Navigator":"IBSU · ნავიგატორი",
+  "Search IBSU":"მოძებნე IBSU",
+  "Search the IBSU website, or search for undergraduate courses (first degrees) or graduate courses (after your first degree).":"მოძებნე IBSU-ს ვებგვერდი, ან მოძებნე საბაკალავრო თუ სამაგისტრო პროგრამები.",
+  "Programs":"პროგრამები","Catalog":"კატალოგი",
+  "Choosing is easier":"არჩევანი მარტივდება",
+  "when someone":"როცა ვინმე",
+  "explains":"გიხსნის მას",
+  "The Navigator is a growing library of short, honest guides for future students — what makes each IBSU program worth choosing, what a profession really asks of you, and where the diploma gets you hired.":"ნავიგატორი მომავალი სტუდენტებისთვის შექმნილი მოკლე, გულწრფელი გზამკვლევების მზარდი ბიბლიოთეკაა — რა ხდის თითოეულ IBSU-ს პროგრამას არჩევის ღირსად, რას ითხოვს პროფესია და სად დასაქმდები დიპლომით.",
+  "Program advantage":"პროგრამის უპირატესობა","Anatomy of a profession":"პროფესიის ანატომია","Where you'll get hired":"სად დასაქმდები",
+  "What the Navigator is":"რა არის ნავიგატორი","Open the catalog":"გახსენი კატალოგი",
+  "Before you weigh exam scores and tuition, it helps to understand the field itself — the work, the temperament it rewards, and where it leads. The Navigator answers those questions one program at a time, in three recurring series.":"სანამ გამოცდის ქულებსა და საფასურს აწონ-დაწონი, ჯერ თავად დარგის გაგება გეხმარება — საქმე, ხასიათი, რომელსაც ის აჯილდოებს, და სად მიჰყავს. ნავიგატორი ამ კითხვებს თითო პროგრამაზე, სამ განმეორებად სერიაში პასუხობს.",
+  "Series 01":"სერია 01","Series 02":"სერია 02","Series 03":"სერია 03",
+  "Why this program is worth choosing at IBSU specifically — the teaching, the practice and the edge it gives you.":"რატომ ღირს ამ პროგრამის არჩევა სწორედ IBSU-ში — სწავლება, პრაქტიკა და უპირატესობა, რომელსაც გაძლევს.",
+  "The IBSU advantage":"IBSU-ს უპირატესობა",
+  "The traits, daily reality and mindset a profession demands — so you can picture yourself in it before you commit.":"თვისებები, ყოველდღიური რეალობა და აზროვნება, რომელსაც პროფესია ითხოვს — რომ ჩაიხედო მასში არჩევამდე.",
+  "Character & reality":"ხასიათი და რეალობა",
+  "The fields, roles and sectors each diploma opens — a clear map from program to career.":"სფეროები, პოზიციები და სექტორები, რომელსაც თითო დიპლომი ხსნის — ნათელი რუკა პროგრამიდან კარიერამდე.",
+  "Career paths":"კარიერული გზები",
+  "Browse the guides":"დაათვალიერე გზამკვლევები",
+  "Found the field? Take the next step":"იპოვე დარგი? გადადგი შემდეგი ნაბიჯი",
+  "Open the full program catalog to compare curricula, language and tuition — or register for the Choose-a-Profession tests if you're still narrowing things down.":"გახსენი პროგრამების სრული კატალოგი სასწავლო გეგმის, ენისა და საფასურის შესადარებლად — ან დარეგისტრირდი პროფესიის არჩევის ტესტებზე, თუ ჯერ კიდევ ირჩევ.",
+  "Browse the catalog":"დაათვალიერე კატალოგი","Choose a profession":"აირჩიე პროფესია"
+});
+</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');
+  var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="navigator-data.js?v=2"></script>
+<script src="navigator-app.js?v=2"></script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

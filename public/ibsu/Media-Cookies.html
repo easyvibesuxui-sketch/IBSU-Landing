@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cookies — IBSU Media Centre</title>
+<meta name="description" content="What cookies the IBSU Media Centre uses, why, and how you can control them.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="stylesheet" href="news.css?v=2">
+<link rel="stylesheet" href="media.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style id="mdoc">
+  section[id], div[id]{ scroll-margin-top:92px; }
+  .phero{ background:var(--ox-blue); padding-top:118px; padding-bottom:clamp(40px,5vw,68px); color:#fff; }
+  .phero .crumbs{ font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#a7a7ae; padding:26px 0 0; }
+  .phero .crumbs a{ color:#a7a7ae; } .phero .crumbs a:hover{ color:#fff; }
+  .phero .crumbs span.sep{ opacity:.5; margin:0 8px; }
+  .phero-head{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(22px,3vw,56px); align-items:end; padding:18px 0 4px; }
+  .phero-kicker{ display:block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--yellow); margin-bottom:12px; }
+  .phero-head h1{ font-family:var(--serif); font-size:clamp(28px,4vw,40px); line-height:.98; letter-spacing:-.022em; color:#fff; font-weight:600; }
+  .phero-head h1 em{ font-style:italic; color:var(--yellow); }
+  .phero-lead{ justify-self:end; display:flex; flex-direction:column; align-items:flex-end; }
+  .phero-lead p{ font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#d3d3d8; max-width:50ch; text-align:right; margin-left:auto; }
+  .phero-meta{ display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; justify-content:flex-end; }
+  .phero-meta span{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#d3d3d8; border:1.5px solid rgba(255,255,255,.28); border-radius:30px; padding:8px 14px; }
+  .phero-meta span b{ color:#fff; font-weight:600; }
+  html.ge .phero-kicker, html.ge .phero-meta span, html.ge .phero .crumbs{ font-size:10px; font-weight:500; letter-spacing:.05em; }
+  html.ge .phero-head h1{ font-size:clamp(28px,4vw,40px); letter-spacing:-.01em; } html.ge .phero-head h1 em{ font-style:normal; }
+  @media (max-width:860px){ .phero-head{ grid-template-columns:1fr; align-items:start; gap:16px; } .phero-lead{ justify-self:start; align-items:flex-start; } .phero-lead p{ text-align:left; margin-left:0; } .phero-meta{ justify-content:flex-start; } }
+
+  .pdoc{ display:grid; grid-template-columns:240px 1fr; gap:clamp(28px,4vw,72px); align-items:start; }
+  @media (max-width:920px){ .pdoc{ grid-template-columns:1fr; gap:8px; } }
+  .ptoc{ position:sticky; top:96px; }
+  @media (max-width:920px){ .ptoc{ position:static; margin-bottom:8px; } }
+  .ptoc h4{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--mute-2); margin-bottom:14px; }
+  .ptoc ol{ list-style:none; counter-reset:toc; display:flex; flex-direction:column; gap:2px; margin:0; padding:0; }
+  @media (max-width:920px){ .ptoc ol{ flex-flow:row wrap; gap:7px; } }
+  .ptoc a{ counter-increment:toc; display:flex; gap:10px; align-items:baseline; padding:7px 10px; border-radius:8px; font-size:14px; line-height:1.3; color:var(--mute); border-left:2px solid transparent; transition:color .18s, background .18s, border-color .18s; text-decoration:none; }
+  .ptoc a::before{ content:counter(toc,decimal-leading-zero); font-family:var(--mono); font-size:11px; color:var(--mute-2); }
+  .ptoc a:hover{ color:var(--ox-mid); background:color-mix(in srgb,var(--eduhum) 8%,transparent); }
+  .ptoc a.is-active{ color:var(--ox-mid); border-left-color:var(--eduhum); background:color-mix(in srgb,var(--eduhum) 10%,transparent); font-weight:600; }
+  .ptoc a.is-active::before{ color:var(--ox-mid); }
+  @media (max-width:920px){ .ptoc a{ border:1.5px solid var(--line); border-left-width:1.5px; border-radius:30px; padding:8px 13px; font-size:13px; } .ptoc a.is-active{ border-color:var(--eduhum); } }
+
+  .pbody{ max-width:84ch; counter-reset:pc; }
+  .pblock{ counter-increment:pc; padding-top:clamp(20px,2.4vw,30px); margin-top:clamp(20px,2.4vw,30px); border-top:1px solid var(--line); }
+  .pblock:first-child{ border-top:0; margin-top:0; padding-top:0; }
+  .pblock h2{ display:flex; align-items:baseline; gap:14px; font-family:var(--serif); font-weight:600; font-size:clamp(22px,2.1vw,30px); color:var(--ox-blue); line-height:1.12; letter-spacing:-.014em; margin:0; }
+  .pblock h2::before{ content:counter(pc,decimal-leading-zero); font-family:var(--mono); font-size:13px; font-weight:500; color:var(--ox-mid); letter-spacing:.04em; }
+  html.ge .pblock h2{ font-size:clamp(19px,1.7vw,25px); }
+  .pblock p{ font-size:clamp(15px,1.05vw,16.5px); line-height:1.64; color:var(--ink); margin-top:13px; }
+  .pblock p:first-of-type{ margin-top:16px; }
+  .pblock a{ color:var(--ox-mid); border-bottom:1px solid color-mix(in srgb,var(--ox-mid) 40%,transparent); font-weight:600; text-decoration:none; }
+  .pblock a:hover{ color:var(--eduhum); }
+  .pblock strong{ color:var(--ox-blue); font-weight:700; }
+  .pblock ul{ margin-top:14px; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .pblock ul li{ position:relative; padding-left:26px; font-size:clamp(15px,1.05vw,16.5px); line-height:1.58; color:var(--ink); }
+  .pblock ul li::before{ content:""; position:absolute; left:6px; top:.62em; width:7px; height:7px; border-radius:2px; background:var(--eduhum); transform:rotate(45deg); }
+  .pblock ul li strong{ color:var(--ox-blue); }
+
+  /* category cards */
+  .pcats{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:18px; }
+  @media (max-width:620px){ .pcats{ grid-template-columns:1fr; } }
+  .pcats .cc{ background:#fff; border:1px solid var(--line); border-radius:13px; padding:18px 18px 16px; }
+  .pcats .cc .top{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+  .pcats .cc .ic{ width:38px; height:38px; border-radius:10px; display:grid; place-items:center; background:color-mix(in srgb,var(--eduhum) 12%,#fff); color:var(--ox-mid); }
+  .pcats .cc .ic svg{ width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .pcats .cc .tag{ font-family:var(--mono); font-size:10px; font-weight:600; letter-spacing:.1em; text-transform:uppercase; padding:5px 10px; border-radius:30px; }
+  .pcats .cc .tag.on{ background:color-mix(in srgb,var(--eduhum) 16%,#fff); color:var(--ox-mid); }
+  .pcats .cc .tag.opt{ background:color-mix(in srgb,var(--eduhum) 8%,#fff); color:var(--mute); }
+  .pcats .cc h3{ margin:0; font-family:var(--serif); font-weight:600; font-size:15.5px; color:var(--ox-blue); }
+  .pcats .cc p{ margin-top:6px; font-size:13.5px; line-height:1.5; color:var(--mute); }
+
+  .pdpo{ margin-top:clamp(26px,3vw,40px); background:var(--ox-blue); border-radius:16px; padding:clamp(24px,3vw,38px); display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(20px,3vw,40px); align-items:center; }
+  @media (max-width:760px){ .pdpo{ grid-template-columns:1fr; } }
+  .pdpo h2{ color:#fff; font-family:var(--serif); font-weight:600; font-size:clamp(22px,2.2vw,30px); line-height:1.06; letter-spacing:-.016em; margin:0; }
+  .pdpo h2 em{ font-style:italic; color:var(--yellow); } html.ge .pdpo h2 em{ font-style:normal; }
+  .pdpo p{ color:#d3d3d8; font-size:15px; line-height:1.55; margin-top:12px; max-width:42ch; }
+  .pdpo .rows{ display:grid; gap:1px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.16); border-radius:13px; overflow:hidden; }
+  .pdpo .row{ background:var(--ox-blue); padding:15px 18px; }
+  .pdpo .row .k{ display:block; font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#a7a7ae; margin-bottom:4px; }
+  .pdpo .row .v{ font-size:15.5px; color:#fff; }
+  .pdpo .row .v a{ color:#fff; border-bottom:1px solid rgba(255,255,255,.32); text-decoration:none; }
+  .pdpo .row .v a:hover{ color:var(--yellow); border-color:var(--yellow); }
+
+  /* consent toggles */
+  .pconsent{ margin-top:18px; border:1px solid var(--line); border-radius:13px; background:#fff; overflow:hidden; }
+  .pconsent .ct{ display:flex; align-items:center; justify-content:space-between; gap:16px; padding:15px 18px; border-top:1px solid var(--line); }
+  .pconsent .ct:first-child{ border-top:0; }
+  .pconsent .ct .lab h3{ margin:0; font-size:15px; font-family:var(--serif); font-weight:600; color:var(--ox-blue); }
+  .pconsent .ct .lab p{ margin-top:3px; font-size:13px; color:var(--mute); line-height:1.45; }
+  .sw{ position:relative; flex:none; width:46px; height:26px; border-radius:30px; background:var(--line); border:none; cursor:pointer; transition:background .2s; }
+  .sw::after{ content:""; position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:#fff; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .2s; }
+  .sw[aria-checked="true"]{ background:var(--ox-mid); }
+  .sw[aria-checked="true"]::after{ transform:translateX(20px); }
+  .sw[disabled]{ cursor:not-allowed; opacity:.55; }
+  .pconsent .foot{ display:flex; gap:10px; flex-wrap:wrap; padding:15px 18px; border-top:1px solid var(--line); background:color-mix(in srgb,var(--eduhum) 4%,#fff); }
+  .pconsent .foot button{ font-family:var(--mono); font-size:12px; font-weight:600; letter-spacing:.04em; text-transform:uppercase; padding:11px 18px; border-radius:30px; cursor:pointer; border:1.5px solid var(--ox-mid); }
+  .pconsent .foot .save{ background:var(--yellow); color:#1c1c21; border-color:var(--yellow); }
+  .pconsent .foot .save:hover{ background:var(--yellow-2); border-color:var(--yellow-2); }
+  .pconsent .foot .rej{ background:transparent; color:var(--ox-mid); }
+  .pconsent .foot .rej:hover{ background:color-mix(in srgb,var(--eduhum) 8%,#fff); }
+  .pconsent .foot .msg{ margin-left:auto; align-self:center; font-family:var(--mono); font-size:11.5px; color:var(--ox-mid); opacity:0; transition:opacity .2s; }
+  .pconsent .foot .msg.show{ opacity:1; }
+</style>
+</head>
+<body>
+
+<section class="phero" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="Media.html" data-en="Media Centre" data-ge="მედია ცენტრი">Media Centre</a><span class="sep">/</span><a href="Media-Privacy.html" data-en="Privacy" data-ge="კონფიდენციალურობა">Privacy</a><span class="sep">/</span><span data-en="Cookies" data-ge="Cookie ფაილები">Cookies</span></nav>
+    <div class="phero-head">
+      <div>
+        <span class="phero-kicker" data-reveal data-en="Media Centre · Legal" data-ge="მედია ცენტრი · სამართალი">Media Centre · Legal</span>
+        <h1 data-reveal data-en="Cookies <em>notice</em>" data-ge="Cookie <em>პოლიტიკა</em>">Cookies <em>notice</em></h1>
+      </div>
+      <div class="phero-lead" data-reveal>
+        <p data-en="The Media Centre uses a small number of cookies. Here's what they do — and how you can switch the optional ones on or off." data-ge="მედია ცენტრი მცირე რაოდენობის Cookie ფაილს იყენებს. აი, რას აკეთებენ ისინი — და როგორ ჩართო თუ გამორთო არასავალდებულოები.">The Media Centre uses a small number of cookies. Here's what they do — and how you can switch the optional ones on or off.</p>
+        <div class="phero-meta">
+          <span data-en="&lt;b&gt;Updated&lt;/b&gt;&nbsp;·&nbsp;June 2026" data-ge="&lt;b&gt;განახლდა&lt;/b&gt;&nbsp;·&nbsp;ივნისი 2026"><b>Updated</b>&nbsp;·&nbsp;June 2026</span>
+          <span data-en="&lt;b&gt;Applies to&lt;/b&gt;&nbsp;·&nbsp;the Media Centre" data-ge="&lt;b&gt;ეხება&lt;/b&gt;&nbsp;·&nbsp;მედია ცენტრს"><b>Applies to</b>&nbsp;·&nbsp;the Media Centre</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" data-screen-label="Policy">
+  <div class="container">
+    <div class="pdoc">
+      <nav class="ptoc" id="ptoc" aria-label="On this page">
+        <h4 data-en="On this page" data-ge="ამ გვერდზე">On this page</h4>
+        <ol>
+          <li><a href="#what" data-en="What is a cookie?" data-ge="რა არის Cookie?">What is a cookie?</a></li>
+          <li><a href="#use" data-en="How we use them" data-ge="როგორ ვიყენებთ">How we use them</a></li>
+          <li><a href="#cats" data-en="Categories" data-ge="კატეგორიები">Categories</a></li>
+          <li><a href="#manage" data-en="Manage cookies" data-ge="Cookie-ს მართვა">Manage cookies</a></li>
+          <li><a href="#contact" data-en="Contact" data-ge="კონტაქტი">Contact</a></li>
+        </ol>
+      </nav>
+
+      <article class="pbody">
+        <div class="pblock" id="what">
+          <h2 data-en="What is a cookie?" data-ge="რა არის Cookie ფაილი?">What is a cookie?</h2>
+          <p data-en="Cookies are small text files stored on your computer or phone when you visit a website. They let the site remember things between visits — like which language you read in, or the accent colour you chose for the Media Centre." data-ge="Cookie ფაილები მცირე ტექსტური ფაილებია, რომლებიც ვებსაიტზე შესვლისას შენს კომპიუტერზე ან ტელეფონზე ინახება. ისინი საიტს ეხმარება დაიმახსოვროს რამ ვიზიტებს შორის — მაგალითად, რომელ ენაზე კითხულობ, ან რომელი აქცენტის ფერი აირჩიე მედია ცენტრისთვის.">Cookies are small text files stored on your computer or phone when you visit a website. They let the site remember things between visits — like which language you read in, or the accent colour you chose for the Media Centre.</p>
+          <p data-en="Some cookies last only while your browser is open (&lt;strong&gt;session cookies&lt;/strong&gt;); others stay until they expire or you clear them (&lt;strong&gt;persistent cookies&lt;/strong&gt;)." data-ge="ზოგი Cookie მხოლოდ ბრაუზერის ღიაობისას არსებობს (&lt;strong&gt;სესიის Cookie&lt;/strong&gt;); სხვები რჩება ვადის ამოწურვამდე ან სანამ არ წაშლი (&lt;strong&gt;მუდმივი Cookie&lt;/strong&gt;).">Some cookies last only while your browser is open (<strong>session cookies</strong>); others stay until they expire or you clear them (<strong>persistent cookies</strong>).</p>
+        </div>
+
+        <div class="pblock" id="use">
+          <h2 data-en="How we use them" data-ge="როგორ ვიყენებთ">How we use them</h2>
+          <p data-en="The Media Centre uses cookies to:" data-ge="მედია ცენტრი Cookie ფაილებს იყენებს:">The Media Centre uses cookies to:</p>
+          <ul>
+            <li data-en="Remember your language (EN/GE) and the accent theme you set;" data-ge="დაიმახსოვროს შენი ენა (EN/GE) და შენ მიერ არჩეული აქცენტის თემა;">Remember your language (EN/GE) and the accent theme you set;</li>
+            <li data-en="Keep the site secure and running smoothly;" data-ge="შეინარჩუნოს საიტის უსაფრთხოება და გამართული მუშაობა;">Keep the site secure and running smoothly;</li>
+            <li data-en="Understand, in aggregate, which stories readers open — so the newsroom can improve." data-ge="საერთო ჯამში გაიგოს, რომელ ამბებს ხსნიან მკითხველები — რომ რედაქცია გაუმჯობესდეს.">Understand, in aggregate, which stories readers open — so the newsroom can improve.</li>
+          </ul>
+        </div>
+
+        <div class="pblock" id="cats">
+          <h2 data-en="Categories" data-ge="კატეგორიები">Categories</h2>
+          <p data-en="We group cookies by what they do. Essential cookies are always on; the rest are optional." data-ge="Cookie ფაილებს დანიშნულებით ვაჯგუფებთ. აუცილებელი ყოველთვის ჩართულია; დანარჩენი არასავალდებულოა.">We group cookies by what they do. Essential cookies are always on; the rest are optional.</p>
+          <div class="pcats">
+            <div class="cc">
+              <div class="top"><span class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span><span class="tag on" data-en="Always on" data-ge="ყოველთვის ჩართული">Always on</span></div>
+              <h3 data-en="Essential" data-ge="აუცილებელი">Essential</h3>
+              <p data-en="Security, session state, language and accent theme. The site can't work without these." data-ge="უსაფრთხოება, სესიის მდგომარეობა, ენა და აქცენტის თემა. მათ გარეშე საიტი ვერ იმუშავებს.">Security, session state, language and accent theme. The site can't work without these.</p>
+            </div>
+            <div class="cc">
+              <div class="top"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 16v-5M12 16V8M16 16v-3"/></svg></span><span class="tag opt" data-en="Optional" data-ge="არასავალდებულო">Optional</span></div>
+              <h3 data-en="Analytics" data-ge="ანალიტიკა">Analytics</h3>
+              <p data-en="Anonymous, aggregate stats on which pages and stories are read. Set only with consent." data-ge="ანონიმური, საერთო სტატისტიკა იმაზე, რომელ გვერდებსა და ამბებს კითხულობენ. ისმება მხოლოდ თანხმობით.">Anonymous, aggregate stats on which pages and stories are read. Set only with consent.</p>
+            </div>
+          </div>
+
+          <div class="pconsent" id="consent">
+            <div class="ct"><div class="lab"><h3 data-en="Essential" data-ge="აუცილებელი">Essential</h3><p data-en="Required — always active." data-ge="აუცილებელი — ყოველთვის აქტიური.">Required — always active.</p></div><button class="sw" data-key="essential" aria-checked="true" disabled aria-label="Essential cookies (always on)"></button></div>
+            <div class="ct"><div class="lab"><h3 data-en="Analytics" data-ge="ანალიტიკა">Analytics</h3><p data-en="Help us improve by measuring readership." data-ge="დაგვეხმარე გაუმჯობესებაში მკითხველის გაზომვით.">Help us improve by measuring readership.</p></div><button class="sw" data-key="analytics" aria-checked="false" aria-label="Analytics cookies"></button></div>
+            <div class="foot">
+              <button class="save" id="ckSave" data-en="Save choices" data-ge="არჩევანის შენახვა">Save choices</button>
+              <button class="rej" id="ckReject" data-en="Reject optional" data-ge="არასავალდებულოს უარყოფა">Reject optional</button>
+              <span class="msg" id="ckMsg" data-en="Saved" data-ge="შენახულია">Saved</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pblock" id="manage">
+          <h2 data-en="Manage cookies in your browser" data-ge="Cookie-ს მართვა ბრაუზერში">Manage cookies in your browser</h2>
+          <p data-en="You can also accept, block or clear cookies in your browser settings at any time. These are usually under &ldquo;Settings&rdquo;, &ldquo;Privacy&rdquo; or &ldquo;Preferences&rdquo;." data-ge="ასევე შეგიძლია მიიღო, დაბლოკო ან წაშალო Cookie ბრაუზერის პარამეტრებში ნებისმიერ დროს. ისინი ჩვეულებრივ „Settings“, „Privacy“ ან „Preferences“ განყოფილებაშია.">You can also accept, block or clear cookies in your browser settings at any time. These are usually under &ldquo;Settings&rdquo;, &ldquo;Privacy&rdquo; or &ldquo;Preferences&rdquo;.</p>
+          <ul>
+            <li><a href="https://support.google.com/chrome/answer/95647?hl=en" target="_blank" rel="noopener" data-en="Cookie settings in Chrome" data-ge="Cookie-ს პარამეტრები Chrome-ში">Cookie settings in Chrome</a></li>
+            <li><a href="http://support.mozilla.org/en-US/kb/cookies" target="_blank" rel="noopener" data-en="Cookie settings in Firefox" data-ge="Cookie-ს პარამეტრები Firefox-ში">Cookie settings in Firefox</a></li>
+            <li><a href="http://support.apple.com/kb/PH5042" target="_blank" rel="noopener" data-en="Cookie settings in Safari &amp; iOS" data-ge="Cookie-ს პარამეტრები Safari-სა და iOS-ზე">Cookie settings in Safari &amp; iOS</a></li>
+          </ul>
+          <p data-en="Blocking essential cookies may stop parts of the site from working." data-ge="აუცილებელი Cookie ფაილების დაბლოკვამ შეიძლება საიტის ნაწილების მუშაობა შეაჩეროს.">Blocking essential cookies may stop parts of the site from working.</p>
+        </div>
+
+        <div class="pblock" id="contact">
+          <h2 data-en="Contact" data-ge="კონტაქტი">Contact</h2>
+          <p data-en="Questions about cookies, or how we handle your information? Get in touch with the newsroom." data-ge="გაქვს კითხვები Cookie-ზე ან იმაზე, თუ როგორ ვმართავთ შენს ინფორმაციას? დაუკავშირდი რედაქციას.">Questions about cookies, or how we handle your information? Get in touch with the newsroom.</p>
+          <div class="pdpo">
+            <div>
+              <h2 data-en="Get in <em>touch</em>" data-ge="დაგვი<em>კავშირდი</em>">Get in <em>touch</em></h2>
+              <p data-en="See also our &lt;a href=&quot;Media-Privacy.html&quot; style=&quot;color:#fff;border-bottom:1px solid rgba(255,255,255,.32)&quot;&gt;Privacy notice&lt;/a&gt;." data-ge="იხილე ასევე ჩვენი &lt;a href=&quot;Media-Privacy.html&quot; style=&quot;color:#fff;border-bottom:1px solid rgba(255,255,255,.32)&quot;&gt;კონფიდენციალურობის პოლიტიკა&lt;/a&gt;.">See also our <a href="Media-Privacy.html" style="color:#fff;border-bottom:1px solid rgba(255,255,255,.32)">Privacy notice</a>.</p>
+            </div>
+            <div class="rows">
+              <div class="row"><span class="k" data-en="Email" data-ge="ელ-ფოსტა">Email</span><span class="v"><a href="mailto:media@ibsu.edu.ge">media@ibsu.edu.ge</a></span></div>
+              <div class="row"><span class="k" data-en="Phone" data-ge="ტელეფონი">Phone</span><span class="v"><a href="tel:+995322595005">+995 32 2 595 005</a></span></div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var links = [].slice.call(document.querySelectorAll('#ptoc a'));
+  var map = {}; links.forEach(function(a){ var id=a.getAttribute('href').slice(1); var s=document.getElementById(id); if(s) map[id]=a; });
+  var ids = Object.keys(map); if(ids.length){
+    function spy(){ var top = window.scrollY + 120; var cur = ids[0];
+      ids.forEach(function(id){ if(document.getElementById(id).offsetTop <= top) cur = id; });
+      links.forEach(function(a){ a.classList.remove('is-active'); }); if(map[cur]) map[cur].classList.add('is-active'); }
+    spy(); window.addEventListener('scroll', spy, {passive:true}); window.addEventListener('resize', spy);
+  }
+  /* consent panel */
+  var panel = document.getElementById('consent'); if(panel){
+    var KEY = 'media-consent';
+    var switches = [].slice.call(panel.querySelectorAll('.sw[data-key]'));
+    function load(){ try{ return JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ return {}; } }
+    function apply(state){ switches.forEach(function(sw){ var k=sw.dataset.key; if(k in state && !sw.disabled) sw.setAttribute('aria-checked', state[k]?'true':'false'); }); }
+    apply(load());
+    switches.forEach(function(sw){ if(sw.disabled) return; sw.addEventListener('click', function(){ sw.setAttribute('aria-checked', sw.getAttribute('aria-checked')==='true'?'false':'true'); }); });
+    var msg = document.getElementById('ckMsg');
+    function flash(){ msg.classList.add('show'); clearTimeout(flash._t); flash._t=setTimeout(function(){ msg.classList.remove('show'); },1800); }
+    document.getElementById('ckSave').addEventListener('click', function(){ var s={}; switches.forEach(function(sw){ s[sw.dataset.key]=sw.getAttribute('aria-checked')==='true'; }); try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} flash(); });
+    document.getElementById('ckReject').addEventListener('click', function(){ switches.forEach(function(sw){ if(!sw.disabled) sw.setAttribute('aria-checked','false'); }); var s={}; switches.forEach(function(sw){ s[sw.dataset.key]=sw.disabled?true:false; }); try{ localStorage.setItem(KEY, JSON.stringify(s)); }catch(e){} flash(); });
+  }
+})();
+</script>
+<script src="media-chrome.js?v=1"></script>
+</body>
+</html>

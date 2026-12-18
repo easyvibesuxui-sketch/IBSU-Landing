@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en" data-palette="ivory" data-type="geo-classical" data-density="default">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System — IBSU</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  /* ============================================================
+     Design System guide — layout chrome only.
+     All design TOKENS come from styles.css (single source of truth).
+     ============================================================ */
+  body { background: var(--bg); color: var(--fg); }
+
+  .ds-wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(24px, 5vw, 72px); }
+
+  /* ---- Masthead ---- */
+  .ds-masthead {
+    padding: clamp(72px, 12vh, 140px) 0 clamp(48px, 7vh, 88px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .ds-kicker {
+    font-size: var(--fs-label);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent-warm);
+    font-weight: 700;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .ds-kicker::before { content: ""; width: 36px; height: 1px; background: var(--accent-warm); }
+  .ds-masthead h1 {
+    margin-top: var(--space-8);
+    font-size: clamp(46px, 7vw, 104px);
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+    max-width: 16ch;
+  }
+  .ds-masthead p {
+    margin-top: var(--space-8);
+    max-width: 60ch;
+    font-size: var(--fs-lede);
+    line-height: var(--lh-normal);
+    color: var(--fg-soft);
+  }
+  .ds-masthead .ds-meta {
+    margin-top: var(--space-10);
+    display: flex; flex-wrap: wrap; gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .ds-masthead .ds-meta div {
+    padding: var(--space-6) var(--space-8) var(--space-6) 0;
+    margin-right: var(--space-8);
+    border-right: 1px solid var(--rule);
+  }
+  .ds-masthead .ds-meta div:last-child { border-right: none; }
+  .ds-meta .k { font-size: var(--fs-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-muted); }
+  .ds-meta .v { margin-top: 6px; font-size: var(--fs-h-sm); font-weight: 700; color: var(--fg); }
+
+  /* ---- Section scaffold ---- */
+  .ds-section { padding: clamp(56px, 9vh, 110px) 0; border-bottom: 1px solid var(--rule); }
+  .ds-section-head { display: grid; grid-template-columns: 120px 1fr; gap: var(--space-8); align-items: start; margin-bottom: var(--space-12); }
+  .ds-num {
+    font-size: var(--fs-numeral); font-weight: 700; line-height: 1;
+    color: var(--accent); opacity: 0.32; font-variant-numeric: tabular-nums;
+  }
+  .ds-section-head h2 { font-size: clamp(28px, 3.4vw, 52px); font-weight: 700; letter-spacing: -0.015em; line-height: 1.06; color: var(--accent); }
+  .ds-section-head p { margin-top: var(--space-5); max-width: 64ch; font-size: var(--fs-body); line-height: var(--lh-relaxed); color: var(--fg-soft); }
+  .ds-eyebrow { font-size: var(--fs-label); letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent-warm); font-weight: 700; margin-bottom: var(--space-6); }
+
+  /* ---- Colour ---- */
+  .ds-palette-label { display: flex; align-items: baseline; gap: 14px; margin: var(--space-10) 0 var(--space-6); }
+  .ds-palette-label h3 { font-size: var(--fs-h-sm); font-weight: 700; color: var(--fg); }
+  .ds-palette-label span { font-size: var(--fs-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-muted); }
+  .ds-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: var(--space-4); }
+  .ds-swatch { border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: #fff; }
+  .ds-chip { height: 96px; display: flex; align-items: flex-end; padding: 10px; }
+  .ds-chip.has-border { box-shadow: inset 0 0 0 1px var(--rule); }
+  .ds-swatch .meta { padding: 12px 14px 14px; }
+  .ds-swatch .name { font-size: var(--fs-body-sm); font-weight: 700; color: var(--fg); }
+  .ds-swatch .token { font-size: var(--fs-label); letter-spacing: 0.04em; color: var(--fg-muted); margin-top: 4px; word-break: break-all; }
+  .ds-swatch .hex { font-size: var(--fs-label); letter-spacing: 0.08em; color: var(--accent-warm); margin-top: 6px; text-transform: uppercase; font-weight: 700; }
+
+  /* ---- Type ---- */
+  .ds-specimen { border: 1px solid var(--rule); border-radius: 6px; padding: clamp(24px, 4vw, 48px); background: #fff; }
+  .ds-specimen .big { font-size: clamp(64px, 12vw, 180px); line-height: 0.92; font-weight: 700; letter-spacing: -0.02em; color: var(--accent); }
+  .ds-specimen .alpha { margin-top: var(--space-6); font-size: clamp(20px, 2.4vw, 30px); line-height: 1.35; color: var(--fg-soft); letter-spacing: 0.01em; }
+  .ds-weights { margin-top: var(--space-8); display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-6); border-top: 1px solid var(--rule); padding-top: var(--space-8); }
+  .ds-weights .w .lab { font-size: var(--fs-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-muted); margin-bottom: 8px; }
+  .ds-weights .w .ex { font-size: 28px; color: var(--fg); }
+
+  .ds-scale { margin-top: var(--space-10); display: flex; flex-direction: column; }
+  .ds-scale-row { display: grid; grid-template-columns: 150px 1fr; gap: var(--space-8); align-items: baseline; padding: var(--space-6) 0; border-top: 1px solid var(--rule); }
+  .ds-scale-row:last-child { border-bottom: 1px solid var(--rule); }
+  .ds-scale-row .spec { font-size: var(--fs-label); letter-spacing: 0.06em; color: var(--fg-muted); }
+  .ds-scale-row .spec b { display: block; color: var(--fg); font-size: var(--fs-body-sm); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 6px; }
+  .ds-scale-row .sample { color: var(--accent); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+  /* ---- Spacing ---- */
+  .ds-spaces { display: flex; flex-direction: column; gap: 2px; }
+  .ds-space-row { display: grid; grid-template-columns: 90px 70px 1fr; gap: var(--space-6); align-items: center; padding: 8px 0; }
+  .ds-space-row .tk { font-size: var(--fs-label); letter-spacing: 0.06em; color: var(--fg-muted); }
+  .ds-space-row .px { font-size: var(--fs-body-sm); font-weight: 700; color: var(--fg); }
+  .ds-space-row .bar { height: 18px; background: var(--accent); border-radius: 2px; opacity: 0.85; }
+
+  .ds-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-6); }
+  .ds-info-card { border: 1px solid var(--rule); border-radius: 6px; padding: var(--space-8); background: #fff; }
+  .ds-info-card .lab { font-size: var(--fs-label); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent-warm); font-weight: 700; }
+  .ds-info-card .val { margin-top: var(--space-3); font-size: var(--fs-title); font-weight: 700; color: var(--accent); }
+  .ds-info-card .desc { margin-top: var(--space-4); font-size: var(--fs-body-sm); line-height: var(--lh-relaxed); color: var(--fg-soft); }
+  .ds-info-card code { font-size: var(--fs-label); background: var(--bg-soft); padding: 2px 6px; border-radius: 3px; color: var(--accent); }
+
+  /* ---- Components preview ---- */
+  .ds-preview { border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+  .ds-preview .stage { padding: clamp(28px, 4vw, 56px); display: flex; flex-wrap: wrap; gap: var(--space-6); align-items: center; }
+  .ds-preview .stage.on-navy { background: var(--hall-bg); }
+  .ds-preview .stage.on-light { background: #fff; }
+  .ds-preview .caption { padding: 14px 20px; border-top: 1px solid var(--rule); font-size: var(--fs-label); letter-spacing: 0.06em; color: var(--fg-muted); }
+  .ds-preview .stage.on-navy + .caption { /* keep light caption */ }
+
+  /* component samples reusing site tokens */
+  .ds-eyebrow-sample { font-size: var(--fs-label); letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-warm); font-weight: 700; }
+  .ds-eyebrow-sample.on-dark { color: var(--hall-light); }
+  .ds-card-sample { background: rgba(255,255,255,0.04); border: 1px solid var(--hall-rule); border-radius: 4px; padding: var(--space-8); max-width: 320px; }
+  .ds-card-sample .roman { font-style: italic; color: var(--hall-light); font-size: var(--fs-h-sm); }
+  .ds-card-sample h4 { color: var(--hall-fg); font-size: var(--fs-title); font-weight: 700; margin-top: var(--space-3); line-height: 1.2; }
+  .ds-card-sample p { color: var(--hall-fg-soft); font-size: var(--fs-body-sm); line-height: var(--lh-relaxed); margin-top: var(--space-5); }
+
+  /* ---- Behaviour list ---- */
+  .ds-behaviours { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-6); }
+  .ds-beh { border: 1px solid var(--rule); border-radius: 6px; padding: var(--space-8); background: #fff; }
+  .ds-beh .n { font-size: var(--fs-label); font-weight: 700; color: var(--accent); opacity: 0.4; letter-spacing: 0.08em; }
+  .ds-beh h4 { margin-top: var(--space-3); font-size: var(--fs-h-sm); font-weight: 700; color: var(--accent); }
+  .ds-beh p { margin-top: var(--space-4); font-size: var(--fs-body-sm); line-height: var(--lh-relaxed); color: var(--fg-soft); }
+  .ds-beh code { font-size: 11px; background: var(--bg-soft); padding: 2px 6px; border-radius: 3px; color: var(--accent-warm); }
+
+  /* ---- Background demo ---- */
+  .ds-bg-demo { border-radius: 8px; overflow: hidden; border: 1px solid var(--rule); display: grid; grid-template-columns: 1fr 1fr; min-height: 320px; }
+  .ds-bg-demo .swatch-deep { background: linear-gradient(155deg, #00132f, #00205c 55%, #003988); position: relative; }
+  .ds-bg-demo .swatch-deep .lab { position: absolute; left: 20px; bottom: 18px; color: var(--hall-fg); font-size: var(--fs-label); letter-spacing: 0.16em; text-transform: uppercase; }
+  .ds-bg-demo .note { padding: clamp(24px, 3vw, 40px); background: #fff; display: flex; flex-direction: column; justify-content: center; }
+  .ds-bg-demo .note h4 { font-size: var(--fs-title); font-weight: 700; color: var(--accent); }
+  .ds-bg-demo .note p { margin-top: var(--space-5); font-size: var(--fs-body-sm); line-height: var(--lh-relaxed); color: var(--fg-soft); }
+
+  .ds-foot { padding: clamp(48px,8vh,88px) 0; }
+  .ds-foot .row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-6); align-items: center; }
+  .ds-foot a { color: var(--accent); text-decoration: none; font-weight: 700; font-size: var(--fs-body-sm); border-bottom: 2px solid var(--accent-warm); padding-bottom: 2px; }
+  .ds-foot .legal { font-size: var(--fs-label); letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-muted); }
+
+  @media (max-width: 720px) {
+    .ds-section-head { grid-template-columns: 1fr; gap: var(--space-4); }
+    .ds-scale-row { grid-template-columns: 1fr; gap: 8px; }
+    .ds-bg-demo { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============================= MASTHEAD ============================= -->
+  <header class="ds-masthead">
+    <div class="ds-wrap">
+      <div class="ds-kicker">IBSU · Brand &amp; Interface Guidelines</div>
+      <h1>The IBSU Design System.</h1>
+      <p>The single language behind every page of the International Black Sea University site — colour, type, scale, motion and behaviour, derived from the <em>About → The University</em> page and applied everywhere. One stylesheet, one source of truth.</p>
+      <div class="ds-meta">
+        <div><div class="k">Typeface</div><div class="v">PT Sans</div></div>
+        <div><div class="k">Core palette</div><div class="v">Navy / Orange / Ivory</div></div>
+        <div><div class="k">Grid base</div><div class="v">4px</div></div>
+        <div><div class="k">Source</div><div class="v">styles.css</div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================= 01 — PRINCIPLES ============================= -->
+  <section class="ds-section">
+    <div class="ds-wrap">
+      <div class="ds-section-head">
+        <div class="ds-num">01</div>
+        <div>
+          <div class="ds-eyebrow">Foundations</div>
+          <h2>A museum-catalogue feel, built for a research university.</h2>
+          <p>Generous white space, a confident editorial scale, and a restrained palette of deep navy and warm orange against ivory. Numerals and tracked uppercase labels give every page a catalogued, archival rhythm; long-form text stays calm and legible.</p>
+        </div>
+      </div>
+      <div class="ds-cards">
+        <div class="ds-info-card"><div class="lab">Principle 01</div><div class="val">Calm &amp; editorial</div><div class="desc">Lead with one idea per screen. Let space and scale carry hierarchy before colour does.</div></div>
+        <div class="ds-info-card"><div class="lab">Principle 02</div><div class="val">Catalogued</div><div class="desc">Number sections, track labels, and treat content like entries in an archive.</div></div>
+        <div class="ds-info-card"><div class="lab">Principle 03</div><div class="val">Restrained colour</div><div class="desc">Navy structures, orange accents, ivory rests. Colour is a signal, never decoration.</div></div>
+        <div class="ds-info-card"><div class="lab">Principle 04</div><div class="val">Motion with intent</div><div class="desc">Reveal on scroll, ease to rest. Movement reinforces reading order — it never competes with it.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= 02 — COLOUR ============================= -->
+  <section class="ds-section">
+    <div class="ds-wrap">
+      <div class="ds-section-head">
+        <div class="ds-num">02</div>
+        <div>
+          <div class="ds-eyebrow">Colour</div>
+          <h2>Two palettes, one identity.</h2>
+          <p>Pages alternate between a light <strong>Ivory</strong> palette for reading and a deep <strong>Navy</strong> palette for immersive sections. Both share the same warm orange accent. Tokens are switched per-region with <code>data-palette</code>; never hard-code hex values in components.</p>
+        </div>
+      </div>
+
+      <div class="ds-palette-label"><h3>Ivory — light surfaces</h3><span>data-palette="ivory"</span></div>
+      <div class="ds-swatches">
+        <div class="ds-swatch"><div class="ds-chip has-border" style="background:#f8f8f8;"></div><div class="meta"><div class="name">Background</div><div class="token">--bg</div><div class="hex">#F8F8F8</div></div></div>
+        <div class="ds-swatch"><div class="ds-chip has-border" style="background:#eceff0;"></div><div class="meta"><div class="name">Background soft</div><div class="token">--bg-soft</div><div class="hex">#ECEFF0</div></div></div>
+        <div class="ds-swatch"><div class="ds-chip" style="background:#231f20;"></div><div class="meta"><div class="name">Foreground</div><div class="token">--fg</div><div class="hex">#231F20</div></div></div>
+        <div class="ds-swatch"><div class="ds-chip" style="background:#434244;"></div><div class="meta"><div class="name">Foreground soft</div><div class="token">--fg-soft</div><div class="hex">#434244</div></div></div>
+        <div class="ds-swatch"><div class="ds-chip" style="background:#565a5e;"></div><div class="meta"><div class="name">Foreground muted</div><div class="token">--fg-muted</div><div class="hex">#565A5E</div></div></div>
+        <div class="ds-swatch"><div class="ds-chip" style="background:#00205c;"></div><div class="meta"><div class="name">Accent — Navy</div><div class="token">--accent</div><div class="hex">#00205C</div></div></div>
+        <div class="ds-swatch"><div class="ds-chip" style="background:#c25700;"></div><div class="meta"><div class="name">Accent warm</div><div class="token">--accent-warm</div><div class="hex">#C25700</div></div></div>
+      </div>
+
+      <div class="ds-palette-label"><h3>Navy — immersive surfaces</h3><span>data-palette="navy"</span></div>
+      <div class="ds-swatches">
+        <div class="ds-swatch"><div class="ds-chip" style="background:#00205c;"></div><div class="meta"><div class="name">Hall background</div><div class="token">--hall-bg</div><div class="hex">#00205C</div></div></div>
+        <div class="ds-swatch"><div class="ds-chip" style="background:#003988;"></div><div class="meta"><div class="name">Hall background 2</div><div class="token">--hall-bg-2</div><div class="hex">#003988</div></div></div>
+        <div class="ds-swatch"><div class="ds-chip has-border" style="background:#f8f8f8;"></div><div class="meta"><div class="name">Hall foreground</div><div class="token">--hall-fg</div><div class="hex">#F8F8F8</div></div></div>
+        <div class="ds-swatch"><div class="ds-chip has-border" style="background:#dadfe1;"></div><div class="meta"><div class="name">Hall foreground soft</div><div class="token">--hall-fg-soft</div><div class="hex">#DADFE1</div></div></div>
+        <div class="ds-swatch"><div class="ds-chip" style="background:#ee7624;"></div><div class="meta"><div class="name">Hall light — Orange</div><div class="token">--hall-light</div><div class="hex">#EE7624</div></div></div>
+        <div class="ds-swatch"><div class="ds-chip" style="background:#c25700;"></div><div class="meta"><div class="name">Hall light warm</div><div class="token">--hall-light-warm</div><div class="hex">#C25700</div></div></div>
+        <div class="ds-swatch"><div class="ds-chip" style="background:#00132f;"></div><div class="meta"><div class="name">Deep base (canvas)</div><div class="token">background fill</div><div class="hex">#00132F</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= 03 — TYPOGRAPHY ============================= -->
+  <section class="ds-section">
+    <div class="ds-wrap">
+      <div class="ds-section-head">
+        <div class="ds-num">03</div>
+        <div>
+          <div class="ds-eyebrow">Typography</div>
+          <h2>One typeface — PT Sans — across the whole site.</h2>
+          <p>PT Sans carries display, body, labels and numerals alike. Hierarchy is built from <strong>size, weight (400 / 700), and letter-spacing</strong> rather than from mixing families. Uppercase tracked labels read as eyebrows and meta; tight negative tracking sharpens large display.</p>
+        </div>
+      </div>
+
+      <div class="ds-specimen">
+        <div class="big">Aa</div>
+        <div class="alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789 &amp; — “?!”</div>
+        <div class="ds-weights">
+          <div class="w"><div class="lab">Regular · 400</div><div class="ex" style="font-weight:400;">Research &amp; teaching</div></div>
+          <div class="w"><div class="lab">Italic · 400</div><div class="ex" style="font-weight:400; font-style:italic;">thirty years in the making</div></div>
+          <div class="w"><div class="lab">Bold · 700</div><div class="ex" style="font-weight:700;">Five schools, one courtyard</div></div>
+        </div>
+      </div>
+
+      <div class="ds-eyebrow" style="margin-top:var(--space-12);">Type scale</div>
+      <div class="ds-scale">
+        <div class="ds-scale-row"><div class="spec"><b>Display</b>--fs-display<br>clamp 44–120px</div><div class="sample" style="font-size:clamp(40px,5vw,72px); font-weight:700; letter-spacing:-0.02em;">A university, thirty years</div></div>
+        <div class="ds-scale-row"><div class="spec"><b>Headline</b>--fs-headline<br>clamp 28–60px</div><div class="sample" style="font-size:clamp(28px,3.4vw,48px); font-weight:700; letter-spacing:-0.015em;">Five schools. One courtyard.</div></div>
+        <div class="ds-scale-row"><div class="spec"><b>Title</b>--fs-title<br>clamp 24–36px</div><div class="sample" style="font-size:clamp(24px,2.4vw,34px); font-weight:700;">School of Medicine</div></div>
+        <div class="ds-scale-row"><div class="spec"><b>Lede</b>--fs-lede<br>clamp 18–24px</div><div class="sample" style="font-size:clamp(18px,1.6vw,23px); color:var(--fg-soft);">Founded in 1995 — the first to teach in English.</div></div>
+        <div class="ds-scale-row"><div class="spec"><b>Body</b>--fs-body<br>16px</div><div class="sample" style="font-size:16px; color:var(--fg-soft); white-space:normal;">Programmes taught in English, at European standards, around a single shared library.</div></div>
+        <div class="ds-scale-row"><div class="spec"><b>Body small</b>--fs-body-sm<br>14px</div><div class="sample" style="font-size:14px; color:var(--fg-soft);">Dense body copy and table rows.</div></div>
+        <div class="ds-scale-row"><div class="spec"><b>UI</b>--fs-ui<br>13px</div><div class="sample" style="font-size:13px; font-weight:700; letter-spacing:0.04em;">Buttons · navigation · small UI</div></div>
+        <div class="ds-scale-row"><div class="spec"><b>Label</b>--fs-label<br>12px</div><div class="sample" style="font-size:12px; letter-spacing:0.18em; text-transform:uppercase; color:var(--accent-warm); font-weight:700;">№ 01 · Eyebrow &amp; meta</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= 04 — SPACING & SIZING ============================= -->
+  <section class="ds-section">
+    <div class="ds-wrap">
+      <div class="ds-section-head">
+        <div class="ds-num">04</div>
+        <div>
+          <div class="ds-eyebrow">Sizing &amp; spacing</div>
+          <h2>Everything snaps to a 4px grid.</h2>
+          <p>Spacing tokens run <code>--space-1</code> … <code>--space-16</code> in 4px steps. Page rhythm is set by fluid density tokens — <code>--pad-y</code>, <code>--pad-x</code> and <code>--gap</code> — which scale with the viewport and respond to <code>data-density</code> (compact / default / spacious).</p>
+        </div>
+      </div>
+
+      <div class="ds-spaces">
+        <div class="ds-space-row"><div class="tk">--space-1</div><div class="px">4px</div><div class="bar" style="width:4px;"></div></div>
+        <div class="ds-space-row"><div class="tk">--space-2</div><div class="px">8px</div><div class="bar" style="width:8px;"></div></div>
+        <div class="ds-space-row"><div class="tk">--space-4</div><div class="px">16px</div><div class="bar" style="width:16px;"></div></div>
+        <div class="ds-space-row"><div class="tk">--space-6</div><div class="px">24px</div><div class="bar" style="width:24px;"></div></div>
+        <div class="ds-space-row"><div class="tk">--space-8</div><div class="px">32px</div><div class="bar" style="width:32px;"></div></div>
+        <div class="ds-space-row"><div class="tk">--space-12</div><div class="px">48px</div><div class="bar" style="width:48px;"></div></div>
+        <div class="ds-space-row"><div class="tk">--space-16</div><div class="px">64px</div><div class="bar" style="width:64px;"></div></div>
+      </div>
+
+      <div class="ds-cards" style="margin-top:var(--space-12);">
+        <div class="ds-info-card"><div class="lab">Section padding</div><div class="val">96–180px</div><div class="desc"><code>--pad-y</code> · vertical breathing room between sections, fluid to viewport height.</div></div>
+        <div class="ds-info-card"><div class="lab">Page gutter</div><div class="val">24–80px</div><div class="desc"><code>--pad-x</code> · the <code>.container</code> max-width is 1640px, centred.</div></div>
+        <div class="ds-info-card"><div class="lab">Grid gap</div><div class="val">20–36px</div><div class="desc"><code>--gap</code> · default gap between cards and grid cells.</div></div>
+        <div class="ds-info-card"><div class="lab">Corner radius</div><div class="val">2–6px</div><div class="desc">Tight, architectural radii. Buttons sit at 2px; cards and panels at 4–6px.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= 05 — COMPONENTS ============================= -->
+  <section class="ds-section">
+    <div class="ds-wrap">
+      <div class="ds-section-head">
+        <div class="ds-num">05</div>
+        <div>
+          <div class="ds-eyebrow">Components</div>
+          <h2>Buttons, labels and cards.</h2>
+          <p>Interactive elements use a 13px tracked-uppercase label. Outline and ghost buttons live on navy; the primary orange button anchors calls to action. All transitions ease with <code>--ease-out</code> over ~0.3s.</p>
+        </div>
+      </div>
+
+      <div class="ds-preview" style="margin-bottom:var(--space-8);">
+        <div class="stage on-navy">
+          <a class="btn-outline" href="#">Discover our mission <span class="arr">→</span></a>
+          <a class="btn-primary" href="#">Apply now</a>
+          <a class="btn-ghost" href="#">Browse all partners</a>
+        </div>
+        <div class="caption">Buttons on navy — .btn-outline · .btn-primary · .btn-ghost</div>
+      </div>
+
+      <div class="ds-preview">
+        <div class="stage on-navy" style="gap:var(--space-10); align-items:stretch;">
+          <div>
+            <div class="ds-eyebrow-sample on-dark" style="margin-bottom:14px;">— since 1995</div>
+            <div class="ds-card-sample">
+              <div class="roman">Mission</div>
+              <h4>Educate, in English, to European standards.</h4>
+              <p>To prepare highly qualified graduates with modern knowledge and global human values.</p>
+            </div>
+          </div>
+        </div>
+        <div class="caption">Eyebrow label + feature card — as used in the Mission triptych</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= 06 — BACKGROUND ============================= -->
+  <section class="ds-section">
+    <div class="ds-wrap">
+      <div class="ds-section-head">
+        <div class="ds-num">06</div>
+        <div>
+          <div class="ds-eyebrow">Background</div>
+          <h2>A scroll-driven backdrop that runs the full page.</h2>
+          <p>A deep navy field sits behind every page and shows through translucent sections. It is driven by scroll position, not autoplay: frames are pre-extracted from a short video into a <code>&lt;canvas&gt;</code> once, then cross-faded as you scroll. Where video can't be decoded, an identical procedural navy-and-orange glow field takes over — continuous, eased, never stepped.</p>
+        </div>
+      </div>
+      <div class="ds-bg-demo">
+        <div class="swatch-deep"><span class="lab">#00132F → #00205C → #003988</span></div>
+        <div class="note">
+          <h4>Rules</h4>
+          <p><strong>Always</strong> start from the deep navy base (#00132F) so there is never a black flash while frames load. <strong>Never</strong> let the background compete with text — sections sit above it on solid or translucent surfaces. The animation spans the entire document height, settling smoothly at the very bottom.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= 07 — SCROLL BEHAVIOUR ============================= -->
+  <section class="ds-section">
+    <div class="ds-wrap">
+      <div class="ds-section-head">
+        <div class="ds-num">07</div>
+        <div>
+          <div class="ds-eyebrow">Scroll behaviour</div>
+          <h2>Movement reinforces reading order.</h2>
+          <p>Every scroll-driven effect is dispatched from a single <code>requestAnimationFrame</code> loop so frames stay display-synced and jank-free. Springs ease to rest; nothing snaps. Reduce or disable globally via <code>data-anim-intensity</code>.</p>
+        </div>
+      </div>
+      <div class="ds-behaviours">
+        <div class="ds-beh"><div class="n">01</div><h4>Reveal on scroll</h4><p>Elements tagged <code>data-reveal</code> fade and rise 28px into place via IntersectionObserver. Stagger with <code>data-reveal-delay</code>.</p></div>
+        <div class="ds-beh"><div class="n">02</div><h4>Word-by-word headline</h4><p>The hero <code>.word-reveal</code> splits into words and reveals them in sequence at 40ms intervals.</p></div>
+        <div class="ds-beh"><div class="n">03</div><h4>Header tone switch</h4><p>The fixed header reads the section under it (<code>data-tone-stop</code>) and flips between light and dark tone; it gains a stuck state past 24px.</p></div>
+        <div class="ds-beh"><div class="n">04</div><h4>Hero parallax</h4><p>The hero image drifts at 0.35× scroll and scales subtly; the headline trails at 0.12× for depth.</p></div>
+        <div class="ds-beh"><div class="n">05</div><h4>Animated counters</h4><p>Statistics in <code>data-counter-scope</code> count up with a cubic ease the first time they enter view.</p></div>
+        <div class="ds-beh"><div class="n">06</div><h4>Smooth + eased</h4><p>Native <code>scroll-behavior: smooth</code> plus spring smoothing on the canvas; easing curves are <code>--ease-out</code> and <code>--ease-in-out</code>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================= FOOTER ============================= -->
+  <footer class="ds-foot">
+    <div class="ds-wrap">
+      <div class="row">
+        <div class="ds-eyebrow" style="margin:0;">IBSU · Design System</div>
+        <div style="display:flex; gap:var(--space-8); flex-wrap:wrap; align-items:center;">
+          <a href="About.html">About — The University</a>
+          <a href="Schools.html">Schools</a>
+          <a href="Mission.html">Mission</a>
+          <a href="Quality.html">Quality</a>
+          <a href="Contact.html">Contact</a>
+        </div>
+        <div class="legal">One stylesheet · styles.css</div>
+      </div>
+    </div>
+  </footer>
+
+<section id="dsx-index" aria-label="Design system references"><style>#dsx-index{background:#0c0c0f;color:#f2efe9;font-family:"Hanken Grotesk",system-ui,sans-serif;padding:26px clamp(18px,4vw,64px) 34px}#dsx-index .lb{font-family:"Spline Sans Mono",ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#7f7a70;margin:0 auto 12px;max-width:1280px}#dsx-index .lks{display:flex;flex-wrap:wrap;gap:8px;max-width:1280px;margin:0 auto}#dsx-index a{font-size:13px;font-weight:600;color:#b9b2a6;border:1px solid rgba(255,255,255,.16);border-radius:30px;padding:8px 15px;text-decoration:none;transition:color .2s,border-color .2s,background .2s}#dsx-index a:hover{color:#0c0c0f;background:#f2efe9;border-color:#f2efe9}#dsx-index a[aria-current]{color:#0c0c0f;background:#b9b2a6;border-color:#b9b2a6}</style><div class="lb">Design system references</div><div class="lks"><a href="Design System v2.html">IBSU Design + Hall</a><a href="Design System.html" aria-current="page">IBSU Design (v1)</a><a href="Design System - Media.html">Media Centre</a><a href="Design System - Clubs.html">Gravity Clubs</a><a href="Design System - Conf.html">Conferences</a><a href="Design System - Journal.html">Journals</a><a href="Design System - Quiz.html">Quiz</a><a href="Site Architecture.html">Site Architecture</a></div></section>
+</body>
+</html>

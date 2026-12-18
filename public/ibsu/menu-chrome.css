@@ -1,0 +1,636 @@
+/* Georgian face — Helvetica Neue LT GEO (matches the Study page) */
+@font-face{font-family:"Helvetica Neue LT GEO";src:url("assets/fonts/HelveticaNeueLTGEO-45Light.otf") format("opentype");font-weight:300;font-style:normal;font-display:swap;}
+@font-face{font-family:"Helvetica Neue LT GEO";src:url("assets/fonts/HelveticaNeueLTGEO-55Roman.otf") format("opentype");font-weight:400 500;font-style:normal;font-display:swap;}
+@font-face{font-family:"Helvetica Neue LT GEO";src:url("assets/fonts/HelveticaNeueLTGEO-75Bold.otf") format("opentype");font-weight:600 800;font-style:normal;font-display:swap;}
+/* ============================================================
+   Full-screen menu drawer — site-wide chrome (injected by chrome.js)
+   Replaces the legacy .burger-menu + .drawer mega-menu.
+   ============================================================ */
+:root { --menu-ease: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* ===== The menu overlay ===== */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  visibility: hidden;
+  pointer-events: none;
+}
+.menu[data-open="true"] { visibility: visible; pointer-events: auto; }
+/* Boot guard: the menu markup is injected by JS and the stylesheet loads
+   asynchronously, so the off-state (opacity:0, color) is applied AFTER the
+   elements already exist — which kicks off transitions that freeze while the
+   menu is hidden (a frozen transition outranks even inline !important). While
+   [data-booting] is present we suppress all transitions/animations so the
+   initial styles apply instantly; menu-core.js removes it on the next frame. */
+.menu[data-booting], .menu[data-booting] * {
+  transition: none !important;
+  animation: none !important;
+}
+.menu {
+  --acc-orange: #ee7624;
+  --acc-yellow: #ffcb2e;
+  --acc-pink: #e0357e;
+  --active-acc: var(--acc-orange);
+
+  /* Self-contained design tokens — the menu is injected onto pages built on
+     different design systems (the "Hall" styles.css and the "IBSU Design"
+     IBSU-design.css). IBSU Design pages do not define the hall, fs and space tokens
+     the menu styling needs, which left the drawer rendering with dark text on
+     dark blue. Pinning them here makes the menu look identical on every page,
+     matching the Menu Drawer reference. */
+  --hall-fg: #f8f8f8;
+  --hall-fg-soft: #dadfe1;
+  --hall-rule: rgba(248, 248, 248, 0.16);
+  --hall-light: #ee7624;
+
+  --font-serif: "PT Sans", "Helvetica Neue LT GEO", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans:  "PT Sans", "Helvetica Neue LT GEO", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono:  "PT Sans", "Helvetica Neue LT GEO", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  --fs-lede:     clamp(18px, 1.6vw, 24px);
+  --fs-serif-lg: 22px;
+  --fs-body:     16px;
+  --fs-body-sm:  14px;
+  --fs-ui:       13px;
+  --fs-label:    12px;
+
+  --space-2: 8px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+
+  --pad-x: clamp(24px, 5vw, 80px);
+  --r-btn: 2px;
+}
+html[lang="ka"] .menu { --fs-label: 10px; }
+/* per-section accent, pinned by key (orange → yellow → pink, never adjacent twins) */
+.menu-list .menu-link[data-key="about"] { --acc: var(--acc-orange); }
+.menu-list .menu-link[data-key="study"] { --acc: var(--acc-yellow); }
+.menu-list .menu-link[data-key="applicants"] { --acc: var(--acc-orange); }
+.menu-list .menu-link[data-key="student"] { --acc: var(--acc-pink); }
+.menu-list .menu-link[data-key="tec"] { --acc: var(--acc-orange); }
+.menu-list .menu-link[data-key="news"] { --acc: var(--acc-yellow); }
+.menu-list .menu-link[data-key="research"] { --acc: var(--acc-orange); }
+
+.menu-sheet {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(10,84,180,0.45) 0%, rgba(0,57,136,0) 60%),
+    linear-gradient(180deg, #003988 0%, #002b66 100%);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 0.72s var(--menu-ease);
+}
+.menu[data-open="true"] .menu-sheet { transform: scaleY(1); }
+
+/* giant IBSU emblem watermark on the background */
+.menu-watermark {
+  position: absolute;
+  right: -6vw; bottom: -16vh;
+  width: clamp(440px, 56vw, 920px);
+  aspect-ratio: 746 / 434;
+  background: url("assets/ibsu-logo-hires.webp") no-repeat center / contain;
+  opacity: 0.06;
+  pointer-events: none;
+  user-select: none;
+}
+
+.menu-frame {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  max-width: 1640px;
+  margin: 0 auto;
+  padding: 22px var(--pad-x) 26px;
+  display: flex;
+  flex-direction: column;
+  color: var(--hall-fg);
+  opacity: 0;
+  transition: opacity 0.4s var(--menu-ease) 0.12s;
+}
+.menu[data-open="true"] .menu-frame { opacity: 1; }
+
+/* top row: logo + close */
+.menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.menu-top .logo-mark { height: 44px; width: auto; filter: brightness(0) invert(1); }
+.menu-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  background: transparent;
+  border: none;
+  color: var(--hall-fg);
+  font-family: var(--font-sans);
+  font-size: var(--fs-ui);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  padding: 8px 0;
+}
+.menu-close .x {
+  width: 34px; height: 34px;
+  border: 1px solid var(--hall-rule);
+  border-radius: 999px;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: background 0.3s var(--menu-ease), border-color 0.3s var(--menu-ease), transform 0.4s var(--menu-ease);
+}
+.menu-close .x svg { width: 14px; height: 14px; }
+.menu-close:hover .x { background: var(--hall-light); border-color: var(--hall-light); transform: rotate(90deg); }
+
+/* body: big list (left) + detail column (right) */
+.menu-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  grid-template-rows: minmax(0, 1fr);
+  gap: clamp(48px, 6vw, 112px);
+  align-items: stretch;
+  min-height: 0;
+  padding-top: clamp(8px, 2vh, 28px);
+}
+
+.menu-list {
+  list-style: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: clamp(4px, 1.4vh, 30px);
+  gap: 0;
+}
+.menu-list li { display: flex; }
+.menu-list li .menu-link { width: 100%; }
+/* quick links row between body and footer — mirrors the header's
+   supplementary nav (Applicants · IRO · MIT) */
+.menu-quick { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: clamp(14px,2.4vh,28px) 0 clamp(18px,3vh,34px); }
+.menu-quick a { font-family: var(--font-sans); font-size: var(--fs-ui); letter-spacing: 0.02em; white-space: nowrap; text-decoration: none; color: var(--hall-fg-soft); border: 1px solid rgba(255,255,255,0.16); border-radius: 999px; padding: 8px 16px; transition: color 0.3s var(--menu-ease), border-color 0.3s var(--menu-ease), background 0.3s var(--menu-ease); }
+.menu-quick a:hover { color: var(--hall-light); border-color: var(--hall-light); background: rgba(255,255,255,0.06); }
+
+/* short viewports: tighten the list so all seven sections + the quick row fit
+   above the footer (no scroll region in the primary nav) */
+@media (max-height: 860px) {
+  .menu-list { padding-top: 4px; }
+  .menu-link { padding: clamp(3px, 1vh, 14px) 0; }
+  .menu-quick { padding: 12px 0 16px; }
+  .menu-quick a { padding: 6px 14px; }
+}
+@media (max-height: 640px) {
+  .menu-list { padding-top: 0; }
+  .menu-link { padding: 3px 0; }
+  .menu-link .label { font-size: clamp(15px, 3.1vh, 22px); line-height: 1.1; }
+  html[lang="ka"] .menu-link .label { font-size: clamp(13px, 2.7vh, 19px); line-height: 1.28; }
+  .menu-quick { padding: 8px 0 12px; }
+}
+
+.menu-link {
+  --acc: var(--acc-orange);
+  display: flex;
+  align-items: baseline;
+  gap: clamp(16px, 1.8vw, 28px);
+  text-decoration: none;
+  color: var(--hall-fg);
+  padding: clamp(4px, 1.6vh, 26px) 0;
+  position: relative;
+}
+/* Transitions live only on the OPEN menu, so the off-state values applied when
+   the injected stylesheet first loads can never start (and freeze) one. */
+.menu[data-open="true"] .menu-link {
+  transition: color 0.35s var(--menu-ease), padding-left 0.45s var(--menu-ease);
+}
+.menu-link .idx {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  color: var(--acc);
+  opacity: 0.4;
+  width: 2.4ch;
+  flex: none;
+  transform: translateY(-0.6em);
+  transition: opacity 0.35s var(--menu-ease);
+}
+.menu-link .label {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(17px, min(2.4vw, 2.6vh), 40px);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  transition: transform 0.45s var(--menu-ease);
+}
+/* Georgian sets longer, so render the main labels a touch smaller */
+html[lang="ka"] .menu-link .label {
+  font-size: clamp(15px, min(1.9vw, 2.2vh), 31px);
+  letter-spacing: 0;
+  line-height: 1.28;
+}
+/* Georgian labels wrap to two lines and its glyphs have tall ascenders/descenders,
+   so the Latin rhythm reads cramped — give the GE list more air between rows. */
+html[lang="ka"] .menu-link .idx { transform: translateY(-0.35em); }
+/* The list box is taller than its seven rows on most viewports, so instead of
+   clamping GE rows to a fixed tight pitch, spread the slack between them:
+   `gap` is the floor, space-between hands out whatever room is left. */
+.menu-list { gap: clamp(9px, 2.2vh, 27px); }
+.menu-link { padding: clamp(8px, 1.9vh, 27px) 0; }
+@media (max-height: 860px) {
+  .menu-list { gap: 17px; }
+  .menu-link { padding: clamp(7px, 1.7vh, 21px) 0; }
+}
+@media (max-height: 640px) {
+  .menu-list { gap: 12px; }
+  .menu-link { padding: 6px 0; }
+}
+.menu-link .arrow {
+  margin-left: auto;
+  align-self: center;
+  width: clamp(28px, 3vw, 44px);
+  height: 1.5px;
+  background: var(--acc);
+  position: relative;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 0.4s var(--menu-ease), transform 0.45s var(--menu-ease);
+}
+.menu-link .arrow::after {
+  content: "";
+  position: absolute;
+  right: 0; top: -5px;
+  width: 11px; height: 11px;
+  border-top: 1.5px solid var(--acc);
+  border-right: 1.5px solid var(--acc);
+  transform: rotate(45deg);
+}
+.menu-link:hover,
+.menu-link.is-active {
+  color: var(--acc);
+  padding-left: clamp(12px, 1.4vw, 24px);
+  outline: none;
+}
+.menu-link:hover .idx,
+.menu-link.is-active .idx { opacity: 1; }
+.menu-link:hover .arrow,
+.menu-link.is-active .arrow { opacity: 1; transform: none; }
+.menu-link:focus-visible { outline: none; box-shadow: none; }
+
+/* The list is visible by default and fades in as part of the whole .menu-frame
+   (see .menu-frame opacity transition above). A per-item entrance animation was
+   removed: it depended on the animation timeline advancing, which is fragile for
+   JS-injected, initially-hidden chrome and could leave items pinned at opacity 0. */
+.menu-list li { opacity: 1; transform: none; }
+
+/* ===== detail column ===== */
+.menu-detail {
+  --acc: var(--acc-orange);
+  position: relative;
+  border-left: 1px solid rgba(255,255,255,0.10);
+  padding-left: clamp(36px, 4vw, 72px);
+  min-height: 340px;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.detail-panel {
+  position: absolute;
+  inset: 0 0 0 clamp(36px, 4vw, 72px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  overflow-y: auto;
+  scrollbar-width: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.4s var(--menu-ease), transform 0.4s var(--menu-ease);
+  pointer-events: none;
+}
+.detail-panel.is-active {
+  opacity: 1; visibility: visible; transform: none; pointer-events: auto;
+}
+.detail-panel::-webkit-scrollbar { width: 0; height: 0; }
+.detail-panel .d-tag {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--hall-fg-soft);
+  margin-bottom: var(--space-4);
+}
+/* premium section header */
+.detail-panel .d-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 18px;
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-5);
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.detail-panel .d-name {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-serif-lg);
+  line-height: 1;
+  letter-spacing: -0.015em;
+  color: var(--hall-fg);
+}
+.detail-panel .d-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  color: var(--acc);
+  flex: none;
+}
+.detail-panel .d-blurb {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: var(--fs-lede);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--hall-fg);
+  max-width: 26ch;
+  margin-bottom: var(--space-6);
+}
+.detail-panel .d-blurb em { color: var(--acc); }
+/* panels that carry a long sub-list keep the lede tight so all rows fit */
+.detail-panel:has(.sub-list) .d-tag { margin-bottom: var(--space-2); }
+.detail-panel:has(.sub-list) .d-blurb {
+  font-size: var(--fs-body);
+  line-height: 1.3;
+  margin-bottom: var(--space-5);
+}
+.detail-panel ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.detail-panel ul.sub-list li { border-top: 1px solid rgba(255,255,255,0.07); }
+.detail-panel ul.sub-list li:last-child { border-bottom: 1px solid rgba(255,255,255,0.07); }
+.detail-panel ul.sub-list a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  color: var(--hall-fg-soft);
+  text-decoration: none;
+  padding: clamp(9px, 2.1vh, 22px) 0;
+  position: relative;
+  transition: color 0.32s var(--menu-ease), padding-left 0.4s var(--menu-ease);
+}
+.detail-panel ul.sub-list a .num {
+  font-family: var(--font-mono);
+  font-size: 0.62em;
+  letter-spacing: 0.1em;
+  color: var(--acc);
+  opacity: 0.45;
+  width: 2.2ch;
+  flex: none;
+  transition: opacity 0.32s var(--menu-ease);
+}
+.detail-panel ul.sub-list a .t { flex: 1; }
+.detail-panel ul.sub-list a .go {
+  flex: none;
+  width: 16px; height: 16px;
+  color: var(--acc);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.32s var(--menu-ease), transform 0.4s var(--menu-ease);
+}
+.detail-panel ul.sub-list a .go svg { width: 100%; height: 100%; display: block; }
+.detail-panel ul.sub-list a:hover {
+  color: var(--hall-fg);
+  padding-left: 10px;
+}
+.detail-panel ul.sub-list a:hover .num { opacity: 1; }
+.detail-panel ul.sub-list a:hover .go { opacity: 1; transform: none; }
+.detail-panel .d-soon {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hall-fg-soft);
+  opacity: 0.5;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.detail-panel .d-soon::before {
+  content: "";
+  width: 22px; height: 1px;
+  background: var(--acc);
+}
+/* contact block in the TEC drawer */
+.detail-panel .d-contact {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid rgba(255,255,255,0.10);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.detail-panel .dc-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--acc);
+  margin-bottom: 4px;
+}
+.detail-panel a.dc-row {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  color: var(--hall-fg);
+  text-decoration: none;
+  width: fit-content;
+  transition: color 0.3s var(--menu-ease);
+}
+.detail-panel a.dc-row:hover { color: var(--acc); }
+.detail-panel .dc-addr {
+  font-family: var(--font-sans);
+  font-size: var(--fs-body-sm);
+  color: var(--hall-fg-soft);
+  line-height: 1.45;
+  max-width: 34ch;
+}
+/* external-link CTA (e.g. EMIS) below a sub-list */
+.detail-panel .d-external {
+  margin-top: var(--space-5);
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 14px;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: var(--r-btn);
+  background: #ffffff;
+  text-decoration: none;
+  transition: background 0.3s var(--menu-ease), border-color 0.3s var(--menu-ease), transform 0.3s var(--menu-ease);
+}
+.detail-panel .d-external .dx-label {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--fs-label);
+  letter-spacing: 0.04em;
+  color: #14213a;
+}
+.detail-panel .d-external:hover {
+  background: rgba(255,255,255,0.86);
+  transform: translateY(-1px);
+}
+
+.menu-foot {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255,255,255,0.10);
+}
+.menu-foot .apply { grid-column: 2; justify-self: center; }
+.menu-foot .contact-btn { grid-column: 3; justify-self: end; }
+.menu-foot .langs {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--font-sans); font-size: var(--fs-ui);
+}
+.menu-foot .langs button {
+  background: transparent; border: none; cursor: pointer;
+  color: var(--hall-fg-soft); font: inherit; padding: 0; letter-spacing: 0.04em;
+}
+.menu-foot .langs button.is-active { color: var(--hall-light); font-weight: 700; }
+.menu-foot .langs .sep { opacity: 0.4; }
+.menu-foot .addr {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hall-fg-soft);
+}
+.menu-foot .apply {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--fs-ui);
+  letter-spacing: 0.04em;
+  padding: 12px 22px;
+  background: var(--acc-pink);
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: var(--r-btn);
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: transform 0.3s var(--menu-ease), background 0.3s var(--menu-ease);
+}
+.menu-foot .apply:hover { transform: translateY(-1px); background: #ee4a8e; }
+.menu-foot .foot-actions { display: inline-flex; align-items: center; gap: 12px; }
+.menu-foot .contact-btn {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: var(--fs-ui);
+  letter-spacing: 0.04em;
+  padding: 11px 22px;
+  background: transparent;
+  color: var(--acc-yellow);
+  text-decoration: none;
+  border: 1px solid var(--acc-yellow);
+  border-radius: var(--r-btn);
+  display: inline-flex; align-items: center; gap: 10px;
+  transition: transform 0.3s var(--menu-ease), background 0.3s var(--menu-ease), color 0.3s var(--menu-ease);
+}
+.menu-foot .contact-btn:hover { transform: translateY(-1px); background: var(--acc-yellow); color: #14213a; }
+
+/* mobile sub-drawer header (back + big hub title) — hidden on desktop where
+   the detail column is always visible beside the list */
+.detail-mhead { display: none; }
+.detail-back {
+  background: transparent; border: none; cursor: pointer;
+  color: var(--hall-fg-soft);
+  font-family: var(--font-sans); font-size: var(--fs-ui);
+  letter-spacing: 0.16em; text-transform: uppercase;
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 6px 0;
+}
+.detail-back .db-ico { width: 16px; height: 16px; display: inline-flex; }
+.detail-back .db-ico svg { width: 100%; height: 100%; }
+.detail-title {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 18px;
+  text-decoration: none; color: var(--hall-fg);
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+.detail-title .dt-label {
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(30px, 9vw, 46px); line-height: 1.02;
+  letter-spacing: -0.02em; text-wrap: balance;
+  color: var(--active-acc);
+}
+html[lang="ka"] .detail-title .dt-label { font-size: clamp(24px, 7.4vw, 38px); letter-spacing: 0; }
+.detail-title .dt-go { flex: none; width: 24px; height: 24px; color: var(--active-acc); align-self: center; }
+.detail-title .dt-go svg { width: 100%; height: 100%; display: block; }
+
+@media (max-width: 860px) {
+  .menu-body { grid-template-columns: 1fr; grid-template-rows: auto; align-items: start; padding-top: 4vh; position: relative; overflow: hidden; }
+  /* list slides out to the left when a section is opened */
+  .menu-list { transition: transform 0.45s var(--menu-ease), opacity 0.3s var(--menu-ease); }
+  .menu[data-view="detail"] .menu-list { transform: translateX(-24px); opacity: 0; pointer-events: none; }
+  .menu-quick { transition: opacity 0.3s var(--menu-ease); }
+  .menu[data-view="detail"] .menu-quick { opacity: 0; pointer-events: none; }
+
+
+  /* the detail column becomes a sliding overlay panel over the list */
+  .menu-detail {
+    display: flex; flex-direction: column;
+    position: absolute; inset: 0;
+    border-left: none; padding-left: 0; min-height: 0;
+    background: transparent;
+    transform: translateX(100%); opacity: 0; pointer-events: none;
+    transition: transform 0.45s var(--menu-ease), opacity 0.3s var(--menu-ease);
+  }
+  .menu[data-view="detail"] .menu-detail { transform: none; opacity: 1; pointer-events: auto; }
+  .detail-mhead { display: flex; flex-direction: column; gap: 12px; flex: none; }
+  /* the active panel now flows below the header and scrolls on its own */
+  .detail-panel { position: static; inset: auto; display: none; padding-top: 18px; }
+  .detail-panel.is-active {
+    position: static; display: flex; opacity: 1; visibility: visible;
+    transform: none; flex: 1; min-height: 0; overflow-y: auto;
+  }
+  /* the big title covers the tag/blurb — drop them for a clean drill list */
+  .detail-panel .d-tag, .detail-panel .d-blurb { display: none; }
+  .detail-panel ul.sub-list a .go { display: none; }
+}
+/* phone: the 3-column footer (langs/addr · apply · contact) does not fit a
+   narrow screen and was overflowing the fixed overlay horizontally on every
+   page. Stack it so the buttons go full-width and nothing spills past the
+   viewport. */
+@media (max-width: 600px) {
+  /* tighten the top: the stacked menu-body + menu-list paddings ballooned on
+     tall phones (all vh-based), pushing the first item far below the header. */
+  .menu-body { padding-top: 0; }
+  .menu-list { padding-top: 32px; gap: 48px; }
+  .menu-link { padding: 0; }
+
+  .menu-foot {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+    gap: 24px;
+    padding-top: 18px;
+  }
+  .menu-foot > * { grid-column: 1 !important; justify-self: stretch !important; }
+  .menu-foot .addr { display: none; }
+  /* give the language row its own breathing room above the action buttons */
+  .menu-foot .langs { justify-self: start !important; margin-bottom: 10px; }
+  .menu-foot .apply,
+  .menu-foot .contact-btn { width: 100%; justify-content: center; box-sizing: border-box; }
+}
+@media (max-width: 560px) {
+  .menu-link .arrow { display: none; }
+}
+/* belt-and-suspenders: clip any stray decoration (e.g. the emblem watermark)
+   so the fixed overlay can never create horizontal scroll. overflow-x:clip
+   does not turn the menu into a scroll container, so vertical paging still works. */
+.menu { overflow-x: clip; }

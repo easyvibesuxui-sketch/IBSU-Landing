@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mission, Vision & Values — IBSU</title>
+<meta name="description" content="The mission, vision and values of the International Black Sea University — higher education built on the best practice in teaching and research, and the seven values that guide how IBSU teaches, researches and is governed.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="stylesheet" href="about.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>
+html{background:#e9e6e0;}body{background:transparent;}
+
+/* ---- Mission / Vision panels ---- */
+.mv{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.mv-panel{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); border-radius:16px; padding:clamp(26px,2.6vw,40px); position:relative; }
+.mv-panel::before{ content:""; position:absolute; left:0; top:clamp(26px,2.6vw,40px); bottom:clamp(26px,2.6vw,40px); width:4px; border-radius:3px; background:var(--amber); }
+.mv-panel .mv-k{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); }
+.mv-panel h3{ font-family:var(--serif); font-weight:600; font-size:clamp(21px,1.8vw,27px); color:#fff; margin:10px 0 0; line-height:1.12; }
+.mv-panel p{ font-size:clamp(14.5px,1.05vw,16.5px); line-height:1.6; color:#cdddf0; margin-top:13px; max-width:52ch; }
+@media (max-width:760px){ .mv{ grid-template-columns:1fr; } }
+
+/* ---- Values grid ---- */
+.vals{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.16); border-radius:14px; overflow:hidden; margin-top:16px; }
+.val{ background:var(--ox-blue); padding:clamp(20px,2vw,28px); display:flex; flex-direction:column; }
+.val .v-n{ font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; color:var(--amber); }
+.val h4{ font-family:var(--serif); font-weight:600; font-size:clamp(16px,1.25vw,19px); color:#fff; margin:12px 0 0; line-height:1.16; }
+.val p{ font-size:13px; line-height:1.5; color:#a9bbd2; margin-top:9px; }
+@media (max-width:900px){ .vals{ grid-template-columns:1fr 1fr; } }
+@media (max-width:480px){ .vals{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body class="about-sub" data-screen-label="Mission, Vision & Values">
+
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="Contact.html" class="pill-link">Contact</a>
+      <span class="sep"></span>
+      <button data-menu-target="about" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, the university, its mission and values.</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="About.html">About IBSU</a><a href="Quality.html#strategy">Strategic development</a><a href="About-University.html#documentation">Documentation</a></div>
+  </div>
+</div>
+
+<section class="lhero" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="About.html">About Us</a><span>/</span>Mission, Vision &amp; Values</nav>
+    <div class="lhero-head">
+      <div>
+        <span class="lhero-kicker" data-reveal>About Us · Mission, Vision &amp; Values</span>
+        <h1 data-reveal>Mission, Vision<br><em>&amp; Values</em></h1>
+      </div>
+      <div class="lhero-lead" data-reveal>
+        <p>What the University stands for — the mission that shapes its teaching and research, the vision it works towards, and the seven values that guide how IBSU teaches, researches and is governed.</p>
+      </div>
+    </div>
+    <div class="lhero-card" data-reveal>
+      <img src="assets/photos/hero-building.jpg" alt="International Black Sea University">
+      <div class="hl">
+        <a href="#mission">Mission</a><a href="#vision">Vision</a><a href="#values">Values</a><a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section blue" id="mission" data-screen-label="Mission & Vision">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Mission &amp; vision</h2>
+    </div>
+    <div class="mv" data-reveal>
+      <div class="mv-panel">
+        <span class="mv-k">Mission</span>
+        <h3>Education built on the best practice in teaching and research</h3>
+        <p>To offer higher education grounded in the best practice of teaching, learning and research — preparing a qualified, competitive generation with democratic values, matched to the needs of the local and international labour market.</p>
+      </div>
+      <div class="mv-panel" id="vision">
+        <span class="mv-k">Vision</span>
+        <h3>A modern, international environment built on diversity and equality</h3>
+        <p>To build a high-quality, innovative, international and modern teaching and research environment founded on diversity and equal rights — one that earns the University both local and international recognition.</p>
+      </div>
+    </div>
+    <p class="sec-lede" data-reveal id="values" style="margin:38px 0 0;color:#cdddf0;">Seven values guide how we teach, research and govern.</p>
+    <div class="vals" data-reveal>
+      <div class="val"><span class="v-n">01</span><h4>Academic freedom</h4><p>A free academic environment that encourages research and the sharing of scholarly experience.</p></div>
+      <div class="val"><span class="v-n">02</span><h4>Inclusiveness</h4><p>Respect for each person&rsquo;s unique abilities; an inclusive setting where education is equally accessible to all.</p></div>
+      <div class="val"><span class="v-n">03</span><h4>Equality &amp; diversity</h4><p>Respect for human rights and for ethnic, cultural and religious difference, in both Georgian and English.</p></div>
+      <div class="val"><span class="v-n">04</span><h4>Transparency</h4><p>Effective, fair and transparent governance for students and staff alike, upholding ethics and integrity.</p></div>
+      <div class="val"><span class="v-n">05</span><h4>Innovation</h4><p>New academic and scientific methods, fresh approaches and internationalisation, to local and global standards.</p></div>
+      <div class="val"><span class="v-n">06</span><h4>Sustainable development</h4><p>Stable, efficient functioning of the institution, mindful of the goals of sustainable development.</p></div>
+      <div class="val"><span class="v-n">07</span><h4>Social responsibility</h4><p>A contribution to civil society and the country, rooted in democratic principles and lifelong learning.</p></div>
+      <div class="val" style="background:var(--ox-blue-2);justify-content:center;"><span class="v-n" style="color:#9fb4d0;">— full text</span><h4 style="font-family:var(--sans);font-weight:600;font-size:15px;">The mission, vision and values are set out in the University&rsquo;s founding documents.</h4></div>
+    </div>
+  </div>
+</section>
+
+<section class="section gray" id="contact" data-screen-label="Contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-lead" data-reveal style="color:var(--ink);">
+        <h2 style="color:var(--ox-blue);">Get in touch</h2>
+        <p style="color:var(--mute);">Questions about the University&rsquo;s mission, vision or values? Reach the University&rsquo;s administration.</p>
+      </div>
+      <div class="cinfo" data-reveal style="background:var(--line);border-color:var(--line);">
+        <div class="crow" style="background:#fff;"><span class="ck" style="color:var(--acc-d);">Address</span><span class="cv" style="color:var(--ox-blue);">Tbilisi, David Aghmashenebeli Alley, 13th km, #2</span></div>
+        <div class="crow" style="background:#fff;"><span class="ck" style="color:var(--acc-d);">Phone</span><span class="cv" style="color:var(--ox-blue);"><a href="tel:+995322800064" style="color:var(--ox-blue);border-color:rgba(0,33,71,.3);">+995 322 800 064</a></span></div>
+        <div class="crow" style="background:#fff;"><span class="ck" style="color:var(--acc-d);">Email</span><span class="cv" style="color:var(--ox-blue);"><a href="mailto:info@ibsu.edu.ge" style="color:var(--ox-blue);border-color:rgba(0,33,71,.3);">info@ibsu.edu.ge</a></span></div>
+        <div class="crow" style="background:#fff;"><span class="ck" style="color:var(--acc-d);">Hours</span><span class="cv" style="color:var(--ox-blue);">Mon–Fri · 09:00–18:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>
+window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "Applicants":"აბიტურიენტი","International Relations":"საერთაშორისო ურთიერთობები","Contact":"კონტაქტი","Search":"ძებნა","Menu":"მენიუ",
+  "Search IBSU":"მოძებნე IBSU","Search the University website…":"მოძებნე უნივერსიტეტის საიტი…",
+  "Search the IBSU website, the university, its mission and values.":"მოძებნე IBSU-ს ვებსაიტი, უნივერსიტეტი, მისია და ღირებულებები.",
+  "About IBSU":"IBSU-ს შესახებ","Strategic Development":"სტრატეგიული განვითარება","Documentation":"დოკუმენტაცია",
+  "About Us":"ჩვენ შესახებ","Mission, Vision & Values":"მისია, ხედვა, ღირებულებები",
+  "About Us · Mission, Vision & Values":"ჩვენ შესახებ · მისია, ხედვა, ღირებულებები",
+  "Mission, Vision":"მისია, ხედვა","& Values":"და ღირებულებები",
+  "What the University stands for — the mission that shapes its teaching and research, the vision it works towards, and the seven values that guide how IBSU teaches, researches and is governed.":"რას ეფუძნება უნივერსიტეტი — მისია, რომელიც აყალიბებს მის სწავლებასა და კვლევას, ხედვა, რომლისკენაც ისწრაფვის, და შვიდი ღირებულება, რომელიც განსაზღვრავს, როგორ ასწავლის, იკვლევს და იმართება IBSU.",
+  "Mission":"მისია","Vision":"ხედვა","Values":"ღირებულებები",
+  "Mission & vision":"მისია და ხედვა",
+  "Education built on the best practice in teaching and research":"საუკეთესო პრაქტიკაზე დაფუძნებული განათლება სწავლებასა და კვლევაში",
+  "To offer higher education grounded in the best practice of teaching, learning and research — preparing a qualified, competitive generation with democratic values, matched to the needs of the local and international labour market.":"შევთავაზოთ უმაღლესი განათლება, რომელიც ეფუძნება სწავლა-სწავლებისა და კვლევის საუკეთესო პრაქტიკას და ამზადებს კვალიფიციურ, კონკურენტუნარიან, დემოკრატიული ფასეულობების მქონე თაობას ადგილობრივი და საერთაშორისო შრომის ბაზრის შესაბამისად.",
+  "A modern, international environment built on diversity and equality":"თანამედროვე, საერთაშორისო გარემო მრავალფეროვნებასა და თანასწორობაზე",
+  "To build a high-quality, innovative, international and modern teaching and research environment founded on diversity and equal rights — one that earns the University both local and international recognition.":"შევქმნათ მრავალფეროვნებასა და თანასწორუფლებიანობაზე დაფუძნებული ხარისხიანი, ინოვაციური, საერთაშორისო, თანამედროვე სასწავლო და სამეცნიერო გარემო, რომელიც უნივერსიტეტს მოუტანს ადგილობრივ და საერთაშორისო აღიარებას.",
+  "Seven values guide how we teach, research and govern.":"შვიდი ღირებულება განსაზღვრავს, როგორ ვასწავლით, ვიკვლევთ და ვიმართებით.",
+  "Academic freedom":"აკადემიური თავისუფლება","A free academic environment that encourages research and the sharing of scholarly experience.":"თავისუფალი აკადემიური გარემო, რომელიც ხელს უწყობს კვლევას და აკადემიური გამოცდილების გაზიარებას.",
+  "Inclusiveness":"ინკლუზიურობა","Respect for each person’s unique abilities; an inclusive setting where education is equally accessible to all.":"პატივისცემა თითოეული ადამიანის უნიკალური შესაძლებლობებისადმი; ინკლუზიური გარემო, სადაც განათლება ყველასთვის თანაბრად ხელმისაწვდომია.",
+  "Equality & diversity":"თანასწორობა და მრავალფეროვნება","Respect for human rights and for ethnic, cultural and religious difference, in both Georgian and English.":"ადამიანის უფლებების და ეთნიკური, კულტურული თუ რელიგიური სხვადასხვაობის პატივისცემა, ქართულ და ინგლისურ ენებზე.",
+  "Transparency":"გამჭვირვალობა","Effective, fair and transparent governance for students and staff alike, upholding ethics and integrity.":"ეფექტური, სამართლიანი და გამჭვირვალე მმართველობა სტუდენტებისა და თანამშრომლებისთვის, ეთიკისა და კეთილსინდისიერების დაცვით.",
+  "Innovation":"ინოვაცია","New academic and scientific methods, fresh approaches and internationalisation, to local and global standards.":"ახალი აკადემიური და სამეცნიერო მეთოდები, ახალი მიდგომები და ინტერნაციონალიზაცია ადგილობრივი და გლობალური სტანდარტებით.",
+  "Sustainable development":"მდგრადი განვითარება","Stable, efficient functioning of the institution, mindful of the goals of sustainable development.":"დაწესებულების სტაბილური, ეფექტური ფუნქციონირება მდგრადი განვითარების მიზნების გათვალისწინებით.",
+  "Social responsibility":"სოციალური პასუხისმგებლობა","A contribution to civil society and the country, rooted in democratic principles and lifelong learning.":"წვლილი სამოქალაქო საზოგადოებისა და ქვეყნის განვითარებაში, დემოკრატიული პრინციპებითა და უწყვეტი სწავლით.",
+  "— full text":"— სრული ტექსტი","The mission, vision and values are set out in the University’s founding documents.":"მისია, ხედვა და ღირებულებები განსაზღვრულია უნივერსიტეტის სადამფუძნებლო დოკუმენტებში.",
+  "Get in touch":"დაგვიკავშირდი","Questions about the University’s mission, vision or values? Reach the University’s administration.":"კითხვები უნივერსიტეტის მისიაზე, ხედვასა თუ ღირებულებებზე? დაუკავშირდი უნივერსიტეტის ადმინისტრაციას.",
+  "Address":"მისამართი","Phone":"ტელეფონი","Email":"ელ-ფოსტა","Hours":"საათები",
+  "Mon–Fri · 09:00–18:00":"ორშ–პარ · 09:00–18:00",
+  "Tbilisi, David Aghmashenebeli Alley, 13th km, #2":"თბილისი, დ. აღმაშენებლის ხეივანი, მე-13 კმ. #2"
+});
+</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

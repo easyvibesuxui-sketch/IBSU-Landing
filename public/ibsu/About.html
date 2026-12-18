@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Us — IBSU</title>
+<meta name="description" content="About the International Black Sea University — a private research university in Tbilisi since 1995. Mission and values, strategic development, quality assurance, research, international relations, careers, documentation, honorary doctors and alumni.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>
+  html{background:#e9e6e0;}
+  body{background:transparent;}
+</style>
+<style id="about">
+  section[id], div[id]{ scroll-margin-top:92px; }
+  /* About signature accent = orange (matches the menu's About key) */
+  #about{ --acc:var(--amber); }
+
+  /* ---- Section hero ---- */
+  .shero{ background:var(--ox-blue); padding-top:118px; }
+  .shero-head{ display:grid; grid-template-columns:auto 1fr; gap:clamp(20px,3vw,48px); align-items:center; padding:22px 0; }
+  .shero-kicker{ display:block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#9fb4d0; margin-bottom:6px; }
+  .shero-head h1{ font-size:clamp(28px,4vw,40px); line-height:1; letter-spacing:-.02em; color:var(--amber); font-weight:600; }
+  html.ge .shero-head h1{ font-size:clamp(28px,4vw,40px); }
+  .shero-lead{ padding-bottom:0; justify-self:end; display:flex; flex-direction:column; align-items:flex-end; }
+  .shero-lead p{ font-size:clamp(13px,1vw,15px); line-height:1.5; color:#cdddf0; max-width:68ch; font-weight:500; text-align:right; margin:0; }
+  .shero-jump{ display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; justify-content:flex-end; }
+  .shero-jump a{ font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:#cdddf0; border:1.5px solid rgba(255,255,255,.26); border-radius:30px; padding:7px 13px; transition:background .2s,border-color .2s,color .2s; }
+  .shero-jump a:hover{ background:var(--amber); color:var(--ox-blue); border-color:var(--amber); }
+  html.ge .shero-kicker{ font-size:10px; font-weight:500; }
+  /* Georgian: no italics, no caps — match the Study page's GE typography */
+  html.ge .ox-stats .n em{ font-style:normal; }
+  html.ge .shero-kicker,
+  html.ge .shero-jump a,
+  html.ge .mv-panel .mv-k,
+  html.ge .fcard .fnum,
+  html.ge .prof .pf-b .pf-k,
+  html.ge .band-k,
+  html.ge .pnum,
+  html.ge .lrow .lr-n{ letter-spacing:.02em; }
+  html.ge .shero-jump a{ font-size:10px; font-weight:500; }
+  .shero-card{ position:relative; z-index:2; border-radius:16px; overflow:hidden; box-shadow:0 34px 80px -34px rgba(0,33,71,.5); margin-bottom:-118px; }
+  .shero-card img{ width:100%; height:clamp(300px,42vw,560px); object-fit:cover; display:block; }
+  .shero-card::after{ content:""; position:absolute; left:0; bottom:0; width:100%; height:6px; background:var(--amber); }
+  .shero-card .hl{ position:absolute; left:clamp(22px,2.4vw,40px); bottom:clamp(22px,2.4vw,36px); z-index:2; display:flex; flex-wrap:wrap; gap:7px 9px; max-width:88%; }
+  .shero-card .hl span{ font-family:var(--sans); font-weight:600; font-size:clamp(12.5px,1vw,15px); color:#fff; background:rgba(3,17,40,.42); backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.22); border-radius:30px; padding:6px 15px; line-height:1; }
+  .shero + .section{ padding-top:clamp(168px,17vw,206px); }
+  @media (max-width:820px){
+    .shero-card{ margin-bottom:-72px; }
+    .shero + .section{ padding-top:clamp(112px,20vw,148px); }
+    .shero-card .hl{ display:none; }
+  }
+  @media (max-width:560px){ .shero-lead p{ display:none; } .shero-jump{ display:none; } }
+
+  .sec-lede{ max-width:88ch; font-size:clamp(15.5px,1.15vw,18px); line-height:1.55; color:var(--mute); margin:-14px 0 30px; }
+  .section.blue .sec-lede{ color:#cdddf0; }
+  .pnum{ font-family:var(--mono); font-size:12px; letter-spacing:.14em; color:var(--pop-d); }
+  html.ge .pnum{ font-size:10.5px; font-weight:500; }
+
+  /* ---- Overview stats ---- */
+  .ox-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,.18); border:1px solid rgba(255,255,255,.18); border-radius:12px; overflow:hidden; margin-top:26px; }
+  .ox-stats .s{ background:var(--ox-blue); padding:clamp(24px,3vw,36px) 24px; }
+  .ox-stats .n{ font-family:var(--serif); font-weight:600; font-size:clamp(30px,3.8vw,46px); color:#fff; line-height:1; }
+  .ox-stats .n em{ font-style:italic; color:var(--amber); }
+  .ox-stats .l{ margin-top:12px; font-size:13.5px; line-height:1.4; color:#b9c8de; }
+  @media (max-width:760px){ .ox-stats{ grid-template-columns:1fr 1fr; } }
+
+  /* ---- Overview split text ---- */
+  .ov-grid{ display:grid; grid-template-columns:1.06fr .94fr; gap:clamp(24px,3.4vw,56px); align-items:start; }
+  .ov-grid .ov-body p{ font-size:clamp(15.5px,1.12vw,18px); line-height:1.62; color:var(--ink); margin-top:16px; max-width:62ch; }
+  .ov-grid .ov-body p:first-child{ margin-top:0; }
+  .ov-card{ position:relative; border-radius:16px; overflow:hidden; box-shadow:0 30px 64px -36px rgba(0,33,71,.45); }
+  .ov-card img{ width:100%; height:100%; min-height:clamp(320px,34vw,440px); object-fit:cover; display:block; }
+  .ov-id{ margin-top:16px; display:flex; flex-wrap:wrap; gap:8px 10px; }
+  .ov-id span{ font-family:var(--mono); font-size:11.5px; letter-spacing:.04em; color:var(--ox-blue); background:#fff; border:1px solid var(--line); border-radius:30px; padding:8px 14px; }
+  @media (max-width:820px){ .ov-grid{ grid-template-columns:1fr; } }
+
+  /* ---- Mission / Vision panels ---- */
+  .mv{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .mv-panel{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); border-radius:16px; padding:clamp(26px,2.6vw,40px); position:relative; }
+  .mv-panel::before{ content:""; position:absolute; left:0; top:clamp(26px,2.6vw,40px); bottom:clamp(26px,2.6vw,40px); width:4px; border-radius:3px; background:var(--amber); }
+  .mv-panel .mv-k{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); }
+  .mv-panel h3{ font-family:var(--serif); font-weight:600; font-size:clamp(21px,1.8vw,27px); color:#fff; margin:10px 0 0; line-height:1.12; }
+  .mv-panel p{ font-size:clamp(14.5px,1.05vw,16.5px); line-height:1.6; color:#cdddf0; margin-top:13px; max-width:46ch; }
+  @media (max-width:760px){ .mv{ grid-template-columns:1fr; } }
+
+  /* ---- Values grid ---- */
+  .vals{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.16); border-radius:14px; overflow:hidden; margin-top:16px; }
+  .val{ background:var(--ox-blue); padding:clamp(20px,2vw,28px); display:flex; flex-direction:column; }
+  .val .v-n{ font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; color:var(--amber); }
+  .val h4{ font-family:var(--serif); font-weight:600; font-size:clamp(16px,1.25vw,19px); color:#fff; margin:12px 0 0; line-height:1.16; }
+  .val p{ font-size:13px; line-height:1.5; color:#a9bbd2; margin-top:9px; }
+  @media (max-width:900px){ .vals{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:480px){ .vals{ grid-template-columns:1fr; } }
+
+  /* ---- Strategy pillars ---- */
+  .pill-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:6px; }
+  .spill{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:clamp(22px,2vw,30px); display:flex; flex-direction:column; }
+  .spill .sp-ic{ width:40px; height:40px; color:var(--amber); }
+  .spill .sp-ic svg{ width:100%; height:100%; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .spill h4{ font-family:var(--serif); font-weight:600; font-size:clamp(17px,1.35vw,20px); color:var(--ox-blue); margin:16px 0 0; line-height:1.15; }
+  .spill p{ font-size:13.5px; line-height:1.52; color:var(--mute); margin-top:9px; }
+  @media (max-width:900px){ .pill-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:480px){ .pill-grid{ grid-template-columns:1fr; } }
+
+  /* ---- Feature cards (quality / research centres / IRO / alumni) ---- */
+  .feat3{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .fcard{ position:relative; display:flex; flex-direction:column; justify-content:flex-end; min-height:clamp(280px,26vw,360px); border-radius:14px; overflow:hidden; padding:clamp(26px,2.4vw,36px); color:#fff; background:var(--ox-blue); transition:transform .25s, box-shadow .25s; }
+  .fcard img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; filter:saturate(1.06); }
+  .fcard .fc-scrim{ position:absolute; inset:0; z-index:0; background:linear-gradient(to top, rgba(3,17,40,.9) 0%, rgba(3,17,40,.4) 52%, rgba(3,17,40,.08) 84%); }
+  .fcard::after{ content:""; position:absolute; left:0; bottom:0; width:100%; height:6px; background:var(--fa,var(--amber)); z-index:1; }
+  .fcard:hover{ transform:translateY(-4px); box-shadow:0 26px 56px -28px rgba(0,33,71,.55); }
+  .fcard .fnum, .fcard h3, .fcard p, .fcard .fgo{ position:relative; z-index:1; }
+  .fcard .fnum{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:rgba(255,255,255,.82); }
+  .fcard h3{ font-size:clamp(20px,1.8vw,26px); color:#fff; margin-top:9px; line-height:1.1; }
+  .fcard p{ font-size:14px; color:#d6e2f0; line-height:1.5; margin-top:10px; max-width:38ch; }
+  .fcard .fgo{ display:inline-flex; align-items:center; gap:8px; margin-top:15px; font-weight:700; font-size:13.5px; color:var(--fa,var(--amber)); }
+  .fcard .fgo svg{ width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .25s; }
+  .fcard:hover .fgo svg{ transform:translateX(4px); }
+  html.ge .fcard .fnum{ font-size:10px; font-weight:500; }
+  @media (max-width:900px){ .feat3{ grid-template-columns:1fr; } }
+
+  /* ---- Inline link row (research desks / documentation) ---- */
+  .link-rows{ display:grid; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:14px; overflow:hidden; margin-top:6px; }
+  .section.blue .link-rows{ background:rgba(255,255,255,.16); border-color:rgba(255,255,255,.16); }
+  .lrow{ display:grid; grid-template-columns:42px 1fr auto; gap:18px; align-items:center; background:#fff; padding:clamp(16px,1.6vw,22px) clamp(18px,2vw,26px); transition:background .18s; }
+  .section.blue .lrow{ background:var(--ox-blue); }
+  .lrow:hover{ background:#faf8f4; }
+  .section.blue .lrow:hover{ background:#0a2f5e; }
+  .lrow .lr-n{ font-family:var(--mono); font-size:12px; color:var(--pop-d); }
+  .section.blue .lrow .lr-n{ color:var(--amber); }
+  .lrow .lr-t{ display:flex; flex-direction:column; gap:3px; }
+  .lrow .lr-t b{ font-family:var(--serif); font-weight:600; font-size:clamp(16px,1.3vw,19px); color:var(--ox-blue); line-height:1.16; }
+  .section.blue .lrow .lr-t b{ color:#fff; }
+  .lrow .lr-t span{ font-size:13.5px; color:var(--mute); line-height:1.4; }
+  .section.blue .lrow .lr-t span{ color:#b9c8de; }
+  .lrow .lr-go{ width:34px; height:34px; border-radius:50%; border:1.5px solid var(--line); display:grid; place-items:center; color:var(--ox-blue); transition:background .2s,color .2s,border-color .2s; }
+  .section.blue .lrow .lr-go{ border-color:rgba(255,255,255,.3); color:#fff; }
+  .lrow .lr-go svg{ width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; transition:transform .2s; }
+  .lrow:hover .lr-go{ background:var(--amber); border-color:var(--amber); color:var(--ox-blue); }
+  .lrow:hover .lr-go svg{ transform:translateX(2px); }
+  @media (max-width:560px){ .lrow{ grid-template-columns:30px 1fr auto; gap:12px; } }
+
+  /* ---- Honorary doctors profile grid ---- */
+  .prof-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .prof{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); border-radius:15px; overflow:hidden; display:flex; flex-direction:column; }
+  .prof .pf-img{ position:relative; aspect-ratio:1/1; overflow:hidden; background:var(--ox-blue-2); }
+  .prof .pf-img img{ width:100%; height:100%; object-fit:cover; filter:saturate(1.02); }
+  .prof .pf-img::after{ content:""; position:absolute; left:0; bottom:0; width:100%; height:4px; background:var(--amber); }
+  .prof .pf-b{ padding:clamp(16px,1.6vw,22px); }
+  .prof .pf-b .pf-k{ font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--amber); }
+  .prof .pf-b h4{ font-family:var(--serif); font-weight:600; font-size:clamp(16px,1.25vw,19px); color:#fff; margin:9px 0 0; line-height:1.16; }
+  .prof .pf-b p{ font-size:13px; line-height:1.5; color:#b1c2d8; margin-top:7px; }
+  @media (max-width:880px){ .prof-grid{ grid-template-columns:1fr 1fr; } }
+
+  /* ---- Career / Alumni split bands ---- */
+  .band{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(24px,4vw,56px); align-items:center; background:var(--ox-blue); border-radius:18px; padding:clamp(30px,4vw,52px); color:#fff; overflow:hidden; position:relative; }
+  .band::after{ content:""; position:absolute; right:-40px; top:-40px; width:240px; height:240px; border-radius:50%; background:radial-gradient(circle, rgba(241,95,46,.4), transparent 70%); }
+  .band > *{ position:relative; z-index:1; }
+  .band-k{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--amber); }
+  .band h2{ color:#fff; font-size:clamp(24px,2.4vw,34px); margin-top:10px; line-height:1.08; }
+  .band p{ color:#cdddf0; font-size:15.5px; line-height:1.55; margin-top:13px; max-width:50ch; }
+  .band-cta{ justify-self:end; display:flex; flex-direction:column; gap:10px; align-items:flex-end; }
+  .band .pill:hover{ background:#fff; color:var(--ox-blue); border-color:#fff; }
+  html.ge .band-k{ font-size:10px; font-weight:500; }
+  @media (max-width:760px){ .band{ grid-template-columns:1fr; } .band-cta{ justify-self:start; align-items:flex-start; } }
+
+  /* ---- Career services mini-list ---- */
+  .svc-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px 30px; margin-top:6px; }
+  .svc-item{ display:grid; grid-template-columns:auto 1fr; gap:14px; align-items:start; padding:14px 0; border-top:1px solid var(--line); }
+  .svc-item .svc-n{ font-family:var(--mono); font-size:12px; color:var(--pop-d); padding-top:3px; }
+  .svc-item p{ font-size:15px; line-height:1.5; color:var(--ink); margin:0; max-width:none; }
+  @media (max-width:760px){ .svc-grid{ grid-template-columns:1fr; } }
+
+  .car-split{ grid-template-columns:0.92fr 1.08fr; }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="Contact.html" class="pill-link">Contact</a>
+      <span class="sep"></span>
+      <button data-menu-target="about" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, the university, research, documentation and more.</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="Mission.html">Mission &amp; values</a><a href="Research.html">Research</a><a href="Quality.html">Quality assurance</a></div>
+  </div>
+</div>
+
+<!-- ===================== SECTION HERO ===================== -->
+<section class="shero" data-screen-label="Hero">
+  <div class="container">
+    <div class="shero-head">
+      <div>
+        <span class="shero-kicker" data-reveal>IBSU · About Us</span>
+        <h1 data-reveal>About Us</h1>
+      </div>
+      <div class="shero-lead" data-reveal>
+        <p>A private research university in Tbilisi since 1995 — Georgia&rsquo;s first English-language institution. Who we are, what we stand for, and how we&rsquo;re governed, researched and recognised.</p>
+        <nav class="shero-jump" aria-label="On this page">
+          <a href="#overview">University</a>
+          <a href="#mission">Mission &amp; values</a>
+          <a href="#quality">Quality</a>
+          <a href="#research">Research</a>
+          <a href="#international">International</a>
+          <a href="#careers">Careers</a>
+        </nav>
+      </div>
+    </div>
+    <div class="shero-card" data-reveal>
+      <img src="assets/photos/hero-campus.png" alt="The IBSU campus courtyard in Tbilisi">
+      <div class="hl"><span>Founded 1995</span><span>Tbilisi, Georgia</span><span>Five schools</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT THE UNIVERSITY ===================== -->
+<section class="section" id="overview" data-screen-label="About the University">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>About the University</h2>
+      <a class="pill" href="About-University.html">Read the full page</a>
+    </div>
+    <div class="ov-grid" data-reveal>
+      <div class="ov-body">
+        <p>The International Black Sea University has been engaged in teaching and research since 1995. It is the first English-language institution of higher education in Georgia, delivering programmes at all three levels — bachelor&rsquo;s, master&rsquo;s and doctoral — in both English and Georgian.</p>
+        <p>Today the University runs close to 50 accredited educational programmes across five schools and publishes six peer-reviewed academic journals. Teaching draws on local and internationally invited professors in a multicultural, student-centred environment built around transferable skills.</p>
+        <p>More than twenty student clubs, a Career Planning &amp; Development Service with a strong graduate-employment record, a full library with international electronic databases, and a grant policy that rewards academic success round out university life.</p>
+        <div class="ov-id">
+          <span>Legal entity · LLC</span>
+          <span>ID code 229275405</span>
+          <span>D. Aghmashenebeli Alley, 13 km, #2</span>
+        </div>
+      </div>
+      <div class="ov-card"><img src="assets/photos/hero-building.jpg" alt="The IBSU university building"></div>
+    </div>
+    <div class="ox-stats" data-reveal style="background:rgba(0,33,71,.12);border-color:var(--line);">
+      <div class="s"><div class="n">1995</div><div class="l">Teaching &amp; research since</div></div>
+      <div class="s"><div class="n">50<em>−</em></div><div class="l">Accredited programmes · 3 levels</div></div>
+      <div class="s"><div class="n">5</div><div class="l">Schools · one courtyard</div></div>
+      <div class="s"><div class="n">6</div><div class="l">Peer-reviewed journals</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MISSION, VISION & VALUES ===================== -->
+<section class="section blue" id="mission" data-screen-label="Mission, Vision & Values">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Mission, vision &amp; values</h2>
+      <a class="pill" href="Quality.html#strategy">Strategic development</a>
+    </div>
+    <div class="mv" data-reveal>
+      <div class="mv-panel">
+        <span class="mv-k">Mission</span>
+        <h3>Education built on the best practice in teaching and research</h3>
+        <p>To offer higher education grounded in the best practice of teaching, learning and research — preparing a qualified, competitive generation with democratic values, matched to the needs of the local and international labour market.</p>
+      </div>
+      <div class="mv-panel">
+        <span class="mv-k">Vision</span>
+        <h3>A modern, international environment built on diversity and equality</h3>
+        <p>To build a high-quality, innovative, international and modern teaching and research environment founded on diversity and equal rights — one that earns the University both local and international recognition.</p>
+      </div>
+    </div>
+    <p class="sec-lede" data-reveal style="margin:30px 0 16px;">Seven values guide how we teach, research and govern.</p>
+    <div class="vals" data-reveal>
+      <div class="val"><span class="v-n">01</span><h4>Academic freedom</h4><p>A free academic environment that encourages research and the sharing of scholarly experience.</p></div>
+      <div class="val"><span class="v-n">02</span><h4>Inclusiveness</h4><p>Respect for each person&rsquo;s unique abilities; an inclusive setting where education is equally accessible to all.</p></div>
+      <div class="val"><span class="v-n">03</span><h4>Equality &amp; diversity</h4><p>Respect for human rights and for ethnic, cultural and religious difference, in both Georgian and English.</p></div>
+      <div class="val"><span class="v-n">04</span><h4>Transparency</h4><p>Effective, fair and transparent governance for students and staff alike, upholding ethics and integrity.</p></div>
+      <div class="val"><span class="v-n">05</span><h4>Innovation</h4><p>New academic and scientific methods, fresh approaches and internationalisation, to local and global standards.</p></div>
+      <div class="val"><span class="v-n">06</span><h4>Sustainable development</h4><p>Stable, efficient functioning of the institution, mindful of the goals of sustainable development.</p></div>
+      <div class="val"><span class="v-n">07</span><h4>Social responsibility</h4><p>A contribution to civil society and the country, rooted in democratic principles and lifelong learning.</p></div>
+      <div class="val" style="background:var(--ox-blue-2);justify-content:center;"><span class="v-n" style="color:#9fb4d0;">— full text</span><h4 style="font-family:var(--sans);font-weight:600;font-size:15px;">The mission, vision and values are set out in the University&rsquo;s founding documents.</h4></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== QUALITY ASSURANCE ===================== -->
+<section class="section gray" id="quality" data-screen-label="Quality Assurance">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Quality assurance</h2>
+      <a class="pill" href="Quality.html">Quality assurance hub</a>
+    </div>
+    <p class="sec-lede" data-reveal>The Internal Quality Assurance Service safeguards standards across the University — through institutional authorisation and the accreditation of every educational programme — while the Strategic Development Service plans where the University goes next.</p>
+    <div class="feat3">
+      <a class="fcard" href="Quality.html" data-reveal style="--fa:var(--amber);">
+        <img src="assets/photos/desk-blue.png" alt="">
+        <span class="fc-scrim"></span>
+        <span class="fnum">Internal service</span>
+        <h3>Quality Assurance Service</h3>
+        <p>Coordinates self-evaluation, monitoring and the continuous improvement of teaching and programmes.</p>
+        <span class="fgo">About the service <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="fcard" href="Quality-Authorization.html" data-reveal data-reveal-delay="1" style="--fa:var(--yellow);">
+        <img src="assets/photos/hero-building.jpg" alt="">
+        <span class="fc-scrim"></span>
+        <span class="fnum">Institutional</span>
+        <h3>Authorisation</h3>
+        <p>The state recognition that allows the University to operate and award qualifications in Georgia.</p>
+        <span class="fgo">How authorisation works <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a class="fcard" href="Quality-Accreditation.html" data-reveal data-reveal-delay="2" style="--fa:var(--pop);">
+        <img src="assets/photos/man-check.png" alt="">
+        <span class="fc-scrim"></span>
+        <span class="fnum">Programme-level</span>
+        <h3>Accreditation</h3>
+        <p>Independent confirmation that each programme meets national standards of quality and content.</p>
+        <span class="fgo">Accredited programmes <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== RESEARCH ACTIVITY ===================== -->
+<section class="section blue" id="research" data-screen-label="Research Activity">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Research activity</h2>
+      <a class="pill" href="Research.html">Research hub</a>
+    </div>
+    <p class="sec-lede" data-reveal>Six peer-reviewed journals, regular conferences, scholarly books and funded projects — produced across the University&rsquo;s five schools.</p>
+    <div class="ox-stats" data-reveal style="margin-top:0 0 30px 0;margin-bottom:30px;">
+      <div class="s"><div class="n">6</div><div class="l">Peer-reviewed journals</div></div>
+      <div class="s"><div class="n">5</div><div class="l">Schools researching</div></div>
+      <div class="s"><div class="n"><em>Annual</em></div><div class="l">Conferences &amp; proceedings</div></div>
+      <div class="s"><div class="n">Books<em>+</em></div><div class="l">Monographs &amp; projects</div></div>
+    </div>
+    <div class="link-rows" data-reveal>
+      <a class="lrow" href="Scientific-Journals.html"><span class="lr-n">A</span><span class="lr-t"><b>Scientific journals</b><span>The six peer-reviewed journals and the author submission flow.</span></span><span class="lr-go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="lrow" href="News-Scientific.html"><span class="lr-n">B</span><span class="lr-t"><b>Conferences &amp; proceedings</b><span>Scientific news, doctoral defences and research events.</span></span><span class="lr-go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="lrow" href="Research.html#projects"><span class="lr-n">C</span><span class="lr-t"><b>Books &amp; projects</b><span>Monographs, proceedings and funded research projects.</span></span><span class="lr-go"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INTERNATIONAL RELATIONS ===================== -->
+<section class="section" id="international" data-screen-label="International Relations">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>International relations</h2>
+      <a class="pill" href="IRO.html">International Relations Office</a>
+    </div>
+    <div class="adm-split" data-reveal>
+      <div class="adm-img"><img src="assets/photos/erasmus.png" alt="IBSU international relations and exchange"></div>
+      <div class="adm-panel">
+        <span class="pnum" style="color:var(--amber);">International Relations Office</span>
+        <h2>A university connected to the world</h2>
+        <p>The International Relations Office runs admission for international students, Erasmus+ and bilateral exchange, double-degree routes and a network of partner universities across four continents.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;">
+          <a class="btn" href="IRO-Admission.html" style="margin-top:0;">International admission</a>
+          <a class="pill" href="Exchange.html" style="color:#fff;border-color:rgba(255,255,255,.4);padding:14px 22px;">Exchange &amp; mobility</a>
+          <a class="pill" href="IRO-Partners.html" style="color:#fff;border-color:rgba(255,255,255,.4);padding:14px 22px;">Partner network</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CAREERS & VACANCIES ===================== -->
+<section class="section gray" id="careers" data-screen-label="Careers & Vacancies">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Careers &amp; vacancies</h2>
+      <a class="pill" href="Vacancies.html">Work at IBSU</a>
+    </div>
+    <div class="adm-split car-split" data-reveal>
+      <div class="adm-img"><img src="assets/photos/hero-meeting.jpg" alt="Working at IBSU"></div>
+      <div class="adm-panel">
+        <span class="pnum" style="color:var(--amber);">Career Planning &amp; Development Service</span>
+        <h2>Build a career — or a career here</h2>
+        <p>The Career Service supports students and graduates toward employment and professional growth, in partnership with local and international employers. Open academic, administrative and internship roles are posted on the Vacancies page.</p>
+        <div class="svc-grid" style="--svc-line:rgba(255,255,255,.16);">
+          <div class="svc-item" style="border-color:rgba(255,255,255,.16);"><span class="svc-n" style="color:var(--amber);">01</span><p style="color:#dce6f2;">Career counselling &amp; planning</p></div>
+          <div class="svc-item" style="border-color:rgba(255,255,255,.16);"><span class="svc-n" style="color:var(--amber);">02</span><p style="color:#dce6f2;">CV, cover letter &amp; interview prep</p></div>
+          <div class="svc-item" style="border-color:rgba(255,255,255,.16);"><span class="svc-n" style="color:var(--amber);">03</span><p style="color:#dce6f2;">Connections to employers</p></div>
+          <div class="svc-item" style="border-color:rgba(255,255,255,.16);"><span class="svc-n" style="color:var(--amber);">04</span><p style="color:#dce6f2;">Internships &amp; vacancy sharing</p></div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;">
+          <a class="btn" href="Vacancies.html" style="margin-top:0;">See open vacancies</a>
+          <a class="pill" href="Career.html" style="color:#fff;border-color:rgba(255,255,255,.4);padding:14px 22px;">Career service</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>
+window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "University":"უნივერსიტეტი","Research":"კვლევა","International":"საერთაშორისო",
+  "Search":"ძებნა","Menu":"მენიუ","Contact":"კონტაქტი","Apply":"განაცხადი",
+  "Search IBSU":"მოძებნე IBSU",
+  "Search the IBSU website, the university, research, documentation and more.":"მოძებნე IBSU-ს ვებსაიტი, უნივერსიტეტი, კვლევა, დოკუმენტაცია და სხვა.",
+  "Search the University website…":"მოძებნე უნივერსიტეტის საიტი…",
+  "Mission & values":"მისია და ღირებულებები","Quality assurance":"ხარისხის უზრუნველყოფა",
+  "IBSU · About Us":"IBSU · ჩვენ შესახებ","About Us":"ჩვენ შესახებ",
+  "A private research university in Tbilisi since 1995 — Georgia’s first English-language institution. Who we are, what we stand for, and how we’re governed, researched and recognised.":"კერძო კვლევითი უნივერსიტეტი თბილისში 1995 წლიდან — საქართველოს პირველი ინგლისურენოვანი დაწესებულება. ვინ ვართ, რას ვემხრობით და როგორ ვიმართებით, ვიკვლევთ და ვაღიარებთ.",
+  "Mission & values":"მისია და ღირებულებები","Strategy":"სტრატეგია","Quality":"ხარისხი","Careers":"კარიერა","Documentation":"დოკუმენტაცია","Honorary doctors":"საპატიო დოქტორები","Read the full page":"სრულად ნახე გვერდი","Alumni":"კურსდამთავრებულები",
+  "Founded 1995":"დაარსდა 1995","Tbilisi, Georgia":"თბილისი, საქართველო","Five schools":"ხუთი სკოლა",
+  "About the University":"უნივერსიტეტის შესახებ","Mission, vision & values":"მისია, ხედვა, ღირებულებები",
+  "The International Black Sea University has been engaged in teaching and research since 1995. It is the first English-language institution of higher education in Georgia, delivering programmes at all three levels — bachelor’s, master’s and doctoral — in both English and Georgian.":"შავი ზღვის საერთაშორისო უნივერსიტეტი 1995 წლიდან ეწევა სასწავლო და სამეცნიერო საქმიანობას. ის საქართველოს პირველი ინგლისურენოვანი უმაღლესი დაწესებულებაა, რომელიც სწავლების სამივე საფეხურზე — ბაკალავრიატი, მაგისტრატურა და დოქტორანტურა — ახორციელებს პროგრამებს ინგლისურ და ქართულ ენებზე.",
+  "Today the University runs close to 50 accredited educational programmes across five schools and publishes six peer-reviewed academic journals. Teaching draws on local and internationally invited professors in a multicultural, student-centred environment built around transferable skills.":"დღეს უნივერსიტეტში მოქმედებს 50-მდე აკრედიტებული საგანმანათლებლო პროგრამა ხუთ სკოლაში და გამოიცემა ექვსი რეფერირებადი სამეცნიერო ჟურნალი. სწავლებას უზრუნველყოფენ ადგილობრივი და მოწვეული საერთაშორისო პროფესორები მულტიკულტურულ, სტუდენტზე ორიენტირებულ გარემოში.",
+  "More than twenty student clubs, a Career Planning & Development Service with a strong graduate-employment record, a full library with international electronic databases, and a grant policy that rewards academic success round out university life.":"ოცზე მეტი სტუდენტური კლუბი, კარიერული დაგეგმვის სამსახური კურსდამთავრებულთა დასაქმების მაღალი მაჩვენებლით, ბიბლიოთეკა საერთაშორისო ელექტრონული ბაზებით და აკადემიურ წარმატებაზე ორიენტირებული საგრანტო პოლიტიკა.",
+  "Legal entity · LLC":"იურიდიული პირი · შპს","ID code 229275405":"საიდენტიფიკაციო კოდი 229275405","D. Aghmashenebeli Alley, 13 km, #2":"დ. აღმაშენებლის ხეივანი, მე-13 კმ, #2",
+  "Teaching & research since":"სასწავლო და კვლევითი საქმიანობა","Accredited programmes · 3 levels":"აკრედიტებული პროგრამა · 3 საფეხური","Schools · one courtyard":"სკოლა · ერთი ეზო","Peer-reviewed journals":"რეფერირებადი ჟურნალი",
+  "Strategic development":"სტრატეგიული განვითარება","Plans & documents":"გეგმები და დოკუმენტები",
+  "Mission":"მისია","Vision":"ხედვა",
+  "Education built on the best practice in teaching and research":"საუკეთესო პრაქტიკაზე დაფუძნებული განათლება სწავლებასა და კვლევაში",
+  "To offer higher education grounded in the best practice of teaching, learning and research — preparing a qualified, competitive generation with democratic values, matched to the needs of the local and international labour market.":"შევთავაზოთ უმაღლესი განათლება, რომელიც ეფუძნება სწავლა-სწავლებისა და კვლევის საუკეთესო პრაქტიკას და ამზადებს კვალიფიციურ, კონკურენტუნარიან, დემოკრატიული ფასეულობების მქონე თაობას ადგილობრივი და საერთაშორისო შრომის ბაზრის შესაბამისად.",
+  "A modern, international environment built on diversity and equality":"თანამედროვე, საერთაშორისო გარემო მრავალფეროვნებასა და თანასწორობაზე",
+  "To build a high-quality, innovative, international and modern teaching and research environment founded on diversity and equal rights — one that earns the University both local and international recognition.":"შევქმნათ მრავალფეროვნებასა და თანასწორუფლებიანობაზე დაფუძნებული ხარისხიანი, ინოვაციური, საერთაშორისო, თანამედროვე სასწავლო და სამეცნიერო გარემო, რომელიც უნივერსიტეტს მოუტანს ადგილობრივ და საერთაშორისო აღიარებას.",
+  "Seven values guide how we teach, research and govern.":"შვიდი ღირებულება განსაზღვრავს, როგორ ვასწავლით, ვიკვლევთ და ვიმართებით.",
+  "Academic freedom":"აკადემიური თავისუფლება","A free academic environment that encourages research and the sharing of scholarly experience.":"თავისუფალი აკადემიური გარემო, რომელიც ხელს უწყობს კვლევას და აკადემიური გამოცდილების გაზიარებას.",
+  "Inclusiveness":"ინკლუზიურობა","Respect for each person’s unique abilities; an inclusive setting where education is equally accessible to all.":"პატივისცემა თითოეული ადამიანის უნიკალური შესაძლებლობებისადმი; ინკლუზიური გარემო, სადაც განათლება ყველასთვის თანაბრად ხელმისაწვდომია.",
+  "Equality & diversity":"თანასწორობა და მრავალფეროვნება","Respect for human rights and for ethnic, cultural and religious difference, in both Georgian and English.":"ადამიანის უფლებების და ეთნიკური, კულტურული თუ რელიგიური სხვადასხვაობის პატივისცემა, ქართულ და ინგლისურ ენებზე.",
+  "Transparency":"გამჭვირვალობა","Effective, fair and transparent governance for students and staff alike, upholding ethics and integrity.":"ეფექტური, სამართლიანი და გამჭვირვალე მმართველობა სტუდენტებისა და თანამშრომლებისთვის, ეთიკისა და კეთილსინდისიერების დაცვით.",
+  "Innovation":"ინოვაცია","New academic and scientific methods, fresh approaches and internationalisation, to local and global standards.":"ახალი აკადემიური და სამეცნიერო მეთოდები, ახალი მიდგომები და ინტერნაციონალიზაცია ადგილობრივი და გლობალური სტანდარტებით.",
+  "Sustainable development":"მდგრადი განვითარება","Stable, efficient functioning of the institution, mindful of the goals of sustainable development.":"დაწესებულების სტაბილური, ეფექტური ფუნქციონირება მდგრადი განვითარების მიზნების გათვალისწინებით.",
+  "Social responsibility":"სოციალური პასუხისმგებლობა","A contribution to civil society and the country, rooted in democratic principles and lifelong learning.":"წვლილი სამოქალაქო საზოგადოებისა და ქვეყნის განვითარებაში, დემოკრატიული პრინციპებითა და უწყვეტი სწავლით.",
+  "— full text":"— სრული ტექსტი","The mission, vision and values are set out in the University’s founding documents.":"მისია, ხედვა და ღირებულებები განსაზღვრულია უნივერსიტეტის სადამფუძნებლო დოკუმენტებში.",
+  "A seven-year strategic plan and rolling action plans set the University’s direction — pursued through four interlocking priorities and reviewed against measurable targets.":"შვიდწლიანი სტრატეგიული გეგმა და მოქმედების გეგმები განსაზღვრავს უნივერსიტეტის მიმართულებას — ოთხი ურთიერთდაკავშირებული პრიორიტეტით, გაზომვადი მიზნების მიხედვით.",
+  "Quality of education":"განათლების ხარისხი","Strengthen learning outcomes, student-centred teaching and the continuous improvement of programmes.":"სწავლის შედეგების, სტუდენტზე ორიენტირებული სწავლებისა და პროგრამების უწყვეტი გაუმჯობესება.",
+  "Research & impact":"კვლევა და გავლენა","Grow research output, the journals and the centres, and translate it into societal and economic value.":"სამეცნიერო პროდუქტის, ჟურნალებისა და ცენტრების ზრდა და მათი გადატანა საზოგადოებრივ და ეკონომიკურ ღირებულებად.",
+  "Internationalisation":"ინტერნაციონალიზაცია","Deepen partnerships, exchange and double-degree routes that connect IBSU to universities worldwide.":"პარტნიორობების, გაცვლისა და ორმაგი დიპლომის გაღრმავება, რომელიც IBSU-ს მსოფლიოს უნივერსიტეტებთან აკავშირებს.",
+  "Institutional capacity":"ინსტიტუციური შესაძლებლობა","Sustainable governance, infrastructure and services that keep the institution stable and effective.":"მდგრადი მმართველობა, ინფრასტრუქტურა და სერვისები, რომელიც დაწესებულებას სტაბილურსა და ეფექტურს ხდის.",
+  "Quality assurance":"ხარისხის უზრუნველყოფა","Quality assurance hub":"ხარისხის უზრუნველყოფის გვერდი",
+  "The Internal Quality Assurance Service safeguards standards across the University — through institutional authorisation and the accreditation of every educational programme — while the Strategic Development Service plans where the University goes next.":"შიდა ხარისხის უზრუნველყოფის სამსახური იცავს სტანდარტებს მთელ უნივერსიტეტში — ინსტიტუციური ავტორიზაციითა და თითოეული საგანმანათლებლო პროგრამის აკრედიტაციით — ხოლო სტრატეგიული განვითარების სამსახური განსაზღვრავს უნივერსიტეტის შემდეგ ნაბიჯებს.",
+  "Strategic Development Service":"სტრატეგიული განვითარების სამსახური",
+  "The Internal Quality Assurance Service safeguards standards across the University — through institutional authorisation and the accreditation of every educational programme — while the Strategic Development Service plans where the University goes next.":"შიდა ხარისხის უზრუნველყოფის სამსახური იცავს სტანდარტებს უნივერსიტეტში — ინსტიტუციური ავტორიზაციითა და თითოეული საგანმანათლებლო პროგრამის აკრედიტაციით.",
+  "Internal service":"შიდა სამსახური","Quality Assurance Service":"ხარისხის უზრუნველყოფის სამსახური","Coordinates self-evaluation, monitoring and the continuous improvement of teaching and programmes.":"კოორდინაციას უწევს თვითშეფასებას, მონიტორინგსა და სწავლებისა და პროგრამების უწყვეტ გაუმჯობესებას.",
+  "About the service":"სამსახურის შესახებ","Institutional":"ინსტიტუციური","Authorisation":"ავტორიზაცია","The state recognition that allows the University to operate and award qualifications in Georgia.":"სახელმწიფო აღიარება, რომელიც უნივერსიტეტს უფლებას აძლევს იმოქმედოს და გასცეს კვალიფიკაცია საქართველოში.",
+  "How authorisation works":"როგორ მუშაობს ავტორიზაცია","Programme-level":"პროგრამის დონეზე","Accreditation":"აკრედიტაცია","Independent confirmation that each programme meets national standards of quality and content.":"დამოუკიდებელი დადასტურება, რომ თითოეული პროგრამა აკმაყოფილებს ხარისხისა და შინაარსის ეროვნულ სტანდარტებს.",
+  "Accredited programmes":"აკრედიტებული პროგრამები",
+  "Research activity":"სამეცნიერო საქმიანობა","Research hub":"კვლევის გვერდი",
+  "Six peer-reviewed journals, regular conferences, scholarly books and funded projects — produced across the University’s five schools.":"ექვსი რეფერირებადი ჟურნალი, რეგულარული კონფერენციები, სამეცნიერო წიგნები და დაფინანსებული პროექტები — უნივერსიტეტის ხუთივე სკოლაში შექმნილი.",
+  "Schools researching":"სკოლა კვლევაში","Conferences & proceedings":"კონფერენციები და კრებულები","Monographs & projects":"მონოგრაფიები და პროექტები",
+  "Explore the centre":"გაეცანი ცენტრს",
+  "Scientific journals":"სამეცნიერო ჟურნალები","The six peer-reviewed journals and the author submission flow.":"ექვსი რეფერირებადი ჟურნალი და ავტორის წარდგენის პროცესი.",
+  "Books & projects":"წიგნები და პროექტები","Monographs, proceedings and funded research projects.":"მონოგრაფიები, კრებულები და დაფინანსებული კვლევითი პროექტები.",
+  "Scientific news, doctoral defences and research events.":"სამეცნიერო სიახლეები, სადოქტორო დაცვები და კვლევითი ღონისძიებები.",
+  "International relations":"საერთაშორისო ურთიერთობები","International Relations Office":"საერთაშორისო ურთიერთობების ოფისი",
+  "A university connected to the world":"მსოფლიოსთან დაკავშირებული უნივერსიტეტი",
+  "The International Relations Office runs admission for international students, Erasmus+ and bilateral exchange, double-degree routes and a network of partner universities across four continents.":"საერთაშორისო ურთიერთობების ოფისი უძღვება საერთაშორისო სტუდენტთა მიღებას, Erasmus+ და ბილატერალურ გაცვლას, ორმაგი დიპლომის პროგრამებსა და პარტნიორ უნივერსიტეტთა ქსელს ოთხ კონტინენტზე.",
+  "International admission":"საერთაშორისო მიღება","Exchange & mobility":"გაცვლა და მობილობა","Partner network":"პარტნიორთა ქსელი",
+  "Careers & vacancies":"კარიერა და ვაკანსიები","Work at IBSU":"იმუშავე IBSU-ში",
+  "Career Planning & Development Service":"კარიერული დაგეგმვისა და განვითარების სამსახური",
+  "Build a career — or a career here":"ააგე კარიერა — ან კარიერა აქ",
+  "The Career Service supports students and graduates toward employment and professional growth, in partnership with local and international employers. Open academic, administrative and internship roles are posted on the Vacancies page.":"კარიერული სამსახური ეხმარება სტუდენტებსა და კურსდამთავრებულებს დასაქმებასა და პროფესიულ ზრდაში, ადგილობრივ და საერთაშორისო დამსაქმებლებთან თანამშრომლობით. ღია აკადემიური, ადმინისტრაციული და სტაჟირების პოზიციები გამოქვეყნებულია ვაკანსიების გვერდზე.",
+  "Career counselling & planning":"კარიერული კონსულტაცია და დაგეგმვა","CV, cover letter & interview prep":"CV, სამოტივაციო წერილი და ინტერვიუსთვის მზადება","Connections to employers":"კავშირი დამსაქმებლებთან","Internships & vacancy sharing":"სტაჟირება და ვაკანსიების გაზიარება",
+  "See open vacancies":"ნახე ღია ვაკანსიები","Career service":"კარიერული სამსახური",
+  "All documents":"ყველა დოკუმენტი",
+  "The University’s public regulations, statutes and reports — the documents that govern how IBSU operates.":"უნივერსიტეტის საჯარო რეგულაციები, წესდება და ანგარიშები — დოკუმენტები, რომლებიც განსაზღვრავს IBSU-ს საქმიანობას.",
+  "Statute & founding documents":"წესდება და სადამფუძნებლო დოკუმენტები","The charter, statute and identification of the legal entity.":"ქარტია, წესდება და იურიდიული პირის იდენტიფიკაცია.",
+  "Regulations & rules":"რეგულაციები და წესები","Internal regulations, the code of ethics and student-related rules.":"შიდა რეგულაციები, ეთიკის კოდექსი და სტუდენტებთან დაკავშირებული წესები.",
+  "Strategic & action plans":"სტრატეგიული და სამოქმედო გეგმები","The strategic plan and the rolling annual action plans.":"სტრატეგიული გეგმა და ყოველწლიური სამოქმედო გეგმები.",
+  "Reports":"ანგარიშები","Self-evaluation and annual reports published by the University.":"უნივერსიტეტის მიერ გამოქვეყნებული თვითშეფასებისა და ყოველწლიური ანგარიშები.",
+  "Honorary doctors":"საპატიო დოქტორები","Read the full page":"სრულად ნახე გვერდი","Alumni relations":"კურსდამთავრებულებთან ურთიერთობა",
+  "The University confers the title of Honorary Doctor on figures whose work in scholarship, public life and culture reflects its values.":"უნივერსიტეტი საპატიო დოქტორის წოდებას ანიჭებს იმ პირებს, რომელთა საქმიანობა მეცნიერებაში, საზოგადოებრივ ცხოვრებასა და კულტურაში ასახავს მის ღირებულებებს.",
+  "Honorary Doctor":"საპატიო დოქტორი","Distinguished scholar":"გამოჩენილი მეცნიერი","Recognised for a lifetime of contribution to science and education.":"აღიარებული მეცნიერებასა და განათლებაში სიცოცხლისეული წვლილისთვის.",
+  "Public figure":"საზოგადო მოღვაწე","Honoured for service to society and to international cooperation.":"დაჯილდოებული საზოგადოებისა და საერთაშორისო თანამშრომლობისთვის გაწეული მსახურებისთვის.",
+  "Researcher":"მკვლევარი","Awarded for outstanding achievement in research and innovation.":"დაჯილდოებული კვლევასა და ინოვაციაში გამორჩეული მიღწევისთვის.",
+  "Cultural figure":"კულტურის მოღვაწე","Celebrated for a body of work in the arts and the humanities.":"აღიარებული ხელოვნებასა და ჰუმანიტარულ მეცნიერებებში შექმნილი ნამუშევრებისთვის.",
+  "Profiles are illustrative placeholders — the full roll of honorary doctors will be published here.":"პროფილები საილუსტრაციო ნიმუშებია — საპატიო დოქტორთა სრული სია აქ გამოქვეყნდება.",
+  "Once IBSU, always IBSU":"ერთხელ IBSU — სამუდამოდ IBSU",
+  "Graduates stay part of the University — through the alumni network, mentoring, careers events and the stories that connect generations of IBSU students across the world.":"კურსდამთავრებულები რჩებიან უნივერსიტეტის ნაწილად — კურსდამთავრებულთა ქსელის, მენტორობის, კარიერული ღონისძიებებისა და იმ ისტორიების მეშვეობით, რომლებიც IBSU-ს თაობებს აკავშირებს მსოფლიოს მასშტაბით.",
+  "Alumni & careers":"კურსდამთავრებულები და კარიერა","Alumni stories":"კურსდამთავრებულთა ისტორიები",
+  "Information for":"ინფორმაცია","Prospective undergraduates":"მომავალი ბაკალავრები","Prospective graduate students":"მომავალი მაგისტრანტები","Current IBSU students":"IBSU-ს მოქმედი სტუდენტები","Staff & vacancies":"თანამშრომლები და ვაკანსიები","Media":"მედია",
+  "Quick links":"სწრაფი ბმულები","Any questions?":"გაქვს კითხვები?","Library":"ბიბლიოთეკა","Map & contact":"რუკა და კონტაქტი","Connect with us":"დაგვიკავშირდი",
+  "Mission, Vision & Values":"მისია, ხედვა, ღირებულებები","Quality Assurance":"ხარისხის უზრუნველყოფა","Research Activity":"სამეცნიერო საქმიანობა","International Relations":"საერთაშორისო ურთიერთობები"
+});
+</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Experiences — International Relations — IBSU</title>
+<meta name="description" content="Stories from IBSU students who studied abroad on Erasmus+ and exchange, and from international students who chose a degree at IBSU in Tbilisi.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>html{background:#e9e6e0;}body{background:transparent;}</style>
+<style id="exp">
+  section[id]{ scroll-margin-top:92px; }
+
+  /* ---- Hero ---- */
+  .lhero{ background:var(--ox-blue); padding-top:118px; padding-bottom:clamp(96px,9vw,128px); }
+  .lhero .crumbs{ display:flex; align-items:center; gap:9px; font-family:var(--mono); font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:#9fb4d0; padding-top:6px; flex-wrap:wrap; }
+  .lhero .crumbs a{ color:#9fb4d0; }
+  .lhero .crumbs span{ opacity:.5; }
+  .lhero-head{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(22px,3vw,56px); align-items:end; padding:26px 0 4px; }
+  .lhero-kicker{ display:block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#9fb4d0; margin-bottom:12px; }
+  .lhero-head h1{ font-size:clamp(28px,4vw,40px); line-height:.98; letter-spacing:-.022em; color:#fff; font-weight:600; }
+  .lhero-head h1 em{ font-style:italic; color:var(--yellow); }
+  html.ge .lhero-head h1{ font-size:clamp(28px,4vw,40px); line-height:1.15; letter-spacing:-.005em; }
+  html.ge .lhero-head h1 em{ font-style:normal; }
+  .lhero-lead{ text-align:right; }
+  @media (max-width:860px){ .lhero-lead{ text-align:left; } .lhero-lead p{ margin-left:0; } }
+  .lhero-lead p{ font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#cdddf0; max-width:48ch; margin-left:auto; }
+  @media (max-width:860px){ .lhero-head{ grid-template-columns:1fr; align-items:start; gap:18px; } }
+
+  .lede{ max-width:88ch; font-size:clamp(16px,1.25vw,20px); line-height:1.6; color:var(--ink); }
+
+  /* ---- Featured story ---- */
+  .feat{ display:grid; grid-template-columns:.85fr 1.15fr; gap:0; border-radius:18px; overflow:hidden; background:var(--ox-blue); box-shadow:0 34px 80px -40px rgba(0,33,71,.5); margin-top:-78px; position:relative; z-index:3; }
+  .feat-img{ position:relative; min-height:clamp(360px,42vw,560px); }
+  .feat-img img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .feat-img .route{ position:absolute; left:22px; bottom:22px; z-index:2; display:inline-flex; align-items:center; gap:9px; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:rgba(3,17,40,.5); backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.24); border-radius:30px; padding:8px 14px; }
+  .feat-body{ padding:clamp(30px,3.4vw,58px); display:flex; flex-direction:column; justify-content:center; color:#fff; }
+  .feat-tag{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--yellow); }
+  .feat-quote{ font-family:var(--serif); font-weight:600; font-size:clamp(22px,2.3vw,34px); line-height:1.22; letter-spacing:-.012em; color:#fff; margin-top:18px; text-wrap:pretty; }
+  .feat-quote::before{ content:"\201C"; color:var(--yellow); }
+  .feat-quote::after{ content:"\201D"; color:var(--yellow); }
+  .feat-meta{ margin-top:24px; display:flex; flex-direction:column; gap:4px; }
+  .feat-name{ font-family:var(--serif); font-style:italic; font-weight:600; font-size:clamp(18px,1.5vw,22px); color:#fff; }
+  .feat-prog{ font-size:13.5px; color:#9fb4d0; }
+  html.ge .feat-tag{ font-size:10px; font-weight:500; }
+  html.ge .feat-name{ font-style:normal; }
+  @media (max-width:820px){ .feat{ grid-template-columns:1fr; margin-top:-58px; } .feat-img{ min-height:clamp(280px,60vw,360px); } }
+
+  /* ---- Story grid ---- */
+  .exp-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .exp-card{ display:flex; flex-direction:column; }
+  .ec-img{ position:relative; aspect-ratio:4/5; border-radius:14px; overflow:hidden; }
+  .ec-img img{ width:100%; height:100%; object-fit:cover; transition:transform .5s; }
+  .exp-card:hover .ec-img img{ transform:scale(1.05); }
+  .ec-img::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(3,17,40,.82) 0%, rgba(3,17,40,.18) 46%, transparent 72%); }
+  .ec-name{ position:absolute; left:18px; bottom:16px; z-index:2; font-family:var(--serif); font-style:italic; font-weight:600; font-size:clamp(20px,1.7vw,25px); color:#fff; text-shadow:0 2px 14px rgba(0,0,0,.4); }
+  .ec-route{ position:absolute; top:14px; left:14px; z-index:2; display:inline-flex; align-items:center; gap:7px; font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:rgba(3,17,40,.5); backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.22); border-radius:30px; padding:6px 11px; }
+  .ec-route.in{ color:var(--ox-blue); background:var(--yellow); border-color:var(--yellow); }
+  .ec-quote{ font-family:var(--serif); font-size:clamp(16px,1.2vw,19px); line-height:1.42; color:var(--ink); margin-top:16px; text-wrap:pretty; }
+  .ec-prog{ margin-top:12px; font-family:var(--mono); font-size:11.5px; letter-spacing:.06em; color:var(--mute); line-height:1.5; }
+  html.ge .ec-name{ font-style:normal; }
+  html.ge .ec-route{ font-size:10px; font-weight:500; letter-spacing:.02em; }
+  html.ge .ec-prog{ font-size:11px; letter-spacing:0; }
+  @media (max-width:900px){ .exp-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .exp-grid{ grid-template-columns:1fr; } }
+
+  /* ---- CTA band ---- */
+  .cta-band{ display:grid; grid-template-columns:1.3fr 1fr; gap:clamp(26px,4vw,60px); align-items:center; }
+  .cta-band h2{ color:#fff; font-size:clamp(24px,2.5vw,38px); line-height:1.1; letter-spacing:-.015em; }
+  .cta-band p{ color:#cdddf0; font-size:clamp(15px,1.15vw,18px); line-height:1.55; margin-top:16px; max-width:48ch; }
+  .cta-actions{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+  .cta-actions .btn{ margin-top:0; }
+  .cta-actions .pill{ padding:14px 24px; font-size:15px; }
+  @media (max-width:760px){ .cta-band{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body class="exp-page">
+
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="IRO-Admission.html#apply" class="pill-link">Apply</a>
+      <span class="sep"></span>
+      <button data-menu-target="study" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, or search for undergraduate courses (first degrees) or graduate courses (after your first degree).</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="Programs.html">Programs</a><a href="Schools.html">Schools</a><a href="Entrant.html">Applicants</a></div>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="lhero" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="Programs.html">Study</a><span>/</span><a href="IRO.html">International Relations</a><span>/</span>Student Experiences</nav>
+    <div class="lhero-head">
+      <div>
+        <span class="lhero-kicker" data-reveal>IBSU · International</span>
+        <h1 data-reveal>Where IBSU<br>took <em>them</em></h1>
+      </div>
+      <div class="lhero-lead" data-reveal>
+        <p>Students who packed a bag for a semester abroad, and students who crossed a border to study in Tbilisi — in their own words.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED ===================== -->
+<section class="section" id="featured" data-screen-label="Featured Story" style="padding-top:0;">
+  <div class="container">
+    <article class="feat" data-reveal>
+      <div class="feat-img">
+        <img src="assets/photos/woman-green.png" alt="Nino, an IBSU business student who studied abroad on Erasmus+">
+        <span class="route"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg> Tbilisi → Poland</span>
+      </div>
+      <div class="feat-body">
+        <span class="feat-tag">Erasmus+ · Outgoing</span>
+        <p class="feat-quote">A semester in Kraków changed how I see my own field. I came back with new friends, a second academic culture, and the confidence to study anywhere.</p>
+        <div class="feat-meta">
+          <span class="feat-name">Nino</span>
+          <span class="feat-prog">BA Business Administration · Erasmus+ at a partner university, Poland</span>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ===================== STORIES ===================== -->
+<section class="section" id="stories" data-screen-label="Stories" style="padding-top:clamp(28px,3vw,44px);">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>More student voices</h2>
+      <a class="pill" href="Exchange.html">How mobility works</a>
+    </div>
+    <div class="exp-grid">
+      <article class="exp-card" data-reveal>
+        <div class="ec-img">
+          <img src="assets/photos/man-navy.png" alt="">
+          <span class="ec-route in">Germany → Tbilisi</span>
+          <span class="ec-name">Daniel</span>
+        </div>
+        <p class="ec-quote">I chose IBSU for a semester and stayed for the people. Tbilisi welcomed me like nowhere else.</p>
+        <p class="ec-prog">Incoming exchange · Computer Science</p>
+      </article>
+      <article class="exp-card" data-reveal data-reveal-delay="1">
+        <div class="ec-img">
+          <img src="assets/photos/audience.png" alt="">
+          <span class="ec-route in">International degree</span>
+          <span class="ec-name">Aisha</span>
+        </div>
+        <p class="ec-quote">Studying medicine in English, in a city I love — the office made the move feel simple.</p>
+        <p class="ec-prog">MD Program · School of Medicine</p>
+      </article>
+      <article class="exp-card" data-reveal data-reveal-delay="2">
+        <div class="ec-img">
+          <img src="assets/photos/man-check.png" alt="">
+          <span class="ec-route">Tbilisi → Latvia</span>
+          <span class="ec-name">Giorgi</span>
+        </div>
+        <p class="ec-quote">Riga taught me to work across cultures. My credits transferred straight back into my degree.</p>
+        <p class="ec-prog">BSc Computer Science · Erasmus+ outgoing</p>
+      </article>
+      <article class="exp-card" data-reveal>
+        <div class="ec-img">
+          <img src="assets/photos/woman-teal.png" alt="">
+          <span class="ec-route">Tbilisi → Lithuania</span>
+          <span class="ec-name">Mariam</span>
+        </div>
+        <p class="ec-quote">A mobility semester in Vilnius gave my law studies an international edge I use every day.</p>
+        <p class="ec-prog">LLB Law · Erasmus+ outgoing</p>
+      </article>
+      <article class="exp-card" data-reveal data-reveal-delay="1">
+        <div class="ec-img">
+          <img src="assets/photos/model.png" alt="">
+          <span class="ec-route in">International degree</span>
+          <span class="ec-name">Omar</span>
+        </div>
+        <p class="ec-quote">From application to arrival, someone always had an answer. That's why I recommend IBSU back home.</p>
+        <p class="ec-prog">BBA Business · International student</p>
+      </article>
+      <article class="exp-card" data-reveal data-reveal-delay="2">
+        <div class="ec-img">
+          <img src="assets/photos/group.png" alt="">
+          <span class="ec-route in">Summer school</span>
+          <span class="ec-name">Lika</span>
+        </div>
+        <p class="ec-quote">A short summer mobility was my first taste of studying abroad — and it won't be the last.</p>
+        <p class="ec-prog">BA Education · Short program</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="section blue" id="share" data-screen-label="Share Your Story">
+  <div class="container">
+    <div class="cta-band" data-reveal>
+      <div>
+        <h2>Been on exchange? Tell your story</h2>
+        <p>If you studied abroad with IBSU or joined us from another country, the International Relations Office would love to share your experience with future students.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="IRO.html#contact" class="btn">Contact the office</a>
+        <a href="Exchange.html" class="pill">Explore mobility</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "© 2026 IBSU · Concept recreation — not affiliated with the IBSU. Student stories are illustrative.":"© 2026 IBSU · კონცეფციის რეკრეაცია — არ არის დაკავშირებული IBSU-სთან. სტუდენტების ისტორიები საილუსტრაციოა.",
+  "Summer school":"ზაფხულის სკოლა",
+  "Study":"სწავლა",
+  "International Relations":"საერთაშორისო ურთიერთობები",
+  "Student Experiences":"სტუდენტური გამოცდილება",
+  "IBSU · International":"IBSU · საერთაშორისო",
+  "Where IBSU":"სად წაიყვანა",
+  "took":"IBSU-მ",
+  "them":"ისინი",
+  "Students who packed a bag for a semester abroad, and students who crossed a border to study in Tbilisi — in their own words.":"სტუდენტები, რომლებმაც ჩანთა აიკრეს სემესტრით საზღვარგარეთ, და სტუდენტები, რომლებმაც საზღვარი გადმოკვეთეს თბილისში სასწავლებლად — საკუთარი სიტყვებით.",
+  "Erasmus+ · Outgoing":"Erasmus+ · გამავალი",
+  "A semester in Kraków changed how I see my own field. I came back with new friends, a second academic culture, and the confidence to study anywhere.":"სემესტრმა კრაკოვში შეცვალა ის, როგორ ვხედავ ჩემს დარგს. დავბრუნდი ახალი მეგობრებით, მეორე აკადემიური კულტურით და თავდაჯერებით, რომ ნებისმიერ ადგილას ვისწავლო.",
+  "Nino":"ნინო",
+  "BA Business Administration · Erasmus+ at a partner university, Poland":"ბიზნესის ადმინისტრირება (BA) · Erasmus+ პარტნიორ უნივერსიტეტში, პოლონეთი",
+  "More student voices":"მეტი სტუდენტური ხმა",
+  "How mobility works":"როგორ მუშაობს მობილობა",
+  "Germany → Tbilisi":"გერმანია → თბილისი",
+  "Daniel":"დანიელი",
+  "I chose IBSU for a semester and stayed for the people. Tbilisi welcomed me like nowhere else.":"IBSU სემესტრით ავირჩიე და ხალხის გამო დავრჩი. თბილისმა ისე დამხვდა, როგორც არსად.",
+  "Incoming exchange · Computer Science":"შემომავალი გაცვლა · კომპიუტერული მეცნიერება",
+  "International degree":"საერთაშორისო პროგრამა",
+  "Aisha":"აიშა",
+  "Studying medicine in English, in a city I love — the office made the move feel simple.":"მედიცინის სწავლა ინგლისურად, ქალაქში, რომელიც მიყვარს — სამსახურმა გადასვლა მარტივი გახადა.",
+  "MD Program · School of Medicine":"დიპლომირებული მედიკოსის პროგრამა · მედიცინის სკოლა",
+  "Tbilisi → Latvia":"თბილისი → ლატვია",
+  "Giorgi":"გიორგი",
+  "Riga taught me to work across cultures. My credits transferred straight back into my degree.":"რიგამ მასწავლა კულტურათა შორის მუშაობა. ჩემი კრედიტები პირდაპირ ჩაითვალა ჩემს პროგრამაში.",
+  "BSc Computer Science · Erasmus+ outgoing":"კომპიუტერული მეცნიერება (BSc) · Erasmus+ გამავალი",
+  "Tbilisi → Lithuania":"თბილისი → ლიტვა",
+  "Mariam":"მარიამი",
+  "A mobility semester in Vilnius gave my law studies an international edge I use every day.":"მობილობის სემესტრმა ვილნიუსში ჩემს იურიდიულ სწავლას საერთაშორისო უპირატესობა შესძინა, რომელსაც ყოველდღე ვიყენებ.",
+  "LLB Law · Erasmus+ outgoing":"სამართალი (LLB) · Erasmus+ გამავალი",
+  "Omar":"ომარი",
+  "From application to arrival, someone always had an answer. That's why I recommend IBSU back home.":"განაცხადიდან ჩამოსვლამდე, ყოველთვის იყო ვინმე, ვისაც პასუხი ჰქონდა. ამიტომ ვურჩევ IBSU-ს ჩემს ქვეყანაში.",
+  "BBA Business · International student":"ბიზნესი (BBA) · საერთაშორისო სტუდენტი",
+  "Lika":"ლიკა",
+  "A short summer mobility was my first taste of studying abroad — and it won't be the last.":"მოკლე საზაფხულო მობილობა იყო ჩემი პირველი გემო საზღვარგარეთ სწავლისა — და ბოლო ნამდვილად არ იქნება.",
+  "BA Education · Short program":"განათლება (BA) · მოკლე პროგრამა",
+  "Been on exchange? Tell your story":"იყავი გაცვლაში? გვიამბე შენი ისტორია",
+  "If you studied abroad with IBSU or joined us from another country, the International Relations Office would love to share your experience with future students.":"თუ IBSU-სთან ერთად ისწავლე საზღვარგარეთ ან სხვა ქვეყნიდან შემოგვიერთდი, საერთაშორისო ურთიერთობების სამსახური სიამოვნებით გაუზიარებს შენს გამოცდილებას მომავალ სტუდენტებს.",
+  "Contact the office":"დაუკავშირდი სამსახურს",
+  "Explore mobility":"გაეცანი მობილობას"
+});</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');
+  var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

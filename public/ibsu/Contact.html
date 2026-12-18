@@ -1,0 +1,684 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact — IBSU</title>
+<meta name="description" content="Contact IBSU — campus address and map, the full department directory with phone extensions and emails, administration and library working hours, and a message form.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>
+  html{background:#e9e6e0;}
+  body{background:transparent;}
+</style>
+<style id="contact">
+  section[id], div[id]{ scroll-margin-top: 92px; }
+
+  /* ---- Contact hero (dark band + overlapping image card) ---- */
+  .chero{ background:var(--ox-blue); padding-top:118px; }
+  .chero .crumbs{ font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#9fb4d0; padding:26px 0 0; }
+  .chero .crumbs a{ color:#9fb4d0; }
+  .chero .crumbs a:hover{ color:#fff; }
+  .chero .crumbs span{ opacity:.5; margin:0 8px; }
+  .chero-head{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(22px,3vw,56px); align-items:end; padding:18px 0 34px; }
+  .chero-kicker{ display:block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#9fb4d0; margin-bottom:12px; }
+  .chero-head h1{ font-size:clamp(34px,5vw,68px); line-height:.98; letter-spacing:-.022em; color:#fff; font-weight:600; }
+  .chero-head h1 em{ font-style:italic; color:var(--yellow); }
+  .chero-lead{ justify-self:end; display:flex; flex-direction:column; align-items:flex-end; }
+  @media (max-width:860px){ .chero-lead{ justify-self:start; align-items:flex-start; text-align:left; } .chero-lead p{ text-align:left; margin-left:0; } .chero-jump, .chero-meta{ justify-content:flex-start; } }
+  .chero-lead p{ font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#cdddf0; max-width:50ch; text-align:right; margin-left:auto; }
+  .chero-jump{ display:flex; flex-wrap:wrap; gap:9px; margin-top:20px; justify-content:flex-end; }
+  .chero-jump a{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#cdddf0; border:1.5px solid rgba(255,255,255,.28); border-radius:30px; padding:8px 14px; transition:background .2s,border-color .2s,color .2s; }
+  .chero-jump a:hover{ background:#fff; color:var(--ox-blue); border-color:#fff; }
+  html.ge .chero-kicker, html.ge .chero-jump a, html.ge .chero .crumbs{ font-size:10px; font-weight:500; letter-spacing:.05em; }
+  html.ge .chero-head h1{ font-size:clamp(22px,2.4vw,33px); letter-spacing:-.01em; }
+  html.ge .chero-head h1 em{ font-style:normal; }
+
+  .chero-card{ position:relative; z-index:2; border-radius:16px; overflow:hidden; box-shadow:0 34px 80px -34px rgba(0,33,71,.5); margin-bottom:-118px; }
+  .chero-card img{ width:100%; height:clamp(260px,34vw,440px); object-fit:cover; display:block; }
+  .chero-card::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(3,17,40,.6) 0%, rgba(3,17,40,.1) 40%, transparent 70%); }
+  .chero-card .figs{ position:absolute; left:clamp(22px,2.4vw,40px); bottom:clamp(20px,2.2vw,34px); z-index:2; display:flex; flex-wrap:wrap; gap:7px 9px; max-width:88%; }
+  .chero-card .figs span{ font-family:var(--mono); font-weight:500; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#fff; background:rgba(3,17,40,.42); backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.18); border-radius:30px; padding:7px 13px; }
+  .chero-card .figs span b{ font-family:var(--serif); font-weight:700; letter-spacing:0; text-transform:none; font-size:14px; margin-right:6px; color:var(--yellow); }
+  html.ge .chero-card .figs span{ font-size:10px; letter-spacing:.04em; }
+  .chero + .section{ padding-top:clamp(160px,16vw,200px); }
+  @media (max-width:860px){
+    .chero-head{ grid-template-columns:1fr; align-items:start; gap:16px; }
+    .chero-card{ margin-bottom:-72px; }
+    .chero + .section{ padding-top:clamp(108px,18vw,140px); }
+  }
+
+  /* ---- Primary info + map (blue) ---- */
+  .visit-grid{ display:grid; grid-template-columns:0.92fr 1.08fr; gap:clamp(26px,3.4vw,54px); align-items:stretch; }
+  .visit-lead h2{ color:#fff; font-size:clamp(24px,2.5vw,37px); line-height:1.06; letter-spacing:-.016em; }
+  .visit-lead > p{ color:#cdddf0; font-size:clamp(15px,1.15vw,18px); line-height:1.55; margin-top:15px; max-width:46ch; }
+  html.ge .visit-lead h2{ font-size:clamp(21px,2.1vw,31px); }
+  .vinfo{ display:grid; gap:1px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.16); border-radius:14px; overflow:hidden; margin-top:clamp(22px,2.4vw,30px); }
+  .vrow{ background:var(--ox-blue); padding:18px clamp(20px,2vw,26px); display:grid; grid-template-columns:42px 1fr; gap:16px; align-items:center; }
+  .vrow .vi{ width:42px; height:42px; border-radius:11px; display:grid; place-items:center; background:rgba(255,255,255,.08); color:var(--yellow); }
+  .vrow .vi svg{ width:21px; height:21px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .vrow .vk{ display:block; font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#9fb4d0; margin-bottom:4px; }
+  .vrow .vv{ font-size:clamp(15px,1.1vw,17px); color:#fff; line-height:1.35; }
+  .vrow .vv a{ color:#fff; border-bottom:1px solid rgba(255,255,255,.32); }
+  .vrow .vv a:hover{ color:var(--yellow); border-color:var(--yellow); }
+  html.ge .vrow .vk{ font-size:9.5px; }
+  .visit-cta{ margin-top:clamp(20px,2.2vw,26px); }
+
+  .map-card{ position:relative; border-radius:16px; overflow:hidden; border:1px solid rgba(255,255,255,.18); box-shadow:0 30px 70px -36px rgba(0,0,0,.6); min-height:clamp(320px,34vw,100%); background:#0a1f3d; }
+  .map-card iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; filter:grayscale(.15) contrast(1.02); }
+  .map-tag{ position:absolute; left:18px; top:18px; z-index:2; display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:#fff; background:rgba(3,17,40,.78); backdrop-filter:blur(4px); border:1px solid rgba(255,255,255,.2); border-radius:30px; padding:8px 14px; }
+  .map-tag svg{ width:14px; height:14px; stroke:var(--yellow); fill:none; stroke-width:1.8; }
+  html.ge .map-tag{ font-size:10px; }
+  @media (max-width:860px){ .visit-grid{ grid-template-columns:1fr; } .map-card{ min-height:clamp(280px,60vw,360px); } }
+
+  /* ---- Department directory ---- */
+  .dir-tools{ display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-bottom:8px; }
+  .dir-search{ position:relative; flex:1 1 300px; min-width:220px; }
+  .dir-search svg{ position:absolute; left:16px; top:50%; transform:translateY(-50%); width:18px; height:18px; stroke:var(--mute-2); fill:none; stroke-width:1.7; stroke-linecap:round; pointer-events:none; }
+  .dir-search input{ width:100%; font-family:inherit; font-size:15px; color:var(--ink); background:#fff; border:1.5px solid var(--line); border-radius:44px; padding:13px 18px 13px 44px; outline:none; transition:border-color .2s, box-shadow .2s; }
+  .dir-search input:focus{ border-color:var(--ox-mid); box-shadow:0 0 0 3px rgba(30,98,179,.14); }
+  .dir-search input::placeholder{ color:var(--mute-2); }
+  .dir-filters{ display:flex; flex-wrap:wrap; gap:7px; }
+  .dfilter{ display:inline-flex; align-items:center; gap:8px; background:#fff; border:1.5px solid var(--line); border-radius:30px; padding:9px 15px; font-family:inherit; font-size:13.5px; font-weight:600; color:var(--mute); cursor:pointer; transition:border-color .18s, color .18s, background .18s; }
+  .dfilter .fdot{ width:9px; height:9px; border-radius:50%; background:var(--fc,#b9c1cb); }
+  .dfilter:hover{ color:var(--ink); border-color:var(--ox-mid); }
+  .dfilter.is-active{ color:var(--ox-blue); border-color:var(--ox-blue); background:#fff; }
+  html.ge .dfilter{ font-size:12.5px; }
+  .dir-switch{ font-size:14.5px; color:var(--mute); line-height:1.55; max-width:84ch; margin:6px 0 24px; }
+  .dir-switch b{ font-family:var(--mono); font-weight:600; color:var(--ox-blue); letter-spacing:.01em; }
+  .dir-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .dcard{ position:relative; display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:14px; padding:clamp(18px,1.6vw,24px); overflow:hidden; transition:transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+  .dcard::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--dc); opacity:0; transition:opacity .22s; }
+  .dcard:hover{ transform:translateY(-4px); border-color:color-mix(in srgb, var(--dc) 55%, var(--line)); box-shadow:0 22px 44px -28px rgba(0,33,71,.4); }
+  .dcard:hover::before{ opacity:1; }
+  .dc-top{ display:flex; align-items:center; gap:8px; }
+  .dc-dot{ width:9px; height:9px; border-radius:50%; background:var(--dc); }
+  .dc-cat{ font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--mute-2); }
+  html.ge .dc-cat{ font-size:9.5px; letter-spacing:.06em; }
+  .dc-name{ font-family:var(--serif); font-weight:600; font-size:clamp(17px,1.3vw,20px); color:var(--ox-blue); line-height:1.16; letter-spacing:-.01em; margin-top:11px; min-height:2.3em; }
+  html.ge .dc-name{ font-size:clamp(15px,1.1vw,17px); min-height:2.6em; }
+  .dc-meta{ display:flex; flex-wrap:wrap; gap:7px; margin-top:14px; }
+  .dc-chip{ display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600; color:var(--ink); background:var(--gray); border-radius:30px; padding:5px 11px; white-space:nowrap; }
+  .dc-chip svg{ width:13px; height:13px; stroke:var(--mute); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .dc-chip.room{ background:#fff; border:1px solid var(--line); color:var(--mute); }
+  .dc-mail{ display:inline-flex; align-items:center; gap:8px; margin-top:14px; padding-top:13px; border-top:1px solid var(--line); font-size:13.5px; font-weight:600; color:var(--ox-mid); word-break:break-all; transition:color .18s; }
+  .dc-mail svg{ width:15px; height:15px; flex:none; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .dcard:hover .dc-mail{ color:var(--pop-d); }
+  .dir-empty{ display:none; padding:48px 22px; text-align:center; color:var(--mute); font-size:16px; }
+  .dir-empty.show{ display:block; }
+  @media (max-width:980px){ .dir-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .dir-grid{ grid-template-columns:1fr; } .dc-name{ min-height:0; } }
+
+  /* ---- Working hours ---- */
+  .hours-grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .hcard{ position:relative; background:#fff; border:1px solid var(--line); border-radius:16px; padding:clamp(24px,2.4vw,34px); display:flex; flex-direction:column; }
+  .hcard .hc-top{ display:flex; align-items:center; gap:13px; }
+  .hcard .hc-ic{ width:46px; height:46px; border-radius:12px; display:grid; place-items:center; background:color-mix(in srgb, var(--hc) 14%, #fff); color:var(--hc); }
+  .hcard .hc-ic svg{ width:23px; height:23px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .hcard h3{ font-size:clamp(18px,1.5vw,23px); color:var(--ox-blue); line-height:1.1; letter-spacing:-.01em; }
+  .hc-rows{ margin-top:clamp(18px,2vw,24px); border-top:1px solid var(--line); }
+  .hc-row{ display:flex; align-items:baseline; justify-content:space-between; gap:14px; padding:13px 0; border-bottom:1px solid var(--line); }
+  .hc-row .hd{ font-size:14.5px; color:var(--mute); font-weight:600; }
+  .hc-row .ht{ font-family:var(--serif); font-weight:600; font-size:clamp(16px,1.2vw,19px); color:var(--ink); letter-spacing:.01em; }
+  .hc-row.closed .ht{ color:var(--mute-2); font-family:var(--sans); font-weight:600; font-size:14.5px; }
+  .hc-note{ margin-top:14px; font-size:13.5px; color:var(--mute); line-height:1.5; }
+  @media (max-width:680px){ .hours-grid{ grid-template-columns:1fr; } }
+
+  /* ---- Message form + anonymous feedback ---- */
+  .msg-grid{ display:grid; grid-template-columns:1.25fr 0.75fr; gap:clamp(26px,3.4vw,54px); align-items:start; }
+  .msg-lead h2{ color:#fff; font-size:clamp(24px,2.5vw,37px); line-height:1.06; letter-spacing:-.016em; }
+  .msg-lead p{ color:#cdddf0; font-size:clamp(15px,1.1vw,17px); line-height:1.55; margin-top:13px; max-width:48ch; }
+  html.ge .msg-lead h2{ font-size:clamp(21px,2.1vw,31px); }
+  .cform{ margin-top:clamp(22px,2.4vw,30px); }
+  .cf-grid{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field.full{ grid-column:1 / -1; }
+  .field label{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:#9fb4d0; }
+  html.ge .field label{ font-size:10px; }
+  .field input, .field textarea{ width:100%; font-family:inherit; font-size:15.5px; color:#fff; background:rgba(255,255,255,.06); border:1.5px solid rgba(255,255,255,.2); border-radius:12px; padding:13px 16px; outline:none; transition:border-color .2s, box-shadow .2s, background .2s; }
+  .field textarea{ min-height:128px; resize:vertical; line-height:1.5; }
+  .field input::placeholder, .field textarea::placeholder{ color:#7e92ad; }
+  .field input:focus, .field textarea:focus{ border-color:var(--yellow); background:rgba(255,255,255,.1); box-shadow:0 0 0 3px rgba(255,203,46,.16); }
+  .cform .btn{ margin-top:18px; border:none; }
+  .form-note{ margin-top:14px; font-size:12.5px; color:#9fb4d0; line-height:1.5; }
+  .form-ok{ display:none; align-items:center; gap:12px; margin-top:18px; padding:16px 18px; background:rgba(26,143,84,.16); border:1px solid rgba(46,191,120,.4); border-radius:12px; color:#bff0d6; font-size:14.5px; line-height:1.45; }
+  .form-ok.show{ display:flex; }
+  .form-ok svg{ width:22px; height:22px; flex:none; stroke:#6fe0a3; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+
+  .anon-card{ background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.18); border-radius:16px; padding:clamp(24px,2.4vw,32px); }
+  .anon-card .ac-ic{ width:48px; height:48px; border-radius:12px; display:grid; place-items:center; background:rgba(224,53,126,.18); color:#f7a8cd; margin-bottom:16px; }
+  .anon-card .ac-ic svg{ width:24px; height:24px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .anon-card h3{ color:#fff; font-size:clamp(18px,1.5vw,22px); line-height:1.12; letter-spacing:-.01em; }
+  .anon-card p{ color:#cdddf0; font-size:14.5px; line-height:1.55; margin-top:11px; }
+  .anon-card .anon-link{ display:inline-flex; align-items:center; gap:9px; margin-top:18px; font-weight:700; font-size:14px; color:var(--yellow); }
+  .anon-card .anon-link svg{ width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; transition:transform .22s; }
+  .anon-card .anon-link:hover svg{ transform:translateX(4px); }
+  .anon-div{ height:1px; background:rgba(255,255,255,.16); margin:clamp(22px,2.4vw,28px) 0; }
+  .anon-quick{ display:grid; gap:13px; }
+  .aq-row{ display:grid; grid-template-columns:20px 1fr; gap:12px; align-items:start; }
+  .aq-row svg{ width:19px; height:19px; margin-top:2px; stroke:var(--yellow); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .aq-row .aqk{ display:block; font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#9fb4d0; margin-bottom:3px; }
+  .aq-row .aqv{ font-size:14.5px; color:#fff; line-height:1.4; }
+  .aq-row .aqv a{ color:#fff; border-bottom:1px solid rgba(255,255,255,.32); }
+  .aq-row .aqv a:hover{ color:var(--yellow); border-color:var(--yellow); }
+  @media (max-width:860px){ .msg-grid{ grid-template-columns:1fr; } .cf-grid{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="Entrant.html" class="pill-link">Apply</a>
+      <span class="sep"></span>
+      <button data-menu-target="about" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, or search for undergraduate courses (first degrees) or graduate courses (after your first degree).</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="Catalog.html">Programs</a><a href="Schools.html">Schools</a><a href="Entrant.html">Applicants</a></div>
+  </div>
+</div>
+
+<!-- ===================== CONTACT HERO ===================== -->
+<section class="chero" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span>Contact</nav>
+    <div class="chero-head">
+      <div>
+        <span class="chero-kicker" data-reveal>IBSU · Contact</span>
+        <h1 data-reveal>Get in <em>touch</em></h1>
+      </div>
+      <div class="chero-lead" data-reveal>
+        <p>One campus, one switchboard, twenty-one departments. Find the office you need, see when we are open, or simply write to us — we will route your message to the right team.</p>
+        <nav class="chero-jump" aria-label="On this page">
+          <a href="#visit">Visit &amp; map</a>
+          <a href="#directory">Departments</a>
+          <a href="#hours">Working hours</a>
+          <a href="#message">Write to us</a>
+        </nav>
+      </div>
+    </div>
+    <div class="chero-card" data-reveal>
+      <img src="assets/photos/hero-meeting.jpg" alt="IBSU staff meeting on campus">
+      <div class="figs">
+        <span><b>21</b> Departments</span>
+        <span><b>5</b> Schools</span>
+        <span><b>1</b> Courtyard</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VISIT + MAP ===================== -->
+<section class="section blue" id="visit" data-screen-label="Visit &amp; Map">
+  <div class="container">
+    <div class="visit-grid">
+      <div class="visit-lead" data-reveal>
+        <h2>Visit the campus</h2>
+        <p>IBSU sits on the David Aghmashenebeli Alley, on Tbilisi&rsquo;s green northern edge — a single walled courtyard that holds all five schools, the library and the administration.</p>
+        <div class="vinfo">
+          <div class="vrow">
+            <span class="vi"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
+            <span><span class="vk">Address</span><span class="vv">Tbilisi, David Aghmashenebeli Alley, 13th km, #2</span></span>
+          </div>
+          <div class="vrow">
+            <span class="vi"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-1Z"/></svg></span>
+            <span><span class="vk">Phone</span><span class="vv"><a href="tel:+995322800064">+995 322 800 064</a></span></span>
+          </div>
+          <div class="vrow">
+            <span class="vi"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+            <span><span class="vk">Email</span><span class="vv"><a href="mailto:info@ibsu.edu.ge">info@ibsu.edu.ge</a></span></span>
+          </div>
+        </div>
+        <a class="btn light visit-cta" href="https://www.google.com/maps/search/?api=1&amp;query=International+Black+Sea+University+Tbilisi" target="_blank" rel="noopener">Get directions <svg class="arr" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+      <div class="map-card" data-reveal>
+        <span class="map-tag"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg> IBSU Campus</span>
+        <iframe title="Map of IBSU campus" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=44.7628%2C41.7918%2C44.7892%2C41.8078&amp;layer=mapnik&amp;marker=41.7998%2C44.7758"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEPARTMENT DIRECTORY ===================== -->
+<section class="section gray" id="directory" data-screen-label="Department Directory">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Department directory</h2>
+      <span class="pill" style="cursor:default;"><span id="dirCount">21</span>&nbsp;<span data-i18n>offices</span></span>
+    </div>
+    <p class="dir-switch" data-reveal>Every office shares one switchboard — <b>+995 322 800 064</b>. Dial the listed extension once you are connected, or email the team directly.</p>
+    <div class="dir-tools" data-reveal>
+      <div class="dir-search">
+        <svg viewBox="0 0 20 20"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg>
+        <input type="search" id="dirSearch" placeholder="Search departments, schools or services…" aria-label="Search departments">
+      </div>
+      <div class="dir-filters" id="dirFilters">
+        <button class="dfilter is-active" data-cat="all"><span class="fdot" style="--fc:#7b8694;"></span><span data-i18n>All</span></button>
+        <button class="dfilter" data-cat="admin"><span class="fdot" style="--fc:#1e62b3;"></span><span data-i18n>Administration</span></button>
+        <button class="dfilter" data-cat="schools"><span class="fdot" style="--fc:#e6a700;"></span><span data-i18n>Schools</span></button>
+        <button class="dfilter" data-cat="students"><span class="fdot" style="--fc:#e0357e;"></span><span data-i18n>Student services</span></button>
+        <button class="dfilter" data-cat="centers"><span class="fdot" style="--fc:#f15f2e;"></span><span data-i18n>Centers</span></button>
+      </div>
+    </div>
+    <div class="dir-grid" id="dirGrid" data-reveal></div>
+    <div class="dir-empty" id="dirEmpty">No departments match your search.</div>
+  </div>
+</section>
+
+<!-- ===================== WORKING HOURS ===================== -->
+<section class="section" id="hours" data-screen-label="Working Hours">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Working hours</h2>
+    </div>
+    <div class="hours-grid">
+      <div class="hcard" data-reveal style="--hc:#1e62b3;">
+        <div class="hc-top">
+          <span class="hc-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2.5v3M16 2.5v3"/></svg></span>
+          <h3>Administration</h3>
+        </div>
+        <div class="hc-rows">
+          <div class="hc-row"><span class="hd">Monday&ndash;Friday</span><span class="ht">09:00 &ndash; 18:00</span></div>
+          <div class="hc-row"><span class="hd">Lunch break</span><span class="ht">13:00 &ndash; 14:00</span></div>
+          <div class="hc-row closed"><span class="hd">Saturday&ndash;Sunday</span><span class="ht" data-i18n>Closed</span></div>
+        </div>
+        <p class="hc-note">Reception, the chancellery and most offices keep these hours throughout the academic year.</p>
+      </div>
+      <div class="hcard" data-reveal style="--hc:#1a8f54;">
+        <div class="hc-top">
+          <span class="hc-ic"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 5.5 14.5 4 17.5 4 20 5.5V19c-2.5-1.5-5.5-1.5-8 0-2.5-1.5-5.5-1.5-8 0Z"/><path d="M12 5.5V19"/></svg></span>
+          <h3>Library</h3>
+        </div>
+        <div class="hc-rows">
+          <div class="hc-row"><span class="hd">Monday&ndash;Friday</span><span class="ht">09:00 &ndash; 20:00</span></div>
+          <div class="hc-row"><span class="hd">Saturday</span><span class="ht">10:00 &ndash; 18:00</span></div>
+          <div class="hc-row closed"><span class="hd">Sunday</span><span class="ht" data-i18n>Closed</span></div>
+        </div>
+        <p class="hc-note">Reading rooms and the electronic resources desk stay open later than the administration block.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WRITE TO US + ANONYMOUS FEEDBACK ===================== -->
+<section class="section blue" id="message" data-screen-label="Write to us">
+  <div class="container">
+    <div class="msg-grid">
+      <div class="msg-lead" data-reveal>
+        <h2>Write to us</h2>
+        <p>Send a message and it reaches the relevant team. For admissions, study or general enquiries this is the quickest way to reach a real person.</p>
+        <form class="cform" id="contactForm" novalidate>
+          <div class="cf-grid">
+            <div class="field"><label for="cfFirst">First name</label><input type="text" id="cfFirst" name="first" placeholder="Your first name" autocomplete="given-name" required></div>
+            <div class="field"><label for="cfLast">Last name</label><input type="text" id="cfLast" name="last" placeholder="Your last name" autocomplete="family-name" required></div>
+            <div class="field full"><label for="cfEmail">Email</label><input type="email" id="cfEmail" name="email" placeholder="you@example.com" autocomplete="email" required></div>
+            <div class="field full"><label for="cfSubject">Subject</label><input type="text" id="cfSubject" name="subject" placeholder="What is your message about?" required></div>
+            <div class="field full"><label for="cfMessage">Message</label><textarea id="cfMessage" name="message" placeholder="Write your message…" required></textarea></div>
+          </div>
+          <button type="submit" class="btn">Send message <svg class="arr" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <p class="form-note">By sending you agree that IBSU may contact you about your enquiry.</p>
+          <div class="form-ok" id="formOk"><svg viewBox="0 0 24 24"><path d="M4 12.5 9 17.5 20 6.5"/></svg><span>Thank you — your message has been received. We will reply to the email you provided.</span></div>
+        </form>
+      </div>
+      <aside class="anon-card" data-reveal>
+        <span class="ac-ic"><svg viewBox="0 0 24 24"><path d="M12 3a4.5 4.5 0 0 1 4.5 4.5c0 2-1.3 3-2.5 3.9-.9.7-1 1.2-1 2.1M12 18.5v.01"/><circle cx="12" cy="12" r="9.5"/></svg></span>
+        <h3>Anonymous feedback</h3>
+        <p>Prefer not to leave your name? Share a concern, a complaint or an idea through our confidential feedback form — no account, no email required.</p>
+        <a class="anon-link" href="https://docs.google.com/forms/d/e/1FAIpQLScj5tAdiycnYXOXljvm6GOmk4cl2AlI1TAfM8jOnvcSs-VK1g/viewform" target="_blank" rel="noopener">Open the form <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="anon-div"></div>
+        <div class="anon-quick">
+          <div class="aq-row">
+            <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+            <span><span class="aqk">General email</span><span class="aqv"><a href="mailto:info@ibsu.edu.ge">info@ibsu.edu.ge</a></span></span>
+          </div>
+          <div class="aq-row">
+            <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-1Z"/></svg>
+            <span><span class="aqk">Switchboard</span><span class="aqv"><a href="tel:+995322800064">+995 322 800 064</a></span></span>
+          </div>
+          <div class="aq-row">
+            <svg viewBox="0 0 24 24"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.6"/></svg>
+            <span><span class="aqk">Find us</span><span class="aqv">Tbilisi, D. Aghmashenebeli Alley, 13th km, #2</span></span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<!-- ===================== GEORGIAN STRINGS ===================== -->
+<script>
+window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "Contact":"კონტაქტი",
+  "Home":"მთავარი",
+  "IBSU · Contact":"IBSU · კონტაქტი",
+  "Get in touch":"დაგვიკავშირდი",
+  "One campus, one switchboard, twenty-one departments. Find the office you need, see when we are open, or simply write to us — we will route your message to the right team.":"ერთი კამპუსი, ერთი სატელეფონო ხაზი, ოცდაერთი დეპარტამენტი. იპოვე საჭირო ოფისი, ნახე სამუშაო საათები ან უბრალოდ მოგვწერე — შენს შეტყობინებას სწორ გუნდს მივაწვდით.",
+  "Visit &amp; map":"ვიზიტი და რუკა",
+  "Visit & map":"ვიზიტი და რუკა",
+  "Departments":"დეპარტამენტები",
+  "Working hours":"სამუშაო საათები",
+  "Write to us":"მოგვწერეთ",
+  "Departments":"დეპარტამენტები",
+  "Courtyard":"ეზო",
+  "Schools":"სკოლები",
+  "Visit the campus":"ეწვიე კამპუსს",
+  "IBSU sits on the David Aghmashenebeli Alley, on Tbilisi’s green northern edge — a single walled courtyard that holds all five schools, the library and the administration.":"IBSU მდებარეობს დავით აღმაშენებლის ხეივანზე, თბილისის მწვანე ჩრდილოეთ კიდეზე — ერთი შემოღობილი ეზო, რომელშიც ხუთივე სკოლა, ბიბლიოთეკა და ადმინისტრაცია ერთიანდება.",
+  "Address":"მისამართი",
+  "Phone":"ტელეფონი",
+  "Email":"ელ-ფოსტა",
+  "Tbilisi, David Aghmashenebeli Alley, 13th km, #2":"თბილისი, დავით აღმაშენებლის ხეივანი, მე-13 კმ, #2",
+  "Tbilisi, D. Aghmashenebeli Alley, 13th km, #2":"თბილისი, დ. აღმაშენებლის ხეივანი, მე-13 კმ, #2",
+  "Get directions":"მარშრუტის გაგება",
+  "IBSU Campus":"IBSU კამპუსი",
+
+  "Department directory":"დეპარტამენტების ცნობარი",
+  "offices":"ოფისი",
+  "Every office shares one switchboard —":"ყველა ოფისი იყენებს ერთ სატელეფონო ხაზს —",
+  "Dial the listed extension once you are connected, or email the team directly.":". დაკავშირების შემდეგ აკრიფე მითითებული შიდა ნომერი ან მოწერე გუნდს პირდაპირ.",
+  "Search departments, schools or services…":"მოძებნე დეპარტამენტი, სკოლა ან სერვისი…",
+  "All":"ყველა",
+  "Administration":"ადმინისტრაცია",
+  "Student services":"სტუდენტური სერვისები",
+  "Centers":"ცენტრები",
+  "No departments match your search.":"ძიებას დეპარტამენტი არ შეესაბამება.",
+  "ext.":"შიდა",
+  "Room":"ოთახი",
+  "Website":"საიტი",
+
+  "Rector’s Office":"რექტორის აპარატი",
+  "Chancellery":"კანცელარია",
+  "HR Management &amp; Development":"ადამიანური რესურსების მართვისა და განვითარების დეპარტამენტი",
+  "HR Management & Development":"ადამიანური რესურსების მართვისა და განვითარების დეპარტამენტი",
+  "Legal Service":"იურიდიული სამსახური",
+  "PR &amp; Marketing":"საზოგადოებასთან ურთიერთობისა და მარკეტინგის დეპარტამენტი",
+  "PR & Marketing":"საზოგადოებასთან ურთიერთობისა და მარკეტინგის დეპარტამენტი",
+  "Data Protection Officer":"პერსონალურ მონაცემთა დაცვის ოფიცერი",
+  "School of Business":"ბიზნესის სკოლა",
+  "Education, Humanities &amp; Social Sciences":"განათლების, ჰუმანიტარული და სოციალური მეცნიერებების სკოლა",
+  "Education, Humanities & Social Sciences":"განათლების, ჰუმანიტარული და სოციალური მეცნიერებების სკოლა",
+  "Law &amp; Public Administration":"სამართლისა და სახელმწიფო მმართველობის სკოლა",
+  "Law & Public Administration":"სამართლისა და სახელმწიფო მმართველობის სკოლა",
+  "Computer Science &amp; Architecture":"კომპიუტერული მეცნიერებისა და არქიტექტურის სკოლა",
+  "Computer Science & Architecture":"კომპიუტერული მეცნიერებისა და არქიტექტურის სკოლა",
+  "School of Medicine":"მედიცინის სკოლა",
+  "Language Center":"ენების ცენტრი",
+  "Academic Process &amp; Examinations":"სასწავლო პროცესებისა და გამოცდების მართვის დეპარტამენტი",
+  "Academic Process & Examinations":"სასწავლო პროცესებისა და გამოცდების მართვის დეპარტამენტი",
+  "Student Affairs":"სტუდენტურ საქმეთა სამსახური",
+  "Student Financial Services":"სტუდენტების ფინანსური მომსახურების სამსახური",
+  "Career &amp; Industry Cooperation":"ინდუსტრიასთან თანამშრომლობისა და კარიერული განვითარების სამსახური",
+  "Career & Industry Cooperation":"ინდუსტრიასთან თანამშრომლობისა და კარიერული განვითარების სამსახური",
+  "Student &amp; Alumni Development":"სტუდენტთა და კურსდამთავრებულთა განვითარების დეპარტამენტი",
+  "Student & Alumni Development":"სტუდენტთა და კურსდამთავრებულთა განვითარების დეპარტამენტი",
+  "Library":"ბიბლიოთეკა",
+  "International Relations Office":"საერთაშორისო ურთიერთობების სამსახური",
+  "IBSU Academy":"IBSU აკადემია",
+  "Technology &amp; Entrepreneurship Center":"ტექნოლოგიებისა და მეწარმეობის ცენტრი",
+  "Technology & Entrepreneurship Center":"ტექნოლოგიებისა და მეწარმეობის ცენტრი",
+
+  "Monday–Friday":"ორშ–პარ",
+  "Saturday":"შაბათი",
+  "Sunday":"კვირა",
+  "Saturday–Sunday":"შაბ–კვ",
+  "Lunch break":"შესვენება",
+  "Closed":"დაკეტილია",
+  "Reception, the chancellery and most offices keep these hours throughout the academic year.":"მიმღები, კანცელარია და უმეტესი ოფისი ამ საათებში მუშაობს მთელი სასწავლო წლის განმავლობაში.",
+  "Reading rooms and the electronic resources desk stay open later than the administration block.":"სამკითხველო დარბაზები და ელექტრონული რესურსების სამსახური ადმინისტრაციაზე გვიანობამდე ღიაა.",
+
+  "Send a message and it reaches the relevant team. For admissions, study or general enquiries this is the quickest way to reach a real person.":"გამოაგზავნე შეტყობინება და ის შესაბამის გუნდს მიუვა. მიღების, სწავლის ან ზოგადი კითხვებისთვის ეს ცოცხალ ადამიანთან დაკავშირების ყველაზე სწრაფი გზაა.",
+  "First name":"სახელი",
+  "Last name":"გვარი",
+  "Subject":"თემა",
+  "Message":"შეტყობინება",
+  "Your first name":"შენი სახელი",
+  "Your last name":"შენი გვარი",
+  "What is your message about?":"რის შესახებ არის შენი შეტყობინება?",
+  "Write your message…":"დაწერე შენი შეტყობინება…",
+  "Send message":"გაგზავნა",
+  "By sending you agree that IBSU may contact you about your enquiry.":"გაგზავნით თქვენ ეთანხმებით, რომ IBSU დაგიკავშირდებათ თქვენი მოთხოვნის თაობაზე.",
+  "Thank you — your message has been received. We will reply to the email you provided.":"გმადლობთ — თქვენი შეტყობინება მიღებულია. ვუპასუხებთ მითითებულ ელ-ფოსტაზე.",
+  "Anonymous feedback":"ანონიმური უკუკავშირი",
+  "Prefer not to leave your name? Share a concern, a complaint or an idea through our confidential feedback form — no account, no email required.":"არ გსურს სახელის დატოვება? გააზიარე შენიშვნა, საჩივარი ან იდეა კონფიდენციალური ფორმის მეშვეობით — ანგარიშისა და ელ-ფოსტის გარეშე.",
+  "Open the form":"ფორმის გახსნა",
+  "General email":"ზოგადი ელ-ფოსტა",
+  "Switchboard":"სატელეფონო ხაზი",
+  "Find us":"მოგვძებნე"
+});
+</script>
+
+<!-- ===================== DIRECTORY DATA + RENDER ===================== -->
+<script>
+(function(){
+  var SW = "+995322800064";
+  var CATS = {
+    admin:   { label:"Administration",   color:"#1e62b3" },
+    schools: { label:"Schools",          color:"#e6a700" },
+    students:{ label:"Student services", color:"#e0357e" },
+    centers: { label:"Centers",          color:"#f15f2e" }
+  };
+  var DATA = [
+    { cat:"admin",    name:"Rector\u2019s Office",                 ext:"101", email:"rectorsoffice@ibsu.edu.ge" },
+    { cat:"admin",    name:"Chancellery",                          ext:"157", email:"chancellery@ibsu.edu.ge" },
+    { cat:"admin",    name:"HR Management & Development",          ext:"161", email:"hr@ibsu.edu.ge" },
+    { cat:"admin",    name:"Legal Service",                        ext:"146", email:"legaloffice@ibsu.edu.ge" },
+    { cat:"admin",    name:"PR & Marketing",                       ext:"195", email:"pr@ibsu.edu.ge" },
+    { cat:"admin",    name:"Data Protection Officer",              tel:"+995 555 50 51 58", site:"www.dpo.ge", siteUrl:"https://www.dpo.ge" },
+
+    { cat:"schools",  name:"School of Business",                   ext:"116", email:"bmfaculty@ibsu.edu.ge" },
+    { cat:"schools",  name:"Education, Humanities & Social Sciences", ext:"140", email:"bss@ibsu.edu.ge" },
+    { cat:"schools",  name:"Law & Public Administration",          email:"lawfaculty@ibsu.edu.ge" },
+    { cat:"schools",  name:"Computer Science & Architecture",      ext:"136", email:"scsa@ibsu.edu.ge" },
+    { cat:"schools",  name:"School of Medicine",                   ext:"206", email:"bsm@ibsu.edu.ge" },
+    { cat:"schools",  name:"Language Center",                      ext:"176", link:"Languages.html" },
+
+    { cat:"students", name:"Academic Process & Examinations",      ext:"182", email:"study@ibsu.edu.ge" },
+    { cat:"students", name:"Student Affairs",                      ext:"181", email:"studentaffairs@ibsu.edu.ge" },
+    { cat:"students", name:"Student Financial Services",           ext:"126 / 311", room:"A111", email:"finance@ibsu.edu.ge" },
+    { cat:"students", name:"Career & Industry Cooperation",        ext:"110", email:"careerplanning@ibsu.edu.ge" },
+    { cat:"students", name:"Student & Alumni Development",         email:"alumni@ibsu.edu.ge" },
+    { cat:"students", name:"Library",                              ext:"178", email:"library@ibsu.edu.ge" },
+
+    { cat:"centers",  name:"International Relations Office",        ext:"164", email:"iro@ibsu.edu.ge" },
+    { cat:"centers",  name:"IBSU Academy",                         ext:"207", email:"training@ibsu.edu.ge" },
+    { cat:"centers",  name:"Technology & Entrepreneurship Center", email:"iec@ibsu.edu.ge" }
+  ];
+
+  var PHONE_SVG = '<svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-1Z"/></svg>';
+  var DOOR_SVG  = '<svg viewBox="0 0 24 24"><path d="M14 3 5 5v15l9 1V3Z"/><path d="M14 4h5v16h-5"/><circle cx="11.5" cy="12" r="0.9" fill="currentColor" stroke="none"/></svg>';
+  var MAIL_SVG  = '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>';
+  var GLOBE_SVG = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.4 4 5.6 4 9s-1.5 6.6-4 9c-2.5-2.4-4-5.6-4-9s1.5-6.6 4-9Z"/></svg>';
+
+  var grid = document.getElementById('dirGrid');
+  var emptyEl = document.getElementById('dirEmpty');
+  var countEl = document.getElementById('dirCount');
+  var searchEl = document.getElementById('dirSearch');
+  var filtersEl = document.getElementById('dirFilters');
+  var state = { cat:"all", q:"" };
+
+  function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+  function card(d){
+    var c = CATS[d.cat];
+    var chips = '';
+    if(d.ext)  chips += '<span class="dc-chip">'+PHONE_SVG+'<span data-i18n>ext.</span> '+esc(d.ext)+'</span>';
+    if(d.tel)  chips += '<span class="dc-chip">'+PHONE_SVG+esc(d.tel)+'</span>';
+    if(d.room) chips += '<span class="dc-chip room">'+DOOR_SVG+'<span data-i18n>Room</span> '+esc(d.room)+'</span>';
+    var foot = '';
+    if(d.email)     foot = '<span class="dc-mail">'+MAIL_SVG+esc(d.email)+'</span>';
+    else if(d.site) foot = '<span class="dc-mail">'+GLOBE_SVG+esc(d.site)+'</span>';
+    else if(d.link) foot = '<span class="dc-mail">'+MAIL_SVG+'ibsu.edu.ge</span>';
+    var href = d.email ? 'mailto:'+d.email : (d.siteUrl ? d.siteUrl : (d.link ? d.link : '#'));
+    var ext = (d.siteUrl) ? ' target="_blank" rel="noopener"' : '';
+    return '<a class="dcard" href="'+href+'"'+ext+' data-cat="'+d.cat+'" style="--dc:'+c.color+'">'+
+      '<span class="dc-top"><span class="dc-dot"></span><span class="dc-cat" data-i18n>'+esc(c.label)+'</span></span>'+
+      '<span class="dc-name">'+esc(d.name)+'</span>'+
+      '<span class="dc-meta">'+chips+'</span>'+
+      foot+
+    '</a>';
+  }
+
+  function render(){
+    var q = state.q.trim().toLowerCase();
+    var rows = DATA.filter(function(d){
+      if(state.cat !== "all" && d.cat !== state.cat) return false;
+      if(!q) return true;
+      var hay = (d.name+' '+(d.email||'')+' '+CATS[d.cat].label).toLowerCase();
+      return hay.indexOf(q) !== -1;
+    });
+    grid.innerHTML = rows.map(card).join('');
+    countEl.textContent = rows.length;
+    emptyEl.classList.toggle('show', rows.length === 0);
+    if(document.documentElement.classList.contains('ge') && window.IBSU_i18n){ window.IBSU_i18n.translate(true); }
+  }
+
+  filtersEl.addEventListener('click', function(e){
+    var b = e.target.closest('.dfilter');
+    if(!b) return;
+    state.cat = b.dataset.cat;
+    [].forEach.call(filtersEl.querySelectorAll('.dfilter'), function(x){ x.classList.toggle('is-active', x===b); });
+    render();
+  });
+  searchEl.addEventListener('input', function(){ state.q = searchEl.value; render(); });
+
+  render();
+
+  /* keep search placeholder in sync with language */
+  function syncPlaceholder(){
+    var ge = document.documentElement.classList.contains('ge');
+    searchEl.placeholder = ge ? "მოძებნე დეპარტამენტი, სკოლა ან სერვისი…" : "Search departments, schools or services…";
+  }
+  new MutationObserver(syncPlaceholder).observe(document.documentElement, { attributes:true, attributeFilter:['class'] });
+  syncPlaceholder();
+})();
+</script>
+
+<!-- ===================== I18N + CHROME WIRING ===================== -->
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  /* header solid on scroll */
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* search overlay */
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+
+  /* language toggle */
+  var langToggle=document.getElementById('langToggle');
+  var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){
+    var ge=(l==='ge');
+    document.documentElement.lang=ge?'ka':'en';
+    document.documentElement.classList.toggle('ge',ge);
+    if(langToggle){langToggle.dataset.lang=l;}
+    if(ltCode){ltCode.textContent=ge?'EN':'GE';}
+    if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);
+    try{localStorage.setItem('ibsu-lang',l);}catch(e){}
+  }
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+
+  /* reveal (opacity only) */
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+
+  /* contact form */
+  var form=document.getElementById('contactForm');
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){ form.reportValidity(); return; }
+      document.getElementById('formOk').classList.add('show');
+      form.querySelector('button[type="submit"]').disabled=true;
+    });
+  }
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

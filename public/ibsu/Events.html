@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events — IBSU News</title>
+<meta name="description" content="What's on at IBSU — lectures, conferences, workshops, open days and ceremonies. Click any event to see the full details.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="stylesheet" href="news.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>html{background:#e9e6e0;}body{background:transparent;}</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU"><img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU"></a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch"><button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg><span class="lt-code">GE</span></button></div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span><a href="Entrant.html#start" class="pill-link">Apply</a><span class="sep"></span>
+      <button data-menu-target="news" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner"><h2>Search IBSU</h2><p>Search the IBSU website, news, announcements and events.</p><div class="so-field"><input type="search" placeholder="Search news &amp; the University website…" aria-label="Search"></div><div class="so-links"><a href="News.html">News home</a><a href="Academic-Calendar.html">Academic calendar</a><a href="News-IBSU.html">University news</a></div></div>
+</div>
+
+<section class="nhero has-card" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="News.html">News</a><span>/</span>Events</nav>
+    <div class="nhero-head">
+      <div><span class="nhero-kicker" data-reveal>IBSU · News</span><h1 data-reveal>Events <em>calendar</em></h1></div>
+      <div class="nhero-lead" data-reveal><p>What's on across campus — lectures, conferences, workshops, open days and ceremonies. Select an event for the full details.</p></div>
+    </div>
+    <div class="nhero-card" data-reveal><img src="assets/photos/audience.png" alt="IBSU events"></div>
+  </div>
+</section>
+
+<section class="section" id="upcoming" data-screen-label="Upcoming events">
+  <div class="container">
+    <div class="filterbar" data-reveal id="filterbar">
+      <button class="fchip is-active" data-filter="all">All events</button>
+      <button class="fchip" data-filter="conference">Conferences</button>
+      <button class="fchip" data-filter="workshop">Workshops</button>
+      <button class="fchip" data-filter="lecture">Lectures</button>
+      <button class="fchip" data-filter="openday">Open days</button>
+      <button class="fchip" data-filter="culture">Culture</button>
+      <span class="feed-count" id="feedCount"></span>
+    </div>
+    <div class="evgrid" id="evGrid" data-reveal></div>
+  </div>
+</section>
+
+<!-- DRAWER -->
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-label="Event details" aria-modal="true">
+  <button class="drawer-close" id="drawerClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6 18 18M18 6 6 18"/></svg></button>
+  <div class="drawer-scroll">
+    <div class="drawer-img"><img id="dImg" alt=""><div class="drawer-cal"><span class="big" id="dDay">05</span><span class="mo" id="dMo">Jun</span></div></div>
+    <div class="drawer-body">
+      <span class="d-cat" id="dCat">Event</span>
+      <h2 id="dTitle">Event title</h2>
+      <div class="drawer-facts">
+        <div class="df"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg><div><div class="k">When</div><div class="v" id="dWhen">—</div></div></div>
+        <div class="df"><svg viewBox="0 0 24 24"><path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg><div><div class="k">Where</div><div class="v" id="dWhere">—</div></div></div>
+        <div class="df"><svg viewBox="0 0 24 24"><path d="M4 14 20 7l-2 13-5-3-3 3-1-5Z"/></svg><div><div class="k">Organised by</div><div class="v" id="dOrg">—</div></div></div>
+      </div>
+      <div class="d-text" id="dText"></div>
+      <a class="btn" id="dLink" href="News-IBSU.html">Read related news <svg class="arr" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</aside>
+
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "News":"სიახლეები","Academic calendar":"აკადემიური კალენდარი","University news":"საუნივერსიტეტო სიახლეები","Events":"ღონისძიებები","IBSU · News":"IBSU · სიახლეები",
+  "calendar":"კალენდარი",
+  "What's on across campus — lectures, conferences, workshops, open days and ceremonies. Select an event for the full details.":"რა ხდება კამპუსზე — ლექციები, კონფერენციები, ვორქშოფები, ღია კარის დღეები და ცერემონიები. აირჩიე ღონისძიება სრული დეტალებისთვის.",
+  "All events":"ყველა ღონისძიება","Conferences":"კონფერენციები","Workshops":"ვორქშოფები","Lectures":"ლექციები","Open days":"ღია კარის დღეები","Culture":"კულტურა",
+  "When":"როდის","Where":"სად","Organised by":"ორგანიზატორი","Read related news":"წაიკითხე დაკავშირებული სიახლე",
+  "Details":"დეტალები",
+  "Street Art at IBSU":"ქუჩის ხელოვნება IBSU-ში",
+  "First Steps in Architecture":"პირველი ნაბიჯები არქიტექტურაში",
+  "16th International American Studies Conference":"მე-16 საერთაშორისო ამერიკისმცოდნეობის კონფერენცია",
+  "IBSU Open Day for applicants":"IBSU-ის ღია კარის დღე აბიტურიენტებისთვის",
+  "Guest lecture: technology and the future of work":"სტუმარი ლექტორი: ტექნოლოგია და შრომის მომავალი",
+  "Public doctoral defence — Computer Science":"საჯარო სადოქტორო დაცვა — კომპიუტერული მეცნიერება",
+  "Student culture night":"სტუდენტური კულტურის საღამო",
+  "Culture · Project":"კულტურა · პროექტი",
+  "Workshop · Outreach":"ვორქშოფი · ღონისძიება",
+  "Conference · International":"კონფერენცია · საერთაშორისო",
+  "Conference · Research":"კონფერენცია · კვლევა",
+  "Open day · Admission":"ღია კარის დღე · მიღება",
+  "Public lecture":"საჯარო ლექცია",
+  "Doctoral defence":"სადოქტორო დაცვა",
+  "Culture · Student life":"კულტურა · სტუდენტური ცხოვრება",
+  "Fri 05 Jun 2026 · 13:00–15:00":"პარ 05 ივნ 2026 · 13:00–15:00",
+  "Sat 06 – Sun 07 Jun 2026 · 14:00–17:00":"შაბ 06 – კვ 07 ივნ 2026 · 14:00–17:00",
+  "Mon 08 Jun 2026 · 10:00":"ორშ 08 ივნ 2026 · 10:00",
+  "Tue 19 – Wed 20 May 2026":"სამშ 19 – ოთხ 20 მაი 2026",
+  "Wed 24 Jun 2026 · 11:00–16:00":"ოთხ 24 ივნ 2026 · 11:00–16:00",
+  "Thu 02 Jul 2026 · 15:00":"ხუთ 02 ივლ 2026 · 15:00",
+  "Wed 24 Jun 2026 · 13:00":"ოთხ 24 ივნ 2026 · 13:00",
+  "Fri 12 Jun 2026 · 18:00":"პარ 12 ივნ 2026 · 18:00",
+  "IBSU courtyard wall":"IBSU-ის ეზოს კედელი",
+  "School of Computer Science & Architecture":"კომპიუტერული მეცნიერებისა და არქიტექტურის სკოლა",
+  "IBSU main auditorium":"IBSU-ის მთავარი აუდიტორია",
+  "IBSU, Tbilisi":"IBSU, თბილისი",
+  "IBSU campus":"IBSU-ის კამპუსი",
+  "Senate hall":"სენატის დარბაზი",
+  "Dissertation council room":"სადისერტაციო საბჭოს ოთახი",
+  "IBSU atrium":"IBSU-ის ატრიუმი",
+  "“Transforming the Future” project":"პროექტი „მომავლის ტრანსფორმაცია“",
+  "IBSU architecture students":"IBSU-ის არქიტექტურის სტუდენტები",
+  "School of Education, Humanities & Social Sciences":"განათლების, ჰუმანიტარიისა და სოციალურ მეცნიერებათა სკოლა",
+  "Admissions Office":"მიღების ოფისი",
+  "School of Business":"ბიზნესის სკოლა",
+  "Doctoral Office":"სადოქტორო ოფისი",
+  "Student clubs":"სტუდენტური კლუბები",
+  "Students paint the IBSU wall with the best sketches selected from the “Transforming the Future” project, working alongside professional artists.":"სტუდენტები ხატავენ IBSU-ის კედელს „მომავლის ტრანსფორმაციის“ პროექტიდან შერჩეული საუკეთესო ესკიზებით, პროფესიონალ ხელოვანებთან ერთად.",
+  "Open to all students and staff; materials are provided on site.":"ღიაა ყველა სტუდენტისა და თანამშრომლისთვის; მასალა ადგილზე მიეწოდება.",
+  "A hands-on workshop for school students in grades X–XII, led by IBSU’s own architecture students.":"პრაქტიკული ვორქშოფი X–XII კლასის მოსწავლეებისთვის, რომელსაც IBSU-ის არქიტექტურის სტუდენტები უძღვებიან.",
+  "Participants try basic design and model-making and meet the faculty. Registration is required.":"მონაწილეები ცდიან საბაზისო დიზაინსა და მაკეტირებას და ხვდებიან პროფესორებს. საჭიროა რეგისტრაცია.",
+  "The 16th edition of the conference marks 250 years of the US Declaration of Independence.":"კონფერენციის მე-16 გამოშვება აშშ-ის დამოუკიდებლობის დეკლარაციის 250 წელს აღნიშნავს.",
+  "Researchers from Georgia and abroad present across panels on history, politics, literature and culture.":"მკვლევრები საქართველოდან და საზღვარგარეთიდან წარადგენენ მოხსენებებს ისტორიის, პოლიტიკის, ლიტერატურისა და კულტურის პანელებზე.",
+  "The International Research Conference on Education, English Language Teaching and Translation returns to IBSU.":"საერთაშორისო სამეცნიერო კონფერენცია განათლების, ინგლისური ენის სწავლებისა და თარგმანის შესახებ ბრუნდება IBSU-ში.",
+  "Two days of keynotes, panels and workshops on the science of learning, ELT and translation.":"ორი დღე მთავარი მოხსენებების, პანელებისა და ვორქშოფებისა სწავლის მეცნიერების, ELT-ისა და თარგმანის შესახებ.",
+  "Prospective students and parents are invited to tour the campus, meet faculty from all five schools and learn about admission and scholarships.":"მომავალი სტუდენტები და მშობლები მოწვეულნი არიან დაათვალიერონ კამპუსი, გაიცნონ ხუთივე სკოლის პროფესორები და გაეცნონ მიღებასა და სტიპენდიებს.",
+  "Drop-in; no registration required.":"თავისუფალი დასწრება; რეგისტრაცია არ არის საჭირო.",
+  "An invited industry speaker explores how automation and AI are reshaping careers, and what it means for today’s graduates.":"მოწვეული ინდუსტრიის სპიკერი განიხილავს, როგორ ცვლის ავტომატიზაცია და AI კარიერას და რას ნიშნავს ეს დღევანდელი კურსდამთავრებულებისთვის.",
+  "Open to students of all schools.":"ღიაა ყველა სკოლის სტუდენტისთვის.",
+  "A public defence of a doctoral dissertation in Computer Science before the dissertation council.":"სადოქტორო დისერტაციის საჯარო დაცვა კომპიუტერულ მეცნიერებაში სადისერტაციო საბჭოს წინაშე.",
+  "Members of the academic community and the public are welcome to attend.":"აკადემიური საზოგადოებისა და საზოგადოების წევრები მოწვეულნი არიან დასასწრებად.",
+  "An evening of music, poetry and performance organised by IBSU’s student clubs.":"მუსიკის, პოეზიისა და პერფორმანსის საღამო, ორგანიზებული IBSU-ის სტუდენტური კლუბების მიერ.",
+  "All students and staff welcome.":"ყველა სტუდენტი და თანამშრომელი მოწვეულია.",
+  "More from News":"სხვა სიახლეებიდან","School news":"სკოლების სიახლეები","International news":"საერთაშორისო სიახლეები","Scientific news":"სამეცნიერო სიახლეები","Student life":"სტუდენტური ცხოვრება","IBSU newspaper":"IBSU გაზეთი","Announcements":"განცხადებები","Events calendar":"ღონისძიებების კალენდარი","Scientific journals":"სამეცნიერო ჟურნალები","IBSU in the media":"IBSU მედიაში","Quick links":"სწრაფი ბმულები","About IBSU":"IBSU-ს შესახებ","Programs":"პროგრამები","Jobs and vacancies":"სამსახური და ვაკანსიები","Map & contact":"რუკა და კონტაქტი","Any questions?":"გაქვს კითხვები?","Connect with us":"დაგვიკავშირდი","News home":"სიახლეების მთავარი"
+});</script>
+<script>
+window.IBSU_EVENTS = [
+  {id:"streetart",cat:"culture",catLabel:"Culture · Project",day:"05",mo:"Jun",img:"assets/photos/stickers.png",title:"Street Art at IBSU",when:"Fri 05 Jun 2026 · 13:00–15:00",where:"IBSU courtyard wall",org:"\u201cTransforming the Future\u201d project",text:"<p>Students paint the IBSU wall with the best sketches selected from the \u201cTransforming the Future\u201d project, working alongside professional artists.</p><p>Open to all students and staff; materials are provided on site.</p>",link:"News-Student.html"},
+  {id:"architecture",cat:"workshop",catLabel:"Workshop · Outreach",day:"06",mo:"Jun",img:"assets/photos/desk-blue.png",title:"First Steps in Architecture",when:"Sat 06 – Sun 07 Jun 2026 · 14:00–17:00",where:"School of Computer Science & Architecture",org:"IBSU architecture students",text:"<p>A hands-on workshop for school students in grades X\u2013XII, led by IBSU\u2019s own architecture students.</p><p>Participants try basic design and model-making and meet the faculty. Registration is required.</p>",link:"School-Computing.html"},
+  {id:"american",cat:"conference",catLabel:"Conference · International",day:"08",mo:"Jun",img:"assets/photos/audience.png",title:"16th International American Studies Conference",when:"Mon 08 Jun 2026 · 10:00",where:"IBSU main auditorium",org:"School of Education, Humanities & Social Sciences",text:"<p>The 16th edition of the conference marks 250 years of the US Declaration of Independence.</p><p>Researchers from Georgia and abroad present across panels on history, politics, literature and culture.</p>",link:"News-International.html"},
+  {id:"irceelt",cat:"conference",catLabel:"Conference · Research",day:"20",mo:"May",img:"assets/photos/hero-meeting.jpg",title:"IRCEELT 2026",when:"Tue 19 – Wed 20 May 2026",where:"IBSU, Tbilisi",org:"School of Education, Humanities & Social Sciences",text:"<p>The International Research Conference on Education, English Language Teaching and Translation returns to IBSU.</p><p>Two days of keynotes, panels and workshops on the science of learning, ELT and translation.</p>",link:"NewsPost.html"},
+  {id:"openday",cat:"openday",catLabel:"Open day · Admission",day:"24",mo:"Jun",img:"assets/photos/group.png",title:"IBSU Open Day for applicants",when:"Wed 24 Jun 2026 · 11:00–16:00",where:"IBSU campus",org:"Admissions Office",text:"<p>Prospective students and parents are invited to tour the campus, meet faculty from all five schools and learn about admission and scholarships.</p><p>Drop-in; no registration required.</p>",link:"Entrant.html"},
+  {id:"guestlecture",cat:"lecture",catLabel:"Public lecture",day:"02",mo:"Jul",img:"assets/photos/man-navy.png",title:"Guest lecture: technology and the future of work",when:"Thu 02 Jul 2026 · 15:00",where:"Senate hall",org:"School of Business",text:"<p>An invited industry speaker explores how automation and AI are reshaping careers, and what it means for today\u2019s graduates.</p><p>Open to students of all schools.</p>",link:"School-Business.html"},
+  {id:"defence",cat:"lecture",catLabel:"Doctoral defence",day:"24",mo:"Jun",img:"assets/photos/notebook-pink.png",title:"Public doctoral defence — Computer Science",when:"Wed 24 Jun 2026 · 13:00",where:"Dissertation council room",org:"Doctoral Office",text:"<p>A public defence of a doctoral dissertation in Computer Science before the dissertation council.</p><p>Members of the academic community and the public are welcome to attend.</p>",link:"Announcements.html#defences"},
+  {id:"musicnight",cat:"culture",catLabel:"Culture · Student life",day:"12",mo:"Jun",img:"assets/photos/anniversary.png",title:"Student culture night",when:"Fri 12 Jun 2026 · 18:00",where:"IBSU atrium",org:"Student clubs",text:"<p>An evening of music, poetry and performance organised by IBSU\u2019s student clubs.</p><p>All students and staff welcome.</p>",link:"News-Student.html"}
+];
+</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+
+  /* build event cards */
+  var grid=document.getElementById('evGrid');var data=window.IBSU_EVENTS||[];
+  data.forEach(function(ev,i){
+    var a=document.createElement('button');
+    a.className='evcard';a.type='button';a.setAttribute('data-cats',ev.cat);a.setAttribute('data-id',ev.id);
+    a.innerHTML='<span class="ev-img"><img src="'+ev.img+'" alt=""><span class="ev-cal"><span class="m">'+ev.mo+'</span><span class="d">'+ev.day+'</span></span></span>'+
+      '<span class="ev-body"><span class="ev-when">'+ev.when+'</span><h3>'+ev.title+'</h3><p>'+ev.catLabel+'</p><span class="ev-more">Details <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>';
+    grid.appendChild(a);
+  });
+  if(window.IBSU_i18n && document.documentElement.classList.contains('ge')) window.IBSU_i18n.translate(true);
+
+  /* filter */
+  var bar=document.getElementById('filterbar');var countEl=document.getElementById('feedCount');
+  var cards=[].slice.call(grid.querySelectorAll('.evcard'));
+  function applyFilter(f){var shown=0;cards.forEach(function(c){var on=(f==='all'||c.getAttribute('data-cats')===f);c.classList.toggle('is-hidden',!on);if(on)shown++;});if(countEl)countEl.textContent=shown+' '+(shown===1?'event':'events');}
+  bar.addEventListener('click',function(e){var b=e.target.closest('.fchip');if(!b)return;[].forEach.call(bar.querySelectorAll('.fchip'),function(x){x.classList.toggle('is-active',x===b);});applyFilter(b.getAttribute('data-filter'));});
+  applyFilter('all');
+
+  /* drawer */
+  var scrim=document.getElementById('drawerScrim');var drawer=document.getElementById('drawer');
+  var dImg=document.getElementById('dImg'),dDay=document.getElementById('dDay'),dMo=document.getElementById('dMo'),
+      dCat=document.getElementById('dCat'),dTitle=document.getElementById('dTitle'),dWhen=document.getElementById('dWhen'),
+      dWhere=document.getElementById('dWhere'),dOrg=document.getElementById('dOrg'),dText=document.getElementById('dText'),dLink=document.getElementById('dLink');
+  function openDrawer(ev){
+    dImg.src=ev.img;dDay.textContent=ev.day;dMo.textContent=ev.mo;dCat.textContent=ev.catLabel;dTitle.textContent=ev.title;
+    dWhen.textContent=ev.when;dWhere.textContent=ev.where;dOrg.textContent=ev.org;dText.innerHTML=ev.text;dLink.href=ev.link;
+    if(window.IBSU_i18n && document.documentElement.classList.contains('ge')) window.IBSU_i18n.translate(true);
+    scrim.classList.add('open');drawer.classList.add('open');document.body.style.overflow='hidden';
+  }
+  function closeDrawer(){scrim.classList.remove('open');drawer.classList.remove('open');document.body.style.overflow='';}
+  grid.addEventListener('click',function(e){var c=e.target.closest('.evcard');if(!c)return;var id=c.getAttribute('data-id');var ev=data.filter(function(x){return x.id===id;})[0];if(ev)openDrawer(ev);});
+  scrim.addEventListener('click',closeDrawer);
+  document.getElementById('drawerClose').addEventListener('click',closeDrawer);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeDrawer();so.classList.remove('open');}});
+
+  /* reveal */
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

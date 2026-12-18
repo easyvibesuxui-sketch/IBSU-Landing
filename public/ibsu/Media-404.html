@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Off air — IBSU Media Centre</title>
+<meta name="description" content="The page you were looking for isn't in the Media Centre — it may have moved, been renamed, or never aired.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="stylesheet" href="news.css?v=2">
+<link rel="stylesheet" href="media.css?v=6">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style id="m404">
+  .m404-bg{ position:fixed; inset:0; width:100%; height:100%; object-fit:cover; z-index:0; }
+  .m404{ position:relative; overflow:hidden; background:color-mix(in srgb,var(--ox-blue) 60%,transparent); color:#fff;
+    min-height:100vh; display:flex; align-items:center;
+    padding:clamp(120px,16vh,180px) 0 clamp(64px,9vh,110px); }
+  .m404::after{ content:""; position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(120% 90% at 82% 20%, color-mix(in srgb,var(--yellow) 16%,transparent) 0%, transparent 55%); }
+  .m404 .container{ position:relative; z-index:2; }
+  .m404-grid{ display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(30px,5vw,80px); align-items:center; }
+  @media (max-width:880px){ .m404-grid{ grid-template-columns:1fr; gap:34px; } }
+
+  .m404 .kick{ display:inline-flex; align-items:center; gap:11px; font-family:var(--mono); font-size:12px;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--yellow); margin-bottom:22px; }
+  .m404 .kick .blip{ width:8px; height:8px; border-radius:50%; background:var(--yellow);
+    box-shadow:0 0 0 0 color-mix(in srgb,var(--yellow) 70%,transparent); animation:m404blip 1.6s ease-out infinite; }
+  @keyframes m404blip{ 0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--yellow) 60%,transparent);} 70%{box-shadow:0 0 0 12px transparent;} 100%{box-shadow:0 0 0 0 transparent;} }
+  .m404 h1{ font-family:var(--serif); font-weight:600; font-size:clamp(30px,4.4vw,58px); line-height:1.02;
+    letter-spacing:-.02em; margin:0; max-width:15ch; }
+  .m404 h1 em{ font-style:italic; color:var(--yellow); }
+  html.ge .m404 h1{ font-size:clamp(23px,3vw,40px); } html.ge .m404 h1 em{ font-style:normal; }
+  .m404 .lead{ font-size:clamp(15px,1.15vw,17px); line-height:1.6; color:#d8d8dc; max-width:56ch; margin:22px 0 0; }
+  .m404 .acts{ display:flex; flex-wrap:wrap; gap:13px; margin-top:34px; }
+  .m404 .btn{ display:inline-flex; align-items:center; gap:10px; border-radius:44px; padding:13px 24px;
+    font-family:var(--sans); font-weight:700; font-size:14.5px; text-decoration:none; transition:transform .2s, background .2s, color .2s, border-color .2s; }
+  .m404 .btn svg{ width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .m404 .btn.primary{ background:var(--yellow); color:#1c1c21; }
+  .m404 .btn.primary:hover{ background:var(--yellow-2); transform:translateY(-2px); }
+  .m404 .btn.ghost{ background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.34); }
+  .m404 .btn.ghost:hover{ background:#fff; color:#1c1c21; border-color:#fff; }
+  .m404 .links{ display:flex; flex-wrap:wrap; gap:10px 26px; margin-top:30px; }
+  .m404 .links a{ font-size:13.5px; font-weight:600; color:#c9c9ce; text-decoration:none; display:inline-flex; align-items:center; gap:8px; transition:color .18s; }
+  .m404 .links a::before{ content:"→"; color:var(--yellow); font-family:var(--mono); }
+  .m404 .links a:hover{ color:#fff; }
+
+  /* "off air" broadcast card */
+  .m404-tv{ position:relative; border:1px solid rgba(255,255,255,.14); border-radius:18px; overflow:hidden;
+    background:#141418; box-shadow:0 40px 90px -50px rgba(0,0,0,.8); }
+  .m404-tv .tvbar{ display:flex; align-items:center; justify-content:space-between; gap:10px; padding:13px 16px;
+    border-bottom:1px solid rgba(255,255,255,.1); font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:#9a9aa2; }
+  .m404-tv .tvbar b{ color:var(--yellow); font-weight:500; display:inline-flex; align-items:center; gap:7px; }
+  .m404-tv .tvbar b i{ width:7px; height:7px; border-radius:50%; background:var(--yellow); animation:m404blip 1.6s ease-out infinite; }
+  .m404-tv .screen{ position:relative; aspect-ratio:16/10; display:grid; place-items:center;
+    background:repeating-linear-gradient(0deg,#111 0 3px,#17171c 3px 6px); }
+  .m404-tv .screen::before{ content:""; position:absolute; inset:0; opacity:.5; mix-blend-mode:screen;
+    background:repeating-linear-gradient(115deg, rgba(255,203,46,.05) 0 8px, transparent 8px 22px), repeating-linear-gradient(-30deg, rgba(255,255,255,.04) 0 6px, transparent 6px 20px);
+    animation:m404scan 6s linear infinite; }
+  @keyframes m404scan{ to{ transform:translateY(6px); } }
+  .m404-tv .num{ position:relative; z-index:2; font-family:var(--serif); font-weight:700; font-size:clamp(66px,10vw,128px);
+    line-height:1; color:var(--yellow); letter-spacing:-.03em; text-shadow:0 0 40px color-mix(in srgb,var(--yellow) 40%,transparent); }
+  .m404-tv .num small{ display:block; font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.22em;
+    text-transform:uppercase; color:#c9c9ce; text-shadow:none; text-align:center; margin-top:10px; }
+  .m404-tv .eq{ position:absolute; left:16px; bottom:14px; z-index:2; display:flex; align-items:flex-end; gap:4px; height:26px; }
+  .m404-tv .eq span{ width:4px; background:var(--yellow); border-radius:2px; animation:m404eq 1s ease-in-out infinite; }
+  .m404-tv .eq span:nth-child(2){ animation-delay:.15s; } .m404-tv .eq span:nth-child(3){ animation-delay:.3s; }
+  .m404-tv .eq span:nth-child(4){ animation-delay:.45s; } .m404-tv .eq span:nth-child(5){ animation-delay:.6s; }
+  @keyframes m404eq{ 0%,100%{ height:7px; } 50%{ height:24px; } }
+  @media (prefers-reduced-motion: reduce){ .m404-tv .screen::before, .m404-tv .eq span, .m404 .kick .blip, .m404-tv .tvbar b i{ animation:none; } }
+</style>
+</head>
+<body>
+
+<video class="m404-bg" autoplay muted playsinline aria-hidden="true">
+  <source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260508_215831_c6a8989c-d716-4d8d-8745-e972a2eec711.mp4" type="video/mp4">
+</video>
+
+<section class="m404" data-screen-label="404 page">
+  <div class="container">
+    <div class="m404-grid">
+      <div>
+        <span class="kick" data-reveal><span class="blip"></span><span data-en="IBSU Media Centre · Off air" data-ge="IBSU მედია ცენტრი · ეთერს გარეთ">IBSU Media Centre · Off air</span></span>
+        <h1 data-reveal data-en="This story never <em>made air</em>." data-ge="ეს ამბავი <em>ეთერში</em> არ გასულა.">This story never <em>made air</em>.</h1>
+        <p class="lead" data-reveal data-en="The page you followed isn't in the Media Centre — it may have moved, been renamed, or was never published. No signal here, but the newsroom is one click away." data-ge="გვერდი, რომელსაც გაჰყევი, მედია ცენტრში არ არის — შესაძლოა გადატანილი, გადარქმეული ან საერთოდ გამოუქვეყნებელი იყოს. აქ სიგნალი არ არის, მაგრამ რედაქცია ერთ დაწკაპუნებზეა.">The page you followed isn't in the Media Centre — it may have moved, been renamed, or was never published. No signal here, but the newsroom is one click away.</p>
+        <div class="acts" data-reveal>
+          <a class="btn primary" href="Media.html">
+            <svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg>
+            <span data-en="Back to the Media Centre" data-ge="მედია ცენტრში დაბრუნება">Back to the Media Centre</span>
+          </a>
+          <a class="btn ghost" href="Media-News.html">
+            <svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
+            <span data-en="Latest news" data-ge="უახლესი ამბები">Latest news</span>
+          </a>
+        </div>
+        <nav class="links" data-reveal aria-label="Helpful links">
+          <a href="Media-Radio.html" data-en="Radio IBSU" data-ge="რადიო IBSU">Radio IBSU</a>
+          <a href="Media-Newspaper.html" data-en="Newspaper" data-ge="გაზეთი">Newspaper</a>
+          <a href="Media-Theses.html" data-en="Diploma theses" data-ge="სადიპლომო ნაშრომები">Diploma theses</a>
+          <a href="Media-Contact.html" data-en="Contact us" data-ge="დაგვიკავშირდი">Contact us</a>
+        </nav>
+      </div>
+
+      <div class="m404-tv" data-reveal aria-hidden="true">
+        <div class="tvbar">
+          <span data-en="Channel · IBSU" data-ge="არხი · IBSU">Channel · IBSU</span>
+          <b><i></i><span data-en="No signal" data-ge="სიგნალი არ არის">No signal</span></b>
+        </div>
+        <div class="screen">
+          <div class="num">404<small data-en="Page not found" data-ge="გვერდი ვერ მოიძებნა">Page not found</small></div>
+          <div class="eq"><span></span><span></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<button type="button" id="mLang404" aria-label="Switch language" style="position:fixed;top:26px;right:clamp(20px,4vw,72px);z-index:40;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;background:transparent;border:1.5px solid rgba(255,255,255,.3);border-radius:40px;padding:9px 16px;cursor:pointer;">GE</button>
+
+<script>
+(function(){
+  /* content uses [data-reveal] — no chrome here, so reveal them straight away */
+  document.querySelectorAll('[data-reveal]').forEach(function(el){ el.classList.add('in'); });
+
+  var btn = document.getElementById('mLang404');
+  var ge = false;
+  try { ge = localStorage.getItem('ibsu-lang') === 'ge'; } catch(e){}
+  function apply(){
+    document.documentElement.lang = ge ? 'ka' : 'en';
+    document.documentElement.classList.toggle('ge', ge);
+    btn.textContent = ge ? 'EN' : 'GE';
+    document.querySelectorAll('[data-en]').forEach(function(el){
+      var v = el.getAttribute(ge ? 'data-ge' : 'data-en'); if (v == null) return;
+      if (/<[a-z]/i.test(v)) el.innerHTML = v; else el.textContent = v;
+    });
+  }
+  btn.addEventListener('click', function(){
+    ge = !ge;
+    try { localStorage.setItem('ibsu-lang', ge ? 'ge' : 'en'); } catch(e){}
+    apply();
+  });
+  apply();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>News — IBSU Student Clubs</title>
+<meta name="description" content="IBSU student-club news story — what happened, when, and the club behind it.">
+<link rel="stylesheet" href="clubs.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+</head>
+<body data-here="news">
+
+<!-- ===================== NEWS HERO ===================== -->
+<section class="prof-hero has-photo" id="newsHero" data-screen-label="News hero">
+  <div class="ph-photo" aria-hidden="true"><img id="npHeroImg" alt=""></div>
+  <div class="ph-inner">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="Clubs.html" data-en="Home" data-ge="მთავარი">Home</a><span>/</span>
+      <a href="Clubs-News.html" data-en="News" data-ge="სიახლეები">News</a><span>/</span>
+      <span id="crumbName">—</span>
+    </nav>
+    <span class="ph-cat" id="npCat">—</span>
+    <h1 id="npName">—</h1>
+    <p class="ph-lead" id="npLead">—</p>
+    <div class="ph-meta" id="npMeta"></div>
+  </div>
+</section>
+
+<!-- ===================== NEWS BODY ===================== -->
+<section class="sec" data-screen-label="News body">
+  <div class="wrap">
+    <div class="prof-body">
+      <div class="prof-main">
+        <h2 data-en="The story" data-ge="ამბავი">The story</h2>
+        <div id="npBody"></div>
+
+        <h2 data-en="Gallery" data-ge="გალერეა">Gallery</h2>
+        <div class="prof-gallery" id="npGallery"></div>
+      </div>
+
+      <aside class="proj-side" id="newsSide" data-reveal>
+        <div class="ps-card">
+          <h3 data-en="The club behind it" data-ge="კლუბი ამის უკან">The club behind it</h3>
+          <a class="ps-club" id="psClubLink" href="#">
+            <span class="psc-ic"><svg viewBox="0 0 24 24" id="pscIcon"></svg></span>
+            <span class="psc-txt"><b id="pscName">—</b><span id="pscCat">—</span></span>
+          </a>
+          <a class="ps-all" id="psClubGo" href="#"><span data-en="Visit the club" data-ge="კლუბის ნახვა">Visit the club</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+        <div class="ps-card">
+          <h3 data-en="Browse" data-ge="დათვალიერება">Browse</h3>
+          <div class="ps-cats">
+            <a href="Clubs-News.html" data-en="News" data-ge="სიახლეები">News</a>
+            <a href="Clubs-Projects.html" data-en="Projects" data-ge="პროექტები">Projects</a>
+            <a href="Clubs-Directory.html" data-en="All clubs" data-ge="ყველა კლუბი">All clubs</a>
+          </div>
+        </div>
+        <div class="ps-card">
+          <h3 data-en="More clubs to explore" data-ge="სხვა კლუბები">More clubs to explore</h3>
+          <ul class="ps-list" id="psClubs"></ul>
+          <a class="ps-all ps-all--btn" href="Clubs-Directory.html"><span data-en="See all clubs" data-ge="იხილეთ ყველა კლუბი">See all clubs</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- more news -->
+<section class="sec band" data-screen-label="More news">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sh-l"><span class="ey" data-en="Keep reading" data-ge="გააგრძელე კითხვა">Keep reading</span><h2 data-en="More news" data-ge="სხვა სიახლეები">More news</h2></div>
+      <a class="btn ghost sm" href="Clubs-News.html"><span data-en="All news" data-ge="ყველა სიახლე">All news</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="news-grid" id="moreNews"></div>
+  </div>
+</section>
+
+<script src="clubs-data.js?v=1"></script>
+<script src="clubs-feed.js?v=1"></script>
+<script>
+(function(){
+  var D=window.ClubsData, F=window.ClubsFeed;
+  var n=F.getProfileNews();
+  var c=D.bySlug(n.club);
+  var ARR='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+  function ge(){return document.documentElement.classList.contains('ge');}
+  function t(o,k){return o[k+(ge()?'_ge':'_en')]||'';}
+  var IMG=function(id){return 'https://images.unsplash.com/photo-'+id+'?auto=format&fit=crop&w=900&q=65';};
+  var GAL=['1523580494863-6f3031224c94','1540575467063-178a50c2df87','1543269865-cbf427effbad','1511578314322-379afb476865','1517048676732-d65bc937f952','1531545514256-b1400bc00f31'];
+
+  function fill(){
+    var name=t(n,'title').replace(/[“”]/g,'');
+    document.title=name+' — IBSU Student Clubs';
+    var hero=document.getElementById('newsHero');
+    var cc=c?c.color:'var(--volt)';
+    hero.style.setProperty('--cc',cc);
+    var heroImg=document.getElementById('npHeroImg');
+    var hsrc=F.newsImg(n);
+    if(hsrc){heroImg.src=hsrc;heroImg.onerror=function(){hero.classList.remove('has-photo');};}
+    else{hero.classList.remove('has-photo');}
+    document.getElementById('crumbName').textContent=t(n,'title');
+    document.getElementById('npCat').textContent=F.clubCat(n.club);
+    document.getElementById('npName').textContent=t(n,'title');
+    document.getElementById('npLead').textContent=t(n,'blurb');
+    document.getElementById('npMeta').innerHTML=
+      '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>'+F.fdatetime(n)+'</span>'+
+      '<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>'+(c?t(c,'name'):'')+'</span>';
+
+    // body: lead recap, the club context, and a join nudge — all grounded in real data
+    var paras=[t(n,'blurb')];
+    if(c){
+      paras.push(t(c,'about'));
+      paras.push(ge()
+        ? 'ღონისძიება გამართა '+t(c,'name')+'-მა. კლუბი იკრიბება '+t(c,'sched')+'. შემოგვიერთდი — გამოცდილება არ სჭირდება.'
+        : 'The event was run by the '+t(c,'name')+', which meets '+t(c,'sched')+'. New members are always welcome — no experience needed.');
+    }
+    document.getElementById('npBody').innerHTML=paras.map(function(p){return '<p>'+p+'</p>';}).join('');
+
+    // gallery: hero photo + a couple of contextual shots
+    var gi=(c?c.slug.length:n.id);
+    var shots=(hsrc?[hsrc]:[]).concat([
+      IMG(GAL[gi%GAL.length]), IMG(GAL[(gi+2)%GAL.length])
+    ]);
+    document.getElementById('npGallery').innerHTML=shots.map(function(src){
+      return '<div class="ph" data-ph="'+(ge()?'ფოტო':'photo')+'" style="--c2:'+cc+'33"><img src="'+src+'" alt="" loading="lazy" onerror="this.remove()"></div>';
+    }).join('');
+
+    // club-behind-it card
+    if(c){
+      document.getElementById('pscIcon').innerHTML=c.icon;
+      document.getElementById('pscName').textContent=t(c,'name');
+      document.getElementById('pscCat').textContent=t(c,'cat');
+      var clubHref='Clubs-Profile.html?club='+c.slug;
+      document.getElementById('psClubLink').href=clubHref;
+      document.getElementById('psClubLink').style.setProperty('--cc',c.color);
+      document.getElementById('psClubGo').href=clubHref;
+    }else{
+      document.getElementById('psClubLink').parentNode.style.display='none';
+    }
+
+    // other clubs to explore
+    var clubs=D.CLUBS.filter(function(x){return !c||x.slug!==c.slug;}).slice(0,5);
+    document.getElementById('psClubs').innerHTML=clubs.map(function(x){
+      return '<li><a href="Clubs-Profile.html?club='+x.slug+'" style="--cc:'+x.color+'"><span class="dot"></span>'+t(x,'name')+'</a></li>';
+    }).join('');
+
+    // more news (exclude current)
+    var others=D.NEWS.filter(function(x){return x.id!==n.id;}).slice(0,3);
+    document.getElementById('moreNews').innerHTML=others.map(function(x,i){
+      var xc=D.bySlug(x.club);
+      var xsrc=F.newsImg(x);
+      return '<a class="ncard" href="'+F.newsHref(x)+'" data-reveal data-reveal-delay="'+(i%3)+'" style="--cc:'+(xc?xc.color:'var(--volt)')+'">'+
+        '<div class="nc-img"><div class="ph" data-ph="'+t(x,'title').slice(0,18)+'" style="--c2:'+(xc?xc.color+'22':'#23262f')+'">'+(xsrc?'<img src="'+xsrc+'" alt="" loading="lazy" onerror="this.remove()">':'')+'</div>'+
+          '<span class="nc-date">'+F.fdatetime(x)+'</span>'+
+          '<span class="nc-cat" style="background:'+(xc?xc.color:'var(--volt)')+';color:#fff">'+F.clubCat(x.club)+'</span>'+
+        '</div>'+
+        '<div class="nc-body"><h3>'+t(x,'title')+'</h3>'+
+          '<span class="nc-go">'+(ge()?'სრულად':'Read more')+' '+ARR+'</span>'+
+        '</div></a>';
+    }).join('');
+    document.querySelectorAll('#moreNews [data-reveal], #newsSide').forEach(function(e){e.classList.add('in');});
+  }
+  fill();
+  document.addEventListener('clubs-lang',fill);
+})();
+</script>
+<script src="clubs-chrome.js?v=1"></script>
+</body>
+</html>

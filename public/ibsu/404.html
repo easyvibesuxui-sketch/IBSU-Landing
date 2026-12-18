@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · Page not found — IBSU</title>
+<meta name="description" content="The page you were looking for could not be found.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ox-blue:#00205c; --ink:#10202f; --paper:#fff;
+  --yellow:#ffcb2e; --yellow-2:#ffd95c; --pop:#e0357e;
+  --serif:"Source Serif 4",Georgia,serif;
+  --sans:"Hanken Grotesk",system-ui,sans-serif;
+  --mono:"Spline Sans Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;height:100%;}
+body{
+  font-family:var(--sans); color:#fff; background:#0a0f18;
+  overflow:hidden; -webkit-font-smoothing:antialiased;
+}
+
+/* ---- stage ---- */
+.stage{position:fixed;inset:0;overflow:hidden;}
+.stage canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+}
+/* darken + push focus to the copy on the left */
+.scrim{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,rgba(4,10,22,.92) 0%,rgba(4,10,22,.80) 30%,rgba(4,10,22,.30) 58%,rgba(4,10,22,0) 80%),
+    linear-gradient(0deg,rgba(4,10,22,.72) 0%,rgba(4,10,22,0) 40%);
+}
+/* subtle vignette */
+.scrim.vig{background:radial-gradient(120% 90% at 50% 42%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%);}
+
+/* ---- header ---- */
+.top{
+  position:fixed;top:0;left:0;right:0;z-index:30;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:26px clamp(20px,4vw,72px);
+}
+.brand{display:flex;align-items:center;gap:11px;}
+.brand b{font-family:var(--serif);font-weight:600;font-size:20px;letter-spacing:.01em;color:#fff;}
+.brand span{display:block;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.7);margin-top:2px;}
+.crest-mark{width:40px;height:40px;flex:none;border:1.5px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:16px;color:#fff;}
+.home-link{
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.28);
+  border-radius:40px;padding:10px 18px;transition:background .2s,color .2s,border-color .2s;
+  text-decoration:none;
+}
+.home-link:hover{background:#fff;color:var(--ox-blue);border-color:#fff;}
+
+/* ---- copy block ---- */
+.content{
+  position:fixed;inset:0;z-index:20;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:0 clamp(20px,5vw,84px);
+  pointer-events:none;
+}
+.content > *{pointer-events:auto;}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--yellow);display:flex;align-items:center;gap:12px;margin-bottom:18px;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--yellow);}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pop);animation:blink 1.4s steps(1) infinite;}
+@keyframes blink{50%{opacity:.2;}}
+h1{
+  font-family:var(--serif);font-weight:600;line-height:1.04;letter-spacing:-.01em;
+  font-size:clamp(26px,3.6vw,48px);max-width:16ch;margin:0;
+}
+.lead{
+  font-size:clamp(14px,1.1vw,16px);line-height:1.55;color:#dbe3ef;
+  max-width:62ch;margin:20px 0 0;
+}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;border-radius:44px;
+  padding:13px 24px;font-family:var(--sans);font-weight:700;font-size:14px;
+  text-decoration:none;transition:background .2s,transform .2s,border-color .2s,color .2s;
+}
+.btn svg{width:17px;height:17px;}
+.btn.primary{background:var(--yellow);color:var(--ox-blue);}
+.btn.primary:hover{background:var(--yellow-2);transform:translateY(-2px);}
+.btn.ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.42);}
+.btn.ghost:hover{background:#fff;color:var(--ox-blue);border-color:#fff;}
+
+/* helper quick-links */
+.links{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;}
+.links a{
+  font-size:13px;font-weight:600;color:rgba(255,255,255,.82);text-decoration:none;
+  display:inline-flex;align-items:center;gap:7px;transition:color .2s;
+}
+.links a:hover{color:var(--yellow);}
+.links a::before{content:"→";color:var(--pop);font-family:var(--mono);}
+
+/* ---- watch-me hint, bottom-right ---- */
+.hint{
+  position:fixed;right:clamp(20px,4vw,72px);bottom:clamp(28px,5vh,52px);z-index:25;
+  font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.72);text-align:right;line-height:1.7;
+  text-shadow:0 1px 12px rgba(0,16,38,.7);transition:opacity .6s;pointer-events:none;
+}
+.hint b{color:var(--yellow);font-weight:500;}
+@media (max-width:760px){
+  .hint{display:none;}
+  .scrim{background:linear-gradient(0deg,rgba(4,10,22,.94) 8%,rgba(4,10,22,.5) 45%,rgba(4,10,22,.2) 100%);}
+}
+.loading{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:#0a0f18;transition:opacity .6s;}
+.loading.gone{opacity:0;pointer-events:none;}
+.loading span{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.6);}
+</style>
+</head>
+<body>
+
+<button type="button" id="langToggle404" style="position:fixed;top:26px;right:clamp(20px,4vw,72px);z-index:31;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.28);border-radius:40px;padding:10px 18px;background:transparent;cursor:pointer;">GE</button>
+<div class="stage" data-screen-label="404 page">
+  <canvas id="bot" aria-hidden="true"></canvas>
+  <div class="scrim"></div>
+  <div class="scrim vig"></div>
+</div>
+<video id="src" src="uploads/robot-head.mp4" muted playsinline preload="auto" style="position:fixed;left:0;top:0;width:100%;height:100%;object-fit:cover;opacity:0.01;z-index:-1;pointer-events:none;" aria-hidden="true"></video>
+
+<main class="content">
+  <div class="eyebrow"><span class="dot"></span> <span data-en="Error 404 · Unit-42 diagnostics" data-ge="შეცდომა 404 · Unit-42 დიაგნოსტიკა">Error 404 · Unit-42 diagnostics</span></div>
+  <h1 data-en="This page slipped off our radar." data-ge="ეს გვერდი ჩვენს რადარს გამოეპარა.">This page slipped off our radar.</h1>
+  <p class="lead" data-en="The address you followed doesn’t lead anywhere on the IBSU site — it may have moved, been renamed, or never existed. UNIT-42 is scanning, but you’ll get there faster with one of the routes below." data-ge="ბმული, რომელსაც გაჰყევი, IBSU-ის საიტზე არაფერზე მიდის — შესაძლოა გადატანილი, გადარქმეული ან საერთოდ არარსებული იყოს. UNIT-42 სკანირებას აგრძელებს, მაგრამ ქვემოთ მოცემული ბმულებით უფრო სწრაფად მიხვალ.">The address you followed doesn’t lead anywhere on the IBSU site — it may have moved, been renamed, or never existed. UNIT-42 is scanning, but you’ll get there faster with one of the routes below.</p>
+  <div class="actions">
+    <a class="btn primary" href="index.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-8 9 8M5 9.5V21h14V9.5"/></svg>
+      <span data-en="Back to homepage" data-ge="მთავარ გვერდზე დაბრუნება">Back to homepage</span>
+    </a>
+    <a class="btn ghost" href="Programs.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+      <span data-en="Explore programs" data-ge="პროგრამების დათვალიერება">Explore programs</span>
+    </a>
+  </div>
+  <nav class="links" aria-label="Helpful links">
+    <a href="Programs.html" data-en="Study at IBSU" data-ge="სწავლა IBSU-ში">Study at IBSU</a>
+    <a href="News.html" data-en="News" data-ge="სიახლეები">News</a>
+    <a href="Student.html" data-en="Student life" data-ge="სტუდენტური ცხოვრება">Student life</a>
+    <a href="Contact.html" data-en="Contact us" data-ge="დაგვიკავშირდი">Contact us</a>
+  </nav>
+</main>
+
+<div class="hint" id="hint" data-en="Move your cursor —<br><b>UNIT-42 is watching you</b>" data-ge="გადაატარე კურსორი —<br><b>UNIT-42 გაკვირდება</b>">Move your cursor —<br><b>UNIT-42 is watching you</b></div>
+
+<div class="loading" id="loader"><span>Initialising UNIT-42…</span></div>
+
+<script>
+(function(){
+  var toggle = document.getElementById('langToggle404');
+  var ge = localStorage.getItem('ibsu-lang') === 'ge';
+  function apply(){
+    document.querySelectorAll('[data-en][data-ge]').forEach(function(el){
+      var v = ge ? el.getAttribute('data-ge') : el.getAttribute('data-en');
+      if (/<[a-z]/i.test(v)) el.innerHTML = v; else el.textContent = v;
+    });
+    document.documentElement.lang = ge ? 'ka' : 'en';
+    toggle.textContent = ge ? 'EN' : 'GE';
+  }
+  toggle.addEventListener('click', function(){
+    ge = !ge;
+    localStorage.setItem('ibsu-lang', ge ? 'ge' : 'en');
+    apply();
+  });
+  apply();
+})();
+(function(){
+  const canvas = document.getElementById('bot');
+  const ctx = canvas.getContext('2d');
+  const video = document.getElementById('src');
+  const loader = document.getElementById('loader');
+  const hint = document.getElementById('hint');
+
+  const FRAMES = 24;            // pre-decoded stills across the clip
+  const MAXW = 900;            // cap stored frame width — keeps memory light
+  const frames = [];           // array of offscreen canvases
+  // The clip only rotates the head one way: frame 0 = near-frontal,
+  // last frame = right profile. We anchor "forward" at screen-centre and
+  // MIRROR those frames for the left half, so the head turns left too.
+  let vw = 1280, vh = 720;
+  let ready = false;
+  let targetFx = 0.5;          // smoothed cursor position, 0=left .5=front 1=right
+  let currentFx = 0.5;
+
+  // ---- decode the clip into stills once, so scrubbing both ways is instant ----
+  // Capture the clip into stills ONCE. Preferred path: play it through and
+  // grab each painted frame via requestVideoFrameCallback (guaranteed decoded).
+  // Fallback: step-seek. Either way, frame 0 = head looks left, last = right.
+  function decode(){
+    vw = video.videoWidth || 1280; vh = video.videoHeight || 720;
+    if ('requestVideoFrameCallback' in HTMLVideoElement.prototype){
+      captureByPlaying();
+    } else {
+      captureBySeeking();
+    }
+  }
+
+  function snap(){
+    // store frames downscaled — the canvas is cover-scaled up anyway, and
+    // capping width keeps the whole sequence light in memory.
+    const sc = Math.min(1, MAXW / (vw || MAXW));
+    const fw = Math.round((vw||1280) * sc), fh = Math.round((vh||720) * sc);
+    const off = document.createElement('canvas');
+    off.width = fw; off.height = fh;
+    off.getContext('2d').drawImage(video, 0, 0, fw, fh);
+    frames.push(off);
+  }
+
+  function captureByPlaying(){
+    let started = false;
+    const dur = (video.duration || 3.083);
+    const onFrame = () => {
+      started = true;
+      // throttle: keep at most ~FRAMES evenly across the clip
+      const want = Math.floor((video.currentTime / dur) * FRAMES);
+      if (frames.length <= want) snap();
+      if (!video.ended) video.requestVideoFrameCallback(onFrame);
+    };
+    video.addEventListener('ended', () => { video.pause(); finish(); }, {once:true});
+    try{ video.currentTime = 0; }catch(e){}
+    video.requestVideoFrameCallback(onFrame);
+    video.play().catch(() => { if (!started) captureBySeeking(); });
+    // if playback never produced frames, fall back to seeking
+    setTimeout(() => { if (!ready && frames.length < 4){ try{video.pause();}catch(e){} frames.length = 0; captureBySeeking(); } }, 4000);
+  }
+
+  function captureBySeeking(){
+    const dur = Math.max(0.4, (video.duration || 3.083) - 0.04);
+    let i = 0;
+    const grab = () => {
+      if (i >= FRAMES){ finish(); return; }
+      const t = Math.max(0.001, dur * (i / (FRAMES - 1)));
+      let done = false;
+      const cap = () => {
+        if (done) return; done = true;
+        video.removeEventListener('seeked', cap);
+        clearTimeout(timer);
+        snap();
+        i++;
+        grab();
+      };
+      video.addEventListener('seeked', cap);
+      const timer = setTimeout(cap, 600);
+      try{ video.currentTime = t; }catch(e){ cap(); }
+    };
+    grab();
+  }
+
+  function finish(){
+    if (!frames.length){ fallback(); return; }
+    ready = true;
+    resize();
+    loader.classList.add('gone');
+    setTimeout(()=>loader.remove(), 700);
+    requestAnimationFrame(loop);
+  }
+
+  function fallback(){            // if decode failed, just show the raw video
+    canvas.replaceWith(video);
+    video.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;';
+    video.loop = true; video.play().catch(()=>{});
+    loader.classList.add('gone'); setTimeout(()=>loader.remove(),700);
+  }
+
+  if (video.readyState >= 2) decode();
+  else video.addEventListener('loadeddata', decode, {once:true});
+  setTimeout(()=>{ if(!ready && !frames.length) fallback(); }, 6000);
+
+  // ---- cover-fit canvas sizing (retina aware) ----
+  function resize(){
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(window.innerWidth * dpr);
+    canvas.height = Math.round(window.innerHeight * dpr);
+  }
+  window.addEventListener('resize', resize);
+
+  function paint(fx){
+    if (!frames.length) return;
+    // clip rotates on its own: frame 0 = head looks left, last = head looks right.
+    const idx = Math.round(Math.min(1, Math.max(0, fx)) * (frames.length - 1));
+    const f = frames[idx];
+    if (!f) return;
+    const cw = canvas.width, ch = canvas.height;
+    const scale = Math.max(cw / vw, ch / vh);          // cover
+    const dw = vw * scale, dh = vh * scale;
+    ctx.drawImage(f, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+  }
+
+  // map pointer X straight onto the clip: left edge -> head looks left,
+  // right edge -> head looks right, just like the source video.
+  function onMove(x){
+    targetFx = Math.min(1, Math.max(0, x / window.innerWidth));
+    if (hint && hint.style.opacity !== '0') hint.style.opacity = '0';
+  }
+  window.addEventListener('pointermove', e => { onMove(e.clientX); }, {passive:true});
+  window.addEventListener('touchmove', e => { if(e.touches[0]) onMove(e.touches[0].clientX); }, {passive:true});
+
+  function loop(){
+    // head only follows the cursor — no self-playing / autoplay sweep
+    currentFx += (targetFx - currentFx) * 0.16;
+    paint(currentFx);
+    requestAnimationFrame(loop);
+  }
+})();
+</script>
+
+<template id="__bundler_thumbnail">
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100" height="100" fill="#00205c"/>
+  <text x="50" y="58" font-family="Georgia, serif" font-size="34" font-weight="700" fill="#ffcb2e" text-anchor="middle">404</text>
+</svg>
+</template>
+
+</body>
+</html>

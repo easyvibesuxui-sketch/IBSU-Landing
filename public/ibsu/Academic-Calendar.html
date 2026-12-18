@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic calendar — IBSU</title>
+<meta name="description" content="The IBSU academic calendar — term dates, examination weeks, breaks and key academic events for the 2025–26 year, shown as a month grid.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="stylesheet" href="news.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>html{background:#e9e6e0;}body{background:transparent;}
+  .yr-switch{ display:inline-flex; background:#fff; border:1.5px solid var(--line); border-radius:40px; padding:4px; gap:4px; }
+  .yr-switch button{ border:none; background:none; font-family:var(--mono); font-size:12.5px; letter-spacing:.02em; color:var(--mute); padding:8px 16px; border-radius:30px; cursor:pointer; }
+  .yr-switch button.on{ background:var(--ox-blue); color:#fff; }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU"><img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU"></a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch"><button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg><span class="lt-code">GE</span></button></div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span><a href="Entrant.html#start" class="pill-link">Apply</a><span class="sep"></span>
+      <button data-menu-target="news" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner"><h2>Search IBSU</h2><p>Search the IBSU website, news, announcements and events.</p><div class="so-field"><input type="search" placeholder="Search news &amp; the University website…" aria-label="Search"></div><div class="so-links"><a href="News.html">News home</a><a href="Events.html">Events</a><a href="Student.html">Student</a></div></div>
+</div>
+
+<section class="nhero has-card" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="News.html">News</a><span>/</span>Academic calendar</nav>
+    <div class="nhero-head">
+      <div><span class="nhero-kicker" data-reveal>IBSU · 2025–26</span><h1 data-reveal>Academic <em>calendar</em></h1></div>
+      <div class="nhero-lead" data-reveal><p>Term dates, examination weeks, breaks and key academic events for the 2025–26 academic year. Marked days are colour-coded below.</p></div>
+    </div>
+    <div class="nhero-card" data-reveal><img src="assets/photos/desk-blue.png" alt="IBSU academic calendar"></div>
+  </div>
+</section>
+
+<section class="section" id="calendar" data-screen-label="Calendar">
+  <div class="container">
+    <div class="shead" data-reveal style="align-items:center;">
+      <h2>2025–26 at a glance</h2>
+      <div class="yr-switch" id="semSwitch" role="tablist" aria-label="Semester">
+        <button class="on" data-sem="all" role="tab">Full year</button>
+        <button data-sem="fall" role="tab">Autumn</button>
+        <button data-sem="spring" role="tab">Spring</button>
+      </div>
+    </div>
+    <div class="callegend" data-reveal style="margin:0 0 24px;">
+      <span><i class="l-term"></i>Term &amp; teaching</span>
+      <span><i class="l-exam"></i>Examination period</span>
+      <span><i class="l-break"></i>Break / holiday</span>
+      <span><i class="l-event"></i>Key academic event</span>
+    </div>
+    <div class="calnav" data-reveal>
+      <button class="calnav-btn" id="calPrev" aria-label="Previous months"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M10 3 5 8l5 5"/></svg></button>
+      <button class="calnav-btn" id="calNext" aria-label="Next months"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M6 3l5 5-5 5"/></svg></button>
+      <span class="calnav-label" id="calRange"></span>
+    </div>
+    <div class="calwrap" id="calWrap" data-reveal></div>
+  </div>
+</section>
+
+<section class="section gray" id="keydates" data-screen-label="Key dates">
+  <div class="container">
+    <div class="shead" data-reveal><h2>Key dates</h2><a class="pill" href="Events.html">Events calendar</a></div>
+    <div class="feedlist" data-reveal>
+      <div class="frow" style="cursor:default;">
+        <span class="fr-date"><b>29</b> Sep 2025</span>
+        <span class="fr-main"><span class="fr-tags"><span class="fr-tag">Autumn term</span></span><h3>Autumn semester begins — teaching starts</h3></span>
+        <span class="fr-go" style="visibility:hidden;"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span>
+      </div>
+      <div class="frow" style="cursor:default;">
+        <span class="fr-date"><b>17</b> Nov 2025</span>
+        <span class="fr-main"><span class="fr-tags"><span class="fr-tag amber">Examinations</span></span><h3>Autumn midterm examination week — Nov 17–29</h3></span>
+        <span class="fr-go" style="visibility:hidden;"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span>
+      </div>
+      <div class="frow" style="cursor:default;">
+        <span class="fr-date"><b>29</b> Dec 2025</span>
+        <span class="fr-main"><span class="fr-tags"><span class="fr-tag">Holiday</span></span><h3>Christmas and New Year holidays — Dec 29 – Jan 11</h3></span>
+        <span class="fr-go" style="visibility:hidden;"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span>
+      </div>
+      <div class="frow" style="cursor:default;">
+        <span class="fr-date"><b>02</b> Feb 2026</span>
+        <span class="fr-main"><span class="fr-tags"><span class="fr-tag amber">Examinations</span></span><h3>Autumn final examination period — Feb 2–14</h3></span>
+        <span class="fr-go" style="visibility:hidden;"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span>
+      </div>
+      <div class="frow" style="cursor:default;">
+        <span class="fr-date"><b>16</b> Mar 2026</span>
+        <span class="fr-main"><span class="fr-tags"><span class="fr-tag">Spring term</span></span><h3>Spring semester begins — teaching starts</h3></span>
+        <span class="fr-go" style="visibility:hidden;"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span>
+      </div>
+      <div class="frow" style="cursor:default;">
+        <span class="fr-date"><b>04</b> May 2026</span>
+        <span class="fr-main"><span class="fr-tags"><span class="fr-tag amber">Examinations</span></span><h3>Spring midterm examination week — May 4–16</h3></span>
+        <span class="fr-go" style="visibility:hidden;"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span>
+      </div>
+      <div class="frow" style="cursor:default;">
+        <span class="fr-date"><b>29</b> Jun 2026</span>
+        <span class="fr-main"><span class="fr-tags"><span class="fr-tag amber">Examinations</span></span><h3>Spring final examination period — Jun 29 – Jul 18</h3></span>
+        <span class="fr-go" style="visibility:hidden;"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "News":"სიახლეები","Events":"ღონისძიებები","Student":"სტუდენტი","Academic calendar":"აკადემიური კალენდარი","IBSU · 2025–26":"IBSU · 2025–26",
+  "Academic":"აკადემიური","calendar":"კალენდარი",
+  "Term dates, examination weeks, breaks and key academic events for the 2025–26 academic year. Marked days are colour-coded below.":"სემესტრების თარიღები, საგამოცდო კვირები, არდადეგები და მნიშვნელოვანი აკადემიური ღონისძიებები 2025–26 სასწავლო წლისთვის. მონიშნული დღეები ფერებითაა დაჯგუფებული ქვემოთ.",
+  "2025–26 at a glance":"2025–26 მოკლედ","Full year":"სრული წელი","Autumn":"შემოდგომა","Spring":"გაზაფხული",
+  "Term & teaching":"სემესტრი და სწავლება","Examination period":"საგამოცდო პერიოდი","Break / holiday":"არდადეგები / დასვენება","Key academic event":"მნიშვნელოვანი აკადემიური ღონისძიება",
+  "Key dates":"მნიშვნელოვანი თარიღები","Events calendar":"ღონისძიებების კალენდარი",
+  "Autumn term":"საშემოდგომო სემესტრი","Examinations":"გამოცდები","Spring term":"საგაზაფხულო სემესტრი","Ceremony":"ცერემონია","Holiday":"არდადეგები",
+  "Autumn semester begins — teaching starts":"იწყება საშემოდგომო სემესტრი — სწავლება",
+  "Autumn midterm examination week — Nov 17–29":"საშემოდგომო შუალედური გამოცდები — 17–29 ნოემბერი",
+  "Christmas and New Year holidays — Dec 29 – Jan 11":"საშობაო და საახალწლო არდადეგები — 29 დეკ – 11 იან",
+  "Autumn final examination period — Feb 2–14":"საშემოდგომო დასკვნითი გამოცდები — 2–14 თებერვალი",
+  "Spring semester begins — teaching starts":"იწყება საგაზაფხულო სემესტრი — სწავლება",
+  "Spring midterm examination week — May 4–16":"საგაზაფხულო შუალედური გამოცდები — 4–16 მაისი",
+  "Spring final examination period — Jun 29 – Jul 18":"საგაზაფხულო დასკვნითი გამოცდები — 29 ივნ – 18 ივლ",
+  "University news":"საუნივერსიტეტო სიახლეები","School news":"სკოლების სიახლეები","International news":"საერთაშორისო სიახლეები","Scientific news":"სამეცნიერო სიახლეები","Student life":"სტუდენტური ცხოვრება","IBSU newspaper":"IBSU გაზეთი","More from News":"სხვა სიახლეებიდან","Announcements":"განცხადებები","Scientific journals":"სამეცნიერო ჟურნალები","IBSU in the media":"IBSU მედიაში","Quick links":"სწრაფი ბმულები","Student hub":"სტუდენტის გვერდი","Programs":"პროგრამები","Map & contact":"რუკა და კონტაქტი","Any questions?":"გაქვს კითხვები?","Connect with us":"დაგვიკავშირდი","News home":"სიახლეების მთავარი"
+});</script>
+<script>
+/* months: y,m(0-idx),label; ranges & marks tag days. sem: fall|spring */
+window.IBSU_CAL = {
+  months:[
+    {y:2025,m:8,label:"September",sub:"2025",sem:"fall"},
+    {y:2025,m:9,label:"October",sub:"2025",sem:"fall"},
+    {y:2025,m:10,label:"November",sub:"2025",sem:"fall"},
+    {y:2025,m:11,label:"December",sub:"2025",sem:"fall"},
+    {y:2026,m:0,label:"January",sub:"2026",sem:"fall"},
+    {y:2026,m:1,label:"February",sub:"2026",sem:"spring"},
+    {y:2026,m:2,label:"March",sub:"2026",sem:"spring"},
+    {y:2026,m:3,label:"April",sub:"2026",sem:"spring"},
+    {y:2026,m:4,label:"May",sub:"2026",sem:"spring"},
+    {y:2026,m:5,label:"June",sub:"2026",sem:"spring"},
+    {y:2026,m:6,label:"July",sub:"2026",sem:"spring"}
+  ],
+  /* each: {y,m,d,k} k: term|exam|break|event ; ranges expand */
+  ranges:[
+    /* ── Fall semester: classes Sep 29, 2025 – Jan 24, 2026 ── */
+    {y:2025,m:8,d1:29,d2:30,k:"term"},
+    {y:2025,m:9,d1:1,d2:31,k:"term"},
+    {y:2025,m:10,d1:1,d2:16,k:"term"},
+    {y:2025,m:10,d1:17,d2:29,k:"exam"},   /* Midterm exam week Nov 17–29 */
+    {y:2025,m:10,d1:30,d2:30,k:"term"},
+    {y:2025,m:11,d1:1,d2:28,k:"term"},
+    {y:2025,m:11,d1:29,d2:31,k:"break"},  /* Christmas/New Year Dec 29 – Jan 11 */
+    {y:2026,m:0,d1:1,d2:11,k:"break"},
+    {y:2026,m:0,d1:12,d2:24,k:"term"},
+    {y:2026,m:1,d1:2,d2:21,k:"exam"},     /* Final Feb 2–14, make-up Feb 9–21 */
+    /* ── Spring semester: classes Mar 16 – Jun 27, 2026 ── */
+    {y:2026,m:2,d1:16,d2:31,k:"term"},
+    {y:2026,m:3,d1:1,d2:30,k:"term"},
+    {y:2026,m:4,d1:1,d2:3,k:"term"},
+    {y:2026,m:4,d1:4,d2:16,k:"exam"},     /* Midterm exam week May 4–16 */
+    {y:2026,m:4,d1:17,d2:31,k:"term"},
+    {y:2026,m:5,d1:1,d2:27,k:"term"},
+    {y:2026,m:5,d1:29,d2:30,k:"exam"},    /* Final Jun 29 – Jul 18, make-up Jul 6–25 */
+    {y:2026,m:6,d1:1,d2:25,k:"exam"}
+  ],
+  events:[
+    {y:2025,m:8,d:29,k:"event"},  /* Fall classes begin */
+    {y:2026,m:2,d:16,k:"event"}   /* Spring classes begin */
+  ]
+};
+</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+
+  /* build calendar */
+  var cal=window.IBSU_CAL;var wrap=document.getElementById('calWrap');
+  var DOW=["Mo","Tu","We","Th","Fr","Sa","Su"];
+  function dayKeyMap(y,m){
+    var map={};
+    cal.ranges.forEach(function(r){ if(r.y===y&&r.m===m){ for(var d=r.d1;d<=r.d2;d++){ map[d]={k:r.k,range:true,start:d===r.d1,end:d===r.d2}; } } });
+    cal.events.forEach(function(e){ if(e.y===y&&e.m===m){ map[e.d]={k:"event"}; } });
+    return map;
+  }
+  function buildMonth(mo){
+    var first=new Date(mo.y,mo.m,1);var startDow=(first.getDay()+6)%7; /* Mon=0 */
+    var days=new Date(mo.y,mo.m+1,0).getDate();
+    var map=dayKeyMap(mo.y,mo.m);
+    var el=document.createElement('div');el.className='calmonth';el.setAttribute('data-sem',mo.sem);
+    var h='<h3>'+mo.label+' <span>'+mo.sub+'</span></h3><div class="caldow">';
+    DOW.forEach(function(d){h+='<span>'+d+'</span>';});
+    h+='</div><div class="calgrid">';
+    for(var i=0;i<startDow;i++){h+='<span class="cd empty"></span>';}
+    for(var d=1;d<=days;d++){
+      var info=map[d];var cls='cd';var attr='';
+      if(info){
+        if(info.k==='event'){cls+=' mark';attr=' data-k="event"';}
+        else if(info.range){cls+=' range'+(info.start?' r-start':'')+(info.end?' r-end':'');attr=' data-k="'+info.k+'"';
+          /* exam & break show as solid marks for emphasis on first/last? keep range subtle, but exam fill */
+          if(info.k==='exam'){cls='cd mark';attr=' data-k="exam"';}
+          else if(info.k==='break'){cls='cd mark';attr=' data-k="break"';}
+        }
+      }
+      h+='<span class="'+cls+'"'+attr+'>'+d+'</span>';
+    }
+    h+='</div>';el.innerHTML=h;return el;
+  }
+  var PER=2,view=[],page=0;
+  var prevBtn=document.getElementById('calPrev'),nextBtn=document.getElementById('calNext'),rangeLbl=document.getElementById('calRange');
+  function render(){
+    wrap.innerHTML='';
+    var slice=view.slice(page*PER,page*PER+PER);
+    slice.forEach(function(mo){ wrap.appendChild(buildMonth(mo)); });
+    if(slice.length){
+      var a=slice[0],b=slice[slice.length-1];
+      rangeLbl.innerHTML='<span>'+a.label+'</span> '+a.sub+(b!==a?' – <span>'+b.label+'</span> '+b.sub:'');
+    }else{rangeLbl.innerHTML='';}
+    prevBtn.disabled=page<=0;
+    nextBtn.disabled=(page+1)*PER>=view.length;
+    if(window.IBSU_i18n && document.documentElement.classList.contains('ge')) window.IBSU_i18n.translate(true);
+  }
+  function setSem(sem){ view=cal.months.filter(function(mo){return sem==='all'||mo.sem===sem;}); page=0; render(); }
+  prevBtn.addEventListener('click',function(){ if(page>0){page--;render();} });
+  nextBtn.addEventListener('click',function(){ if((page+1)*PER<view.length){page++;render();} });
+  setSem('all');
+  var sw=document.getElementById('semSwitch');
+  sw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;[].forEach.call(sw.querySelectorAll('button'),function(x){x.classList.toggle('on',x===b);});setSem(b.getAttribute('data-sem'));});
+
+  /* reveal */
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

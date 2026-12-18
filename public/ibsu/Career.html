@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career planning — IBSU Student</title>
+<meta name="description" content="The IBSU Career Planning & Development Service — counselling, CV and interview prep, employer connections, internships and career events for students and graduates.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="stylesheet" href="news.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>html{background:#e9e6e0;}body{background:transparent;}
+  section[id]{ scroll-margin-top:92px; }
+  /* ---- Services grid ---- */
+  .svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .svc{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:clamp(22px,2vw,28px); transition:transform .22s, box-shadow .22s, border-color .22s; }
+  .svc:hover{ transform:translateY(-4px); border-color:var(--pop); box-shadow:0 22px 44px -28px rgba(0,33,71,.42); }
+  .svc-ic{ width:46px; height:46px; border-radius:12px; background:color-mix(in srgb, var(--pop) 12%, #fff); color:var(--pop-d); display:grid; place-items:center; }
+  .svc-ic svg{ width:23px; height:23px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .svc h3{ font-size:clamp(17px,1.4vw,20px); color:var(--ox-blue); margin-top:15px; line-height:1.18; }
+  .svc p{ font-size:14.5px; color:var(--mute); line-height:1.5; margin-top:9px; }
+  @media (max-width:900px){ .svc-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:600px){ .svc-grid{ grid-template-columns:1fr; } }
+
+  /* ---- Vacancy directions ---- */
+  .dirgrid{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .dir{ display:inline-flex; align-items:center; gap:9px; background:#fff; border:1px solid var(--line); border-radius:999px; padding:11px 18px; font-size:14.5px; font-weight:500; color:var(--ox-blue); transition:border-color .2s,color .2s; }
+  .dir:hover{ border-color:var(--pop); color:var(--pop); }
+  .dir .ddot{ width:8px; height:8px; border-radius:50%; background:var(--cdot); }
+
+  /* ---- Resource links ---- */
+  .res-grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+  .res{ display:flex; align-items:center; gap:14px; background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; transition:border-color .2s, transform .2s; }
+  .res:hover{ border-color:var(--pop); transform:translateY(-2px); }
+  .res .ri{ width:38px; height:38px; flex:none; border-radius:10px; background:var(--gray); color:var(--ox-blue); display:grid; place-items:center; }
+  .res .ri svg{ width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .res .rt{ font-weight:600; font-size:15px; color:var(--ox-blue); }
+  .res .rs{ font-size:13px; color:var(--mute); margin-top:2px; }
+  .res .rarr{ margin-left:auto; color:var(--mute-2); }
+  .res .rarr svg{ width:17px; height:17px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
+  @media (max-width:680px){ .res-grid{ grid-template-columns:1fr; } }
+
+  /* ---- Contact card ---- */
+  .ccard{ display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.16); border-radius:14px; overflow:hidden; }
+  .ccard .ci{ background:var(--ox-blue); padding:clamp(22px,2.4vw,30px); }
+  .ccard .ck{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--pop-2); }
+  .ccard .cv{ font-size:15.5px; color:#fff; margin-top:10px; line-height:1.5; }
+  .ccard a.cv{ color:#fff; }
+  html.ge .ccard .ck{ font-size:10px; }
+  @media (max-width:760px){ .ccard{ grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU"><img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU"></a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch"><button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg><span class="lt-code">GE</span></button></div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span><a href="https://emis.ibsu.edu.ge/login" class="pill-link">EMIS</a><span class="sep"></span>
+      <button data-menu-target="student" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner"><h2>Search IBSU</h2><p>Search the IBSU website, career services and vacancies.</p><div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div><div class="so-links"><a href="Student.html">Student hub</a><a href="Vacancies.html">Vacancies</a><a href="Contact.html">Contact</a></div></div>
+</div>
+
+<section class="nhero has-card" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="Student.html">Student</a><span>/</span>Career planning</nav>
+    <div class="nhero-head">
+      <div><span class="nhero-kicker" data-reveal>IBSU · Career service</span><h1 data-reveal>Career <em>planning</em></h1></div>
+      <div class="nhero-lead" data-reveal><p>The Career Planning &amp; Development Service supports students and graduates with employment and professional growth — in partnership with local and international employers.</p></div>
+    </div>
+    <div class="nhero-card" data-reveal><img src="assets/photos/hero-meeting.jpg" alt="A career consultation at IBSU"></div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section" id="about" data-screen-label="About">
+  <div class="container">
+    <div class="shead" data-reveal><h2>What we do</h2></div>
+    <p data-reveal style="max-width:84ch;color:var(--mute);margin:-14px 0 8px;font-size:clamp(16px,1.25vw,19.5px);line-height:1.55;">Whether you&rsquo;re exploring options, looking for a job, or ready to move forward in your chosen field, we offer the resources and experience you need to succeed — and to take your first step toward a career.</p>
+  </div>
+</section>
+
+<!-- ===================== SERVICES ===================== -->
+<section class="section gray" id="services" data-screen-label="Services">
+  <div class="container">
+    <div class="shead" data-reveal><h2>Services for students</h2></div>
+    <div class="svc-grid">
+      <div class="svc" data-reveal>
+        <span class="svc-ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg></span>
+        <h3>Personalised counselling</h3>
+        <p>One-to-one sessions to map your strengths, interests and a realistic path toward the work you want.</p>
+      </div>
+      <div class="svc" data-reveal data-reveal-delay="1">
+        <span class="svc-ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></span>
+        <h3>CV &amp; cover letters</h3>
+        <p>Build a strong CV and motivation letter, and rehearse for interviews with mock sessions and feedback.</p>
+      </div>
+      <div class="svc" data-reveal data-reveal-delay="2">
+        <span class="svc-ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></span>
+        <h3>Job-search planning</h3>
+        <p>A structured plan for finding and applying to roles — where to look, what to target and how to follow up.</p>
+      </div>
+      <div class="svc" data-reveal>
+        <span class="svc-ic"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></svg></span>
+        <h3>Employer connections</h3>
+        <p>Introductions to potential employers through our network of local and international strategic partners.</p>
+      </div>
+      <div class="svc" data-reveal data-reveal-delay="1">
+        <span class="svc-ic"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+        <h3>Internships &amp; vacancies</h3>
+        <p>We share internship and job opportunities and support your practical placement throughout your studies.</p>
+      </div>
+      <div class="svc" data-reveal data-reveal-delay="2">
+        <span class="svc-ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H4z"/><path d="M8 20h8M12 16v4"/></svg></span>
+        <h3>Forums &amp; masterclasses</h3>
+        <p>Career-development forums, seminars, career weeks, masterclasses and info sessions across the year.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STUDENT VACANCIES ===================== -->
+<section class="section" id="vacancies" data-screen-label="Student vacancies">
+  <div class="container">
+    <div class="shead" data-reveal><h2>Student vacancies</h2><a class="pill" href="Student-Vacancies.html">All vacancies</a></div>
+    <p data-reveal style="max-width:84ch;color:var(--mute);margin:-14px 0 26px;font-size:clamp(15.5px,1.15vw,18px);line-height:1.55;">Jobs and internships opened by partner companies for IBSU students — part-time roles that fit a timetable, paid internships and graduate entry positions. Choose a field to open the list filtered for you.</p>
+    <div class="dirgrid" data-reveal>
+      <a class="dir" href="Student-Vacancies.html?f=it"><span class="ddot" style="--cdot:#127a6e;"></span>IT &amp; digital</a>
+      <a class="dir" href="Student-Vacancies.html?f=business"><span class="ddot" style="--cdot:#00205c;"></span>Business &amp; finance</a>
+      <a class="dir" href="Student-Vacancies.html?f=law"><span class="ddot" style="--cdot:#8c1d2c;"></span>Law</a>
+      <a class="dir" href="Student-Vacancies.html?f=media"><span class="ddot" style="--cdot:#e0357e;"></span>Marketing &amp; media</a>
+      <a class="dir" href="Student-Vacancies.html?f=health"><span class="ddot" style="--cdot:#2f7a3f;"></span>Health</a>
+      <a class="dir" href="Student-Vacancies.html?f=internship">Internships</a>
+      <a class="dir" href="Student-Vacancies.html?f=parttime">Part-time</a>
+    </div>
+    <div class="btn-row" style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;" data-reveal>
+      <a class="btn" href="Student-Vacancies.html">Browse student vacancies</a>
+      <a class="pill" href="mailto:career@ibsu.edu.ge">Email the Career Service</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== USEFUL LINKS ===================== -->
+<section class="section gray" id="links" data-screen-label="Useful links">
+  <div class="container">
+    <div class="shead" data-reveal><h2>Useful links</h2></div>
+    <div class="res-grid">
+      <a class="res" href="Vacancies.html" data-reveal><span class="ri"><svg viewBox="0 0 24 24"><path d="M3 7h18v13H3z"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span><span class="rt">IBSU vacancies</span><span class="rs">Open roles at the university</span></span><span class="rarr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="res" href="Academic-Calendar.html" data-reveal data-reveal-delay="1"><span class="ri"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg></span><span><span class="rt">Academic calendar</span><span class="rs">Plan around your term dates</span></span><span class="rarr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="res" href="Navigator.html" data-reveal><span class="ri"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 15 1.5-4.5L15 9l-1.5 4.5z"/></svg></span><span><span class="rt">IBSU Navigator</span><span class="rs">Guides on professions &amp; hiring</span></span><span class="rarr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+      <a class="res" href="TEC.html" data-reveal data-reveal-delay="1"><span class="ri"><svg viewBox="0 0 24 24"><path d="M12 3v4M5 8l3 2M19 8l-3 2M4 20h16M8 20l1-6h6l1 6"/></svg></span><span><span class="rt">Entrepreneurial Center</span><span class="rs">Startups, MIT ORBIT &amp; mentoring</span></span><span class="rarr"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section blue" id="contact" data-screen-label="Contact">
+  <div class="container">
+    <div class="shead" data-reveal><h2>Contact the Career Service</h2><a class="pill" href="Contact.html" style="color:#fff;border-color:rgba(255,255,255,.4);">All contacts</a></div>
+    <div class="ccard" data-reveal>
+      <div class="ci"><div class="ck">Address</div><div class="cv">D. Aghmashenebeli Alley, 13th km, №2, Tbilisi 0131</div></div>
+      <div class="ci"><div class="ck">Phone</div><a class="cv" href="tel:+995322800064">+995 322 800 064</a></div>
+      <div class="ci"><div class="ck">Email</div><a class="cv" href="mailto:career@ibsu.edu.ge">career@ibsu.edu.ge</a></div>
+    </div>
+    <p data-reveal style="margin-top:18px;font-family:var(--mono);font-size:12.5px;color:#9fb4d0;letter-spacing:.02em;">Working hours · Mon–Fri 09:00–18:00</p>
+  </div>
+</section>
+
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "Search the IBSU website, career services and vacancies.":"მოძებნე IBSU-ის ვებსაიტი, კარიერული სერვისები და ვაკანსიები.",
+  "Student":"სტუდენტი","Applicants":"აბიტურიენტი","Vacancies":"ვაკანსიები","Career planning":"კარიერის დაგეგმვა","IBSU · Career service":"IBSU · კარიერული სამსახური",
+  "Career":"კარიერის","planning":"დაგეგმვა",
+  "The Career Planning & Development Service supports students and graduates with employment and professional growth — in partnership with local and international employers.":"კარიერული დაგეგმვისა და განვითარების სამსახური ეხმარება სტუდენტებსა და კურსდამთავრებულებს დასაქმებასა და პროფესიულ ზრდაში — ადგილობრივ და საერთაშორისო დამსაქმებლებთან თანამშრომლობით.",
+  "What we do":"რას ვაკეთებთ",
+  "Student vacancies":"სტუდენტური ვაკანსიები","All vacancies":"ყველა ვაკანსია",
+  "Jobs and internships opened by partner companies for IBSU students — part-time roles that fit a timetable, paid internships and graduate entry positions. Choose a field to open the list filtered for you.":"პარტნიორი კომპანიების მიერ IBSU-ს სტუდენტებისთვის გახსნილი ვაკანსიები და სტაჟირებები — ნახევარი განაკვეთის პოზიციები, ანაზღაურებადი სტაჟირებები და კურსდამთავრებულთა სამსახურები. აირჩიე მიმართულება და სია გაიფილტრება.",
+  "IT & digital":"IT და ციფრული","Business & finance":"ბიზნესი და ფინანსები","Law":"სამართალი","Marketing & media":"მარკეტინგი და მედია","Health":"ჯანდაცვა",
+  "Internships":"სტაჟირებები","Part-time":"ნახევარი განაკვეთი",
+  "Browse student vacancies":"ნახე სტუდენტური ვაკანსიები","Email the Career Service":"მოგვწერე კარიერულ სამსახურს",
+  "Whether you’re exploring options, looking for a job, or ready to move forward in your chosen field, we offer the resources and experience you need to succeed — and to take your first step toward a career.":"იკვლევ ვარიანტებს, ეძებ სამუშაოს თუ მზად ხარ წინსვლისთვის შენს არჩეულ სფეროში — გთავაზობთ რესურსებსა და გამოცდილებას, რომელიც წარმატებისთვის გჭირდება და პირველი ნაბიჯის გადასადგმელად.",
+  "Services for students":"სერვისები სტუდენტებისთვის",
+  "Personalised counselling":"პერსონალიზებული კონსულტაცია",
+  "One-to-one sessions to map your strengths, interests and a realistic path toward the work you want.":"ინდივიდუალური სესიები შენი ძლიერი მხარეების, ინტერესებისა და სასურველი სამუშაოსკენ რეალისტური გზის დასახაზად.",
+  "CV & cover letters":"CV და სამოტივაციო წერილი",
+  "Build a strong CV and motivation letter, and rehearse for interviews with mock sessions and feedback.":"შექმენი ძლიერი CV და სამოტივაციო წერილი და მოემზადე ინტერვიუსთვის სავარჯიშო სესიებითა და უკუკავშირით.",
+  "Job-search planning":"სამუშაოს ძიების დაგეგმვა",
+  "A structured plan for finding and applying to roles — where to look, what to target and how to follow up.":"სტრუქტურირებული გეგმა სამუშაოს მოსაძებნად და განაცხადისთვის — სად ეძებო, რას მიზანდასახო და როგორ მისდიო.",
+  "Employer connections":"კავშირი დამსაქმებლებთან",
+  "Introductions to potential employers through our network of local and international strategic partners.":"გაცნობა პოტენციურ დამსაქმებლებთან ჩვენი ადგილობრივი და საერთაშორისო სტრატეგიული პარტნიორების ქსელით.",
+  "Internships & vacancies":"სტაჟირება და ვაკანსიები",
+  "We share internship and job opportunities and support your practical placement throughout your studies.":"ვაზიარებთ სტაჟირებისა და დასაქმების შესაძლებლობებს და გეხმარებით სასწავლო პრაქტიკაში მთელი სწავლის განმავლობაში.",
+  "Forums & masterclasses":"ფორუმები და მასტერკლასები",
+  "Career-development forums, seminars, career weeks, masterclasses and info sessions across the year.":"კარიერული განვითარების ფორუმები, სემინარები, კარიერული კვირეულები, მასტერკლასები და საინფორმაციო შეხვედრები მთელი წლის განმავლობაში.",
+  "Useful links":"სასარგებლო ბმულები",
+  "IBSU vacancies":"IBSU-ს ვაკანსიები","Open roles at the university":"ღია პოზიციები უნივერსიტეტში",
+  "Academic calendar":"აკადემიური კალენდარი","Plan around your term dates":"დაგეგმე სემესტრების თარიღების მიხედვით",
+  "IBSU Navigator":"IBSU ნავიგატორი","Guides on professions & hiring":"გზამკვლევები პროფესიებსა და დასაქმებაზე",
+  "Entrepreneurial Center":"სამეწარმეო ცენტრი","Startups, MIT ORBIT & mentoring":"სტარტაპები, MIT ORBIT და მენტორობა",
+  "Contact the Career Service":"დაუკავშირდი კარიერულ სამსახურს","All contacts":"ყველა კონტაქტი",
+  "Address":"მისამართი","D. Aghmashenebeli Alley, 13th km, №2, Tbilisi 0131":"დ. აღმაშენებლის ხეივანი, მე-13 კმ, №2, თბილისი 0131",
+  "Phone":"ტელეფონი","Email":"ელ-ფოსტა",
+  "Working hours · Mon–Fri 09:00–18:00":"სამუშაო საათები · ორშ–პარ 09:00–18:00",
+  "Student hub":"სტუდენტის გვერდი","Mobility & exchange":"მობილობა და გაცვლა","Clubs & sport":"კლუბები და სპორტი","Student life":"სტუდენტური ცხოვრება","IBSU Blog":"IBSU ბლოგი","Career & jobs":"კარიერა და სამუშაო","Quick links":"სწრაფი ბმულები","Map & contact":"რუკა და კონტაქტი","Any questions?":"გაქვს კითხვები?","Connect with us":"დაგვიკავშირდი"
+});</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

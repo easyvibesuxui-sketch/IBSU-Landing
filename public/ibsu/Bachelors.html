@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bachelor&rsquo;s programs — IBSU</title>
+<meta name="description" content="Bachelor's study at IBSU — first-cycle programs taught in Georgian and English. Admission through the Unified National Examinations, required subjects, the application timeline, documents, and the route for non-residents.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="stylesheet" href="program-listing.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>
+  html{background:#e9e6e0;}
+  body{background:transparent;}
+</style>
+<style id="bachelors">
+  /* ===== bachelor's (gold) level accent — matches var(--yellow) used on the Programs degree cards ===== */
+  .bapage{ --lc:#e6a700; --lc-soft:#fff8e1; --lc-ink:#7a5a00; --lc-deep:#5e4500; --lc-bright:#ffcb2e; }
+  /* whole-page rule: more width, less height */
+  .bapage .section{ padding:clamp(40px,4.4vw,64px) 0; }
+
+  /* ---------- Compact navy hero (mirrors Master's/Program/Catalog) ---------- */
+  .prog-hero{ background:var(--ox-blue); color:#fff; padding:118px 0 clamp(38px,4.4vw,60px); position:relative; overflow:hidden; }
+  .prog-hero .crumbs{ display:flex; align-items:center; gap:9px; font-family:var(--mono); font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:#9fb4d0; margin-bottom:22px; flex-wrap:wrap; }
+  .prog-hero .crumbs a{ color:#9fb4d0; transition:color .2s; }
+  .prog-hero .crumbs a:hover{ color:#fff; }
+  .prog-hero .crumbs span{ opacity:.5; }
+  html.ge .prog-hero .crumbs{ letter-spacing:.04em; font-weight:500; }
+
+  .prog-tags{ display:flex; flex-wrap:wrap; align-items:center; gap:9px; margin-bottom:20px; }
+  .ptag{ display:inline-flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11.5px; font-weight:500; letter-spacing:.06em; text-transform:uppercase;
+    border-radius:30px; padding:7px 14px; border:1px solid rgba(255,255,255,.26); color:#dce6f2; }
+  .ptag .dot{ width:9px; height:9px; border-radius:50%; background:var(--lc-bright); box-shadow:0 0 0 3px color-mix(in srgb, var(--lc-bright) 28%, transparent); }
+  .ptag.lvl{ background:color-mix(in srgb, var(--lc) 34%, transparent); border-color:color-mix(in srgb, var(--lc-bright) 50%, transparent); color:#fff; }
+  html.ge .ptag{ letter-spacing:.02em; font-size:10.5px; }
+
+  .prog-hero h1{ font-size:clamp(28px,4vw,40px); line-height:1.04; letter-spacing:-.02em; color:#fff; max-width:none; }
+  .prog-hero h1 em{ font-style:italic; color:var(--lc-bright); }
+  html.ge .prog-hero h1{ font-size:clamp(28px,4vw,40px); max-width:none; }
+  .prog-hero .lead{ font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#cdddf0; max-width:92ch; font-weight:500; margin-top:22px; text-wrap:balance; }
+  html.ge .prog-hero .lead{ font-size:clamp(14px,1vw,16px); }
+
+  /* section tab bar (white, sticky, below hero) */
+  .ba-tabbar{ background:#fff; border-bottom:1px solid var(--line); position:sticky; top:78px; z-index:70; box-shadow:0 1px 0 var(--line); }
+  .ba-tabbar .tabrow{ display:flex; gap:28px; max-width:var(--maxw); margin:0 auto; padding-inline:var(--gut); overflow-x:auto; scrollbar-width:none; -ms-overflow-style:none; }
+  .ba-tabbar .tabrow::-webkit-scrollbar{ display:none; }
+  .ba-tabbar a{ flex:none; display:inline-flex; align-items:center; padding:17px 2px; font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); border-bottom:3px solid transparent; transition:color .2s,border-color .2s; white-space:nowrap; }
+  .ba-tabbar a:hover{ color:var(--ox-blue); }
+  .ba-tabbar a.cur{ color:var(--lc-ink); border-bottom-color:var(--lc); }
+  html.ge .ba-tabbar a{ letter-spacing:.04em; font-size:11px; }
+
+  /* ---------- Body: main + sticky sidebar ---------- */
+  .prog-body{ display:grid; grid-template-columns:1fr 360px; gap:clamp(36px,4.4vw,72px); align-items:start; }
+  @media (max-width:980px){ .prog-body{ grid-template-columns:1fr; gap:8px; } }
+
+  .pb-block{ scroll-margin-top:96px; }
+  .pb-block + .pb-block{ margin-top:clamp(36px,4vw,56px); padding-top:clamp(34px,3.6vw,50px); border-top:1px solid var(--line); }
+  .pb-block > h2{ font-size:clamp(22px,2.3vw,30px); position:relative; padding-left:18px; margin-bottom:22px; color:var(--ink); }
+  .pb-block > h2::before{ content:""; position:absolute; left:0; top:.12em; bottom:.12em; width:5px; border-radius:3px; background:var(--lc); }
+  html.ge .pb-block > h2{ font-size:clamp(20px,2vw,27px); }
+  .pb-block p{ font-size:clamp(15.5px,1.12vw,17.5px); line-height:1.62; color:var(--mute); max-width:88ch; }
+  .pb-block p + p{ margin-top:16px; }
+  .pb-sub{ font-family:var(--serif); font-weight:600; font-size:clamp(16px,1.2vw,18.5px); color:var(--ink); margin:26px 0 4px; }
+
+  .prog-figure{ border-radius:14px; overflow:hidden; margin-bottom:clamp(30px,3.4vw,46px); position:relative; }
+  .prog-figure img{ width:100%; height:clamp(260px,32vw,420px); object-fit:cover; display:block; filter:saturate(.96) contrast(1.06); }
+
+  /* numbered document list */
+  .pb-numbered{ list-style:none; padding:0; margin:18px 0 0; display:flex; flex-direction:column; gap:14px; counter-reset:n; }
+  .pb-numbered li{ position:relative; padding-left:50px; min-height:32px; display:flex; flex-direction:column; justify-content:center;
+    font-size:clamp(15px,1.08vw,16.8px); line-height:1.52; color:var(--ink); }
+  .pb-numbered li::before{ counter-increment:n; content:counter(n,decimal-leading-zero); position:absolute; left:0; top:1px;
+    width:33px; height:33px; border-radius:9px; display:grid; place-items:center; background:var(--lc-soft);
+    color:var(--lc-ink); font-family:var(--mono); font-size:12.5px; font-weight:600; border:1px solid color-mix(in srgb, var(--lc) 26%, transparent); }
+  .pb-numbered li b{ font-family:var(--serif); font-weight:600; color:var(--ink); }
+  .pb-numbered li a{ color:var(--lc-ink); text-decoration:underline; text-underline-offset:2px; font-weight:600; }
+
+  /* checklist */
+  .pb-list{ list-style:none; padding:0; margin:6px 0 0; display:grid; grid-template-columns:1fr 1fr; gap:13px 30px; }
+  .pb-list.col1{ grid-template-columns:1fr; gap:14px; }
+  @media (max-width:680px){ .pb-list{ grid-template-columns:1fr; } }
+  .pb-list li{ position:relative; padding-left:30px; font-size:clamp(15px,1.05vw,16.5px); line-height:1.52; color:var(--ink); }
+  .pb-list li::before{ content:""; position:absolute; left:0; top:3px; width:19px; height:19px; border-radius:50%;
+    background:var(--lc-soft); border:1.5px solid color-mix(in srgb, var(--lc) 60%, var(--line)); }
+  .pb-list li::after{ content:""; position:absolute; left:6px; top:9px; width:7px; height:4px; border-left:2px solid var(--lc-deep); border-bottom:2px solid var(--lc-deep); transform:rotate(-45deg); }
+  .pb-list li b{ font-family:var(--serif); font-weight:600; color:var(--ink); }
+
+  /* callout */
+  .pb-callout{ margin-top:22px; background:var(--lc-soft); border-left:5px solid var(--lc); border-radius:0 14px 14px 0; padding:22px 26px; }
+  .pb-callout h4{ font-family:var(--mono); font-weight:600; font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--lc-ink); margin:0 0 12px; }
+  .pb-callout p{ margin:0; color:var(--ink); font-size:clamp(14.5px,1.04vw,16.5px); max-width:none; }
+  .pb-callout p + p{ margin-top:12px; }
+
+  /* required-subjects grid */
+  .ba-subj{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:22px; }
+  @media (max-width:680px){ .ba-subj{ grid-template-columns:1fr; } }
+  .ba-subj .sj{ background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:20px 22px; }
+  .ba-subj .sj .sj-k{ display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--lc-ink); }
+  .ba-subj .sj .sj-n{ display:block; font-family:var(--serif); font-weight:600; font-size:clamp(17px,1.4vw,21px); color:var(--ox-blue); margin-top:9px; line-height:1.12; }
+  .ba-subj .sj .sj-l{ display:block; font-size:13px; color:var(--mute); margin-top:8px; line-height:1.45; }
+  html.ge .ba-subj .sj .sj-k{ letter-spacing:.04em; font-size:10px; }
+
+  /* ---------- Admission timeline steps ---------- */
+  .ba-steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:22px; counter-reset:s; }
+  @media (max-width:680px){ .ba-steps{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:380px){ .ba-steps{ grid-template-columns:1fr; } }
+  .ba-step{ position:relative; background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:20px 20px 22px; }
+  .ba-step::before{ counter-increment:s; content:counter(s); position:absolute; top:18px; right:18px; font-family:var(--mono); font-size:11px; color:var(--lc); font-weight:600; }
+  .ba-step .ms-k{ display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase; color:var(--lc-ink); padding-right:18px; }
+  .ba-step .ms-d{ display:block; font-family:var(--serif); font-weight:600; font-size:clamp(18px,1.5vw,22px); color:var(--ox-blue); margin-top:9px; line-height:1.08; }
+  .ba-step .ms-l{ display:block; font-size:12.5px; color:var(--mute); margin-top:7px; line-height:1.4; }
+
+  /* registration CTA inline — gold reads best as dark text on a bright fill */
+  .ba-reg{ display:inline-flex; align-items:center; gap:9px; margin-top:20px; background:var(--lc); color:#3a2c00; border-radius:44px; padding:13px 22px; font-weight:700; font-size:14.5px; transition:background .2s, transform .2s; }
+  .ba-reg:hover{ background:var(--lc-bright); transform:translateY(-2px); }
+  .ba-reg svg{ width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+
+  /* ---------- Sticky "At a glance" sidebar ---------- */
+  .glance{ position:sticky; top:96px; display:flex; flex-direction:column; gap:16px; }
+  @media (max-width:980px){ .glance{ position:static; margin-top:38px; } }
+  .glance-card{ background:var(--ox-blue); color:#fff; border-radius:16px; padding:clamp(24px,2vw,30px); box-shadow:0 26px 60px -34px rgba(0,33,71,.6); }
+  .glance-card h3{ font-family:var(--mono); font-weight:500; font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:#9fb4d0; margin-bottom:18px; }
+  html.ge .glance-card h3{ letter-spacing:.04em; font-size:10.5px; }
+  .glance-card dl{ margin:0; display:flex; flex-direction:column; }
+  .glance-row{ display:flex; align-items:baseline; justify-content:space-between; gap:16px; padding:12px 0; border-top:1px solid rgba(255,255,255,.13); }
+  .glance-row:first-child{ border-top:none; }
+  .glance-row dt{ font-size:13.5px; color:#9fb4d0; flex:none; }
+  .glance-row dd{ margin:0; text-align:right; font-family:var(--serif); font-weight:600; font-size:16px; color:#fff; }
+  .glance-row dd em{ font-style:italic; color:var(--lc-bright); }
+  html.ge .glance-row dt{ font-size:12.5px; }
+  html.ge .glance-row dd{ font-size:15px; }
+  .glance-card .btn{ width:100%; justify-content:center; margin-top:22px; }
+  .glance-pdf{ display:flex; align-items:center; justify-content:center; gap:10px; width:100%; margin-top:11px;
+    border:1.5px solid rgba(255,255,255,.32); border-radius:44px; padding:13px 20px; font-weight:600; font-size:14px; color:#fff; transition:background .2s,border-color .2s; }
+  .glance-pdf:hover{ background:rgba(255,255,255,.12); border-color:rgba(255,255,255,.5); }
+  .glance-pdf svg{ width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+
+  .coord-card{ border:1.5px solid var(--line); border-radius:16px; padding:22px 24px; background:#fff; }
+  .coord-card h3{ font-family:var(--mono); font-weight:500; font-size:11.5px; letter-spacing:.18em; text-transform:uppercase; color:var(--mute-2); margin-bottom:14px; }
+  html.ge .coord-card h3{ letter-spacing:.04em; font-size:10.5px; }
+  .coord-card .cc-meta{ display:flex; flex-direction:column; gap:9px; font-size:14px; }
+  .coord-card .cc-meta a{ color:var(--ox-mid); text-decoration:underline; text-underline-offset:2px; }
+  .coord-card .cc-meta .cc-line{ color:var(--mute); display:flex; gap:9px; align-items:flex-start; line-height:1.45; }
+  .coord-card .cc-meta svg{ width:15px; height:15px; flex:none; margin-top:2px; stroke:var(--lc-ink); fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+</style>
+</head>
+<body class="bapage">
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="Entrant.html" class="pill-link">Apply</a>
+      <span class="sep"></span>
+      <button data-menu-target="study" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-white.png" alt="" aria-hidden="true" style="opacity:.08;filter:none;">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, or search for undergraduate courses (first degrees) or graduate courses (after your first degree).</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="Programs.html">Programs</a><a href="Schools.html">Schools</a><a href="Entrant.html">Applicants</a></div>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="prog-hero" data-screen-label="Bachelor's Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="Programs.html">Study</a><span>/</span><a href="Programs-Hub.html">Programs</a><span>/</span>Bachelor&rsquo;s
+    </nav>
+    <div class="prog-tags">
+      <span class="ptag lvl"><span class="dot"></span>First cycle · BA</span>
+      <span class="ptag langtag">Georgian &amp; English</span>
+      <span class="ptag">240 ECTS · 4 years</span>
+      <span class="ptag">NQF level 6</span>
+    </div>
+    <h1>Bachelor&rsquo;s <em>programs</em></h1>
+    <p class="lead">The first cycle of higher education at IBSU — undergraduate study across all five schools, leading to a bachelor&rsquo;s degree. For Georgian citizens, admission runs through the Unified National Examinations; international applicants and certain other candidates may enrol without them. Browse the catalog for all seventeen bachelor&rsquo;s programs and their languages of instruction.</p>
+  </div>
+</section>
+
+<!-- ===================== TAB BAR ===================== -->
+<nav class="ba-tabbar" aria-label="Bachelor&rsquo;s sections">
+  <div class="tabrow">
+    <a href="Bachelors.html#admission" class="cur" aria-current="page">Admission</a>
+    <a href="Bachelors.html#subjects">Required exams</a>
+    <a href="Bachelors.html#timeline">Timeline</a>
+    <a href="Bachelors.html#documents">Documents</a>
+    <a href="Bachelors.html#programs">All programs</a>
+  </div>
+</nav>
+
+<!-- ===================== BODY ===================== -->
+<section class="section gray" data-screen-label="Bachelor's body">
+  <div class="container">
+    <div class="prog-body">
+
+      <!-- ---------- MAIN ---------- -->
+      <div class="prog-main">
+        <div class="prog-figure" data-reveal>
+          <img src="assets/photos/ext-bachelor.jpg" alt="IBSU undergraduate students">
+        </div>
+
+        <div class="pb-block" id="admission" data-reveal>
+          <h2>Admission to the bachelor&rsquo;s program</h2>
+          <p>A Georgian-citizen candidate for undergraduate study is admitted to a program on meeting the following requirements:</p>
+          <ul class="pb-list col1">
+            <li><b>Complete general education</b> — a school-leaving certificate (attestat), or a document equated to it.</li>
+            <li>Successful results in the <b>Unified National Examinations</b>, above the competition threshold for the chosen program.</li>
+            <li>For English-taught programs, a <b>B2-level</b> command of English, confirmed by the national exam or an internal university examination.</li>
+            <li>Selection of the IBSU program within the <b>national ranking</b> and confirmation of enrolment.</li>
+          </ul>
+
+          <div class="pb-callout">
+            <h4>Please note</h4>
+            <p>Where candidates score equally, the <strong>ranking coefficient</strong> set for each subject under the program&rsquo;s competition conditions decides the order of admission.</p>
+            <p>A candidate may be <strong>exempt</strong> from the English requirement if their complete general education was delivered in English, confirmed by an international education certificate (attestat, certificate, diploma and diploma supplement).</p>
+          </div>
+        </div>
+
+        <div class="pb-block" id="subjects" data-reveal>
+          <h2>Required examinations</h2>
+          <p>Bachelor&rsquo;s admission is based on the Unified National Examinations administered by the National Assessment and Examinations Centre. Every applicant sits the mandatory subjects; the elective depends on the chosen program.</p>
+          <div class="ba-subj">
+            <div class="sj">
+              <span class="sj-k">Mandatory</span>
+              <span class="sj-n">Georgian language &amp; literature</span>
+              <span class="sj-l">Required for every program, regardless of the language of instruction.</span>
+            </div>
+            <div class="sj">
+              <span class="sj-k">Mandatory</span>
+              <span class="sj-n">Foreign language</span>
+              <span class="sj-l">English, German, French or Russian — English for the English-taught programs.</span>
+            </div>
+            <div class="sj">
+              <span class="sj-k">Elective</span>
+              <span class="sj-n">Programme-specific subject</span>
+              <span class="sj-l">Mathematics, history or another subject set by the school and program.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pb-block" id="timeline" data-reveal>
+          <h2>Admission timeline</h2>
+          <p>Undergraduate intake follows the national examination calendar each year — register in spring, sit the exams in summer, and confirm your place at IBSU in September.</p>
+          <div class="ba-steps">
+            <div class="ba-step">
+              <span class="ms-k">Registration</span>
+              <span class="ms-d">Mar–Apr</span>
+              <span class="ms-l">Register for the Unified National Examinations</span>
+            </div>
+            <div class="ba-step">
+              <span class="ms-k">Examinations</span>
+              <span class="ms-d">Jun–Jul</span>
+              <span class="ms-l">Sit the national subject examinations</span>
+            </div>
+            <div class="ba-step">
+              <span class="ms-k">Ranking</span>
+              <span class="ms-d">Aug</span>
+              <span class="ms-l">National ranking and program selection</span>
+            </div>
+            <div class="ba-step">
+              <span class="ms-k">Enrolment</span>
+              <span class="ms-d">Sep</span>
+              <span class="ms-l">Enrolment registration at IBSU</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="pb-block" id="documents" data-reveal>
+          <h2>Documents to submit</h2>
+          <p>Once admitted through the national ranking, applicants present the following to the admissions office. Documents issued by IBSU do not need to be notarised.</p>
+          <ol class="pb-numbered">
+            <li><span><a href="Entrant.html" target="_blank" rel="noopener">Application form</a> — download, fill in and sign the indicated file.</span></li>
+            <li><span>Two photographs, 3&times;4 (printed and electronic).</span></li>
+            <li><span>A notarised copy of the school-leaving certificate (attestat) and its appendix confirming complete general education.</span></li>
+            <li><span>For general education obtained abroad: notarised translations together with a document recognising that foreign education.</span></li>
+            <li><span>A copy of the identity card or passport — for foreign citizens, a notarised translation.</span></li>
+            <li><span>The Unified National Examinations card and the official statement of results.</span></li>
+            <li><span>An international certificate of foreign-language knowledge, if claiming exemption from the English examination.</span></li>
+            <li><span>A document confirming military registration, for a person subject to it by law.</span></li>
+          </ol>
+          <a class="ba-reg" href="Entrant.html"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6M9 17h4"/></svg>Online registration</a>
+        </div>
+
+        <div class="pb-block" id="nonresident" data-reveal>
+          <h2>For non-residents</h2>
+          <p>Admission <strong>without</strong> the Unified National Examinations is permitted, under this rule, for:</p>
+          <ul class="pb-list col1">
+            <li><b>a.</b> Foreign citizens who completed their full general education abroad and hold a document confirming the right to continue study at a higher-education level.</li>
+            <li><b>b.</b> Georgian citizens who completed their full general education abroad (other than Georgia&rsquo;s neighbouring countries) within the last reporting period.</li>
+            <li><b>c.</b> Foreign citizens (other than joint-program students) who study or studied — and obtained credits — in a bachelor&rsquo;s program of a recognised foreign higher-education institution.</li>
+            <li><b>d.</b> Georgian citizens who, within one semester, lived and studied abroad for at least 75 days and obtained credits in a recognised foreign institution&rsquo;s bachelor&rsquo;s program.</li>
+          </ul>
+          <p style="margin-top:18px;">Information and support for foreign citizens is available through the <a href="IRO.html" style="color:var(--lc-ink);text-decoration:underline;text-underline-offset:2px;font-weight:600;">International Relations department</a>.</p>
+        </div>
+      </div>
+
+      <!-- ---------- SIDEBAR ---------- -->
+      <aside class="glance" aria-label="Bachelor's at a glance">
+        <div class="glance-card">
+          <h3>At a glance</h3>
+          <dl>
+            <div class="glance-row"><dt>Degree level</dt><dd>First cycle (BA)</dd></div>
+            <div class="glance-row"><dt>Language</dt><dd>Georgian / English</dd></div>
+            <div class="glance-row"><dt>Duration</dt><dd>4 years</dd></div>
+            <div class="glance-row"><dt>Credits</dt><dd><em>240</em> ECTS</dd></div>
+            <div class="glance-row"><dt>Entry</dt><dd>National exams</dd></div>
+            <div class="glance-row"><dt>Qualification</dt><dd>BA, NQF 6</dd></div>
+          </dl>
+          <a href="Entrant.html" class="btn">Start your application</a>
+          <a href="#programs" class="glance-pdf"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>All programs</a>
+        </div>
+        <div class="coord-card">
+          <h3>Contact · Undergraduate admissions</h3>
+          <div class="cc-meta">
+            <span class="cc-line"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>D. Aghmashenebeli Alley, 13th km, №2, Tbilisi</span>
+            <span class="cc-line"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg><a href="tel:+995322800064">+995 322 800 064</a></span>
+            <span class="cc-line"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg><a href="mailto:info@ibsu.edu.ge">info@ibsu.edu.ge</a></span>
+            <span class="cc-line"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Mon–Fri · 9:00–18:00</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROGRAMS LISTING (bachelor's only) ===================== -->
+<section class="section" id="programs" data-screen-label="Bachelor's programs">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Bachelor&rsquo;s programs</h2>
+    </div>
+    <p data-reveal style="color:var(--mute);max-width:88ch;margin:-14px 0 26px;font-size:clamp(15.5px,1.15vw,18px);line-height:1.55;">Seventeen first-cycle programs across all five schools &mdash; taught in Georgian, English, or both. Search or filter by school and language.</p>
+    <div id="programListing" data-level="bachelor" data-reveal></div>
+  </div>
+</section>
+
+<!-- ===================== APPLY ===================== -->
+<section class="section gray" id="apply" data-screen-label="Apply">
+  <div class="container">
+    <div class="adm-split" data-reveal>
+      <div class="adm-img"><img src="assets/photos/group.png" alt=""></div>
+      <div class="adm-panel">
+        <h2>Ready to start your bachelor&rsquo;s?</h2>
+        <p>Tell us which program you have in mind and an admissions officer will get back to you — usually within two working days, always with a name attached. We will walk you through the Unified National Examinations, the required subjects, the English requirement and the documents you&rsquo;ll need.</p>
+        <a href="Entrant.html" class="btn">Apply or request information</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<!-- ===================== SHARED i18n + CHROME BEHAVIOUR ===================== -->
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script src="program-listing.js?v=1"></script>
+<script>
+(function(){
+  /* header solid on scroll */
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* search overlay */
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+
+  /* language toggle (single button) */
+  var langToggle=document.getElementById('langToggle');
+  var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){
+    var ge=(l==='ge');
+    document.documentElement.lang=ge?'ka':'en';
+    document.documentElement.classList.toggle('ge',ge);
+    if(langToggle){langToggle.dataset.lang=l;}
+    if(ltCode){ltCode.textContent=ge?'EN':'GE';}
+    if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);
+    try{localStorage.setItem('ibsu-lang',l);}catch(e){}
+  }
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+
+  /* reveal (opacity only) */
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    setTimeout(function(){revealEls.forEach(reveal);},2000);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

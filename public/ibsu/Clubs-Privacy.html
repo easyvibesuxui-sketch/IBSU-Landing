@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy — IBSU Student Clubs</title>
+<meta name="description" content="How Gravity Clubs handles the personal data of members, applicants and visitors.">
+<link rel="stylesheet" href="clubs.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style id="cldoc">
+  section[id], div[id]{ scroll-margin-top:92px; }
+  .cph{ background:var(--ink); color:#fff; position:relative; overflow:hidden; padding:clamp(116px,15vh,168px) 0 clamp(40px,5vw,64px); }
+  .cph .hgrid{ position:absolute; inset:0; opacity:.5; background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px); background-size:64px 64px; pointer-events:none; }
+  .cph .wrap{ position:relative; z-index:2; }
+  .cph .crumbs{ font-family:var(--mono); font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:#8b8f99; }
+  .cph .crumbs a:hover{ color:var(--volt); } .cph .crumbs .sep{ opacity:.5; margin:0 8px; }
+  .cph .kick{ display:inline-flex; align-items:center; gap:10px; color:var(--volt); margin:26px 0 16px; }
+  .cph .kick i{ width:7px; height:7px; border-radius:50%; background:var(--volt); box-shadow:0 0 0 4px rgba(216,255,51,.2); }
+  .cph h1{ font-family:var(--display); font-weight:900; text-transform:uppercase; font-size:clamp(42px,8vw,110px); line-height:.86; letter-spacing:-.03em; }
+  .cph h1 em{ font-style:normal; color:var(--volt); }
+  html.ge .cph h1{ font-size:clamp(30px,5.5vw,70px); letter-spacing:-.01em; }
+  .cph .lead{ font-size:clamp(15px,1.25vw,18px); line-height:1.55; color:#b9bcc4; max-width:60ch; margin-top:20px; }
+  .cph .meta{ display:flex; flex-wrap:wrap; gap:8px; margin-top:22px; }
+  .cph .meta span{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#c7cad1; border:1.5px solid rgba(255,255,255,.22); border-radius:40px; padding:8px 14px; }
+  .cph .meta span b{ color:var(--volt); font-weight:500; }
+
+  .csec{ padding:clamp(40px,4.4vw,64px) 0; }
+  .cdoc{ display:grid; grid-template-columns:250px 1fr; gap:clamp(28px,4vw,72px); align-items:start; }
+  @media (max-width:920px){ .cdoc{ grid-template-columns:1fr; gap:10px; } }
+  .ctoc{ position:sticky; top:96px; }
+  @media (max-width:920px){ .ctoc{ position:static; margin-bottom:8px; } }
+  .ctoc h4{ font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--mute-2); margin-bottom:14px; }
+  .ctoc ol{ list-style:none; counter-reset:t; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+  @media (max-width:920px){ .ctoc ol{ flex-flow:row wrap; gap:7px; } }
+  .ctoc a{ counter-increment:t; display:flex; align-items:baseline; gap:10px; padding:8px 12px; font-family:var(--display); font-weight:700; font-size:14px; text-transform:uppercase; letter-spacing:-.01em; color:var(--mute); border-left:2px solid transparent; transition:color .16s,background .16s,border-color .16s; }
+  .ctoc a::before{ content:counter(t,decimal-leading-zero); font-family:var(--mono); font-weight:500; font-size:11px; color:var(--mute-2); }
+  .ctoc a:hover{ color:var(--fg); background:rgba(14,15,19,.04); }
+  .ctoc a.is-active{ color:var(--fg); border-left-color:var(--volt); background:var(--volt); }
+  .ctoc a.is-active::before{ color:var(--fg); }
+  @media (max-width:920px){ .ctoc a{ border:2px solid var(--line); border-radius:40px; padding:8px 14px; font-size:12px; } .ctoc a.is-active{ border-color:var(--ink); } }
+
+  .cbody{ max-width:84ch; counter-reset:c; }
+  .cblock{ counter-increment:c; padding-top:clamp(22px,2.6vw,34px); margin-top:clamp(22px,2.6vw,34px); border-top:2px solid var(--ink); }
+  .cblock:first-child{ border-top:0; margin-top:0; padding-top:0; }
+  .cblock h2{ display:flex; align-items:baseline; gap:14px; font-family:var(--display); font-weight:900; text-transform:uppercase; font-size:clamp(24px,2.6vw,38px); line-height:.94; letter-spacing:-.02em; color:var(--fg); }
+  .cblock h2::before{ content:counter(c,decimal-leading-zero); font-family:var(--mono); font-weight:500; font-size:14px; letter-spacing:.04em; color:var(--volt-d); -webkit-text-stroke:.3px var(--ink); }
+  html.ge .cblock h2{ font-size:clamp(19px,2vw,28px); letter-spacing:0; }
+  .cblock p{ font-size:clamp(15px,1.05vw,16.5px); line-height:1.62; color:var(--mute); margin-top:14px; }
+  .cblock p:first-of-type{ margin-top:16px; }
+  .cblock strong{ color:var(--fg); font-weight:700; }
+  .cblock a{ color:var(--fg); font-weight:700; border-bottom:2px solid var(--volt); text-decoration:none; }
+  .cblock a:hover{ background:var(--volt); }
+  .cblock ul{ list-style:none; margin-top:16px; padding:0; display:flex; flex-direction:column; gap:11px; }
+  .cblock ul li{ position:relative; padding-left:26px; font-size:clamp(15px,1.05vw,16.5px); line-height:1.55; color:var(--mute); }
+  .cblock ul li::before{ content:""; position:absolute; left:4px; top:.6em; width:9px; height:9px; background:var(--volt); }
+  .cblock ul li strong{ color:var(--fg); }
+
+  .ccard{ margin-top:clamp(26px,3vw,40px); background:var(--ink); color:#fff; border-radius:6px; padding:clamp(26px,3vw,40px); position:relative; overflow:hidden; }
+  .ccard .glow{ position:absolute; right:-10%; top:-30%; width:40vw; height:40vw; background:radial-gradient(circle,rgba(216,255,51,.14),transparent 62%); pointer-events:none; }
+  .ccard .in{ position:relative; z-index:2; display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(20px,3vw,44px); align-items:center; }
+  @media (max-width:720px){ .ccard .in{ grid-template-columns:1fr; } }
+  .ccard h2{ font-family:var(--display); font-weight:900; text-transform:uppercase; font-size:clamp(24px,2.8vw,40px); line-height:.9; letter-spacing:-.02em; color:#fff; }
+  .ccard h2 em{ font-style:normal; color:var(--volt); }
+  html.ge .ccard h2{ font-size:clamp(20px,2.2vw,30px); }
+  .ccard p{ color:#b9bcc4; font-size:15px; line-height:1.55; margin-top:12px; max-width:42ch; }
+  .ccard .rows{ display:flex; flex-direction:column; gap:1px; background:var(--ink-3); border:1px solid var(--ink-3); border-radius:6px; overflow:hidden; }
+  .ccard .rows .r{ background:var(--ink-2); padding:15px 18px; }
+  .ccard .rows .k{ display:block; font-family:var(--mono); font-size:10.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--mute-2); margin-bottom:4px; }
+  .ccard .rows .v{ font-size:15.5px; color:#fff; }
+  .ccard .rows .v a{ color:#fff; border-bottom:2px solid var(--volt); }
+  .ccard .rows .v a:hover{ background:var(--volt); color:var(--ink); }
+</style>
+</head>
+<body data-here="">
+
+<section class="cph" data-screen-label="Hero">
+  <div class="hgrid"></div>
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="Clubs.html" data-en="Gravity Clubs" data-ge="Gravity Clubs">Gravity Clubs</a><span class="sep">/</span><span data-en="Privacy" data-ge="კონფიდენციალურობა">Privacy</span></nav>
+    <span class="kick"><i></i><span data-en="Gravity Clubs · Legal" data-ge="Gravity Clubs · სამართალი">Gravity Clubs · Legal</span></span>
+    <h1 data-en="Privacy <em>policy</em>" data-ge="კონფიდენციალურობის <em>პოლიტიკა</em>">Privacy <em>policy</em></h1>
+    <p class="lead" data-en="How Gravity Clubs handles the personal data of members, applicants and visitors — kept short, plain and honest." data-ge="როგორ ეპყრობა Gravity Clubs წევრების, აპლიკანტებისა და ვიზიტორების პერსონალურ მონაცემებს — მოკლედ, მარტივად და გულახდილად.">How Gravity Clubs handles the personal data of members, applicants and visitors — kept short, plain and honest.</p>
+    <div class="meta">
+      <span data-en="&lt;b&gt;Updated&lt;/b&gt; · June 2026" data-ge="&lt;b&gt;განახლდა&lt;/b&gt; · ივნისი 2026"><b>Updated</b> · June 2026</span>
+      <span data-en="&lt;b&gt;Applies to&lt;/b&gt; · Gravity Clubs" data-ge="&lt;b&gt;ეხება&lt;/b&gt; · Gravity Clubs"><b>Applies to</b> · Gravity Clubs</span>
+    </div>
+  </div>
+</section>
+
+<section class="csec" data-screen-label="Policy">
+  <div class="wrap">
+    <div class="cdoc">
+      <nav class="ctoc" id="ctoc" aria-label="On this page">
+        <h4 data-en="On this page" data-ge="ამ გვერდზე">On this page</h4>
+        <ol>
+          <li><a href="#who" data-en="Who we are" data-ge="ვინ ვართ">Who we are</a></li>
+          <li><a href="#collect" data-en="What we collect" data-ge="რას ვაგროვებთ">What we collect</a></li>
+          <li><a href="#use" data-en="How we use it" data-ge="როგორ ვიყენებთ">How we use it</a></li>
+          <li><a href="#share" data-en="Sharing" data-ge="გაზიარება">Sharing</a></li>
+          <li><a href="#cookies" data-en="Cookies" data-ge="Cookie ფაილები">Cookies</a></li>
+          <li><a href="#rights" data-en="Your rights" data-ge="შენი უფლებები">Your rights</a></li>
+          <li><a href="#contact" data-en="Contact" data-ge="კონტაქტი">Contact</a></li>
+        </ol>
+      </nav>
+
+      <article class="cbody">
+        <div class="cblock" id="who">
+          <h2 data-en="Who we are" data-ge="ვინ ვართ">Who we are</h2>
+          <p data-en="Gravity Clubs is the student-clubs network of International Black Sea University, run by students with the support of the Student Life office. This is a concept site — for real data processing, International Black Sea University is the data controller, and clubs act under its policies and the Law of Georgia on Personal Data Protection." data-ge="Gravity Clubs არის შავი ზღვის საერთაშორისო უნივერსიტეტის სტუდენტური კლუბების ქსელი, რომელსაც სტუდენტები მართავენ სტუდენტური ცხოვრების ოფისის მხარდაჭერით. ეს კონცეფციური საიტია — რეალური მონაცემების დამუშავებაზე შავი ზღვის საერთაშორისო უნივერსიტეტი წარმოადგენს მაკონტროლებელს, ხოლო კლუბები მოქმედებენ მისი პოლიტიკისა და საქართველოს კანონის „პერსონალურ მონაცემთა დაცვის შესახებ“ შესაბამისად.">Gravity Clubs is the student-clubs network of International Black Sea University, run by students with the support of the Student Life office. This is a concept site — for real data processing, International Black Sea University is the data controller, and clubs act under its policies and the Law of Georgia on Personal Data Protection.</p>
+        </div>
+
+        <div class="cblock" id="collect">
+          <h2 data-en="What we collect" data-ge="რას ვაგროვებთ">What we collect</h2>
+          <p data-en="We collect only what we need to run the clubs and events:" data-ge="ვაგროვებთ მხოლოდ იმას, რაც კლუბებისა და ღონისძიებების საწარმოებლადაა საჭირო:">We collect only what we need to run the clubs and events:</p>
+          <ul>
+            <li data-en="&lt;strong&gt;Membership details&lt;/strong&gt; — name, student ID, email and phone when you join a club or apply for an activity." data-ge="&lt;strong&gt;წევრობის მონაცემები&lt;/strong&gt; — სახელი, სტუდენტის ID, ელ-ფოსტა და ტელეფონი, როცა კლუბში იწერები ან აქტივობაზე აკეთებ განაცხადს."><strong>Membership details</strong> — name, student ID, email and phone when you join a club or apply for an activity.</li>
+            <li data-en="&lt;strong&gt;Requests&lt;/strong&gt; — the content of forms you submit (activity applications, goods requests, contact messages)." data-ge="&lt;strong&gt;განაცხადები&lt;/strong&gt; — შენ მიერ შევსებული ფორმების შიგთავსი (აქტივობის განაცხადები, საქონლის მოთხოვნები, საკონტაქტო შეტყობინებები)."><strong>Requests</strong> — the content of forms you submit (activity applications, goods requests, contact messages).</li>
+            <li data-en="&lt;strong&gt;Event media&lt;/strong&gt; — photos and video taken at club events, where you may appear." data-ge="&lt;strong&gt;ღონისძიების მედია&lt;/strong&gt; — კლუბის ღონისძიებებზე გადაღებული ფოტო და ვიდეო, სადაც შესაძლოა ჩანდე."><strong>Event media</strong> — photos and video taken at club events, where you may appear.</li>
+            <li data-en="&lt;strong&gt;Technical data&lt;/strong&gt; — basic device and browser info and pages viewed, via cookies." data-ge="&lt;strong&gt;ტექნიკური მონაცემები&lt;/strong&gt; — მოწყობილობისა და ბრაუზერის ძირითადი ინფორმაცია და მონახულებული გვერდები, Cookie-ს მეშვეობით."><strong>Technical data</strong> — basic device and browser info and pages viewed, via cookies.</li>
+          </ul>
+        </div>
+
+        <div class="cblock" id="use">
+          <h2 data-en="How we use it" data-ge="როგორ ვიყენებთ">How we use it</h2>
+          <p data-en="Your data is used only to run club life and to reach you:" data-ge="შენს მონაცემებს ვიყენებთ მხოლოდ კლუბური ცხოვრებისა და შენთან კავშირისთვის:">Your data is used only to run club life and to reach you:</p>
+          <ul>
+            <li data-en="To process membership, activity and goods requests;" data-ge="წევრობის, აქტივობისა და საქონლის მოთხოვნების დასამუშავებლად;">To process membership, activity and goods requests;</li>
+            <li data-en="To invite members to events, trainings and competitions;" data-ge="წევრების ღონისძიებებზე, ტრენინგებსა და შეჯიბრებებზე მოსაწვევად;">To invite members to events, trainings and competitions;</li>
+            <li data-en="To share club news and moments on our channels;" data-ge="კლუბის სიახლეებისა და მომენტების ჩვენს არხებზე გასაზიარებლად;">To share club news and moments on our channels;</li>
+            <li data-en="To keep the site secure and improve it." data-ge="საიტის უსაფრთხოებისა და გაუმჯობესებისთვის.">To keep the site secure and improve it.</li>
+          </ul>
+        </div>
+
+        <div class="cblock" id="share">
+          <h2 data-en="Sharing" data-ge="გაზიარება">Sharing</h2>
+          <p data-en="We don't sell your data. We share it only with the University's Student Life office and, where an event requires it, with partners or venues — and only what's necessary. Photos and video from events may appear on Gravity Clubs channels and IBSU student-life pages. If you don't want to be featured, tell the organiser or the club at the event." data-ge="ჩვენ არ ვყიდით შენს მონაცემებს. ვუზიარებთ მხოლოდ უნივერსიტეტის სტუდენტური ცხოვრების ოფისს და, თუ ღონისძიება ამას მოითხოვს, პარტნიორებს ან ლოკაციებს — და მხოლოდ საჭიროს. ღონისძიებების ფოტო და ვიდეო შესაძლოა გამოჩნდეს Gravity Clubs-ის არხებსა და IBSU-ის სტუდენტური ცხოვრების გვერდებზე. თუ არ გსურს გამოჩენა, აცნობე ორგანიზატორს ან კლუბს ღონისძიებაზე.">We don't sell your data. We share it only with the University's Student Life office and, where an event requires it, with partners or venues — and only what's necessary. Photos and video from events may appear on Gravity Clubs channels and IBSU student-life pages. If you don't want to be featured, tell the organiser or the club at the event.</p>
+        </div>
+
+        <div class="cblock" id="cookies">
+          <h2 data-en="Cookies" data-ge="Cookie ფაილები">Cookies</h2>
+          <p data-en="We use a small number of cookies — essential ones for security and your language choice (EN/GE), and optional analytics set only with your consent. Full detail is on our &lt;a href=&quot;Clubs-Cookies.html&quot;&gt;Cookies page&lt;/a&gt;, where you can switch the optional ones on or off." data-ge="ვიყენებთ მცირე რაოდენობის Cookie-ს — აუცილებელს უსაფრთხოებისა და შენი ენის არჩევანისთვის (EN/GE) და არასავალდებულო ანალიტიკას, რომელიც მხოლოდ შენი თანხმობით ისმება. სრული ინფორმაცია ჩვენს &lt;a href=&quot;Clubs-Cookies.html&quot;&gt;Cookie გვერდზეა&lt;/a&gt;, სადაც არასავალდებულოების ჩართვა-გამორთვა შეგიძლია.">We use a small number of cookies — essential ones for security and your language choice (EN/GE), and optional analytics set only with your consent. Full detail is on our <a href="Clubs-Cookies.html">Cookies page</a>, where you can switch the optional ones on or off.</p>
+        </div>
+
+        <div class="cblock" id="rights">
+          <h2 data-en="Your rights" data-ge="შენი უფლებები">Your rights</h2>
+          <p data-en="You have the right to be informed about your data, to access a copy, to correct errors, and to ask us to delete it where there's no reason to keep it. To exercise a right, contact us below. You may also complain to the Personal Data Protection Service of Georgia." data-ge="გაქვს უფლება იყო ინფორმირებული შენს მონაცემებზე, მიიღო ასლი, გაასწორო შეცდომები და მოგვთხოვო წაშლა, თუ შენახვის საფუძველი აღარ არსებობს. უფლების გამოსაყენებლად დაგვიკავშირდი ქვემოთ. ასევე შეგიძლია საჩივარი შეიტანო საქართველოს პერსონალურ მონაცემთა დაცვის სამსახურში.">You have the right to be informed about your data, to access a copy, to correct errors, and to ask us to delete it where there's no reason to keep it. To exercise a right, contact us below. You may also complain to the Personal Data Protection Service of Georgia.</p>
+        </div>
+
+        <div class="cblock" id="contact">
+          <h2 data-en="Contact" data-ge="კონტაქტი">Contact</h2>
+          <p data-en="Questions about this policy or a request about your data? Reach the clubs team." data-ge="გაქვს კითხვები ამ პოლიტიკაზე ან მოთხოვნა შენს მონაცემებზე? დაუკავშირდი კლუბების გუნდს.">Questions about this policy or a request about your data? Reach the clubs team.</p>
+          <div class="ccard">
+            <div class="glow"></div>
+            <div class="in">
+              <div>
+                <h2 data-en="Talk to the <em>clubs team</em>" data-ge="დაუკავშირდი <em>კლუბების გუნდს</em>">Talk to the <em>clubs team</em></h2>
+                <p data-en="For data requests, corrections and anything about how we handle your information." data-ge="მონაცემთა მოთხოვნების, შესწორებებისა და ნებისმიერი საკითხისთვის, თუ როგორ ვმართავთ შენს ინფორმაციას.">For data requests, corrections and anything about how we handle your information.</p>
+              </div>
+              <div class="rows">
+                <div class="r"><span class="k" data-en="Email" data-ge="ელ-ფოსტა">Email</span><span class="v"><a href="mailto:clubs@ibsu.edu.ge">clubs@ibsu.edu.ge</a></span></div>
+                <div class="r"><span class="k" data-en="On campus" data-ge="კამპუსზე">On campus</span><span class="v" data-en="Student Life office · 2 D. Aghmashenebeli Alley 13km, Tbilisi" data-ge="სტუდენტური ცხოვრების ოფისი · დ. აღმაშენებლის ხეივანი 13 კმ, თბილისი">Student Life office · 2 D. Aghmashenebeli Alley 13km, Tbilisi</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var links=[].slice.call(document.querySelectorAll('#ctoc a')); var map={};
+  links.forEach(function(a){ var id=a.getAttribute('href').slice(1); var s=document.getElementById(id); if(s) map[id]=a; });
+  var ids=Object.keys(map); if(!ids.length) return;
+  function spy(){ var top=window.scrollY+120; var cur=ids[0]; ids.forEach(function(id){ if(document.getElementById(id).offsetTop<=top) cur=id; });
+    links.forEach(function(a){ a.classList.remove('is-active'); }); if(map[cur]) map[cur].classList.add('is-active'); }
+  spy(); window.addEventListener('scroll',spy,{passive:true}); window.addEventListener('resize',spy);
+})();
+</script>
+<script src="clubs-chrome.js?v=1"></script>
+</body>
+</html>

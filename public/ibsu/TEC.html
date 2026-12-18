@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Technical &amp; Entrepreneurial Center — IBSU</title>
+<meta name="description" content="The Technical & Entrepreneurial Center (TEC) supports innovation and entrepreneurship across IBSU — student and graduate startups, the MIT partnership, the ORBIT platform, projects and Startup Hour.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>html{background:#e9e6e0;}body{background:transparent;}</style>
+<style id="tec">
+  :root{ --tec:#ee7624; --tec-2:#f3933f; }
+  section[id]{ scroll-margin-top:92px; }
+
+  /* ---- Hero: solid navy band + floating image card ---- */
+  .lhero{ background:var(--ox-blue); padding-top:118px; }
+  .lhero .crumbs{ display:flex; align-items:center; gap:9px; font-family:var(--mono); font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:#9fb4d0; padding-top:6px; }
+  .lhero .crumbs a{ color:#9fb4d0; }
+  .lhero .crumbs span{ opacity:.5; }
+  .lhero-head{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(22px,3vw,56px); align-items:end; padding:26px 0 36px; }
+  .lhero-kicker{ display:block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--tec); margin-bottom:12px; }
+  .lhero-head h1{ font-size:clamp(28px,4vw,40px); line-height:1.0; letter-spacing:-.022em; color:#fff; font-weight:600; max-width:21ch; }
+  .lhero-head h1 em{ font-style:italic; color:var(--tec); }
+  .lhero-lead{ text-align:right; }
+  @media (max-width:860px){ .lhero-lead{ text-align:left; } .lhero-lead p{ margin-left:0; } }
+  .lhero-lead p{ font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#cdddf0; max-width:48ch; margin-left:auto; }
+  .lhero-card{ position:relative; z-index:2; border-radius:16px; overflow:hidden; box-shadow:0 34px 80px -34px rgba(0,33,71,.5); margin-bottom:-118px; }
+  .lhero-card img{ width:100%; height:clamp(300px,42vw,560px); object-fit:cover; display:block; }
+  .lhero-card .hl{ position:absolute; left:clamp(22px,2.4vw,40px); bottom:clamp(20px,2.2vw,34px); z-index:2; display:flex; flex-wrap:wrap; gap:7px 9px; max-width:84%; }
+  .lhero-card .hl span{ font-family:var(--sans); font-weight:600; font-size:clamp(12.5px,1vw,15px); color:#fff; background:rgba(3,17,40,.42); backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.22); border-radius:30px; padding:6px 15px; line-height:1; }
+  .lhero-card::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(3,17,40,.62) 0%, rgba(3,17,40,.12) 42%, transparent 70%); }
+  .lhero + .section{ padding-top:clamp(160px,16vw,200px); }
+  @media (max-width:860px){ .lhero-head{ grid-template-columns:1fr; align-items:start; gap:18px; } .lhero-card{ margin-bottom:-72px; } .lhero + .section{ padding-top:clamp(108px,18vw,140px); } .lhero-card .hl{ display:none; } }
+
+  .lede{ max-width:88ch; font-size:clamp(16px,1.25vw,20px); line-height:1.6; color:var(--ink); }
+
+  /* ---- What the center does: wide intro + services grid ---- */
+  .does-intro{ display:grid; grid-template-columns:1fr auto; gap:clamp(24px,4vw,56px); align-items:end; margin-bottom:clamp(28px,3.4vw,46px); }
+  .does-intro .lede{ margin:0; }
+  .does-intro .btn{ white-space:nowrap; }
+  .svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+  .svc{ position:relative; background:#fff; border:1px solid var(--line); border-radius:14px; padding:clamp(22px,1.9vw,28px); display:flex; flex-direction:column; gap:11px; overflow:hidden; transition:transform .25s, box-shadow .25s, border-color .25s; }
+  .svc::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--tec); transform:scaleY(0); transform-origin:top; transition:transform .3s; }
+  .svc:hover{ transform:translateY(-4px); box-shadow:0 24px 46px -30px rgba(0,33,71,.42); border-color:transparent; }
+  .svc:hover::before{ transform:scaleY(1); }
+  .svc .sx{ font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.06em; color:var(--tec); }
+  .svc p{ font-size:15px; line-height:1.55; color:var(--ink); }
+  @media (max-width:900px){ .svc-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:860px){ .does-intro{ grid-template-columns:1fr; align-items:start; gap:22px; } }
+  @media (max-width:560px){ .svc-grid{ grid-template-columns:1fr; } }
+
+  /* ---- Explore the center: program cards ---- */
+  .progs{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .pcard{ position:relative; display:flex; flex-direction:column; background:#fff; border:1px solid var(--line); border-radius:16px; padding:clamp(24px,2vw,32px); overflow:hidden; transition:transform .25s, box-shadow .25s, border-color .25s; }
+  .pcard::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:5px; background:var(--tec); transform:scaleY(0); transform-origin:top; transition:transform .3s; }
+  .pcard:hover{ transform:translateY(-4px); box-shadow:0 26px 50px -30px rgba(0,33,71,.45); border-color:transparent; }
+  .pcard:hover::before{ transform:scaleY(1); }
+  .pcard .pc-ico{ width:46px; height:46px; color:var(--tec); }
+  .pcard .pc-ico svg{ width:100%; height:100%; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .pcard .pc-k{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--mute-2); margin-top:22px; }
+  .pcard h3{ font-size:clamp(21px,1.8vw,27px); color:var(--ox-blue); margin-top:9px; line-height:1.08; letter-spacing:-.015em; }
+  .pcard p{ font-size:14.5px; color:var(--mute); margin-top:12px; line-height:1.55; flex:1; }
+  .pcard .pc-go{ display:inline-flex; align-items:center; gap:9px; margin-top:20px; font-weight:700; font-size:13.5px; color:var(--ox-blue); }
+  .pcard .pc-go svg{ width:16px; height:16px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; transition:transform .25s; }
+  .pcard:hover .pc-go svg{ transform:translateX(4px); }
+  .pcard:hover .pc-go{ color:var(--tec); }
+  @media (max-width:900px){ .progs{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:560px){ .progs{ grid-template-columns:1fr; } }
+
+  /* ---- MIT teaser stats ---- */
+  .mit-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:clamp(28px,3vw,40px); }
+  .mst{ background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.16); border-radius:13px; padding:22px clamp(18px,1.6vw,24px); min-width:0; }
+  .mst b{ font-family:var(--serif); font-weight:600; font-size:clamp(26px,2.6vw,38px); color:var(--tec); line-height:1; display:block; letter-spacing:-.01em; }
+  .mst span{ display:block; margin-top:10px; font-size:13px; color:#cdddf0; line-height:1.4; }
+  @media (max-width:760px){ .mit-stats{ grid-template-columns:1fr 1fr; } }
+
+  /* ---- Contact ---- */
+  .contact-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(26px,4vw,60px); align-items:start; }
+  .cinfo{ display:grid; gap:1px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.16); border-radius:14px; overflow:hidden; }
+  .crow{ background:var(--ox-blue); padding:20px clamp(22px,2vw,28px); display:grid; grid-template-columns:120px 1fr; gap:18px; align-items:baseline; }
+  .crow .ck{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#9fb4d0; }
+  .crow .cv{ font-size:clamp(15px,1.1vw,17px); color:#fff; line-height:1.45; }
+  .crow .cv a{ color:#fff; border-bottom:1px solid rgba(255,255,255,.35); }
+  .crow .cv a:hover{ color:var(--tec); border-color:var(--tec); }
+  .contact-lead h2{ color:#fff; font-size:clamp(24px,2.4vw,36px); line-height:1.1; letter-spacing:-.015em; }
+  .contact-lead p{ color:#cdddf0; font-size:clamp(15px,1.15vw,18px); line-height:1.55; margin-top:16px; max-width:48ch; }
+  html.ge .crow{ grid-template-columns:132px 1fr; }
+  html.ge .crow .ck{ font-size:10px; }
+  html.ge .lhero-kicker,html.ge .pcard .pc-k{ font-weight:500; }
+  /* ---- Georgian: calmer display sizes + looser leading for the taller script ---- */
+  html.ge .lhero-head h1{ font-size:clamp(28px,4vw,40px); line-height:1.16; letter-spacing:-.005em; }
+  html.ge .lhero-lead p{ font-size:clamp(14px,1.05vw,16.5px); }
+  html.ge .lede{ font-size:clamp(14.5px,1.05vw,17.5px); line-height:1.62; }
+  html.ge .svc p{ font-size:14px; }
+  html.ge .pcard h3{ font-size:clamp(18px,1.55vw,23px); line-height:1.24; }
+  html.ge .pcard p{ font-size:13.5px; }
+  html.ge .contact-lead h2{ font-size:clamp(21px,2.1vw,31px); line-height:1.22; }
+  html.ge .contact-lead p{ font-size:clamp(14px,1.05vw,16.5px); }
+  @media (max-width:760px){ .contact-grid{ grid-template-columns:1fr; } .crow{ grid-template-columns:108px 1fr; } }
+
+  /* ---- Startup Hour: what it gives + who ---- */
+  .gw{ display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(28px,4vw,60px); align-items:start; }
+  .gives{ list-style:none; margin:18px 0 0; padding:0; display:grid; gap:12px; }
+  .gives li{ display:grid; grid-template-columns:26px 1fr; gap:14px; align-items:start; font-size:clamp(15px,1.1vw,17px); line-height:1.5; color:var(--ink); }
+  .gives li svg{ width:24px; height:24px; flex:none; color:var(--tec); margin-top:1px; }
+  .who{ background:var(--ox-blue); color:#fff; border-radius:16px; padding:clamp(28px,2.8vw,40px); position:relative; overflow:hidden; }
+  .who::after{ content:""; position:absolute; left:0; bottom:0; width:100%; height:6px; background:var(--tec); }
+  .who .wk{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--tec); }
+  .who h3{ font-size:clamp(22px,2vw,30px); color:#fff; margin-top:13px; line-height:1.12; letter-spacing:-.015em; }
+  .who p{ font-size:clamp(15px,1.1vw,17px); color:#cdddf0; margin-top:14px; line-height:1.55; }
+  @media (max-width:820px){ .gw{ grid-template-columns:1fr; } }
+
+  html.ge .who .wk{ font-weight:500; }
+  html.ge .gives li{ font-size:clamp(14px,1.05vw,16px); }
+  html.ge .who h3{ font-size:clamp(19px,1.7vw,26px); line-height:1.24; }
+  html.ge .who p{ font-size:clamp(14px,1.05vw,16px); }
+  .svc-intro{ font-family:var(--mono); font-size:12px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; color:var(--mute-2); margin:clamp(24px,2.6vw,34px) 0 14px; }
+  html.ge .svc-intro{ font-weight:500; letter-spacing:.04em; text-transform:none; font-size:13px; }
+
+  /* how a session works — numbered rows */
+  .feats{ display:grid; gap:16px; margin-top:26px; }
+  .feat{ display:grid; grid-template-columns:auto 1fr; gap:clamp(20px,2.4vw,40px); align-items:center; background:#fff; border:1px solid var(--line); border-radius:16px; padding:clamp(24px,2.4vw,38px); }
+  .feat .ft-n{ font-family:var(--serif); font-weight:600; font-size:clamp(34px,3.6vw,52px); color:var(--tec); line-height:1; letter-spacing:-.02em; }
+  .feat h3{ font-size:clamp(19px,1.6vw,25px); color:var(--ox-blue); letter-spacing:-.01em; }
+  .feat p{ font-size:14.5px; color:var(--mute); margin-top:9px; line-height:1.56; max-width:66ch; }
+  html.ge .feat h3{ font-size:clamp(17px,1.4vw,22px); line-height:1.24; }
+  html.ge .feat p{ font-size:13.5px; }
+
+  /* booking form */
+  .book{ display:grid; grid-template-columns:1fr 1.25fr; gap:clamp(28px,4vw,60px); align-items:start; }
+  .book-lead h2{ color:var(--ox-blue); font-size:clamp(24px,2.4vw,38px); line-height:1.08; letter-spacing:-.018em; }
+  .book-lead p{ color:var(--mute); font-size:clamp(15px,1.15vw,18px); line-height:1.55; margin-top:16px; max-width:42ch; }
+  .book-lead .bl-contact{ margin-top:26px; display:grid; gap:9px; }
+  .book-lead .bl-contact a, .book-lead .bl-contact span{ font-size:14.5px; color:var(--mute); }
+  .book-lead .bl-contact a{ border-bottom:1px solid rgba(0,33,71,.22); }
+  .book-lead .bl-contact a:hover{ color:var(--tec); border-color:var(--tec); }
+  .bform{ background:#fff; border:1px solid var(--line); border-radius:16px; padding:clamp(24px,2.6vw,38px); }
+  .frow2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:16px; align-items:start; }
+  .frow2 .field{ margin-top:0; }
+  .field{ display:flex; flex-direction:column; gap:7px; margin-top:16px; }
+  .bform > *:first-child{ margin-top:0; }
+  .field label{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; color:var(--mute); }
+  .field input, .field select{ font-family:var(--sans); font-size:15px; color:var(--ink); border:1.5px solid var(--line); border-radius:10px; padding:13px 14px; background:#fff; outline:none; transition:border-color .2s; width:100%; }
+  .field input:focus, .field select:focus{ border-color:var(--tec); }
+  .seg{ display:flex; gap:10px; }
+  .seg label{ flex:1; position:relative; display:flex; align-items:center; justify-content:center; gap:8px; border:1.5px solid var(--line); border-radius:10px; padding:13px; cursor:pointer; font-family:var(--sans); font-size:14.5px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--ink); transition:border-color .2s,background .2s,color .2s; }
+  .seg input{ position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; }
+  .seg label:has(input:checked){ border-color:var(--tec); background:rgba(238,118,36,.08); color:var(--tec); }
+  .consents{ margin-top:20px; display:grid; gap:12px; }
+  .chk{ display:grid; grid-template-columns:22px 1fr; gap:12px; align-items:start; cursor:pointer; }
+  .chk input{ width:20px; height:20px; margin-top:1px; accent-color:var(--tec); }
+  .chk span{ font-size:13px; line-height:1.5; color:var(--mute); }
+  .bform .btn.tec{ width:100%; justify-content:center; margin-top:22px; border:none; cursor:pointer; }
+  .bform .note{ margin-top:14px; font-size:12.5px; color:var(--mute-2); text-align:center; }
+  .bform .ok{ display:none; background:rgba(238,118,36,.1); border:1px solid var(--tec); border-radius:12px; padding:18px 20px; margin-top:18px; }
+  .bform .ok.show{ display:block; }
+  .bform .ok b{ color:var(--ox-blue); font-family:var(--serif); font-size:18px; display:block; }
+  .bform .ok span{ color:var(--mute); font-size:14px; display:block; margin-top:6px; line-height:1.5; }
+  html.ge .book-lead h2{ font-size:clamp(21px,2.1vw,32px); line-height:1.22; }
+  html.ge .book-lead p{ font-size:clamp(14px,1.05vw,16.5px); }
+  html.ge .field label{ font-weight:500; }
+  html.ge .field input,html.ge .field select{ font-size:14.5px; }
+  @media (max-width:820px){ .book{ grid-template-columns:1fr; } }
+  @media (max-width:480px){ .frow2{ grid-template-columns:1fr; } .seg{ flex-direction:column; } }
+
+  /* TEC-orange CTA button on this section */
+  .btn.tec{ background:var(--tec); color:#fff; }
+  .btn.tec:hover{ background:var(--tec-2); }
+  .btn.tec .arr{ stroke:#fff; }
+</style>
+</head>
+<body class="tec-page">
+
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="Entrant.html#start" class="pill-link">Apply</a>
+      <span class="sep"></span>
+      <button data-menu-target="tec" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, the MIT partnership, the ORBIT platform, projects and Startup Hour.</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="TEC-MIT-IBSU.html">MIT × IBSU</a><a href="TEC-Orbit.html">Orbit</a><a href="TEC-Projects.html">Projects</a></div>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="lhero" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">IBSU</a><span>/</span>Technical &amp; Entrepreneurial Center</nav>
+    <div class="lhero-head">
+      <div>
+        <span class="lhero-kicker" data-reveal>IBSU · Innovation</span>
+        <h1 data-reveal>Technical &amp; <em>Entrepreneurial</em> Center</h1>
+      </div>
+      <div class="lhero-lead" data-reveal>
+        <p>IBSU's home for innovation and entrepreneurship — backing student and graduate ideas, connecting them to the startup ecosystem, and to MIT, the world's leading technology institute.</p>
+      </div>
+    </div>
+    <div class="lhero-card" data-reveal>
+      <img src="assets/photos/model.png" alt="Students working on a project at the Technical & Entrepreneurial Center">
+      <div class="hl">
+        <span>MIT partnership</span><span>ORBIT platform</span><span>Hackathons &amp; accelerators</span><span>Startup Hour</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHAT THE CENTER DOES ===================== -->
+<section class="section" id="about" data-screen-label="What the center does">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>What the center does</h2>
+    </div>
+    <div class="does-intro" data-reveal>
+      <p class="lede">The Technical &amp; Entrepreneurial Center of the International Black Sea University supports the growth of innovative and entrepreneurial capability across the University, focused on developing and backing the initiatives of students and graduates.</p>
+      <a href="TEC-MIT-IBSU.html" class="btn tec">See the MIT partnership <svg class="arr" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <p class="svc-intro" data-reveal>The center's services for students include:</p>
+    <div class="svc-grid">
+      <div class="svc" data-reveal><span class="sx">01</span><p>Developing and supporting the startup and business ideas of students and graduates.</p></div>
+      <div class="svc" data-reveal data-reveal-delay="1"><span class="sx">02</span><p>Workshops, trainings and activities on business strategy, planning, startup development and raising funding.</p></div>
+      <div class="svc" data-reveal data-reveal-delay="2"><span class="sx">03</span><p>Strengthening students' and graduates' links with the startup ecosystem.</p></div>
+      <div class="svc" data-reveal><span class="sx">04</span><p>Partnerships with private and public organisations for access to relevant knowledge and resources.</p></div>
+      <div class="svc" data-reveal data-reveal-delay="1"><span class="sx">05</span><p>Supporting the commercialisation of University research and innovation — and, where needed, the patenting process.</p></div>
+      <div class="svc" data-reveal data-reveal-delay="2"><span class="sx">06</span><p>Running competitions, hackathons and creathons to encourage innovative thinking.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPLORE THE CENTER ===================== -->
+<section class="section gray" id="explore" data-screen-label="Explore the center">
+  <div class="container">
+    <div class="shead" data-reveal><h2>Explore the center</h2></div>
+    <p class="lede" data-reveal style="margin:-14px 0 30px;">Four ways in — the MIT partnership and what it gives IBSU, the platform behind it, the AI programme open to every student, and the projects the center runs.</p>
+    <div class="progs">
+      <a class="pcard" href="TEC-MIT-IBSU.html" data-reveal>
+        <span class="pc-ico"><svg viewBox="0 0 48 48"><circle cx="14" cy="24" r="8"/><circle cx="34" cy="24" r="8"/><path d="M22 24h4"/></svg></span>
+        <span class="pc-k">The partnership</span>
+        <h3>MIT × IBSU</h3>
+        <p>The institute we partner with — and what the partnership means in practice: training, certification, US programs and AI access for every student.</p>
+        <span class="pc-go">Read more <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="pcard" href="TEC-Orbit.html" data-reveal data-reveal-delay="1">
+        <span class="pc-ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="6"/><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/></svg></span>
+        <span class="pc-k">The platform</span>
+        <h3>Orbit</h3>
+        <p>MIT's digital entrepreneurship platform — 5,000+ articles, 200+ courses and an AI assistant, free for IBSU.</p>
+        <span class="pc-go">Read more <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="pcard" href="TEC-Projects.html" data-reveal data-reveal-delay="2">
+        <span class="pc-ico"><svg viewBox="0 0 48 48"><path d="M9 12h30M9 24h30M9 36h18"/><circle cx="14" cy="12" r="2.5"/><circle cx="30" cy="24" r="2.5"/><circle cx="20" cy="36" r="2.5"/></svg></span>
+        <span class="pc-k">In action</span>
+        <h3>Projects</h3>
+        <p>Ideathons, the UNI4VERSE startup contest, meetings with founders and the Startup Grind partnership.</p>
+        <span class="pc-go">Read more <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+      <a class="pcard" href="TEC-Universal-AI.html" data-reveal>
+        <span class="pc-ico"><svg viewBox="0 0 48 48"><rect x="14" y="14" width="20" height="20" rx="4"/><path d="M20 6v8M28 6v8M20 34v8M28 34v8M6 20h8M6 28h8M34 20h8M34 28h8"/></svg></span>
+        <span class="pc-k">The programme</span>
+        <h3>Universal AI</h3>
+        <p>MIT's AI programme, open to every IBSU student — foundations, ethics and applied AI, with no prior coding, and an MIT certificate.</p>
+        <span class="pc-go">Read more <svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MIT TEASER (navy) ===================== -->
+<section class="section blue" id="mit" data-screen-label="MIT partnership">
+  <div class="container">
+    <div class="shead" data-reveal><h2>A path to the world's #1 university</h2><a class="pill" href="TEC-MIT-IBSU.html">MIT × IBSU</a></div>
+    <p class="lede" data-reveal style="color:#cdddf0; max-width:80ch;">IBSU and the Massachusetts Institute of Technology are partners — giving our students and academic staff a unique route into the world's strongest entrepreneurial and innovation ecosystem. As part of the partnership, IBSU is a co-founder of MIT's <strong style="color:#fff;">GLEEN</strong> network alongside leading universities worldwide.</p>
+    <div class="mit-stats" data-reveal>
+      <div class="mst"><b>30,000+</b><span>active companies founded by MIT alumni</span></div>
+      <div class="mst"><b>4.6M+</b><span>jobs created by those companies</span></div>
+      <div class="mst"><b>$2T+</b><span>combined annual revenue — a top-10 economy</span></div>
+      <div class="mst"><b>GLEEN</b><span>co-founding member with MIT's Martin Trust Center</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STARTUP HOUR (+ booking) ===================== -->
+<section class="section" id="startup-hour" data-screen-label="Startup Hour">
+  <div class="container">
+    <div class="shead" data-reveal><h2>Startup Hour</h2></div>
+    <p class="lede" data-reveal style="margin:-14px 0 6px;">Startup Hour is an initiative of the Technical &amp; Entrepreneurial Center that helps students develop their business ideas — the center's open door for your idea, and a space to get professional advice, find inspiration and take the first steps toward your startup.</p>
+    <div class="gw" style="margin-top:26px;">
+      <div data-reveal>
+        <ul class="gives">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg>Personal meetings with experienced mentors.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>Discussing your business model, strategy and innovative ideas.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a15 15 0 0 0 0 18M12 3a15 15 0 0 1 0 18M3.5 9h17M3.5 15h17"/></svg>Advice on integrating into the startup ecosystem.</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8 8l3 7M16 8l-3 7"/></svg>Networking opportunities and new connections.</li>
+        </ul>
+      </div>
+      <aside class="who" data-reveal>
+        <span class="wk">Who is it for?</span>
+        <h3>For anyone with an idea</h3>
+        <p>If you're a student with an idea, a business project, or simply the will to develop your innovative vision — Startup Hour is for you.</p>
+        <p style="color:#fff;font-weight:600;">Pick a time that suits you and book a meeting right now.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== HOW A SESSION WORKS ===================== -->
+<section class="section gray" id="how" data-screen-label="How a session works">
+  <div class="container">
+    <div class="shead" data-reveal><h2>How a session works</h2></div>
+    <div class="feats">
+      <div class="feat" data-reveal>
+        <span class="ft-n">01</span>
+        <div><h3>Book a time</h3><p>Fill in the form below — choose in person on campus or online, then pick a date and an hour that suits you.</p></div>
+      </div>
+      <div class="feat" data-reveal data-reveal-delay="1">
+        <span class="ft-n">02</span>
+        <div><h3>The center confirms</h3><p>The Innovation Center gets back to you to confirm the meeting and to ask what you would like to work on.</p></div>
+      </div>
+      <div class="feat" data-reveal data-reveal-delay="2">
+        <span class="ft-n">03</span>
+        <div><h3>Meet your mentor</h3><p>One hour, one-to-one: your idea, your business model, the market and the risks — and a plan for the steps that follow.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== BOOKING FORM ===================== -->
+<section class="section" id="book" data-screen-label="Book a meeting">
+  <div class="container">
+    <div class="book">
+      <div class="book-lead" data-reveal>
+        <h2>Book your Startup Hour</h2>
+        <p>Fill in the form and the Innovation Center will confirm your meeting. In person on campus, or online — your choice.</p>
+        <div class="bl-contact">
+          <a href="mailto:iec@ibsu.edu.ge">iec@ibsu.edu.ge</a>
+          <a href="tel:+995322800064">0322 800 064 (205)</a>
+          <span>David Aghmashenebeli Alley, 13th km, 2, Tbilisi 0159</span>
+        </div>
+      </div>
+      <form class="bform" id="bookForm" data-reveal novalidate>
+        <div class="frow2">
+          <div class="field"><label for="bf-name">Name &amp; surname</label><input id="bf-name" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="bf-phone">Contact number</label><input id="bf-phone" name="phone" type="tel" autocomplete="tel" required></div>
+        </div>
+        <div class="field"><label for="bf-email">Email</label><input id="bf-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field">
+          <label>Meeting type</label>
+          <div class="seg">
+            <label><input type="radio" name="mtype" value="in-person" checked> In person</label>
+            <label><input type="radio" name="mtype" value="online"> Online</label>
+          </div>
+        </div>
+        <div class="frow2">
+          <div class="field"><label for="bf-date">Meeting date</label><input id="bf-date" name="date" type="date" required></div>
+          <div class="field"><label for="bf-time">Meeting time</label>
+            <select id="bf-time" name="time" required>
+              <option value="" selected disabled>— Select —</option>
+              <option>10:00 – 11:00</option>
+              <option>11:00 – 12:00</option>
+              <option>12:00 – 13:00</option>
+              <option>14:00 – 15:00</option>
+              <option>15:00 – 16:00</option>
+              <option>16:00 – 17:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="consents">
+          <label class="chk"><input type="checkbox" name="c1" required><span>I agree that IBSU may use my personal information to contact me, on the condition that it will not be passed to any third party.</span></label>
+          <label class="chk"><input type="checkbox" name="c2"><span>I agree that the University may publish photo/video material taken at the session on its online communication channels.</span></label>
+        </div>
+        <button type="submit" class="btn tec">Send request <svg class="arr" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="note">The Innovation Center will get back to you to confirm.</p>
+        <div class="ok" id="bookOk"><b>Request sent.</b><span>Thanks — the Innovation Center will be in touch to confirm your Startup Hour.</span></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section" id="contact" data-screen-label="Contact" style="background:var(--ox-blue);color:#fff;">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-lead" data-reveal>
+        <h2>The Innovation Center</h2>
+        <p>Got an idea, a project, or just the will to develop your innovative vision? Get in touch with the Technical &amp; Entrepreneurial Center.</p>
+      </div>
+      <div class="cinfo" data-reveal>
+        <div class="crow"><span class="ck">Center</span><span class="cv">Technical &amp; Entrepreneurial Center</span></div>
+        <div class="crow"><span class="ck">Email</span><span class="cv"><a href="mailto:iec@ibsu.edu.ge">iec@ibsu.edu.ge</a></span></div>
+        <div class="crow"><span class="ck">Phone</span><span class="cv"><a href="tel:+995322800064">0322 800 064 (205)</a></span></div>
+        <div class="crow"><span class="ck">Address</span><span class="cv">David Aghmashenebeli Alley, 13th km, 2, Tbilisi 0159</span></div>
+        <div class="crow"><span class="ck">Hours</span><span class="cv">Mon–Fri · 09:00–18:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "MIT":"MIT","Orbit":"Orbit","Startup Hour":"სტარტაპ საათი","Book":"დაჯავშნე","Projects":"პროექტები",
+  "IBSU · Innovation":"IBSU · ინოვაცია",
+  "Technical &":"ტექნიკური და","Entrepreneurial":"სამეწარმეო","Center":"ცენტრი",
+  "Technical & Entrepreneurial Center":"ტექნოლოგიებისა და მეწარმეობის ცენტრი",
+  "IBSU's home for innovation and entrepreneurship — backing student and graduate ideas, connecting them to the startup ecosystem, and to MIT, the world's leading technology institute.":"IBSU-ს ინოვაციებისა და მეწარმეობის სახლი — სტუდენტთა და კურსდამთავრებულთა იდეების მხარდაჭერა, მათი დაკავშირება სტარტაპ ეკოსისტემასთან და MIT-თან, მსოფლიოს წამყვან ტექნოლოგიურ ინსტიტუტთან.",
+  "Apply":"აპლიკაცია",
+  "The Technical & Entrepreneurial Center of the International Black Sea University supports the growth of innovative and entrepreneurial capability across the University, focused on developing and backing the initiatives of students and graduates.":"შავი ზღვის საერთაშორისო უნივერსიტეტის ტექნოლოგიებისა და მეწარმეობის ცენტრის მიზანია მხარი დაუჭიროს საუნივერსიტეტო სივრცეში ინოვაციური და სამეწარმეო შესაძლებლობების განვითარებას და ორიენტირებულია სტუდენტთა და კურსდამთავრებულთა ინიციატივების მხარდაჭერასა და განვითარებაზე.",
+  "The center's services for students include:":"ცენტრის სერვისები სტუდენტებისთვის მოიცავს:",
+  "Three ways in — the MIT partnership and what it gives IBSU, the platform behind it, and the projects it runs.":"სამი შესასვლელი — MIT-თან პარტნიორობა და რას აძლევს ის IBSU-ს, პლატფორმა მის უკან და პროექტები, რომლებსაც ის ახორციელებს.",
+  "Startup Hour is an initiative of the Technical & Entrepreneurial Center that helps students develop their business ideas — the center's open door for your idea, and a space to get professional advice, find inspiration and take the first steps toward your startup.":"სტარტაპ საათი არის ტექნოლოგიებისა და მეწარმეობის ცენტრის ინიციატივა, რომელიც ეხმარება სტუდენტებს ბიზნესიდეების განვითარებაში — ცენტრის ღია კარი შენი იდეისთვის და სივრცე, სადაც მიიღებ პროფესიონალურ რჩევებს, იპოვი ინსპირაციას და გადადგამ პირველ ნაბიჯებს შენი სტარტაპისკენ.",
+  "Personal meetings with experienced mentors.":"პერსონალური შეხვედრები გამოცდილ მენტორებთან.",
+  "Discussing your business model, strategy and innovative ideas.":"ბიზნესმოდელის, სტრატეგიის და ინოვაციური იდეების განხილვა.",
+  "Advice on integrating into the startup ecosystem.":"რჩევები სტარტაპ ეკოსისტემაში ინტეგრაციისთვის.",
+  "Networking opportunities and new connections.":"ქსელური შესაძლებლობები და ახალი კავშირების დამყარება.",
+  "Who is it for?":"ვისთვის არის ეს?","For anyone with an idea":"ნებისმიერისთვის, ვისაც აქვს იდეა",
+  "If you're a student with an idea, a business project, or simply the will to develop your innovative vision — Startup Hour is for you.":"თუ ხარ სტუდენტი, რომელსაც აქვს იდეა, ბიზნეს პროექტი ან უბრალოდ სურვილი, განავითაროს თავისი ინოვაციური ხედვა — სტარტაპ საათი შენთვისაა.",
+  "Pick a time that suits you and book a meeting right now.":"აირჩიე შენთვის სასურველი დრო და დაჯავშნე შეხვედრა ახლავე.",
+  "Book your Startup Hour":"დაჯავშნე შენი სტარტაპ საათი",
+  "Fill in the form and the Innovation Center will confirm your meeting. In person on campus, or online — your choice.":"შეავსე ფორმა და ინოვაციების ცენტრი დაგიდასტურებს შეხვედრას. პირისპირ კამპუსზე ან ონლაინ — შენი არჩევანია.",
+  "Name & surname":"სახელი, გვარი","Contact number":"საკონტაქტო ნომერი",
+  "Meeting type":"შეხვედრის ტიპი","In person":"პირისპირ","Online":"ონლაინ",
+  "Meeting date":"შეხვედრის თარიღი","Meeting time":"შეხვედრის საათი","— Select —":"— აირჩიე —",
+  "I agree that IBSU may use my personal information to contact me, on the condition that it will not be passed to any third party.":"თანახმა ვარ, ჩემი პერსონალური ინფორმაცია შავი ზღვის საერთაშორისო უნივერსიტეტმა გამოიყენოს ჩემთან საკონტაქტოდ, იმ პირობით, რომ არ გადასცემს მესამე მხარეს.",
+  "I agree that the University may publish photo/video material taken at the session on its online communication channels.":"თანახმა ვარ, სესიაზე გადაღებული ფოტო/ვიდეო მასალა უნივერსიტეტმა განათავსოს ინტერნეტ საკომუნიკაციო არხებზე.",
+  "Send request":"გაგზავნა","The Innovation Center will get back to you to confirm.":"ინოვაციების ცენტრი დაგიკავშირდებათ დასადასტურებლად.",
+  "Request sent.":"მოთხოვნა გაიგზავნა.","Thanks — the Innovation Center will be in touch to confirm your Startup Hour.":"მადლობა — ინოვაციების ცენტრი დაგიკავშირდებათ სტარტაპ საათის დასადასტურებლად.",
+  "MIT partnership":"MIT-თან პარტნიორობა","ORBIT platform":"ORBIT პლატფორმა","Hackathons & accelerators":"ჰაკათონები და აქსელერატორები",
+  "What the center does":"რას აკეთებს ცენტრი","Explore the center":"გაეცანი ცენტრს",
+  "Search the IBSU website, the MIT partnership, the ORBIT platform, projects and Startup Hour.":"მოძებნე IBSU-ის ვებსაიტი, MIT-თან პარტნიორობა, ORBIT პლატფორმა, პროექტები და სტარტაპ საათი.",
+  "Four ways in — the MIT partnership and what it gives IBSU, the platform behind it, the projects it runs, and the open door for your own idea.":"ხუთი გზა შესვლისთვის — ინსტიტუტი, რომელთანაც ვთანამშრომლობთ, რას აძლევს ეს პარტნიორობა IBSU-ს, პლატფორმა მის უკან, პროექტები, რომლებსაც ის ახორციელებს, და ღია კარი შენი საკუთარი იდეისთვის.",
+  "IBSU and the Massachusetts Institute of Technology are partners — giving our students and academic staff a unique route into the world's strongest entrepreneurial and innovation ecosystem. As part of the partnership, IBSU is a co-founder of MIT's":"IBSU და მასაჩუსეტსის ტექნოლოგიური ინსტიტუტი პარტნიორები არიან — რაც ჩვენს სტუდენტებსა და აკადემიურ პერსონალს უნიკალურ გზას აძლევს მსოფლიოს უძლიერეს სამეწარმეო და ინოვაციურ ეკოსისტემაში. პარტნიორობის ფარგლებში, IBSU არის MIT-ის",
+  "network alongside leading universities worldwide.":"ქსელის თანადამფუძნებელი მოწინავე უნივერსიტეტებთან ერთად მთელი მსოფლიოს მასშტაბით.",
+  "The Technical & Entrepreneurial Center supports the growth of innovative and entrepreneurial capability across the University, focused on developing and backing the initiatives of students and graduates.":"ტექნოლოგიებისა და მეწარმეობის ცენტრის მიზანია მხარი დაუჭიროს საუნივერსიტეტო სივრცეში ინოვაციური და სამეწარმეო შესაძლებლობების განვითარებას და ორიენტირებულია სტუდენტთა და კურსდამთავრებულთა ინიციატივების მხარდაჭერასა და განვითარებაზე.",
+  "See the MIT partnership":"იხილე MIT-თან პარტნიორობა",
+  "Developing and supporting the startup and business ideas of students and graduates.":"სტუდენტებისა და კურსდამთავრებულების სტარტაპ და ბიზნესიდეების განვითარებასა და მხარდაჭერა.",
+  "Workshops, trainings and activities on business strategy, planning, startup development and raising funding.":"ვორქშოფები, ტრენინგები და აქტივობები ბიზნესსტრატეგიის, დაგეგმვის, სტარტაპიდეის განვითარებისა და დაფინანსების მოზიდვის თემატიკაზე.",
+  "Strengthening students' and graduates' links with the startup ecosystem.":"სტუდენტებისა და კურსდამთავრებულების კავშირების გაძლიერება სტარტაპ ეკოსისტემასთან.",
+  "Partnerships with private and public organisations for access to relevant knowledge and resources.":"პარტნიორობა კერძო და სახელმწიფო ორგანიზაციებთან შესაბამის ცოდნასა და რესურსებთან წვდომისთვის.",
+  "Supporting the commercialisation of University research and innovation — and, where needed, the patenting process.":"უნივერსიტეტის კვლევებისა და ინოვაციების კომერციალიზაციის და, საჭიროების შემთხვევაში, პატენტის მოპოვების მხარდაჭერა.",
+  "Running competitions, hackathons and creathons to encourage innovative thinking.":"კონკურსების, ჰაკათონებისა და კრეათონების ჩატარება ინოვაციური აზროვნების წასახალისებლად.",
+  "The institute":"ინსტიტუტი","The partnership":"პარტნიორობა","The platform":"პლატფორმა","In action":"მოქმედებაში","For you":"შენთვის","Get in touch":"დაგვიკავშირდი",
+  "MIT × IBSU":"MIT × IBSU",
+  "The institute we partner with — and what the partnership means in practice: training, certification, US programs and AI access for every student.":"ინსტიტუტი, რომელთანაც ვთანამშრომლობთ — და რას ნიშნავს ეს პარტნიორობა პრაქტიკაში: გადამზადება, სერტიფიცირება, აშშ-ის პროგრამები და AI-ზე წვდომა ყველა სტუდენტისთვის.",
+  "Four ways in — the MIT partnership and what it gives IBSU, the platform behind it, the projects it runs, and the open door for your own idea.":"ოთხი შესასვლელი — MIT-თან პარტნიორობა და რას აძლევს ის IBSU-ს, პლატფორმა მის უკან, პროექტები და ღია კარი შენი იდეისთვის.",
+  "The Massachusetts Institute of Technology — the global benchmark for entrepreneurship, and IBSU's partner.":"მასაჩუსეტსის ტექნოლოგიის ინსტიტუტი — მეწარმეობის გლობალური სტანდარტი და IBSU-ს პარტნიორი.",
+  "What the partnership means in practice — training, certification, US programs and AI access for every student.":"რას ნიშნავს პარტნიორობა პრაქტიკაში — გადამზადება, სერტიფიცირება, აშშ-ის პროგრამები და AI-ზე წვდომა ყველა სტუდენტისთვის.",
+  "MIT's digital entrepreneurship platform — 5,000+ articles, 200+ courses and an AI assistant, free for IBSU.":"MIT-ის ციფრული მეწარმეობის პლატფორმა — 5000+ სტატია, 200+ კურსი და AI ასისტენტი, უფასოდ IBSU-სთვის.",
+  "Ideathons, the UNI4VERSE startup contest, meetings with founders and the Startup Grind partnership.":"იდეათონები, სტარტაპ კონკურსი UNI4VERSE, შეხვედრები დამფუძნებლებთან და Startup Grind-თან პარტნიორობა.",
+  "Bring an idea and book a one-to-one with an experienced mentor to take the first steps on your startup.":"მოიტანე იდეა და დაჯავშნე ინდივიდუალური შეხვედრა გამოცდილ მენტორთან, რომ გადადგა პირველი ნაბიჯები შენი სტარტაპისთვის.",
+  "Universal AI":"Universal AI","The programme":"პროგრამა",
+  "MIT's AI programme, open to every IBSU student — foundations, ethics and applied AI, with no prior coding, and an MIT certificate.":"MIT-ის AI პროგრამა, ღიაა IBSU-ს ყველა სტუდენტისთვის — საფუძვლები, ეთიკა და გამოყენებითი AI, პროგრამირების წინარე ცოდნის გარეშე და MIT-ის სერტიფიკატით.",
+  "Four ways in — the MIT partnership and what it gives IBSU, the platform behind it, the AI programme open to every student, and the projects the center runs.":"ოთხი შესასვლელი — MIT-თან პარტნიორობა და რას აძლევს ის IBSU-ს, პლატფორმა მის უკან, AI პროგრამა ყველა სტუდენტისთვის და ცენტრის პროექტები.",
+  "How a session works":"როგორ მიმდინარეობს შეხვედრა","Book a time":"დაჯავშნე დრო",
+  "Fill in the form below — choose in person on campus or online, then pick a date and an hour that suits you.":"შეავსე ქვემოთ მოცემული ფორმა — აირჩიე პირისპირ კამპუსზე თუ ონლაინ, შემდეგ კი შენთვის სასურველი თარიღი და საათი.",
+  "The center confirms":"ცენტრი ადასტურებს",
+  "The Innovation Center gets back to you to confirm the meeting and to ask what you would like to work on.":"ინოვაციების ცენტრი დაგიკავშირდება შეხვედრის დასადასტურებლად და გკითხავს, რაზე გსურს მუშაობა.",
+  "Meet your mentor":"შეხვდი მენტორს",
+  "One hour, one-to-one: your idea, your business model, the market and the risks — and a plan for the steps that follow.":"ერთი საათი, პირისპირ: შენი იდეა, ბიზნესმოდელი, ბაზარი და რისკები — და გეგმა შემდეგი ნაბიჯებისთვის.",
+  "Read the full page":"სრული გვერდი","Read more":"ვრცლად","Book a session":"დაჯავშნე შეხვედრა","Contact":"კონტაქტი",
+  "Talk to the Innovation Center about your idea, a partnership, or an upcoming hackathon.":"ესაუბრე ინოვაციების ცენტრს შენი იდეის, პარტნიორობის ან მომავალი ჰაკათონის შესახებ.",
+  "A path to the world's #1 university":"გზა მსოფლიოს №1 უნივერსიტეტამდე","About MIT":"MIT-ის შესახებ",
+  "active companies founded by MIT alumni":"MIT-ის კურსდამთავრებულების მიერ დაარსებული აქტიური კომპანია",
+  "jobs created by those companies":"სამუშაო ადგილი, შექმნილი ამ კომპანიების მიერ",
+  "combined annual revenue — a top-10 economy":"ჯამური წლიური შემოსავალი — მსოფლიოს ტოპ-10 ეკონომიკა",
+  "co-founding member with MIT's Martin Trust Center":"თანადამფუძნებელი MIT-ის Martin Trust Center-თან ერთად",
+  "The Innovation Center":"ინოვაციების ცენტრი",
+  "Got an idea, a project, or just the will to develop your innovative vision? Get in touch with the Technical & Entrepreneurial Center.":"გაქვს იდეა, პროექტი ან უბრალოდ სურვილი, განავითარო შენი ინოვაციური ხედვა? დაუკავშირდი ტექნოლოგიებისა და მეწარმეობის ცენტრს.",
+  "Book a Startup Hour":"დაჯავშნე სტარტაპ საათი",
+  "Email":"ელ-ფოსტა","Phone":"ტელეფონი","Address":"მისამართი","Hours":"საათები",
+  "Mon–Fri · 09:00–18:00":"ორშ–პარ · 09:00–18:00",
+  "The Center":"ცენტრი","Study":"სწავლა","Quick links":"სწრაფი ბმულები","TEC overview":"TEC მიმოხილვა",
+  "Programs":"პროგრამები","Schools":"სკოლები","IBSU Academy":"IBSU აკადემია","International Relations":"საერთაშორისო ურთიერთობები","Applicants":"აბიტურიენტი",
+  "About IBSU":"IBSU-ს შესახებ","News & events":"სიახლეები და ღონისძიებები","Jobs and vacancies":"სამსახური და ვაკანსიები","Map & contact":"რუკა და კონტაქტი","Any questions?":"გაქვს კითხვები?","Connect with us":"დაგვიკავშირდი","Search":"ძებნა","Apply":"აპლიკაცია"
+});</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');
+  var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script>
+(function(){
+  var f=document.getElementById('bookForm');if(!f)return;
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(!f.checkValidity()){f.reportValidity();return;}
+    document.getElementById('bookOk').classList.add('show');
+    f.querySelector('button[type=submit]').disabled=true;
+  });
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

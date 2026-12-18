@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>International Conference of Young Researchers (INTERC) — IBSU Research</title>
+<meta name="description" content="INTERC — the International Young Researchers Conference on Education at the International Black Sea University. Young, graduate, postgraduate and post-doctorate researchers from Georgia and abroad share research on teaching and learning.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="stylesheet" href="about.css?v=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>
+html{background:#e9e6e0;}body{background:transparent;}
+/* Section sub-nav */
+/* This page places the sub-nav directly after the hero, so cancel the hero
+   card's downward overhang — otherwise the sticky sub-nav slices the photo. */
+.lhero-card{margin-bottom:0;}
+.interc-subnav{position:sticky;top:78px;z-index:15;margin-top:0;background:#e9e6e0;border-bottom:1px solid rgba(20,30,60,.1);}
+.interc-subnav .container{display:flex;gap:4px;overflow-x:auto;padding-top:10px;padding-bottom:10px;-webkit-overflow-scrolling:touch;scrollbar-width:none;}
+.interc-subnav .container::-webkit-scrollbar{display:none;}
+.interc-subnav a{flex:0 0 auto;font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink,#1a2340);text-decoration:none;padding:8px 14px;border-radius:999px;white-space:nowrap;transition:background .15s,color .15s;}
+.interc-subnav a:hover{background:rgba(20,30,60,.08);}
+.interc-subnav a.active{background:var(--amber,#ee7624);color:#fff;}
+/* Timeline */
+.dates-timeline{display:grid;gap:0;border-top:1px solid rgba(20,30,60,.14);}
+.date-row{display:grid;grid-template-columns:minmax(150px,220px) 1fr auto;gap:24px;align-items:baseline;padding:20px 4px;border-bottom:1px solid rgba(20,30,60,.14);}
+.date-row .dr-when{font-family:'Spline Sans Mono',monospace;font-size:14px;color:var(--amber,#ee7624);font-weight:500;}
+.date-row .dr-what h4{margin:0 0 4px;font-size:20px;}
+.date-row .dr-what p{margin:0;color:var(--ink-soft,#54607d);font-size:15px;}
+.date-row .dr-n{font-family:'Spline Sans Mono',monospace;font-size:13px;color:rgba(20,30,60,.4);}
+@media(max-width:680px){.date-row{grid-template-columns:1fr;gap:6px;}.date-row .dr-n{display:none;}}
+/* Program schedule */
+.prog-list{display:grid;gap:0;border-top:1px solid rgba(20,30,60,.14);}
+.prog-row{display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:baseline;padding:16px 4px;border-bottom:1px solid rgba(20,30,60,.14);}
+.prog-row .pr-time{font-family:'Spline Sans Mono',monospace;font-size:14px;color:var(--ink,#1a2340);font-weight:500;}
+.prog-row .pr-what h4{margin:0 0 3px;font-size:18px;}
+.prog-row .pr-what p{margin:0;color:var(--ink-soft,#54607d);font-size:14px;}
+@media(max-width:560px){.prog-row{grid-template-columns:90px 1fr;gap:14px;}}
+/* Submission form */
+.interc-form{display:grid;grid-template-columns:1fr 1fr;gap:18px 22px;max-width:840px;}
+.interc-form .fld{display:flex;flex-direction:column;gap:7px;}
+.interc-form .fld.full{grid-column:1/-1;}
+.interc-form label{font-family:'Spline Sans Mono',monospace;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:var(--ink-soft,#54607d);}
+.interc-form input,.interc-form select{font:inherit;font-size:16px;padding:13px 14px;border:1px solid rgba(20,30,60,.22);border-radius:12px;background:#fff;color:var(--ink,#1a2340);width:100%;}
+.interc-form input:focus,.interc-form select:focus{outline:none;border-color:var(--amber,#ee7624);box-shadow:0 0 0 3px rgba(238,118,36,.16);}
+.interc-form .file-drop{border:1.5px dashed rgba(20,30,60,.28);border-radius:12px;padding:18px 16px;background:rgba(255,255,255,.5);display:flex;align-items:center;gap:12px;color:var(--ink-soft,#54607d);font-size:14px;}
+.interc-form .file-drop svg{width:22px;height:22px;flex:0 0 auto;stroke:var(--amber,#ee7624);}
+.interc-form .form-actions{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-top:4px;}
+.interc-form button[type=submit]{font:inherit;font-weight:600;font-size:16px;padding:14px 28px;border:none;border-radius:999px;background:var(--amber,#ee7624);color:#fff;cursor:pointer;transition:transform .12s,filter .12s;}
+.interc-form button[type=submit]:hover{filter:brightness(1.05);transform:translateY(-1px);}
+.interc-form .form-note{font-size:13px;color:var(--ink-soft,#54607d);}
+.form-ok{display:none;grid-column:1/-1;padding:16px 18px;border-radius:12px;background:rgba(31,138,91,.12);color:#1f8a5b;font-size:15px;}
+.form-ok.show{display:block;}
+@media(max-width:640px){.interc-form{grid-template-columns:1fr;}}
+</style>
+</head>
+<body class="about-sub" data-screen-label="Young Researchers Conference">
+
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="Research-Conferences.html" class="pill-link">Conferences</a>
+      <span class="sep"></span>
+      <button data-menu-target="research" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, journals and conferences.</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="Research-Conferences.html">Conferences</a><a href="Research.html">Research activity</a><a href="Scientific-Journals.html">Scientific journals</a></div>
+  </div>
+</div>
+
+<section class="lhero" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="Research.html">Research</a><span>/</span><a href="Research-Conferences.html">Conferences</a><span>/</span>Young Researchers</nav>
+    <div class="lhero-head">
+      <div>
+        <span class="lhero-kicker" data-reveal>IBSU · Research · INTERC</span>
+        <h1 data-reveal>Young researchers<br><em>on education</em></h1>
+      </div>
+      <div class="lhero-lead" data-reveal>
+        <p>INTERC — the International Young Researchers Conference on Education. Young, graduate, postgraduate and post-doctorate researchers from Georgia and abroad share research on teaching and learning across every level of education. Participation is free.</p>
+      </div>
+    </div>
+    <div class="lhero-card" data-reveal>
+      <img src="assets/photos/group.png" alt="Young researchers presenting at INTERC">
+      <div class="hl">
+        <a href="#about">About</a><a href="#tracks">Tracks</a><a href="#dates">Dates</a><a href="#program">Program</a><a href="#submission">Submit</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<nav class="interc-subnav" id="intercSubnav" aria-label="Conference sections">
+  <div class="container">
+    <a href="#about">About</a>
+    <a href="#tracks">Tracks</a>
+    <a href="#boards">Boards</a>
+    <a href="#dates">Dates</a>
+    <a href="#process">Process</a>
+    <a href="#program">Program</a>
+    <a href="#submission">Submission</a>
+    <a href="#proceedings">Proceedings</a>
+  </div>
+</nav>
+
+<section class="section" id="about" data-screen-label="About">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>About the conference</h2>
+      <a class="pill" href="Research-Conferences.html">Back to conferences</a>
+    </div>
+    <p data-reveal class="lede" style="margin:-14px 0 26px;">The International Young Researchers Conference (INTERC) strengthens the ties between young researchers in different countries and broadens the knowledge of early-career scholars working on education — so they can develop their research skills and build collaboration in their field. Experienced researchers are on hand to offer guidance, and international participants can present online.</p>
+    <div class="sub-stats" data-reveal>
+      <div class="s"><div class="n"><em>Annual</em></div><div class="l">On education</div></div>
+      <div class="s"><div class="n">Georgia &amp; abroad</div><div class="l">Open internationally</div></div>
+      <div class="s"><div class="n">Free</div><div class="l">No participation fee</div></div>
+      <div class="s"><div class="n">Certificate</div><div class="l">Every presenter</div></div>
+    </div>
+    <p data-reveal class="lede" style="margin:26px 0 0;">The working languages are English and Georgian; abstracts are submitted in English. Selected papers are offered publication in the IBSU Scientific Journals.</p>
+  </div>
+</section>
+
+<section class="section gray" id="tracks" data-screen-label="Tracks">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Conference tracks</h2>
+      <span class="tag-acc">Abstracts · Papers · Proposals</span>
+    </div>
+    <p data-reveal class="lede" style="margin:-14px 0 26px;">INTERC invites abstracts, papers and proposals in any of the following tracks — with a special focus on teaching and learning at the primary, secondary and tertiary level.</p>
+    <div class="fn-grid" data-reveal>
+      <div class="fn-item"><span class="fn-n">01</span><div><h4>Social Sciences &amp; Humanities</h4><p>Research across the social sciences and the humanities.</p></div></div>
+      <div class="fn-item"><span class="fn-n">02</span><div><h4>Business &amp; Economics</h4><p>Management, finance, economics and entrepreneurship.</p></div></div>
+      <div class="fn-item"><span class="fn-n">03</span><div><h4>Science, Technology &amp; Engineering</h4><p>The sciences, computing, technology and engineering.</p></div></div>
+      <div class="fn-item"><span class="fn-n">04</span><div><h4>Education</h4><p>Pedagogy, pre-school, primary and secondary education and management, higher education, educational psychology, education reforms, language and humanities teaching, and CLIL.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="boards" data-screen-label="Boards">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Boards &amp; committees</h2>
+      <span class="tag-acc">Organisation · Review</span>
+    </div>
+    <p data-reveal class="lede" style="margin:-14px 0 26px;">INTERC is run by two boards — an organising committee that manages the event and a scientific committee that reviews every submission.</p>
+    <div class="fn-grid" data-reveal>
+      <div class="fn-item"><span class="fn-n">01</span><div><h4>Organising Committee</h4><p>Coordinates the call for papers, the programme, the venue and the online platform, and looks after participants throughout the conference.</p></div></div>
+      <div class="fn-item"><span class="fn-n">02</span><div><h4>Scientific Committee</h4><p>Faculty and researchers from IBSU and partner universities who peer-review each abstract and paper and decide on acceptance.</p></div></div>
+      <div class="fn-item"><span class="fn-n">03</span><div><h4>Track chairs</h4><p>Each track is chaired by a specialist who guides its sessions and moderates the discussion.</p></div></div>
+      <div class="fn-item"><span class="fn-n">04</span><div><h4>Mentors</h4><p>Experienced researchers who offer guidance to young presenters before and during the conference.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section gray" id="dates" data-screen-label="Dates">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Important dates</h2>
+      <span class="tag-acc">Call · Review · Conference</span>
+    </div>
+    <p data-reveal class="lede" style="margin:-14px 0 26px;">The recurring INTERC timeline. Exact dates for the current edition are announced with each call for papers.</p>
+    <div class="dates-timeline" data-reveal>
+      <div class="date-row"><span class="dr-when">Call opens</span><div class="dr-what"><h4>Call for papers</h4><p>The call and the tracks for the edition are published.</p></div><span class="dr-n">01</span></div>
+      <div class="date-row"><span class="dr-when">Deadline</span><div class="dr-what"><h4>Abstract submission</h4><p>Submit your abstract in English through the online form.</p></div><span class="dr-n">02</span></div>
+      <div class="date-row"><span class="dr-when">+2 weeks</span><div class="dr-what"><h4>Notification of acceptance</h4><p>The scientific committee confirms accepted abstracts by email.</p></div><span class="dr-n">03</span></div>
+      <div class="date-row"><span class="dr-when">Before the event</span><div class="dr-what"><h4>Registration &amp; full paper</h4><p>Registered presenters prepare their presentation and, where relevant, a full paper.</p></div><span class="dr-n">04</span></div>
+      <div class="date-row"><span class="dr-when">Conference day</span><div class="dr-what"><h4>Conference</h4><p>Presentations across the tracks; certificates issued to every presenter.</p></div><span class="dr-n">05</span></div>
+      <div class="date-row"><span class="dr-when">After</span><div class="dr-what"><h4>Publication</h4><p>Selected papers are offered publication in the IBSU Scientific Journals.</p></div><span class="dr-n">06</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process" data-screen-label="Process">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>How it works</h2>
+    </div>
+    <div class="fn-grid" data-reveal>
+      <div class="fn-item"><span class="fn-n">01</span><div><h4>Submit an abstract</h4><p>Complete the submission form and upload your abstract (in English) as a .doc, .docx or .pdf.</p></div></div>
+      <div class="fn-item"><span class="fn-n">02</span><div><h4>Peer review</h4><p>The scientific committee reviews each abstract against the tracks.</p></div></div>
+      <div class="fn-item"><span class="fn-n">03</span><div><h4>Notification</h4><p>Accepted presenters are notified by email, with the online platform link for international participants.</p></div></div>
+      <div class="fn-item"><span class="fn-n">04</span><div><h4>Register &amp; prepare</h4><p>Register and prepare your presentation in English or Georgian.</p></div></div>
+      <div class="fn-item"><span class="fn-n">05</span><div><h4>Present</h4><p>Present your work to a young professional audience and receive a certificate of participation.</p></div></div>
+      <div class="fn-item"><span class="fn-n">06</span><div><h4>Publish</h4><p>Selected papers are offered publication in the IBSU Scientific Journals.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section gray" id="program" data-screen-label="Program">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Conference programme</h2>
+      <span class="tag-acc">Sample day</span>
+    </div>
+    <p data-reveal class="lede" style="margin:-14px 0 26px;">A typical INTERC day. The full programme for the current edition is published ahead of the conference.</p>
+    <div class="prog-list" data-reveal>
+      <div class="prog-row"><span class="pr-time">10:30</span><div class="pr-what"><h4>Registration</h4><p>Arrival, badges and coffee.</p></div></div>
+      <div class="prog-row"><span class="pr-time">11:00</span><div class="pr-what"><h4>Opening</h4><p>Welcome from the organising committee.</p></div></div>
+      <div class="prog-row"><span class="pr-time">11:30</span><div class="pr-what"><h4>Keynote</h4><p>An invited talk on research in education.</p></div></div>
+      <div class="prog-row"><span class="pr-time">12:15</span><div class="pr-what"><h4>Parallel sessions I</h4><p>Presentations across the four tracks.</p></div></div>
+      <div class="prog-row"><span class="pr-time">14:00</span><div class="pr-what"><h4>Break</h4><p>Lunch and networking.</p></div></div>
+      <div class="prog-row"><span class="pr-time">15:00</span><div class="pr-what"><h4>Parallel sessions II</h4><p>Further track presentations and discussion.</p></div></div>
+      <div class="prog-row"><span class="pr-time">16:45</span><div class="pr-what"><h4>Closing &amp; certificates</h4><p>Remarks and certificates for presenters.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="submission" data-screen-label="Submission">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Submit your abstract</h2>
+      <span class="tag-acc">Free · English abstract</span>
+    </div>
+    <p data-reveal class="lede" style="margin:-14px 0 26px;">Complete the form and upload your abstract. Abstracts are submitted in English; presentations can be in English or Georgian.</p>
+    <form class="interc-form" data-reveal id="intercForm" novalidate>
+      <div class="fld"><label for="f-name">Name and surname *</label><input id="f-name" name="name" type="text" required></div>
+      <div class="fld"><label for="f-email">Email *</label><input id="f-email" name="email" type="email" required></div>
+      <div class="fld"><label for="f-field">Field *</label><select id="f-field" name="field" required>
+        <option value="">Choose your field…</option>
+        <option>Social Sciences and Humanities</option>
+        <option>Business and Economics</option>
+        <option>Science, Technology and Engineering</option>
+        <option>Education (teaching, pedagogy, management, higher education, etc.)</option>
+      </select></div>
+      <div class="fld"><label for="f-lang">Language of presentation *</label><select id="f-lang" name="language" required>
+        <option value="">Choose a language…</option>
+        <option>English</option>
+        <option>Georgian</option>
+      </select></div>
+      <div class="fld"><label for="f-inst">Institutional affiliation *</label><input id="f-inst" name="institution" type="text" placeholder="Your current school or university" required></div>
+      <div class="fld"><label for="f-country">Country *</label><input id="f-country" name="country" type="text" required></div>
+      <div class="fld full"><label for="f-file">Upload abstract (.doc, .docx or .pdf) *</label>
+        <label class="file-drop" for="f-file">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6"/><path d="M4 20h16"/></svg>
+          <span id="fileLabel">Choose a file to upload…</span>
+        </label>
+        <input id="f-file" name="abstract" type="file" accept=".doc,.docx,.pdf" style="display:none;">
+      </div>
+      <div class="form-actions">
+        <button type="submit">Submit abstract</button>
+        <span class="form-note">Participation in the conference is free.</span>
+      </div>
+      <div class="form-ok" id="formOk">Thank you — your abstract has been received. The scientific committee will be in touch by email.</div>
+    </form>
+  </div>
+</section>
+
+<section class="section gray" id="proceedings" data-screen-label="Proceedings">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Proceedings</h2>
+      <a class="pill" href="Scientific-Journals.html">IBSU journals</a>
+    </div>
+    <p data-reveal class="lede" style="margin:-14px 0 26px;">Papers from past editions of INTERC. Selected papers are also offered publication in the IBSU Scientific Journals.</p>
+    <div class="docs-list" data-reveal>
+      <a class="doc-row" href="Scientific-Journals.html"><span class="doc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><div class="doc-meta"><h4>INTERC 2018 proceedings</h4><span class="doc-tag">Papers presented at the 2018 conference.</span></div><span class="doc-go"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="doc-row" href="Scientific-Journals.html"><span class="doc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><div class="doc-meta"><h4>INTERC 2017 proceedings</h4><span class="doc-tag">Papers presented at the 2017 conference.</span></div><span class="doc-go"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a class="doc-row" href="Scientific-Journals.html"><span class="doc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span><div class="doc-meta"><h4>IBSU Scientific Journals</h4><span class="doc-tag">Where selected INTERC papers are published.</span></div><span class="doc-go"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section blue" id="contact" data-screen-label="Contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-lead" data-reveal>
+        <h2>Questions?</h2>
+        <p>For the current call, deadlines and submission guidelines, get in touch with the research coordination office.</p>
+      </div>
+      <div class="cinfo" data-reveal>
+        <div class="crow"><span class="ck">Office</span><span class="cv">Research coordination</span></div>
+        <div class="crow"><span class="ck">Email</span><span class="cv"><a href="mailto:research@ibsu.edu.ge">research@ibsu.edu.ge</a></span></div>
+        <div class="crow"><span class="ck">Phone</span><span class="cv"><a href="tel:+995322800064">+995 322 800 064</a></span></div>
+        <div class="crow"><span class="ck">Venue</span><span class="cv">International Black Sea University, Tbilisi</span></div>
+        <div class="crow"><span class="ck">Hours</span><span class="cv">Mon–Fri · 09:00–18:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>
+window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+"Conferences":"კონფერენციები","IBSU · Research · INTERC":"IBSU · კვლევა · INTERC",
+"Young researchers":"ახალგაზრდა მკვლევრები","on education":"განათლების შესახებ",
+"INTERC — the International Young Researchers Conference on Education. Young, graduate, postgraduate and post-doctorate researchers from Georgia and abroad share research on teaching and learning across every level of education. Participation is free.":"INTERC — ახალგაზრდა მკვლევართა საერთაშორისო კონფერენცია განათლების შესახებ. ახალგაზრდა, მაგისტრანტი, დოქტორანტი და პოსტ-დოქტორანტი მკვლევრები საქართველოდან და მის ფარგლებს გარეთ იზიარებენ კვლევებს სწავლებისა და სწავლის შესახებ განათლების ყველა საფეხურზე. მონაწილეობა უფასოა.",
+"About":"შესახებ","Tracks":"მიმართულებები","Boards":"საბჭოები","Dates":"თარიღები","Process":"პროცესი","Program":"პროგრამა","Submission":"წარდგენა","Proceedings":"კრებულები","Submit":"წარადგინე",
+"About the conference":"კონფერენციის შესახებ","Back to conferences":"დაბრუნება კონფერენციებში",
+"The International Young Researchers Conference (INTERC) strengthens the ties between young researchers in different countries and broadens the knowledge of early-career scholars working on education — so they can develop their research skills and build collaboration in their field. Experienced researchers are on hand to offer guidance, and international participants can present online.":"ახალგაზრდა მკვლევართა საერთაშორისო კონფერენცია (INTERC) აძლიერებს კავშირებს სხვადასხვა ქვეყნის ახალგაზრდა მკვლევრებს შორის და აფართოებს განათლების სფეროში მომუშავე ახალგაზრდა მეცნიერების ცოდნას — რათა მათ განავითარონ კვლევითი უნარები და ააშენონ თანამშრომლობა თავიანთ სფეროში. გამოცდილი მკვლევრები მზად არიან რჩევის მისაცემად, ხოლო საერთაშორისო მონაწილეებს შეუძლიათ ონლაინ წარადგინონ ნაშრომი.",
+"Annual":"ყოველწლიური","On education":"განათლების შესახებ","Georgia & abroad":"საქართველო და მსოფლიო","Open internationally":"ღიაა საერთაშორისოდ","Free":"უფასო","No participation fee":"მონაწილეობის საფასურის გარეშე","Certificate":"სერტიფიკატი","Every presenter":"ყველა მომხსენებელს",
+"The working languages are English and Georgian; abstracts are submitted in English. Selected papers are offered publication in the IBSU Scientific Journals.":"სამუშაო ენებია ინგლისური და ქართული; აბსტრაქტები წარედგინება ინგლისურ ენაზე. შერჩეულ ნაშრომებს სთავაზობენ გამოქვეყნებას IBSU-ს სამეცნიერო ჟურნალებში.",
+"Conference tracks":"კონფერენციის მიმართულებები","Abstracts · Papers · Proposals":"აბსტრაქტები · ნაშრომები · წინადადებები",
+"INTERC invites abstracts, papers and proposals in any of the following tracks — with a special focus on teaching and learning at the primary, secondary and tertiary level.":"INTERC იწვევს აბსტრაქტებს, ნაშრომებსა და წინადადებებს ქვემოთ ჩამოთვლილ ნებისმიერ მიმართულებაში — განსაკუთრებული აქცენტით სწავლებასა და სწავლაზე დაწყებით, საშუალო და უმაღლეს საფეხურზე.",
+"Social Sciences & Humanities":"სოციალური მეცნიერებები და ჰუმანიტარია","Research across the social sciences and the humanities.":"კვლევა სოციალურ მეცნიერებებსა და ჰუმანიტარიაში.",
+"Business & Economics":"ბიზნესი და ეკონომიკა","Management, finance, economics and entrepreneurship.":"მენეჯმენტი, ფინანსები, ეკონომიკა და მეწარმეობა.",
+"Science, Technology & Engineering":"მეცნიერება, ტექნოლოგია და ინჟინერია","The sciences, computing, technology and engineering.":"საბუნებისმეტყველო მეცნიერებები, კომპიუტინგი, ტექნოლოგია და ინჟინერია.",
+"Education":"განათლება","Pedagogy, pre-school, primary and secondary education and management, higher education, educational psychology, education reforms, language and humanities teaching, and CLIL.":"პედაგოგიკა, სკოლამდელი, დაწყებითი და საშუალო განათლება და მართვა, უმაღლესი განათლება, საგანმანათლებლო ფსიქოლოგია, განათლების რეფორმები, ენისა და ჰუმანიტარიის სწავლება და CLIL.",
+"Boards & committees":"საბჭოები და კომიტეტები","Organisation · Review":"ორგანიზება · რეცენზირება",
+"INTERC is run by two boards — an organising committee that manages the event and a scientific committee that reviews every submission.":"INTERC-ს ხელმძღვანელობს ორი საბჭო — საორგანიზაციო კომიტეტი, რომელიც მართავს ღონისძიებას, და სამეცნიერო კომიტეტი, რომელიც განიხილავს ყველა წარდგენილ ნაშრომს.",
+"Organising Committee":"საორგანიზაციო კომიტეტი","Coordinates the call for papers, the programme, the venue and the online platform, and looks after participants throughout the conference.":"კოორდინაციას უწევს ნაშრომების მიღებას, პროგრამას, ჩატარების ადგილს და ონლაინ პლატფორმას, და ზრუნავს მონაწილეებზე კონფერენციის განმავლობაში.",
+"Scientific Committee":"სამეცნიერო კომიტეტი","Faculty and researchers from IBSU and partner universities who peer-review each abstract and paper and decide on acceptance.":"IBSU-ს და პარტნიორი უნივერსიტეტების პროფესორები და მკვლევრები, რომლებიც განიხილავენ თითოეულ აბსტრაქტსა და ნაშრომს და იღებენ გადაწყვეტილებას მიღების შესახებ.",
+"Track chairs":"მიმართულების თავმჯდომარეები","Each track is chaired by a specialist who guides its sessions and moderates the discussion.":"თითოეულ მიმართულებას ხელმძღვანელობს სპეციალისტი, რომელიც წარმართავს სესიებს და მოდერაციას უწევს დისკუსიას.",
+"Mentors":"მენტორები","Experienced researchers who offer guidance to young presenters before and during the conference.":"გამოცდილი მკვლევრები, რომლებიც ეხმარებიან ახალგაზრდა მომხსენებლებს კონფერენციამდე და მის განმავლობაში.",
+"Important dates":"მნიშვნელოვანი თარიღები","Call · Review · Conference":"მიღება · რეცენზირება · კონფერენცია",
+"The recurring INTERC timeline. Exact dates for the current edition are announced with each call for papers.":"INTERC-ის მუდმივი ვადები. მიმდინარე გამოცემის ზუსტი თარიღები ცხადდება ყოველ ნაშრომების მიღების გამოცხადებისას.",
+"Call opens":"მიღება იხსნება","Call for papers":"ნაშრომების მიღება","The call and the tracks for the edition are published.":"ქვეყნდება მიღების გამოცხადება და მიმართულებები.",
+"Deadline":"ვადა","Abstract submission":"აბსტრაქტის წარდგენა","Submit your abstract in English through the online form.":"წარადგინე აბსტრაქტი ინგლისურ ენაზე ონლაინ ფორმის მეშვეობით.",
+"+2 weeks":"+2 კვირა","Notification of acceptance":"მიღების შეტყობინება","The scientific committee confirms accepted abstracts by email.":"სამეცნიერო კომიტეტი ადასტურებს მიღებულ აბსტრაქტებს ელფოსტით.",
+"Before the event":"ღონისძიებამდე","Registration & full paper":"რეგისტრაცია და სრული ნაშრომი","Registered presenters prepare their presentation and, where relevant, a full paper.":"რეგისტრირებული მომხსენებლები ამზადებენ პრეზენტაციას და, საჭიროებისამებრ, სრულ ნაშრომს.",
+"Conference day":"კონფერენციის დღე","Conference":"კონფერენცია","Presentations across the tracks; certificates issued to every presenter.":"პრეზენტაციები ყველა მიმართულებით; სერტიფიკატები გაიცემა ყველა მომხსენებელზე.",
+"After":"შემდეგ","Publication":"გამოქვეყნება","Selected papers are offered publication in the IBSU Scientific Journals.":"შერჩეულ ნაშრომებს სთავაზობენ გამოქვეყნებას IBSU-ს სამეცნიერო ჟურნალებში.",
+"How it works":"როგორ მუშაობს","Go to submission":"გადადი წარდგენაზე",
+"Submit an abstract":"წარადგინე აბსტრაქტი","Complete the submission form and upload your abstract (in English) as a .doc, .docx or .pdf.":"შეავსე წარდგენის ფორმა და ატვირთე აბსტრაქტი (ინგლისურად) .doc, .docx ან .pdf ფორმატში.",
+"Peer review":"რეცენზირება","The scientific committee reviews each abstract against the tracks.":"სამეცნიერო კომიტეტი განიხილავს თითოეულ აბსტრაქტს მიმართულებების მიხედვით.",
+"Notification":"შეტყობინება","Accepted presenters are notified by email, with the online platform link for international participants.":"მიღებულ მომხსენებლებს ეცნობებათ ელფოსტით, საერთაშორისო მონაწილეებისთვის ონლაინ პლატფორმის ბმულთან ერთად.",
+"Register & prepare":"დარეგისტრირდი და მოემზადე","Register and prepare your presentation in English or Georgian.":"დარეგისტრირდი და მოამზადე პრეზენტაცია ინგლისურ ან ქართულ ენაზე.",
+"Present":"წარადგინე","Present your work to a young professional audience and receive a certificate of participation.":"წარადგინე ნაშრომი ახალგაზრდა პროფესიონალ აუდიტორიას და მიიღე მონაწილეობის სერტიფიკატი.",
+"Publish":"გამოაქვეყნე",
+"Conference programme":"კონფერენციის პროგრამა","Sample day":"სანიმუშო დღე",
+"A typical INTERC day. The full programme for the current edition is published ahead of the conference.":"ტიპური INTERC-ის დღე. მიმდინარე გამოცემის სრული პროგრამა ქვეყნდება კონფერენციამდე.",
+"Registration":"რეგისტრაცია","Arrival, badges and coffee.":"ჩამოსვლა, ბეიჯები და ყავა.",
+"Opening":"გახსნა","Welcome from the organising committee.":"მისალმება საორგანიზაციო კომიტეტისგან.",
+"Keynote":"მთავარი მოხსენება","An invited talk on research in education.":"მოწვეული სიტყვა განათლების კვლევის შესახებ.",
+"Parallel sessions I":"პარალელური სესიები I","Presentations across the four tracks.":"პრეზენტაციები ოთხივე მიმართულებით.",
+"Break":"შესვენება","Lunch and networking.":"სადილი და ქსელური ურთიერთობა.",
+"Parallel sessions II":"პარალელური სესიები II","Further track presentations and discussion.":"დამატებითი პრეზენტაციები და დისკუსია.",
+"Closing & certificates":"დახურვა და სერტიფიკატები","Remarks and certificates for presenters.":"შემაჯამებელი სიტყვა და სერტიფიკატები მომხსენებლებს.",
+"Submit your abstract":"წარადგინე აბსტრაქტი","Free · English abstract":"უფასო · აბსტრაქტი ინგლისურად",
+"Complete the form and upload your abstract. Abstracts are submitted in English; presentations can be in English or Georgian.":"შეავსე ფორმა და ატვირთე აბსტრაქტი. აბსტრაქტები წარედგინება ინგლისურად; პრეზენტაცია შესაძლებელია ინგლისურ ან ქართულ ენაზე.",
+"Name and surname *":"სახელი და გვარი *","Email *":"ელფოსტა *","Field *":"მიმართულება *","Choose your field…":"აირჩიე მიმართულება…",
+"Social Sciences and Humanities":"სოციალური მეცნიერებები და ჰუმანიტარია","Business and Economics":"ბიზნესი და ეკონომიკა","Science, Technology and Engineering":"მეცნიერება, ტექნოლოგია და ინჟინერია","Education (teaching, pedagogy, management, higher education, etc.)":"განათლება (სწავლება, პედაგოგიკა, მართვა, უმაღლესი განათლება და ა.შ.)",
+"Language of presentation *":"პრეზენტაციის ენა *","Choose a language…":"აირჩიე ენა…","English":"ინგლისური","Georgian":"ქართული",
+"Institutional affiliation *":"დაწესებულება *","Your current school or university":"შენი მიმდინარე სკოლა ან უნივერსიტეტი","Country *":"ქვეყანა *",
+"Upload abstract (.doc, .docx or .pdf) *":"ატვირთე აბსტრაქტი (.doc, .docx ან .pdf) *","Choose a file to upload…":"აირჩიე ასატვირთი ფაილი…",
+"Submit abstract":"წარადგინე აბსტრაქტი","Participation in the conference is free.":"კონფერენციაში მონაწილეობა უფასოა.",
+"Thank you — your abstract has been received. The scientific committee will be in touch by email.":"გმადლობთ — თქვენი აბსტრაქტი მიღებულია. სამეცნიერო კომიტეტი დაგიკავშირდებათ ელფოსტით.",
+"IBSU journals":"IBSU-ს ჟურნალები",
+"Papers from past editions of INTERC. Selected papers are also offered publication in the IBSU Scientific Journals.":"ნაშრომები INTERC-ის წარსული გამოცემებიდან. შერჩეულ ნაშრომებს ასევე სთავაზობენ გამოქვეყნებას IBSU-ს სამეცნიერო ჟურნალებში.",
+"INTERC 2018 proceedings":"INTERC 2018 კრებული","Papers presented at the 2018 conference.":"2018 წლის კონფერენციაზე წარდგენილი ნაშრომები.",
+"INTERC 2017 proceedings":"INTERC 2017 კრებული","Papers presented at the 2017 conference.":"2017 წლის კონფერენციაზე წარდგენილი ნაშრომები.",
+"IBSU Scientific Journals":"IBSU-ს სამეცნიერო ჟურნალები","Where selected INTERC papers are published.":"სადაც ქვეყნდება INTERC-ის შერჩეული ნაშრომები.",
+"Questions?":"კითხვები?","For the current call, deadlines and submission guidelines, get in touch with the research coordination office.":"მიმდინარე მიღების, ვადებისა და წარდგენის წესებისთვის დაუკავშირდი კვლევის კოორდინაციის ოფისს.",
+"Office":"ოფისი","Research coordination":"კვლევის კოორდინაცია","Email":"ელფოსტა","Phone":"ტელეფონი","Venue":"ჩატარების ადგილი","Hours":"საათები",
+"International Black Sea University, Tbilisi":"შავი ზღვის საერთაშორისო უნივერსიტეტი, თბილისი",
+"Research Activity":"სამეცნიერო საქმიანობა","Journals":"ჟურნალები","Projects":"პროექტები","Books":"წიგნები","Centres":"ცენტრები",
+"Academic Writing Center":"აკადემიური წერის ცენტრი","Multidisciplinary Centre":"მულტიდისციპლინური ცენტრი","International Centre":"საერთაშორისო ცენტრი","Research news":"სიახლეები",
+"Doctoral programmes":"სადოქტორო პროგრამები","Any questions?":"გაქვს კითხვები?","Library":"ბიბლიოთეკა","Map & contact":"რუკა და კონტაქტი","Connect with us":"დაგვიკავშირდი","About IBSU":"IBSU-ს შესახებ","Quick links":"სწრაფი ბმულები",
+"Search IBSU":"მოძებნე IBSU","Search the IBSU website, journals and conferences.":"მოძებნე IBSU-ს ვებსაიტი, ჟურნალები და კონფერენციები.","Search the University website…":"მოძებნე უნივერსიტეტის საიტი…","Research activity":"სამეცნიერო საქმიანობა","Applicants":"აბიტურიენტი","International Relations":"საერთაშორისო ურთიერთობები","Search":"ძებნა","Menu":"მენიუ"
+});
+</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+  // Sub-nav active state
+  var subnav=document.getElementById('intercSubnav');
+  if(subnav){
+    var links=[].slice.call(subnav.querySelectorAll('a'));
+    var ids=links.map(function(a){return a.getAttribute('href').slice(1);});
+    var secs=ids.map(function(id){return document.getElementById(id);});
+    function onSc(){
+      var y=window.scrollY+140,cur=0;
+      secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i;});
+      links.forEach(function(a,i){a.classList.toggle('active',i===cur);});
+    }
+    onSc();window.addEventListener('scroll',onSc,{passive:true});
+  }
+  // Submission form
+  var form=document.getElementById('intercForm');
+  if(form){
+    var fileInput=document.getElementById('f-file');
+    var fileLabel=document.getElementById('fileLabel');
+    if(fileInput){fileInput.addEventListener('change',function(){if(fileInput.files&&fileInput.files[0]){fileLabel.textContent=fileInput.files[0].name;}});}
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(!form.checkValidity()){form.reportValidity&&form.reportValidity();return;}
+      document.getElementById('formOk').classList.add('show');
+      form.querySelector('button[type=submit]').disabled=true;
+    });
+  }
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

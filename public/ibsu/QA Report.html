@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBSU · QA Report</title>
+<style>
+:root{--ink:#14202e;--mute:#6b7684;--line:#e3e7ec;--ok:#1f8a5b;--warn:#c98a12;--bad:#c0392b;--paper:#f7f8fa;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5;}
+header{padding:28px 36px 18px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5;}
+h1{margin:0;font-size:22px;letter-spacing:-0.01em;}
+.sub{color:var(--mute);margin-top:4px;font-size:13px;}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:14px;overflow:hidden;}
+.bar i{display:block;height:100%;width:0%;background:var(--ink);transition:width .3s;}
+.stats{display:flex;gap:26px;margin-top:12px;font-size:13px;}
+.stats b{font-size:17px;display:block;}
+.stats .ok b{color:var(--ok);}.stats .warn b{color:var(--warn);}.stats .bad b{color:var(--bad);}
+main{padding:20px 36px 60px;}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);background:#fff;}
+td.page{font-weight:600;white-space:nowrap;}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.05em;}
+.pill.ok{background:#e3f3ea;color:var(--ok);}
+.pill.warn{background:#faf0da;color:var(--warn);}
+.pill.bad{background:#f9e3e0;color:var(--bad);}
+.iss{color:var(--bad);font-size:13px;}
+.iss.w{color:var(--warn);}
+#stage{position:fixed;left:-10000px;top:0;}
+#stage iframe{width:1440px;height:900px;border:0;}
+tr.okrow{display:none;}
+body.showall tr.okrow{display:table-row;}
+label.tgl{font-size:13px;color:var(--mute);display:inline-flex;gap:6px;align-items:center;margin-left:auto;cursor:pointer;}
+.hrow{display:flex;align-items:center;}
+a{color:inherit;}a:hover{color:var(--bad);}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div>
+      <h1>IBSU site — automated QA sweep</h1>
+      <div class="sub" id="status">Idle</div>
+    </div>
+    <label class="tgl"><input type="checkbox" id="showall"> show passing pages</label>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="stats">
+    <span class="ok"><b id="n-ok">0</b>pass</span>
+    <span class="warn"><b id="n-warn">0</b>warnings</span>
+    <span class="bad"><b id="n-bad">0</b>failures</span>
+    <span><b id="n-done">0 / 0</b>checked</span>
+  </div>
+</header>
+<main>
+  <table>
+    <thead><tr><th style="width:240px">Page</th><th style="width:90px">Verdict</th><th>Issues (runtime errors · chrome · images · anchors · links · overflow desktop/390px)</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<div id="stage"></div>
+
+<script>
+/* All public + sub-site pages. Internal reference pages excluded. */
+var PAGES = [
+"index.html","404.html","About.html","About-University.html","Mission.html","Quality.html","Quality-Authorization.html","Quality-Accreditation.html","IRO.html","Exchange.html","IRO-Admission.html","IRO-Partners.html","IRO-Experiences.html","IRO-News.html","Programs.html","Programs-Hub.html","Catalog.html","Bachelors.html","Program.html","Medical Program.html","Masters.html","Masters-Program.html","Masters-Exam-Topics.html","Masters-Tuition.html","Doctorate.html","Schools.html","School-Business.html","School-Law.html","School-Education.html","School-Computing.html","School-Medicine.html","Education-Journal.html","Languages.html","Academy.html","Library.html","Entrant.html","Navigator.html","Quiz.html","Quiz-Questions.html","Quiz-Result.html","Seasonal-Schools.html","Meet-the-Lecturers.html","Group-Visits.html","Student.html","Academic-Calendar.html","Student-Clubs.html","Student-Vacancies.html","IBSU-Blog.html","Career.html","TEC.html","TEC-MIT-IBSU.html","TEC-Orbit.html","TEC-Universal-AI.html","TEC-Projects.html","News.html","News-IBSU.html","News-Schools.html","News-International.html","News-Scientific.html","News-Student.html","Announcements.html","Scientific-Journals.html","Events.html","IBSU-Media.html","NewsPost.html","Research.html","Research-Conferences.html","Research-Conference-American-Studies.html","Research-Conference-Student.html","Research-Conference-HALC.html","Research-Conference-Young-Researchers.html","Research-Projects.html","Research-Books.html","Staff.html","Contact.html","Vacancies.html","FAQ.html","Privacy.html","Cookies.html","Contemporary-Law-Journal.html","Journal.html",
+"Media.html","Media-About.html","Media-Club.html","Media-Contact.html","Media-News.html","Media-Reportage.html","Media-Story.html","Media-Interview.html","Media-Photo.html","Media-Multimedia.html","Media-Print.html","Media-Radio.html","Media-Theses.html","Media-Newspaper.html","Media-Students.html","Media-Post.html","Media-404.html","Media-FAQ.html","Media-Privacy.html","Media-Cookies.html",
+"Clubs.html","Clubs-About.html","Clubs-Directory.html","Clubs-Profile.html","Clubs-Team.html","Clubs-Projects.html","Clubs-Project.html","Clubs-News.html","Clubs-NewsPost.html","Clubs-Calendar.html","Clubs-Join.html","Clubs-Contact.html","Clubs-404.html","Clubs-FAQ.html","Clubs-Privacy.html","Clubs-Cookies.html",
+"Conf-IRCEELT.html","Conf-SilkRoad.html","Conf-Privacy.html","Conf-Cookies.html","Conf-FAQ.html","Conf-404.html"
+];
+/* Pages that legitimately have no site chrome (standalone stages/tools) */
+var NO_CHROME = { "404.html":1, "Quiz.html":1, "Quiz-Questions.html":1, "Quiz-Result.html":1, "Conf-404.html":1, "Media-404.html":1, "Clubs-404.html":1, "index.html":1 };
+/* Hash anchors that are JS-handled (drawers, SPA routes, tab controls) — not dead */
+var JS_ANCHORS = {
+  "Student-Clubs.html": {"book-hall":1},
+  "Student-Vacancies.html": {"book-hall":1},
+  "Journal.html": {"home":1,"scope":1,"editorial":1,"guidelines":1,"review":1,"ethics":1,"indexing":1,"contact":1,"submission":1,"archive":1,"current":1,"about":1,"privacy":1,"cookies":1,"faq":1},
+  "Media-Newspaper.html": {"column":1,"profile":1,"review":1,"blog":1,"online":1,"print":1}
+};
+var KNOWN = {}; PAGES.concat(["Site Architecture.html","Design System.html","Design System v2.html","Design System - Clubs.html","Design System - Media.html","Design System - Quiz.html","Design System - Conf.html","Design System - Journal.html","Menu Drawer.html","QA Report.html","archive/index-pulse.html"]).forEach(function(p){ KNOWN[p]=1; });
+
+var rowsEl = document.getElementById('rows');
+var counts = { ok:0, warn:0, bad:0, done:0 };
+var CONCURRENCY = 3;
+var queue = PAGES.slice();
+var results = [];
+
+document.getElementById('showall').addEventListener('change', function(){ document.body.classList.toggle('showall', this.checked); });
+document.getElementById('n-done').textContent = '0 / ' + PAGES.length;
+
+function addRow(page, verdict, issues){
+  var tr = document.createElement('tr');
+  if(verdict==='ok') tr.className = 'okrow';
+  var td1 = document.createElement('td'); td1.className='page';
+  var a = document.createElement('a'); a.href = page; a.target = '_blank'; a.textContent = page; td1.appendChild(a);
+  var td2 = document.createElement('td');
+  var pill = document.createElement('span'); pill.className = 'pill ' + verdict;
+  pill.textContent = verdict==='ok' ? 'PASS' : verdict==='warn' ? 'WARN' : 'FAIL';
+  td2.appendChild(pill);
+  var td3 = document.createElement('td');
+  issues.forEach(function(i){
+    var d = document.createElement('div'); d.className = 'iss' + (i.w ? ' w':''); d.textContent = i.t; td3.appendChild(d);
+  });
+  if(!issues.length){ td3.innerHTML = '<span style="color:var(--mute)">clean</span>'; }
+  tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+  rowsEl.appendChild(tr);
+  counts[verdict]++; counts.done++;
+  document.getElementById('n-ok').textContent = counts.ok;
+  document.getElementById('n-warn').textContent = counts.warn;
+  document.getElementById('n-bad').textContent = counts.bad;
+  document.getElementById('n-done').textContent = counts.done + ' / ' + PAGES.length;
+  document.getElementById('prog').style.width = (counts.done / PAGES.length * 100) + '%';
+}
+
+function checkPage(page){
+  return new Promise(function(resolve){
+    var iframe = document.createElement('iframe');
+    document.getElementById('stage').appendChild(iframe);
+    var errors = [];
+    var settled = false;
+    var timeout = setTimeout(function(){ finish([{t:'did not fire load within 12s', w:true}], 'warn'); }, 12000);
+
+    function cleanup(){ try{ iframe.src='about:blank'; }catch(e){} setTimeout(function(){ iframe.remove(); }, 50); }
+    function finish(issues, forced){
+      if(settled) return; settled = true; clearTimeout(timeout);
+      var verdict = forced || (issues.some(function(i){ return !i.w; }) ? 'bad' : issues.length ? 'warn' : 'ok');
+      cleanup();
+      addRow(page, verdict, issues);
+      resolve();
+    }
+
+    iframe.addEventListener('load', function(){
+      var win, doc;
+      try{ win = iframe.contentWindow; doc = win.document; }
+      catch(e){ return finish([{t:'could not inspect document: '+e.message}]); }
+      if(!doc || !doc.body) return finish([{t:'empty document'}]);
+      try{
+        win.addEventListener('error', function(ev){ errors.push(ev.message || (ev.target && (ev.target.src||ev.target.href)) || 'resource error'); }, true);
+        win.addEventListener('unhandledrejection', function(ev){ errors.push('unhandled rejection: ' + (ev.reason && ev.reason.message || ev.reason)); });
+      }catch(e){}
+      /* let deferred chrome injection + fonts settle, then inspect */
+      setTimeout(function(){
+        var issues = [];
+        try{
+          /* runtime errors captured after load */
+          errors.slice(0,3).forEach(function(m){ issues.push({t:'runtime: ' + m}); });
+          /* chrome present? */
+          if(!NO_CHROME[page]){
+            var hasHeader = doc.querySelector('header, .chead, .mast, .site-head, .mc-head, .ck-head, [class*="header"]');
+            var hasFooter = doc.querySelector('footer, .cfoot, [class*="footer"]');
+            if(!hasHeader) issues.push({t:'no header/chrome found'});
+            if(!hasFooter) issues.push({t:'no footer found'});
+          }
+          /* broken images */
+          var badImgs = [];
+          Array.prototype.forEach.call(doc.images, function(img){
+            if(img.src && img.complete && img.naturalWidth === 0 && !/data:/.test(img.src)) badImgs.push(img.getAttribute('src'));
+          });
+          if(badImgs.length) issues.push({t:'broken images: ' + badImgs.slice(0,4).join(', ') + (badImgs.length>4 ? ' (+'+(badImgs.length-4)+')':'')});
+          /* dead in-page anchors */
+          var deadAnchors = [];
+          var exempt = JS_ANCHORS[page] || {};
+          Array.prototype.forEach.call(doc.querySelectorAll('a[href^="#"]'), function(a){
+            var id = a.getAttribute('href').slice(1);
+            if(!id || exempt[id]) return;
+            if(!doc.getElementById(id) && !doc.getElementsByName(id).length) deadAnchors.push('#'+id);
+          });
+          deadAnchors = deadAnchors.filter(function(v,i,arr){ return arr.indexOf(v)===i; });
+          if(deadAnchors.length) issues.push({t:'dead anchors: ' + deadAnchors.slice(0,5).join(' '), w:true});
+          /* links to unknown local .html files (catches JS-generated nav) */
+          var unknown = [];
+          Array.prototype.forEach.call(doc.querySelectorAll('a[href]'), function(a){
+            var h = a.getAttribute('href') || '';
+            if(/^(https?:|mailto:|tel:|#|javascript:)/.test(h)) return;
+            var path = h.split('#')[0].split('?')[0];
+            if(!path || !/\.html$/i.test(path)) return;
+            try{ path = decodeURIComponent(path); }catch(e){}
+            if(path.indexOf('./')===0) path = path.slice(2);
+            if(!KNOWN[path]) unknown.push(path);
+          });
+          unknown = unknown.filter(function(v,i,arr){ return arr.indexOf(v)===i; });
+          if(unknown.length) issues.push({t:'links to missing pages: ' + unknown.slice(0,5).join(', ')});
+          /* horizontal overflow, desktop */
+          var sw = doc.documentElement.scrollWidth, cw = doc.documentElement.clientWidth;
+          if(sw > cw + 4) issues.push({t:'horizontal overflow at 1440px ('+sw+'px)', w:true});
+          /* mobile pass */
+          iframe.style.width = '390px';
+          setTimeout(function(){
+            try{
+              var msw = doc.documentElement.scrollWidth, mcw = doc.documentElement.clientWidth;
+              if(msw > mcw + 4) issues.push({t:'horizontal overflow at 390px ('+msw+'px)', w:true});
+            }catch(e){}
+            finish(issues);
+          }, 500);
+        }catch(e){
+          issues.push({t:'inspector error: ' + e.message, w:true});
+          finish(issues);
+        }
+      }, 1400);
+    });
+    iframe.src = encodeURI(page);
+  });
+}
+
+async function run(){
+  document.getElementById('status').textContent = 'Running — loading each page in a hidden 1440px + 390px frame…';
+  async function worker(){
+    while(queue.length){
+      var page = queue.shift();
+      await checkPage(page);
+    }
+  }
+  var workers = [];
+  for(var i=0;i<CONCURRENCY;i++) workers.push(worker());
+  await Promise.all(workers);
+  document.getElementById('status').textContent = 'Done · ' + counts.bad + ' failures · ' + counts.warn + ' warnings · ' + counts.ok + ' clean';
+  document.title = 'QA done: ' + counts.bad + ' fail / ' + counts.warn + ' warn / ' + counts.ok + ' ok';
+}
+run();
+</script>
+</body>
+</html>

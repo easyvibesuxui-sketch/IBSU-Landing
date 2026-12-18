@@ -1,0 +1,506 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — IBSU</title>
+<meta name="description" content="How the International Black Sea University collects, uses, protects and shares your personal data — and the rights you have over it.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>
+  html{background:#e9e6e0;}
+  body{background:transparent;}
+</style>
+<style id="privacy">
+  section[id], div[id]{ scroll-margin-top: 92px; }
+
+  /* ---- Hero (dark band) ---- */
+  .phero{ background:var(--ox-blue); padding-top:118px; padding-bottom:clamp(40px,5vw,68px); }
+  .phero .crumbs{ font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#9fb4d0; padding:26px 0 0; }
+  .phero .crumbs a{ color:#9fb4d0; }
+  .phero .crumbs a:hover{ color:#fff; }
+  .phero .crumbs span{ opacity:.5; margin:0 8px; }
+  .phero-head{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(22px,3vw,56px); align-items:end; padding:18px 0 4px; }
+  .phero-kicker{ display:block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#9fb4d0; margin-bottom:12px; }
+  .phero-head h1{ font-size:clamp(28px,4vw,40px); line-height:.98; letter-spacing:-.022em; color:#fff; font-weight:600; }
+  .phero-head h1 em{ font-style:italic; color:var(--yellow); }
+  .phero-lead{ justify-self:end; display:flex; flex-direction:column; align-items:flex-end; }
+  @media (max-width:860px){ .phero-lead{ justify-self:start; align-items:flex-start; text-align:left; } .phero-lead p{ text-align:left; margin-left:0; } .phero-jump, .phero-meta{ justify-content:flex-start; } }
+  .phero-lead p{ font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#cdddf0; max-width:50ch; text-align:right; margin-left:auto; }
+  .phero-meta{ display:flex; flex-wrap:wrap; gap:9px; margin-top:18px; justify-content:flex-end; }
+  .phero-meta span{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:#cdddf0; border:1.5px solid rgba(255,255,255,.28); border-radius:30px; padding:8px 14px; }
+  .phero-meta span b{ color:#fff; font-weight:600; }
+  html.ge .phero-kicker, html.ge .phero-meta span, html.ge .phero .crumbs{ font-size:10px; font-weight:500; letter-spacing:.05em; }
+  html.ge .phero-head h1{ font-size:clamp(28px,4vw,40px); letter-spacing:-.01em; }
+  html.ge .phero-head h1 em{ font-style:normal; }
+  @media (max-width:860px){ .phero-head{ grid-template-columns:1fr; align-items:start; gap:16px; } }
+
+  /* ---- Document layout: sticky TOC + article ---- */
+  .pdoc{ display:grid; grid-template-columns:240px 1fr; gap:clamp(28px,4vw,72px); align-items:start; }
+  @media (max-width:920px){ .pdoc{ grid-template-columns:1fr; gap:8px; } }
+
+  .ptoc{ position:sticky; top:96px; }
+  @media (max-width:920px){ .ptoc{ position:static; top:auto; margin-bottom:8px; } }
+  .ptoc h4{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:var(--mute-2); margin-bottom:14px; }
+  .ptoc ol{ list-style:none; counter-reset:toc; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+  @media (max-width:920px){ .ptoc ol{ flex-flow:row wrap; gap:7px; } }
+  .ptoc a{ display:block; width:100%; text-align:left; padding:7px 10px; border-radius:8px; font-size:14px; line-height:1.3; color:var(--mute); border-left:2px solid transparent; transition:color .18s, background .18s, border-color .18s; }
+  .ptoc a:hover{ color:var(--ox-blue); background:color-mix(in srgb,var(--ox-blue) 6%,transparent); }
+  .ptoc a.is-active{ color:var(--ox-blue); border-left-color:var(--ox-blue); background:color-mix(in srgb,var(--ox-blue) 8%,transparent); font-weight:600; }
+  @media (max-width:920px){
+    .ptoc a{ border:1.5px solid var(--line); border-left-width:1.5px; border-radius:30px; padding:8px 13px; font-size:13px; }
+    .ptoc a.is-active{ border-color:var(--ox-blue); }
+  }
+
+  .pbody{ max-width:84ch; }
+  .pblock{ counter-increment:pc; padding-top:clamp(20px,2.4vw,30px); margin-top:clamp(20px,2.4vw,30px); border-top:1px solid var(--line); }
+  .pbody{ counter-reset:pc; }
+  .pblock:first-child{ border-top:0; margin-top:0; padding-top:0; }
+  .pblock h2{ display:flex; align-items:baseline; gap:14px; font-family:var(--serif); font-weight:600; font-size:clamp(22px,2.1vw,30px); color:var(--ox-blue); line-height:1.12; letter-spacing:-.014em; }
+  .pblock h2::before{ content:counter(pc,decimal-leading-zero); font-family:var(--mono); font-size:13px; font-weight:500; color:var(--pop-d); letter-spacing:.04em; }
+  html.ge .pblock h2{ font-size:clamp(19px,1.7vw,25px); }
+  .pblock h3{ font-family:var(--serif); font-weight:600; font-size:clamp(16px,1.2vw,19px); color:var(--ox-blue); margin-top:22px; }
+  .pblock p{ font-size:clamp(15px,1.05vw,16.5px); line-height:1.64; color:var(--ink); margin-top:13px; }
+  .pblock p:first-of-type{ margin-top:16px; }
+  .pblock a{ color:var(--ox-mid); border-bottom:1px solid color-mix(in srgb,var(--ox-mid) 40%,transparent); font-weight:600; }
+  .pblock a:hover{ color:var(--pop-d); }
+  .pblock strong{ color:var(--ox-blue); font-weight:700; }
+  .pblock ul{ margin-top:14px; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:10px; }
+  .pblock ul li{ position:relative; padding-left:26px; font-size:clamp(15px,1.05vw,16.5px); line-height:1.58; color:var(--ink); }
+  .pblock ul li::before{ content:""; position:absolute; left:6px; top:.62em; width:7px; height:7px; border-radius:2px; background:var(--pop-d); transform:rotate(45deg); }
+  .pblock ul li strong{ color:var(--ox-blue); }
+
+  /* rights cards */
+  .prights{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:18px; }
+  @media (max-width:620px){ .prights{ grid-template-columns:1fr; } }
+  .prights .rc{ background:#fff; border:1px solid var(--line); border-radius:13px; padding:18px 18px 16px; }
+  .prights .rc .ic{ width:38px; height:38px; border-radius:10px; display:grid; place-items:center; background:color-mix(in srgb,var(--ox-blue) 9%,#fff); color:var(--ox-blue); margin-bottom:12px; }
+  .prights .rc .ic svg{ width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  .prights .rc h3{ margin-top:0; font-size:15.5px; }
+  .prights .rc p{ margin-top:6px; font-size:13.5px; line-height:1.5; color:var(--mute); }
+
+  /* cookie table */
+  .ptable{ margin-top:16px; border:1px solid var(--line); border-radius:13px; overflow:hidden; background:#fff; }
+  .ptable .tr{ display:grid; grid-template-columns:1.1fr 2fr; gap:0; border-top:1px solid var(--line); }
+  .ptable .tr:first-child{ border-top:0; }
+  .ptable .th, .ptable .td{ padding:13px 16px; font-size:14px; line-height:1.5; }
+  .ptable .th{ font-family:var(--mono); font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--ox-blue); background:color-mix(in srgb,var(--ox-blue) 5%,#fff); border-right:1px solid var(--line); display:flex; align-items:center; }
+  .ptable .td{ color:var(--ink); }
+
+  /* DPO contact card */
+  .pdpo{ margin-top:clamp(26px,3vw,40px); background:var(--ox-blue); border-radius:16px; padding:clamp(24px,3vw,38px); display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(20px,3vw,40px); align-items:center; }
+  @media (max-width:760px){ .pdpo{ grid-template-columns:1fr; } }
+  .pdpo h2{ color:#fff; font-size:clamp(22px,2.2vw,30px); line-height:1.06; letter-spacing:-.016em; }
+  .pdpo h2 em{ font-style:italic; color:var(--yellow); }
+  html.ge .pdpo h2 em{ font-style:normal; }
+  .pdpo p{ color:#cdddf0; font-size:15px; line-height:1.55; margin-top:12px; max-width:42ch; }
+  .pdpo .rows{ display:grid; gap:1px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.16); border-radius:13px; overflow:hidden; }
+  .pdpo .row{ background:var(--ox-blue); padding:15px 18px; }
+  .pdpo .row .k{ display:block; font-family:var(--mono); font-size:10.5px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#9fb4d0; margin-bottom:4px; }
+  .pdpo .row .v{ font-size:15.5px; color:#fff; }
+  .pdpo .row .v a{ color:#fff; border-bottom:1px solid rgba(255,255,255,.32); }
+  .pdpo .row .v a:hover{ color:var(--yellow); border-color:var(--yellow); }
+  html.ge .pdpo .row .k{ font-size:9.5px; }
+</style>
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="Entrant.html" class="pill-link">Apply</a>
+      <span class="sep"></span>
+      <button data-menu-target="about" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, or search for undergraduate courses (first degrees) or graduate courses (after your first degree).</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="Catalog.html">Programs</a><a href="Schools.html">Schools</a><a href="Entrant.html">Applicants</a></div>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="phero" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span data-i18n>Privacy Policy</span></nav>
+    <div class="phero-head">
+      <div>
+        <span class="phero-kicker" data-reveal data-i18n>IBSU · Legal</span>
+        <h1 data-reveal><span data-i18n>Privacy</span> <em data-i18n>Policy</em></h1>
+      </div>
+      <div class="phero-lead" data-reveal>
+        <p data-i18n>How the University collects, uses, protects and shares your personal data — and the rights you hold over it. We keep this plain, and we keep it short.</p>
+        <div class="phero-meta">
+          <span data-i18n-html><b>Last updated</b>&nbsp;·&nbsp;June 2026</span>
+          <span data-i18n-html><b>Applies to</b>&nbsp;·&nbsp;ibsu.edu.ge</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DOCUMENT ===================== -->
+<section class="section" data-screen-label="Policy">
+  <div class="container">
+    <div class="pdoc">
+
+      <!-- TOC -->
+      <nav class="ptoc" id="ptoc" aria-label="On this page">
+        <h4 data-i18n>On this page</h4>
+        <ol>
+          <li><a href="#scope" data-i18n>Scope &amp; who we are</a></li>
+          <li><a href="#collect" data-i18n>Data we collect</a></li>
+          <li><a href="#use" data-i18n>How we use it</a></li>
+          <li><a href="#legal" data-i18n>Legal basis</a></li>
+          <li><a href="#cookies" data-i18n>Cookies</a></li>
+          <li><a href="#sharing" data-i18n>Sharing &amp; transfers</a></li>
+          <li><a href="#retention" data-i18n>Retention</a></li>
+          <li><a href="#security" data-i18n>Security</a></li>
+          <li><a href="#rights" data-i18n>Your rights</a></li>
+          <li><a href="#contact" data-i18n>Contact</a></li>
+        </ol>
+      </nav>
+
+      <!-- BODY -->
+      <article class="pbody">
+
+        <div class="pblock" id="scope">
+          <h2 data-i18n>Scope &amp; who we are</h2>
+          <p data-i18n>The International Black Sea University (&ldquo;IBSU&rdquo;, &ldquo;the University&rdquo;, &ldquo;we&rdquo;) is the data controller for personal data processed through this website and the University&rsquo;s academic and administrative services. This policy explains what we do with that data and applies to applicants, students, staff, alumni and visitors to <a href="index.html">ibsu.edu.ge</a>.</p>
+          <p data-i18n>We process personal data in line with the Law of Georgia on Personal Data Protection and, where relevant, the EU General Data Protection Regulation (GDPR) for individuals in the European Economic Area.</p>
+        </div>
+
+        <div class="pblock" id="collect">
+          <h2 data-i18n>Data we collect</h2>
+          <p data-i18n>We only collect what we need to run the University and serve you. Depending on how you interact with us, this may include:</p>
+          <ul>
+            <li data-i18n><strong>Identity &amp; contact</strong> — name, date of birth, ID/passport number, photograph, address, email and phone.</li>
+            <li data-i18n><strong>Academic</strong> — application materials, transcripts, grades, enrolment status, program and credit records.</li>
+            <li data-i18n><strong>Financial</strong> — tuition payments, grants, deposits and invoicing details (we do not store full card numbers).</li>
+            <li data-i18n><strong>Technical</strong> — IP address, device and browser type, and pages visited, gathered through cookies and similar tools.</li>
+            <li data-i18n><strong>Communications</strong> — messages you send us via forms, email or the switchboard.</li>
+          </ul>
+        </div>
+
+        <div class="pblock" id="use">
+          <h2 data-i18n>How we use it</h2>
+          <p data-i18n>We use your data to deliver education and the services around it — and for nothing you would not reasonably expect. In practice that means:</p>
+          <ul>
+            <li data-i18n>Processing applications, admissions and enrolment;</li>
+            <li data-i18n>Administering your studies, credits, mobility and graduation;</li>
+            <li data-i18n>Managing tuition, grants and financial registration;</li>
+            <li data-i18n>Responding to your enquiries and providing student support;</li>
+            <li data-i18n>Keeping the website secure and improving how it works;</li>
+            <li data-i18n>Meeting our legal, accreditation and reporting obligations.</li>
+          </ul>
+        </div>
+
+        <div class="pblock" id="legal">
+          <h2 data-i18n>Legal basis</h2>
+          <p data-i18n>We process personal data where we have a lawful basis to do so: to perform our contract with you as a student; to comply with a legal obligation; for our legitimate interests in running the University; or on the basis of your consent — for example, for optional analytics cookies or marketing emails, which you can withdraw at any time.</p>
+        </div>
+
+        <div class="pblock" id="cookies">
+          <h2 data-i18n>Cookies</h2>
+          <p data-i18n>Cookies are small files stored on your device. We group them by purpose, and only essential cookies are set without your consent.</p>
+          <div class="ptable" role="table">
+            <div class="tr" role="row"><div class="th" role="cell" data-i18n>Essential</div><div class="td" role="cell" data-i18n>Required for the site to function — security, language preference and session state. Always on.</div></div>
+            <div class="tr" role="row"><div class="th" role="cell" data-i18n>Analytics</div><div class="td" role="cell" data-i18n>Help us understand how the site is used so we can improve it. Set only with consent.</div></div>
+            <div class="tr" role="row"><div class="th" role="cell" data-i18n>Preference</div><div class="td" role="cell" data-i18n>Remember choices you make, such as EN/GE language, to personalise your visit.</div></div>
+          </div>
+          <p data-i18n>You can manage or clear cookies in your browser settings at any time. Blocking essential cookies may stop parts of the site from working.</p>
+        </div>
+
+        <div class="pblock" id="sharing">
+          <h2 data-i18n>Sharing &amp; transfers</h2>
+          <p data-i18n>We never sell your personal data. We share it only where necessary — with partner universities for exchange and mobility, with public authorities where the law requires it, and with trusted service providers who act on our instructions under a data-processing agreement.</p>
+          <p data-i18n>Where data is transferred outside Georgia or the EEA — for instance to an exchange partner — we put appropriate safeguards in place to protect it.</p>
+        </div>
+
+        <div class="pblock" id="retention">
+          <h2 data-i18n>Retention</h2>
+          <p data-i18n>We keep personal data only as long as we need it for the purpose it was collected, or as long as the law requires. Academic records are retained in line with national education regulations; application data for unsuccessful applicants is held for a limited period and then deleted or anonymised.</p>
+        </div>
+
+        <div class="pblock" id="security">
+          <h2 data-i18n>Security</h2>
+          <p data-i18n>We use technical and organisational measures — access controls, encryption in transit, and staff confidentiality obligations — to protect your data against loss, misuse and unauthorised access. No system is perfectly secure, but we work to keep risks low and respond quickly to any incident.</p>
+        </div>
+
+        <div class="pblock" id="rights">
+          <h2 data-i18n>Your rights</h2>
+          <p data-i18n>Over your personal data, you have the right to:</p>
+          <div class="prights">
+            <div class="rc">
+              <span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg></span>
+              <h3 data-i18n>Be informed</h3>
+              <p data-i18n>Know what we hold and why we process it.</p>
+            </div>
+            <div class="rc">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>
+              <h3 data-i18n>Access</h3>
+              <p data-i18n>Request a copy of the data we hold about you.</p>
+            </div>
+            <div class="rc">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+              <h3 data-i18n>Rectify</h3>
+              <p data-i18n>Correct data that is wrong or out of date.</p>
+            </div>
+            <div class="rc">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg></span>
+              <h3 data-i18n>Erase</h3>
+              <p data-i18n>Ask us to delete data where there is no reason to keep it.</p>
+            </div>
+            <div class="rc">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M5 8h14M5 8l-1 12h16L19 8M9 8V5a3 3 0 0 1 6 0v3"/></svg></span>
+              <h3 data-i18n>Restrict &amp; object</h3>
+              <p data-i18n>Limit or object to certain processing.</p>
+            </div>
+            <div class="rc">
+              <span class="ic"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span>
+              <h3 data-i18n>Portability</h3>
+              <p data-i18n>Receive your data in a portable, machine-readable form.</p>
+            </div>
+          </div>
+          <p data-i18n>To exercise any of these rights, contact our Data Protection Officer below. You also have the right to lodge a complaint with the Personal Data Protection Service of Georgia.</p>
+        </div>
+
+        <div class="pblock" id="contact">
+          <h2 data-i18n>Contact</h2>
+          <p data-i18n>Questions about this policy, or want to exercise a right? Reach our Data Protection Officer — we respond within a reasonable time.</p>
+          <div class="pdpo">
+            <div>
+              <h2 data-i18n>Talk to our <em>Data Protection Officer</em></h2>
+              <p data-i18n>For data requests, corrections and complaints — or anything else about how we handle your information.</p>
+            </div>
+            <div class="rows">
+              <div class="row"><span class="k" data-i18n>Email</span><span class="v"><a href="mailto:dpo@ibsu.edu.ge">dpo@ibsu.edu.ge</a></span></div>
+              <div class="row"><span class="k" data-i18n>Switchboard</span><span class="v"><a href="tel:+995322800064">+995 322 800 064</a></span></div>
+              <div class="row"><span class="k" data-i18n>Post</span><span class="v" data-i18n>2 David Agmashenebeli Alley 13km, Tbilisi 0131, Georgia</span></div>
+            </div>
+          </div>
+        </div>
+
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<!-- ===================== GEORGIAN STRINGS ===================== -->
+<script>
+window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "Home":"მთავარი",
+  "Privacy":"კონფიდენციალურობის",
+  "Policy":"პოლიტიკა",
+  "Privacy Policy":"კონფიდენციალურობის პოლიტიკა",
+  "IBSU · Legal":"IBSU · სამართალი",
+  "How the University collects, uses, protects and shares your personal data — and the rights you hold over it. We keep this plain, and we keep it short.":"როგორ აგროვებს, იყენებს, იცავს და უზიარებს უნივერსიტეტი შენს პერსონალურ მონაცემებს — და რა უფლებები გაქვს მათზე. მარტივად და მოკლედ.",
+  "On this page":"ამ გვერდზე",
+  "Scope & who we are":"მოქმედების სფერო და ვინ ვართ",
+  "Data we collect":"რა მონაცემებს ვაგროვებთ",
+  "How we use it":"როგორ ვიყენებთ",
+  "Legal basis":"სამართლებრივი საფუძველი",
+  "Cookies":"Cookie ფაილები",
+  "Sharing & transfers":"გაზიარება და გადაცემა",
+  "Retention":"შენახვის ვადა",
+  "Security":"უსაფრთხოება",
+  "Your rights":"შენი უფლებები",
+  "Contact":"კონტაქტი",
+  "Email":"ელ-ფოსტა",
+  "Switchboard":"სატელეფონო ხაზი",
+  "Post":"მისამართი",
+  "Last updated":"ბოლო განახლება",
+  "Applies to":"ეხება",
+  "The International Black Sea University (“IBSU”, “the University”, “we”) is the data controller for personal data processed through this website and the University’s academic and administrative services. This policy explains what we do with that data and applies to applicants, students, staff, alumni and visitors to ":"საქართველოს საერთაშორისო შავი ზღვის უნივერსიტეტი („IBSU“, „უნივერსიტეტი“, „ჩვენ“) წარმოადგენს ამ ვებსაიტისა და უნივერსიტეტის აკადემიური და ადმინისტრაციული სერვისების მეშვეობით დამუშავებული პერსონალური მონაცემების მაკონტროლებელს. ეს პოლიტიკა განმარტავს, რას ვაკეთებთ ამ მონაცემებით და ეხება აბიტურიენტებს, სტუდენტებს, თანამშრომლებს, კურსდამთავრებულებსა და ვიზიტორებს, რომლებიც სტუმრობენ ",
+  "The International Black Sea University (“IBSU”, “the University”, “we”) is the data controller for personal data processed through this website and the University’s academic and administrative services. This policy explains what we do with that data and applies to applicants, students, staff, alumni and visitors to":"საქართველოს საერთაშორისო შავი ზღვის უნივერსიტეტი („IBSU“, „უნივერსიტეტი“, „ჩვენ“) წარმოადგენს ამ ვებსაიტისა და უნივერსიტეტის აკადემიური და ადმინისტრაციული სერვისების მეშვეობით დამუშავებული პერსონალური მონაცემების მაკონტროლებელს. ეს პოლიტიკა განმარტავს, რას ვაკეთებთ ამ მონაცემებით და ეხება აბიტურიენტებს, სტუდენტებს, თანამშრომლებს, კურსდამთავრებულებსა და ვიზიტორებს, რომლებიც სტუმრობენ",
+  "We process personal data in line with the Law of Georgia on Personal Data Protection and, where relevant, the EU General Data Protection Regulation (GDPR) for individuals in the European Economic Area.":"ჩვენ ვამუშავებთ პერსონალურ მონაცემებს საქართველოს კანონის „პერსონალურ მონაცემთა დაცვის შესახებ“ შესაბამისად და, საჭიროების შემთხვევაში, ევროკავშირის ზოგადი მონაცემთა დაცვის რეგულაციის (GDPR) მიხედვით ევროპის ეკონომიკური სივრცის მაცხოვრებელთათვის.",
+  "We only collect what we need to run the University and serve you. Depending on how you interact with us, this may include:":"ჩვენ ვაგროვებთ მხოლოდ იმას, რაც საჭიროა უნივერსიტეტის ფუნქციონირებისა და შენი მომსახურებისთვის. იმის მიხედვით, თუ როგორ ურთიერთობ ჩვენთან, ეს შეიძლება მოიცავდეს:",
+  "Identity & contact":"იდენტობა და კონტაქტი",
+  "— name, date of birth, ID/passport number, photograph, address, email and phone.":"— სახელი, დაბადების თარიღი, პირადობის/პასპორტის ნომერი, ფოტოსურათი, მისამართი, ელ-ფოსტა და ტელეფონი.",
+  "Academic":"აკადემიური",
+  "— application materials, transcripts, grades, enrolment status, program and credit records.":"— განაცხადის მასალები, აკადემიური ცნობები, შეფასებები, ჩარიცხვის სტატუსი, პროგრამისა და კრედიტების ჩანაწერები.",
+  "Financial":"ფინანსური",
+  "— tuition payments, grants, deposits and invoicing details (we do not store full card numbers).":"— სწავლის საფასურის გადახდები, გრანტები, დეპოზიტები და ინვოისის დეტალები (ბარათის სრულ ნომრებს არ ვინახავთ).",
+  "Technical":"ტექნიკური",
+  "— IP address, device and browser type, and pages visited, gathered through cookies and similar tools.":"— IP მისამართი, მოწყობილობისა და ბრაუზერის ტიპი და მონახულებული გვერდები, შეგროვებული Cookie ფაილებისა და მსგავსი ხელსაწყოების მეშვეობით.",
+  "Communications":"კომუნიკაცია",
+  "— messages you send us via forms, email or the switchboard.":"— შენ მიერ ფორმების, ელ-ფოსტის ან სატელეფონო ხაზის მეშვეობით გამოგზავნილი შეტყობინებები.",
+  "We use your data to deliver education and the services around it — and for nothing you would not reasonably expect. In practice that means:":"შენს მონაცემებს ვიყენებთ განათლებისა და მასთან დაკავშირებული სერვისების მისაწოდებლად — და არაფრისთვის, რასაც გონივრულად არ მოელოდი. პრაქტიკაში ეს ნიშნავს:",
+  "Processing applications, admissions and enrolment;":"განაცხადების, მიღებისა და ჩარიცხვის დამუშავებას;",
+  "Administering your studies, credits, mobility and graduation;":"შენი სწავლის, კრედიტების, მობილობისა და კურსდამთავრების ადმინისტრირებას;",
+  "Managing tuition, grants and financial registration;":"სწავლის საფასურის, გრანტებისა და ფინანსური რეგისტრაციის მართვას;",
+  "Responding to your enquiries and providing student support;":"შენს მოთხოვნებზე პასუხის გაცემას და სტუდენტური მხარდაჭერის უზრუნველყოფას;",
+  "Keeping the website secure and improving how it works;":"ვებსაიტის უსაფრთხოების შენარჩუნებას და მისი მუშაობის გაუმჯობესებას;",
+  "Meeting our legal, accreditation and reporting obligations.":"ჩვენი სამართლებრივი, აკრედიტაციისა და ანგარიშგების ვალდებულებების შესრულებას.",
+  "We process personal data where we have a lawful basis to do so: to perform our contract with you as a student; to comply with a legal obligation; for our legitimate interests in running the University; or on the basis of your consent — for example, for optional analytics cookies or marketing emails, which you can withdraw at any time.":"ჩვენ ვამუშავებთ პერსონალურ მონაცემებს, როცა ამისთვის სამართლებრივი საფუძველი გვაქვს: შენთან, როგორც სტუდენტთან, ხელშეკრულების შესასრულებლად; სამართლებრივი ვალდებულების შესასრულებლად; უნივერსიტეტის მართვაში ჩვენი კანონიერი ინტერესებისთვის; ან შენი თანხმობის საფუძველზე — მაგალითად, არასავალდებულო ანალიტიკური Cookie ფაილებისთვის ან სარეკლამო ელ-წერილებისთვის, რომლის გაუქმებაც ნებისმიერ დროს შეგიძლია.",
+  "Cookies are small files stored on your device. We group them by purpose, and only essential cookies are set without your consent.":"Cookie ფაილები არის მცირე ზომის ფაილები, რომლებიც ინახება შენს მოწყობილობაზე. ჩვენ ვაჯგუფებთ მათ დანიშნულების მიხედვით, და მხოლოდ აუცილებელი Cookie ფაილები დაისმება შენი თანხმობის გარეშე.",
+  "Essential":"აუცილებელი",
+  "Required for the site to function — security, language preference and session state. Always on.":"საჭიროა საიტის ფუნქციონირებისთვის — უსაფრთხოება, ენის პრეფერენცია და სესიის მდგომარეობა. ყოველთვის აქტიური.",
+  "Analytics":"ანალიტიკა",
+  "Help us understand how the site is used so we can improve it. Set only with consent.":"გვეხმარება გავიგოთ, როგორ გამოიყენება საიტი, რომ გავაუმჯობესოთ იგი. დაისმება მხოლოდ თანხმობით.",
+  "Preference":"პრეფერენცია",
+  "Remember choices you make, such as EN/GE language, to personalise your visit.":"იმახსოვრებს შენს არჩევანს, მაგალითად EN/GE ენას, შენი ვიზიტის პერსონალიზაციისთვის.",
+  "You can manage or clear cookies in your browser settings at any time. Blocking essential cookies may stop parts of the site from working.":"შენ შეგიძლია ნებისმიერ დროს მართო ან წაშალო Cookie ფაილები ბრაუზერის პარამეტრებში. აუცილებელი Cookie ფაილების დაბლოკვამ შეიძლება საიტის ნაწილების მუშაობა შეაჩეროს.",
+  "We never sell your personal data. We share it only where necessary — with partner universities for exchange and mobility, with public authorities where the law requires it, and with trusted service providers who act on our instructions under a data-processing agreement.":"ჩვენ არასდროს ვყიდით შენს პერსონალურ მონაცემებს. მას ვუზიარებთ მხოლოდ საჭიროებისას — პარტნიორ უნივერსიტეტებს გაცვლისა და მობილობისთვის, სახელმწიფო ორგანოებს, სადაც კანონი ამას მოითხოვს, და სანდო მომსახურების მიმწოდებლებს, რომლებიც მოქმედებენ ჩვენი მითითებით მონაცემთა დამუშავების ხელშეკრულების ფარგლებში.",
+  "Where data is transferred outside Georgia or the EEA — for instance to an exchange partner — we put appropriate safeguards in place to protect it.":"როცა მონაცემები გადაეცემა საქართველოს ან ევროპის ეკონომიკური სივრცის ფარგლებს გარეთ — მაგალითად გაცვლით პარტნიორზე — ჩვენ ვნერგავთ შესაბამის დაცვის ზომებს.",
+  "We keep personal data only as long as we need it for the purpose it was collected, or as long as the law requires. Academic records are retained in line with national education regulations; application data for unsuccessful applicants is held for a limited period and then deleted or anonymised.":"ჩვენ ვინახავთ პერსონალურ მონაცემებს მხოლოდ იმდენ ხანს, რამდენადაც საჭიროა იმ მიზნისთვის, რისთვისაც შეგროვდა, ან რამდენადაც კანონი მოითხოვს. აკადემიური ჩანაწერები ინახება ეროვნული საგანმანათლებლო რეგულაციების შესაბამისად; წარუმატებელი აპლიკანტების განაცხადის მონაცემები ინახება შეზღუდული პერიოდით და შემდეგ იშლება ან ანონიმდება.",
+  "We use technical and organisational measures — access controls, encryption in transit, and staff confidentiality obligations — to protect your data against loss, misuse and unauthorised access. No system is perfectly secure, but we work to keep risks low and respond quickly to any incident.":"ჩვენ ვიყენებთ ტექნიკურ და ორგანიზაციულ ზომებს — წვდომის კონტროლს, გადაცემისას დაშიფვრას და თანამშრომელთა კონფიდენციალურობის ვალდებულებებს — შენი მონაცემების დაცვისთვის დაკარგვის, ბოროტად გამოყენებისა და უნებართვო წვდომისგან. არცერთი სისტემა არ არის სრულყოფილად უსაფრთხო, მაგრამ ჩვენ ვმუშაობთ რისკების დაბლა შესანარჩუნებლად და ნებისმიერ ინციდენტზე სწრაფად რეაგირებისთვის.",
+  "Over your personal data, you have the right to:":"შენს პერსონალურ მონაცემებთან დაკავშირებით, შენ გაქვს უფლება:",
+  "Be informed":"იყო ინფორმირებული",
+  "Know what we hold and why we process it.":"იცოდე რას ვინახავთ და რატომ ვამუშავებთ მას.",
+  "Access":"წვდომა",
+  "Request a copy of the data we hold about you.":"მოითხოვო შენს შესახებ არსებული მონაცემების ასლი.",
+  "Rectify":"გასწორება",
+  "Correct data that is wrong or out of date.":"გამოასწორო არასწორი ან მოძველებული მონაცემები.",
+  "Erase":"წაშლა",
+  "Ask us to delete data where there is no reason to keep it.":"მოგვთხოვო მონაცემების წაშლა, თუ მათი შენახვის საფუძველი აღარ არსებობს.",
+  "Restrict & object":"შეზღუდვა და წინააღმდეგობა",
+  "Limit or object to certain processing.":"შეზღუდო ან წინააღმდეგობა გაუწიო გარკვეულ დამუშავებას.",
+  "Portability":"გადატანადობა",
+  "Receive your data in a portable, machine-readable form.":"მიიღო შენი მონაცემები გადასატან, მანქანურად წაკითხვად ფორმატში.",
+  "To exercise any of these rights, contact our Data Protection Officer below. You also have the right to lodge a complaint with the Personal Data Protection Service of Georgia.":"ამ უფლებებიდან ნებისმიერის გამოსაყენებლად, დაუკავშირდი ჩვენს მონაცემთა დაცვის ოფიცერს ქვემოთ. ასევე გაქვს უფლება საჩივარი შეიტანო საქართველოს პერსონალურ მონაცემთა დაცვის სამსახურში.",
+  "Questions about this policy, or want to exercise a right? Reach our Data Protection Officer — we respond within a reasonable time.":"გაქვს კითხვები ამ პოლიტიკასთან დაკავშირებით, ან გსურს უფლების გამოყენება? დაუკავშირდი ჩვენს მონაცემთა დაცვის ოფიცერს — ჩვენ გონივრულ ვადაში გიპასუხებთ.",
+  "Talk to our":"დაუკავშირდი ჩვენს",
+  "Data Protection Officer":"მონაცემთა დაცვის ოფიცერს",
+  "© 2026 IBSU · Concept recreation — not affiliated with the IBSU. ·":"© 2026 IBSU · კონცეფციის რეკრეაცია — არ არის დაკავშირებული IBSU-სთან. ·",
+  "For data requests, corrections and complaints — or anything else about how we handle your information.":"მონაცემთა მოთხოვნების, გასწორებებისა და საჩივრებისთვის — ან ნებისმიერი სხვა საკითხისთვის, თუ როგორ ვმართავთ შენს ინფორმაციას.",
+  "2 David Agmashenebeli Alley 13km, Tbilisi 0131, Georgia":"დავით აღმაშენებლის ხეივანი 13 კმ, თბილისი 0131, საქართველო"
+});
+</script>
+
+<!-- ===================== TOC SCROLLSPY ===================== -->
+<script>
+(function(){
+  var links = [].slice.call(document.querySelectorAll('#ptoc a'));
+  var map = {};
+  links.forEach(function(a){ var id=a.getAttribute('href').slice(1); var s=document.getElementById(id); if(s) map[id]=a; });
+  var ids = Object.keys(map);
+  if(!ids.length) return;
+  function spy(){
+    var top = window.scrollY + 120;
+    var cur = ids[0];
+    ids.forEach(function(id){ if(document.getElementById(id).offsetTop <= top) cur = id; });
+    links.forEach(function(a){ a.classList.remove('is-active'); });
+    if(map[cur]) map[cur].classList.add('is-active');
+  }
+  spy(); window.addEventListener('scroll', spy, {passive:true}); window.addEventListener('resize', spy);
+})();
+</script>
+
+<!-- ===================== I18N + CHROME WIRING ===================== -->
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  /* header solid on scroll */
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+
+  /* search overlay */
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+
+  /* language toggle */
+  var langToggle=document.getElementById('langToggle');
+  var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){
+    var ge=(l==='ge');
+    document.documentElement.lang=ge?'ka':'en';
+    document.documentElement.classList.toggle('ge',ge);
+    if(langToggle){langToggle.dataset.lang=l;}
+    if(ltCode){ltCode.textContent=ge?'EN':'GE';}
+    if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);
+    try{localStorage.setItem('ibsu-lang',l);}catch(e){}
+  }
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+
+  /* reveal (opacity only) */
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clubs — IBSU Student Clubs</title>
+<meta name="description" content="Browse all of IBSU's student clubs — sport, culture, academic, creative and community.">
+<link rel="stylesheet" href="clubs.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>
+  .dir-hero{background:var(--ink);color:#fff;padding-top:74px;position:relative;overflow:hidden;}
+  .dir-hero .hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(120% 90% at 20% 0%,#000 30%,transparent 75%);}
+  .dir-hero .dh-inner{position:relative;z-index:2;max-width:var(--maxw);margin:0 auto;padding:clamp(40px,5vw,80px) var(--gut) clamp(34px,4vw,56px);}
+  .dir-hero .crumbs{display:flex;gap:10px;font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:26px;}
+  .dir-hero .crumbs a:hover{color:#fff;}
+  .dir-hero h1{font-size:clamp(46px,8vw,118px);text-transform:uppercase;line-height:.9;letter-spacing:-0.035em;}
+  .dir-hero h1 em{font-style:normal;color:var(--volt);}
+  .dir-hero p{color:#b9bcc4;font-size:clamp(15px,1.2vw,18px);max-width:56ch;margin-top:18px;line-height:1.5;}
+  .filters{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px;}
+  .filters .chip{border-color:rgba(255,255,255,.22);color:#dfe1e6;}
+  .filters .chip:hover{background:#fff;color:#0e0f13;border-color:#fff;}
+  .filters .chip.is-active{background:var(--volt);color:#0e0f13;border-color:var(--volt);}
+</style>
+</head>
+<body data-here="clubs">
+
+<section class="dir-hero" data-screen-label="Directory hero">
+  <div class="hero-grid-bg"></div>
+  <div class="dh-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="Clubs.html" data-en="Home" data-ge="მთავარი">Home</a><span>/</span><span data-en="Clubs" data-ge="კლუბები">Clubs</span></nav>
+    <h1 data-reveal data-en="The <em>clubs</em>" data-ge="<em>კლუბები</em>">The <em>clubs</em></h1>
+    <p data-reveal data-en="Thirty-three student-run clubs, run by students for students. Pick one that fits — or start your own." data-ge="ოცდაცამეტი სტუდენტური კლუბი, შექმნილი სტუდენტების მიერ სტუდენტებისთვის. აირჩიე შენი — ან დაარსე საკუთარი.">Thirty-three student-run clubs, run by students for students. Pick one that fits — or start your own.</p>
+    <div class="filters" id="filters" data-reveal>
+      <button class="chip is-active" data-f="all" data-en="All" data-ge="ყველა">All</button>
+      <button class="chip" data-f="sport" data-en="Sport" data-ge="სპორტული">Sport</button>
+      <button class="chip" data-f="educational" data-en="Educational" data-ge="საგანმანათლებლო">Educational</button>
+      <button class="chip" data-f="entertainment" data-en="Entertainment" data-ge="გასართობი">Entertainment</button>
+      <button class="chip" data-f="art" data-en="Art" data-ge="ხელოვნება">Art</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-screen-label="All clubs">
+  <div class="wrap">
+    <div class="club-grid" id="clubGrid" data-feed="club-grid"></div>
+  </div>
+</section>
+
+<!-- start your own -->
+<section class="sec dark" data-screen-label="Start a club">
+  <div class="wrap">
+    <div class="cta-band" data-reveal>
+      <div class="cb-l">
+        <span class="cb-k" data-en="Not on the list?" data-ge="სიაში არ არის?">Not on the list?</span>
+        <h2 data-en="Charter your<br>own club" data-ge="დააფუძნე<br>საკუთარი კლუბი">Charter your<br>own club</h2>
+        <p data-en="Five founding members, a faculty advisor and a one-page charter. That's all it takes." data-ge="ხუთი დამფუძნებელი წევრი, ფაკულტეტის კონსულტანტი და ერთგვერდიანი წესდება. სულ ეს არის.">Five founding members, a faculty advisor and a one-page charter. That's all it takes.</p>
+      </div>
+      <div class="cb-r"><a class="btn" href="Clubs-About.html#start"><span data-en="How to start" data-ge="როგორ დავაფუძნო">How to start</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<script src="clubs-data.js?v=1"></script>
+<script src="clubs-feed.js?v=1"></script>
+<script>
+(function(){
+  var grid=document.getElementById('clubGrid');
+  var chips=[].slice.call(document.querySelectorAll('#filters .chip'));
+  function apply(f){
+    [].slice.call(grid.querySelectorAll('.cl-card')).forEach(function(card){
+      card.style.display=(f==='all'||card.getAttribute('data-cat')===f)?'':'none';
+    });
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    chips.forEach(function(x){x.classList.remove('is-active');});
+    c.classList.add('is-active');apply(c.getAttribute('data-f'));
+  });});
+  document.addEventListener('clubs-lang',function(){
+    var a=document.querySelector('#filters .chip.is-active');apply(a?a.getAttribute('data-f'):'all');
+  });
+})();
+</script>
+<script src="clubs-chrome.js?v=1"></script>
+</body>
+</html>

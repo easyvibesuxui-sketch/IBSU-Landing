@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBSU Academy — IBSU</title>
+<meta name="description" content="IBSU Academy is the training center of the International Black Sea University — modern, varied, highly professional courses delivered with leading specialists since 2011, leading to a bilingual IBSU certificate.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>html{background:#e9e6e0;}body{background:transparent;}</style>
+<style id="acad">
+  section[id]{ scroll-margin-top:92px; }
+
+  /* ---- Hero: solid navy band + floating image card ---- */
+  .lhero{ background:var(--ox-blue); padding-top:118px; }
+  .lhero .crumbs{ display:flex; align-items:center; gap:9px; font-family:var(--mono); font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:#9fb4d0; padding-top:6px; }
+  .lhero .crumbs a{ color:#9fb4d0; }
+  .lhero .crumbs span{ opacity:.5; }
+  .lhero-head{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(22px,3vw,56px); align-items:end; padding:26px 0 36px; }
+  .lhero-kicker{ display:block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:#9fb4d0; margin-bottom:12px; }
+  .lhero-head h1{ font-size:clamp(28px,4vw,40px); line-height:.98; letter-spacing:-.022em; color:#fff; font-weight:600; }
+  .lhero-head h1 em{ font-style:italic; color:var(--yellow); }
+  html.ge .lhero-head h1{ font-size:clamp(28px,4vw,40px); line-height:1.15; letter-spacing:-.005em; }
+  html.ge .lhero-head h1 em{ font-style:normal; }
+  .lhero-lead{ text-align:right; }
+  @media (max-width:860px){ .lhero-lead{ text-align:left; } .lhero-lead p{ margin-left:0; } }
+  .lhero-lead p{ font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#cdddf0; max-width:46ch; }
+  .lhero-card{ position:relative; z-index:2; border-radius:16px; overflow:hidden; box-shadow:0 34px 80px -34px rgba(0,33,71,.5); margin-bottom:-118px; }
+  .lhero-card img{ width:100%; height:clamp(280px,40vw,560px); object-fit:cover; display:block; }
+  .lhero-card .hl{ position:absolute; left:clamp(22px,2.4vw,40px); bottom:clamp(20px,2.2vw,34px); z-index:2; display:flex; flex-wrap:wrap; gap:7px 9px; max-width:84%; }
+  .lhero-card .hl span{ font-family:var(--sans); font-weight:600; font-size:clamp(12.5px,1vw,15px); color:#fff; background:rgba(3,17,40,.42); backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.22); border-radius:30px; padding:6px 15px; line-height:1; }
+  .lhero-card::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(3,17,40,.62) 0%, rgba(3,17,40,.12) 42%, transparent 70%); }
+  .lhero + .section{ padding-top:clamp(160px,16vw,200px); }
+  @media (max-width:860px){ .lhero-head{ grid-template-columns:1fr; align-items:start; gap:18px; } .lhero-card{ margin-bottom:-72px; } .lhero + .section{ padding-top:clamp(108px,18vw,140px); } .lhero-card .hl{ display:none; } }
+
+  /* ---- Section lede + about grid ---- */
+  .lede{ max-width:88ch; font-size:clamp(16px,1.25vw,20px); line-height:1.6; color:var(--ink); }
+  .about-grid{ display:grid; grid-template-columns:1.35fr 1fr; gap:clamp(28px,4vw,64px); align-items:start; }
+  .about-grid p + p{ margin-top:16px; }
+  .about-note{ background:var(--ox-blue); color:#fff; border:1px solid var(--line); border-radius:14px; padding:clamp(24px,2.2vw,34px); position:relative; overflow:hidden; }
+  .about-note::after{ content:""; position:absolute; left:0; bottom:0; width:100%; height:6px; background:var(--yellow); }
+  .about-note .an-k{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.16em; text-transform:uppercase; color:#9fb4d0; }
+  .about-note .an-name{ font-family:var(--serif); font-weight:600; font-size:clamp(21px,1.8vw,27px); color:#fff; margin-top:12px; line-height:1.1; }
+  .about-note .an-role{ font-size:14.5px; color:#cdddf0; margin-top:11px; line-height:1.5; }
+  .about-stats{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:30px; }
+  .ast{ background:#fff; border:1px solid var(--line); border-radius:13px; padding:20px 22px; }
+  .ast b{ font-family:var(--serif); font-weight:600; font-size:clamp(26px,2.6vw,38px); color:var(--ox-blue); line-height:1; display:block; letter-spacing:-.01em; }
+  .ast span{ display:block; margin-top:10px; font-size:13.5px; color:var(--mute); line-height:1.4; }
+  html.ge .ast b{ font-size:clamp(19px,1.7vw,25px); line-height:1.16; }
+  @media (max-width:860px){ .about-grid{ grid-template-columns:1fr; } }
+  @media (max-width:560px){ .about-stats{ grid-template-columns:1fr; } }
+
+  /* ---- Why: reasons grid ---- */
+  .appr{ display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+  .appr-card{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:clamp(22px,2vw,30px); display:flex; flex-direction:column; }
+  .appr-ico{ width:42px; height:42px; color:var(--pop-d); }
+  .appr-ico svg{ width:100%; height:100%; stroke:currentColor; fill:none; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+  .appr-card h3{ font-size:clamp(18px,1.4vw,21px); color:var(--ox-blue); margin-top:18px; line-height:1.14; letter-spacing:-.01em; }
+  .appr-card p{ font-size:14px; color:var(--mute); margin-top:10px; line-height:1.55; }
+  @media (max-width:900px){ .appr{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:520px){ .appr{ grid-template-columns:1fr; } }
+
+  /* ---- Trainings listing ---- */
+  .trn-groups{ display:grid; gap:clamp(30px,3vw,44px); }
+  .trn-h{ display:flex; align-items:baseline; gap:16px; border-top:1px solid rgba(0,33,71,.16); padding-top:14px; margin-bottom:16px; }
+  .trn-k{ font-family:var(--mono); font-size:11.5px; font-weight:500; letter-spacing:.16em; color:var(--pop-d); }
+  .trn-h h3{ font-size:clamp(19px,1.6vw,25px); color:var(--ox-blue); line-height:1.1; letter-spacing:-.014em; }
+  .trn-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+  .trn{ background:#fff; border:1px solid var(--line); border-radius:14px; padding:clamp(20px,1.8vw,26px); display:flex; flex-direction:column; }
+  .trn h4{ font-size:clamp(16.5px,1.25vw,19px); color:var(--ox-blue); line-height:1.16; letter-spacing:-.01em; }
+  .trn p{ font-size:14px; color:var(--mute); line-height:1.55; margin-top:10px; }
+  .trn-m{ display:flex; flex-wrap:wrap; gap:7px; margin-top:auto; padding-top:18px; }
+  .trn-m span{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.08em; text-transform:uppercase; color:var(--ox-blue); background:rgba(0,33,71,.06); border-radius:20px; padding:5px 11px; line-height:1; }
+  html.ge .trn-k, html.ge .trn-m span{ font-size:10.5px; letter-spacing:0; text-transform:none; }
+  @media (max-width:1080px){ .trn-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:620px){ .trn-grid{ grid-template-columns:1fr; } }
+
+  /* ---- Contact ---- */
+  .contact-grid{ display:grid; grid-template-columns:1.1fr 1fr; gap:clamp(26px,4vw,60px); align-items:start; }
+  .cinfo{ display:grid; gap:1px; background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.16); border-radius:14px; overflow:hidden; }
+  .crow{ background:var(--ox-blue); padding:20px clamp(22px,2vw,28px); display:grid; grid-template-columns:120px 1fr; gap:18px; align-items:baseline; }
+  .crow .ck{ font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:#9fb4d0; }
+  .crow .cv{ font-size:clamp(15px,1.1vw,17px); color:#fff; line-height:1.45; }
+  .crow .cv a{ color:#fff; border-bottom:1px solid rgba(255,255,255,.35); }
+  .crow .cv a:hover{ color:var(--yellow); border-color:var(--yellow); }
+  .contact-lead h2{ color:#fff; font-size:clamp(24px,2.4vw,36px); line-height:1.1; letter-spacing:-.015em; }
+  .contact-lead p{ color:#cdddf0; font-size:clamp(15px,1.15vw,18px); line-height:1.55; margin-top:16px; max-width:48ch; }
+  html.ge .crow{ grid-template-columns:132px 1fr; }
+  html.ge .crow .ck{ font-size:10px; }
+  @media (max-width:760px){ .contact-grid{ grid-template-columns:1fr; } .crow{ grid-template-columns:108px 1fr; } }
+</style>
+</head>
+<body class="academy-page">
+
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="Entrant.html" class="pill-link">Apply</a>
+      <span class="sep"></span>
+      <button data-menu-target="study" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== SEARCH OVERLAY ===================== -->
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, or search for undergraduate courses (first degrees) or graduate courses (after your first degree).</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="Programs.html">Programs</a><a href="Schools.html">Schools</a><a href="Entrant.html">Applicants</a></div>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="lhero" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="Programs.html">Study</a><span>/</span>IBSU Academy</nav>
+    <div class="lhero-head">
+      <div>
+        <span class="lhero-kicker" data-reveal>IBSU · Study</span>
+        <h1 data-reveal>A training center,<br>since <em>2011</em></h1>
+      </div>
+      <div class="lhero-lead" data-reveal>
+        <p>IBSU Academy is the University's training center — modern, varied, highly professional courses delivered with leading specialists across many fields, ending in a bilingual IBSU certificate.</p>
+      </div>
+    </div>
+    <div class="lhero-card" data-reveal>
+      <img src="assets/photos/audience.png" alt="Professionals in a training session at IBSU Academy">
+      <div class="hl">
+        <span>Since 2011</span><span>Bilingual certificate</span><span>Flexible payment</span><span>Industry trainers</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section" id="about" data-screen-label="About the Academy">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>About the Academy</h2>
+    </div>
+    <div class="about-grid">
+      <div data-reveal>
+        <p class="lede">IBSU Academy is the training center of the International Black Sea University, holding its place in Georgia's educational landscape since 2011.</p>
+        <p class="lede" style="margin-top:18px;">Its aim is to deliver modern, varied and highly professional courses, working with leading specialists across fields who provide a uniquely practical education. Candidates deepen their theoretical and practical knowledge, develop professional skills, and become competitive on the job market.</p>
+        <div class="about-stats" data-reveal>
+          <div class="ast"><b>2011</b><span>training since</span></div>
+          <div class="ast"><b>GE · EN</b><span>bilingual certificate</span></div>
+          <div class="ast"><b>Mon–Fri</b><span>central Tbilisi campus</span></div>
+        </div>
+      </div>
+      <aside class="about-note" data-reveal>
+        <span class="an-k">On completion</span>
+        <div class="an-name">A bilingual IBSU certificate</div>
+        <div class="an-role">Finish a specialization successfully and you receive a bilingual certificate issued by the International Black Sea University.</div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== WHY ===================== -->
+<section class="section gray" id="why" data-screen-label="Why IBSU Academy">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Why IBSU Academy</h2>
+    </div>
+    <div class="appr">
+      <div class="appr-card" data-reveal>
+        <span class="appr-ico"><svg viewBox="0 0 48 48"><circle cx="16" cy="17" r="6"/><circle cx="33" cy="20" r="5"/><path d="M5 40c0-6 5-10 11-10s11 4 11 10M27 38c.6-4.6 4.6-8 9-8 4 0 7.4 2.6 8.6 6.4"/></svg></span>
+        <h3>A professional team</h3>
+        <p>Georgian and international professionals — trainers from leading companies, experts and specialists in their fields.</p>
+      </div>
+      <div class="appr-card" data-reveal data-reveal-delay="1">
+        <span class="appr-ico"><svg viewBox="0 0 48 48"><path d="M24 6v36M16 14h12a6 6 0 0 1 0 12H20a6 6 0 0 0 0 12h12"/></svg></span>
+        <h3>Flexible &amp; affordable</h3>
+        <p>A range of discounts and flexible payment terms keep professional training within reach.</p>
+      </div>
+      <div class="appr-card" data-reveal data-reveal-delay="2">
+        <span class="appr-ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="19" r="11"/><path d="M17 28 14 44l10-5 10 5-3-16"/><path d="M19 19l4 4 7-8"/></svg></span>
+        <h3>A recognized certificate</h3>
+        <p>Complete a specialization and earn a bilingual certificate from the International Black Sea University.</p>
+      </div>
+      <div class="appr-card" data-reveal data-reveal-delay="3">
+        <span class="appr-ico"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10.5"/><circle cx="24" cy="24" r="3"/></svg></span>
+        <h3>Built for practice</h3>
+        <p>Courses are designed around real, job-ready skills — theory put to work, not learned in isolation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TRAININGS ===================== -->
+<section class="section yellow" id="trainings" data-screen-label="Trainings">
+  <div class="container">
+    <div class="shead" data-reveal>
+      <h2>Trainings</h2>
+    </div>
+    <p data-reveal class="lede" style="margin:-14px 0 34px;">The Academy runs its courses in four fields. Each training is led by practitioners, runs in the evenings on the central campus, and ends in a bilingual IBSU certificate.</p>
+    <div class="trn-groups">
+      <div class="trn-group">
+        <div class="trn-h" data-reveal><span class="trn-k">01</span><h3>Business &amp; management</h3></div>
+        <div class="trn-grid">
+          <article class="trn" data-reveal><h4>Human Resource Management</h4><p>Recruitment, evaluation, labour relations and the HR documentation a company actually keeps.</p><div class="trn-m"><span>8 weeks</span><span>Evening</span></div></article>
+          <article class="trn" data-reveal><h4>Project Management</h4><p>Planning, budgeting, risk and delivery &mdash; from initiation through to the closing report.</p><div class="trn-m"><span>6 weeks</span><span>Evening</span></div></article>
+          <article class="trn" data-reveal><h4>Financial &amp; Tax Accounting</h4><p>Bookkeeping from zero, tax declarations and day-to-day work in accounting software.</p><div class="trn-m"><span>10 weeks</span><span>Evening</span></div></article>
+          <article class="trn" data-reveal><h4>Sales &amp; Negotiation</h4><p>Customer communication, handling objections and closing a deal without discounting it away.</p><div class="trn-m"><span>5 weeks</span><span>Evening</span></div></article>
+        </div>
+      </div>
+      <div class="trn-group">
+        <div class="trn-h" data-reveal><span class="trn-k">02</span><h3>Marketing &amp; communication</h3></div>
+        <div class="trn-grid">
+          <article class="trn" data-reveal><h4>Digital Marketing</h4><p>Strategy, social channels, paid campaigns and reading the analytics that follow.</p><div class="trn-m"><span>8 weeks</span><span>Evening</span></div></article>
+          <article class="trn" data-reveal><h4>Content &amp; Copywriting</h4><p>Writing for brands &mdash; tone, structure, and copy that performs on each channel.</p><div class="trn-m"><span>5 weeks</span><span>Online</span></div></article>
+          <article class="trn" data-reveal><h4>Public Speaking</h4><p>Voice, structure and stage presence for presentations, pitches and interviews.</p><div class="trn-m"><span>4 weeks</span><span>Evening</span></div></article>
+        </div>
+      </div>
+      <div class="trn-group">
+        <div class="trn-h" data-reveal><span class="trn-k">03</span><h3>IT &amp; design</h3></div>
+        <div class="trn-grid">
+          <article class="trn" data-reveal><h4>Web Development</h4><p>HTML, CSS and JavaScript &mdash; building, styling and publishing a working site.</p><div class="trn-m"><span>12 weeks</span><span>Evening</span></div></article>
+          <article class="trn" data-reveal><h4>Data Analysis with Python</h4><p>Python, pandas and visualisation, worked through on real datasets.</p><div class="trn-m"><span>10 weeks</span><span>Evening</span></div></article>
+          <article class="trn" data-reveal><h4>Graphic Design</h4><p>Composition, typography and colour in Photoshop, Illustrator and InDesign.</p><div class="trn-m"><span>8 weeks</span><span>Evening</span></div></article>
+          <article class="trn" data-reveal><h4>UI/UX Design</h4><p>Research, wireframes, prototypes and handoff &mdash; a full product interface in Figma.</p><div class="trn-m"><span>8 weeks</span><span>Evening</span></div></article>
+        </div>
+      </div>
+      <div class="trn-group">
+        <div class="trn-h" data-reveal><span class="trn-k">04</span><h3>Law, psychology &amp; language</h3></div>
+        <div class="trn-grid">
+          <article class="trn" data-reveal><h4>Labour Law in Practice</h4><p>Contracts, working time, dismissal and disputes under Georgian labour law.</p><div class="trn-m"><span>5 weeks</span><span>Evening</span></div></article>
+          <article class="trn" data-reveal><h4>Practical Psychology</h4><p>Communication, motivation and conflict &mdash; applied tools for work and study.</p><div class="trn-m"><span>6 weeks</span><span>Evening</span></div></article>
+          <article class="trn" data-reveal><h4>Business English</h4><p>Meetings, correspondence and presentations in English, from B1 upward.</p><div class="trn-m"><span>12 weeks</span><span>Evening</span></div></article>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section blue" id="contact" data-screen-label="Contact">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="contact-lead" data-reveal>
+        <h2>Get in touch</h2>
+        <p>Questions about courses, schedules, discounts or how to enroll? The IBSU Academy team will point you the right way.</p>
+      </div>
+      <div class="cinfo" data-reveal>
+        <div class="crow"><span class="ck">Center</span><span class="cv">IBSU Academy</span></div>
+        <div class="crow"><span class="ck">Email</span><span class="cv"><a href="mailto:academy@ibsu.edu.ge">academy@ibsu.edu.ge</a></span></div>
+        <div class="crow"><span class="ck">Phone</span><span class="cv"><a href="tel:+995322800064">+995 322 800 064</a></span></div>
+        <div class="crow"><span class="ck">Address</span><span class="cv">Tbilisi, David Aghmashenebeli Alley, 13th km, #2</span></div>
+        <div class="crow"><span class="ck">Hours</span><span class="cv">Mon–Fri · 09:00–18:00</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "Study":"სწავლა",
+  "IBSU Academy":"IBSU აკადემია",
+  "A training center,":"სასწავლო ცენტრი,",
+  "since":"მოქმედებს",
+  "2011":"2011 წლიდან",
+  "IBSU Academy is the University's training center — modern, varied, highly professional courses delivered with leading specialists across many fields, ending in a bilingual IBSU certificate.":"IBSU აკადემია არის უნივერსიტეტის სასწავლო ცენტრი — თანამედროვე, მრავალფეროვანი და მაღალპროფესიული კურსები, რომლებსაც სხვადასხვა დარგის წამყვან სპეციალისტებთან ერთად ვატარებთ და რომლებიც ორენოვანი IBSU-ის სერტიფიკატით სრულდება.",
+  "Since 2011":"2011 წლიდან",
+  "Bilingual certificate":"ორენოვანი სერტიფიკატი",
+  "Flexible payment":"მოქნილი გადახდა",
+  "Industry trainers":"დარგის ტრენერები",
+  "About the Academy":"აკადემიის შესახებ",
+  "Why the Academy":"რატომ აკადემია",
+  "IBSU Academy is the training center of the International Black Sea University, holding its place in Georgia's educational landscape since 2011.":"IBSU აკადემია წარმოადგენს შავი ზღვის საერთაშორისო უნივერსიტეტის სასწავლო ცენტრს და საგანმანათლებლო სივრცეში ადგილს 2011 წლიდან იკავებს.",
+  "Its aim is to deliver modern, varied and highly professional courses, working with leading specialists across fields who provide a uniquely practical education. Candidates deepen their theoretical and practical knowledge, develop professional skills, and become competitive on the job market.":"აკადემიის მიზანია, დანერგოს თანამედროვე, მრავალფეროვანი, მაღალპროფესიული სასწავლო კურსები და ითანამშრომლოს სხვადასხვა დარგის წამყვან სპეციალისტებთან, რომლებიც უზრუნველყოფენ უნიკალურ საგანმანათლებლო სწავლებას. კანდიდატები იღრმავებენ თეორიულ თუ პრაქტიკულ ცოდნას, ივითარებენ პროფესიულ უნარ-ჩვევებს და დასაქმების ბაზარზე ხდებიან კონკურენტუნარიანნი.",
+  "training since":"სწავლება დაიწყო",
+  "GE · EN":"ქარ · ინგ",
+  "bilingual certificate":"ორენოვანი სერტიფიკატი",
+  "Mon–Fri":"ორშ–პარ",
+  "central Tbilisi campus":"თბილისის ცენტრალური კამპუსი",
+  "On completion":"დასრულების შემდეგ",
+  "A bilingual IBSU certificate":"ორენოვანი IBSU სერტიფიკატი",
+  "Finish a specialization successfully and you receive a bilingual certificate issued by the International Black Sea University.":"სპეციალიზაციის წარმატებით დასრულების შემდეგ გადმოგეცემათ შავი ზღვის საერთაშორისო უნივერსიტეტის ორენოვანი სერტიფიკატი.",
+  "Why IBSU Academy":"რატომ IBSU აკადემია",
+  "A professional team":"პროფესიონალი გუნდი",
+  "Georgian and international professionals — trainers from leading companies, experts and specialists in their fields.":"ქართულ-უცხოური პროფესიონალი გუნდი — წამყვანი კომპანიების ტრენერები, ექსპერტები და დარგის სპეციალისტები.",
+  "Flexible & affordable":"მოქნილი და ხელმისაწვდომი",
+  "A range of discounts and flexible payment terms keep professional training within reach.":"სხვადასხვა სახის ფასდაკლება და გადახდის მოქნილი პირობები პროფესიულ სწავლებას ხელმისაწვდომს ხდის.",
+  "A recognized certificate":"აღიარებული სერტიფიკატი",
+  "Complete a specialization and earn a bilingual certificate from the International Black Sea University.":"დაასრულე სპეციალიზაცია და მიიღე შავი ზღვის საერთაშორისო უნივერსიტეტის ორენოვანი სერტიფიკატი.",
+  "Built for practice":"შექმნილია პრაქტიკისთვის",
+  "Courses are designed around real, job-ready skills — theory put to work, not learned in isolation.":"კურსები აგებულია რეალურ, სამუშაოსთვის მზა უნარებზე — თეორია საქმეში გამოყენებული, და არა იზოლირებულად ნასწავლი.",
+  "The Academy runs its courses in four fields. Each training is led by practitioners, runs in the evenings on the central campus, and ends in a bilingual IBSU certificate.":"აკადემია კურსებს ოთხ მიმართულებაში ატარებს. თითოეულ ტრენინგს პრაქტიკოსები უძღვებიან, მეცადინეობები საღამოს საათებში, ცენტრალურ კამპუსში ტარდება და ორენოვანი IBSU-ის სერტიფიკატით სრულდება.",
+  "Business & management":"ბიზნესი და მენეჯმენტი",
+  "Marketing & communication":"მარკეტინგი და კომუნიკაცია",
+  "IT & design":"IT და დიზაინი",
+  "Law, psychology & language":"სამართალი, ფსიქოლოგია და ენა",
+  "Human Resource Management":"ადამიანური რესურსების მართვა",
+  "Recruitment, evaluation, labour relations and the HR documentation a company actually keeps.":"დაქირავება, შეფასება, შრომითი ურთიერთობები და HR დოკუმენტაცია, რომელსაც კომპანია რეალურად აწარმოებს.",
+  "Project Management":"პროექტის მართვა",
+  "Planning, budgeting, risk and delivery — from initiation through to the closing report.":"დაგეგმვა, ბიუჯეტირება, რისკები და შესრულება — ინიციირებიდან დახურვის ანგარიშამდე.",
+  "Financial & Tax Accounting":"ფინანსური და საგადასახადო აღრიცხვა",
+  "Bookkeeping from zero, tax declarations and day-to-day work in accounting software.":"ბუღალტერია ნულიდან, საგადასახადო დეკლარაციები და ყოველდღიური მუშაობა სააღრიცხვო პროგრამებში.",
+  "Sales & Negotiation":"გაყიდვები და მოლაპარაკება",
+  "Customer communication, handling objections and closing a deal without discounting it away.":"კომუნიკაცია მომხმარებელთან, პასუხი შენიშვნებზე და გარიგების დახურვა ზედმეტი ფასდაკლების გარეშე.",
+  "Digital Marketing":"ციფრული მარკეტინგი",
+  "Strategy, social channels, paid campaigns and reading the analytics that follow.":"სტრატეგია, სოციალური არხები, ფასიანი კამპანიები და ანალიტიკის წაკითხვა.",
+  "Content & Copywriting":"კონტენტი და კოპირაითინგი",
+  "Writing for brands — tone, structure, and copy that performs on each channel.":"წერა ბრენდისთვის — ტონი, სტრუქტურა და ტექსტი, რომელიც თითოეულ არხზე მუშაობს.",
+  "Public Speaking":"საჯარო გამოსვლა",
+  "Voice, structure and stage presence for presentations, pitches and interviews.":"ხმა, სტრუქტურა და სცენაზე ყოფნა პრეზენტაციების, პიჩებისა და გასაუბრებისთვის.",
+  "Web Development":"ვებდეველოპმენტი",
+  "HTML, CSS and JavaScript — building, styling and publishing a working site.":"HTML, CSS და JavaScript — მომუშავე საიტის აწყობა, გაფორმება და გამოქვეყნება.",
+  "Data Analysis with Python":"მონაცემთა ანალიზი Python-ით",
+  "Python, pandas and visualisation, worked through on real datasets.":"Python, pandas და ვიზუალიზაცია — რეალურ მონაცემებზე მუშაობით.",
+  "Graphic Design":"გრაფიკული დიზაინი",
+  "Composition, typography and colour in Photoshop, Illustrator and InDesign.":"კომპოზიცია, ტიპოგრაფია და ფერი Photoshop-ში, Illustrator-სა და InDesign-ში.",
+  "UI/UX Design":"UI/UX დიზაინი",
+  "Research, wireframes, prototypes and handoff — a full product interface in Figma.":"კვლევა, ვაიერფრეიმები, პროტოტიპები და გადაცემა — სრული პროდუქტის ინტერფეისი Figma-ში.",
+  "Labour Law in Practice":"შრომის სამართალი პრაქტიკაში",
+  "Contracts, working time, dismissal and disputes under Georgian labour law.":"ხელშეკრულებები, სამუშაო დრო, სამსახურიდან გათავისუფლება და დავები საქართველოს შრომის კანონმდებლობით.",
+  "Practical Psychology":"პრაქტიკული ფსიქოლოგია",
+  "Communication, motivation and conflict — applied tools for work and study.":"კომუნიკაცია, მოტივაცია და კონფლიქტი — გამოყენებითი ხელსაწყოები სამსახურსა და სწავლაში.",
+  "Business English":"ბიზნეს ინგლისური",
+  "Meetings, correspondence and presentations in English, from B1 upward.":"შეხვედრები, მიმოწერა და პრეზენტაციები ინგლისურად, B1 დონიდან.",
+  "8 weeks":"8 კვირა",
+  "6 weeks":"6 კვირა",
+  "5 weeks":"5 კვირა",
+  "4 weeks":"4 კვირა",
+  "10 weeks":"10 კვირა",
+  "12 weeks":"12 კვირა",
+  "Evening":"საღამოს",
+  "Online":"ონლაინ",
+  "Trainings":"ტრენინგები",
+  "Get in touch":"დაგვიკავშირდი",
+  "Questions about courses, schedules, discounts or how to enroll? The IBSU Academy team will point you the right way.":"კითხვები კურსების, განრიგის, ფასდაკლებების ან ჩარიცხვის შესახებ? IBSU აკადემიის გუნდი სწორ გზას მოგასწავლის.",
+  "Center":"ცენტრი",
+  "Email":"ელფოსტა",
+  "Phone":"ტელეფონი",
+  "Address":"მისამართი",
+  "Tbilisi, David Aghmashenebeli Alley, 13th km, #2":"თბილისი, დ. აღმაშენებლის ხეივანი, მე-13 კმ, #2",
+  "Hours":"საათები"
+});</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');
+  var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

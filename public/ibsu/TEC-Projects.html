@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects — Technical &amp; Entrepreneurial Center — IBSU</title>
+<meta name="description" content="Projects from IBSU's Technical & Entrepreneurial Center — the 'Changes for Digital Education' ideathon, the UNI4VERSE startup contest, meetings with founders and the partnership with Startup Grind Georgia.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>html{background:#e9e6e0;}body{background:transparent;}</style>
+<style id="tec">
+  :root{ --tec:#ee7624; --tec-2:#f3933f; }
+  section[id]{ scroll-margin-top:92px; }
+
+  .lhero{ background:var(--ox-blue); padding-top:118px; }
+  .lhero .crumbs{ display:flex; align-items:center; gap:9px; font-family:var(--mono); font-size:11.5px; letter-spacing:.13em; text-transform:uppercase; color:#9fb4d0; padding-top:6px; flex-wrap:wrap; }
+  .lhero .crumbs a{ color:#9fb4d0; }
+  .lhero .crumbs span{ opacity:.5; }
+  .lhero-head{ display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(22px,3vw,56px); align-items:end; padding:26px 0 36px; }
+  .lhero-kicker{ display:block; font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase; color:var(--tec); margin-bottom:12px; }
+  .lhero-head h1{ font-size:clamp(28px,4vw,40px); line-height:.98; letter-spacing:-.022em; color:#fff; font-weight:600; }
+  .lhero-head h1 em{ font-style:italic; color:var(--tec); }
+  .lhero-lead{ text-align:right; }
+  @media (max-width:860px){ .lhero-lead{ text-align:left; } .lhero-lead p{ margin-left:0; } }
+  .lhero-lead p{ font-size:clamp(15px,1.15vw,18px); line-height:1.55; color:#cdddf0; max-width:48ch; margin-left:auto; }
+  .lhero-card{ position:relative; z-index:2; border-radius:16px; overflow:hidden; box-shadow:0 34px 80px -34px rgba(0,33,71,.5); margin-bottom:-118px; }
+  .lhero-card img{ width:100%; height:clamp(280px,40vw,540px); object-fit:cover; display:block; }
+  .lhero-card .hl{ position:absolute; left:clamp(22px,2.4vw,40px); bottom:clamp(20px,2.2vw,34px); z-index:2; display:flex; flex-wrap:wrap; gap:7px 9px; max-width:84%; }
+  .lhero-card .hl span{ font-family:var(--sans); font-weight:600; font-size:clamp(12.5px,1vw,15px); color:#fff; background:rgba(3,17,40,.42); backdrop-filter:blur(3px); border:1px solid rgba(255,255,255,.22); border-radius:30px; padding:6px 15px; line-height:1; }
+  .lhero-card::after{ content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(3,17,40,.62) 0%, rgba(3,17,40,.12) 42%, transparent 70%); }
+  .lhero + .section{ padding-top:clamp(160px,16vw,200px); }
+  @media (max-width:860px){ .lhero-head{ grid-template-columns:1fr; align-items:start; gap:18px; } .lhero-card{ margin-bottom:-72px; } .lhero + .section{ padding-top:clamp(108px,18vw,140px); } .lhero-card .hl{ display:none; } }
+
+  .lede{ max-width:88ch; font-size:clamp(16px,1.25vw,20px); line-height:1.6; color:var(--ink); }
+
+  /* project — alternating image / text rows */
+  .proj{ display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,3vw,52px); align-items:center; }
+  .proj + .proj{ margin-top:clamp(40px,4.4vw,68px); }
+  .proj .pj-img{ position:relative; border-radius:16px; overflow:hidden; }
+  .proj .pj-img img{ width:100%; height:clamp(280px,30vw,400px); object-fit:cover; display:block; }
+  .proj:nth-child(even) .pj-img{ order:2; }
+  .pj-k{ font-family:var(--mono); font-size:11.5px; font-weight:500; letter-spacing:.14em; text-transform:uppercase; color:var(--tec); }
+  .proj h3{ font-size:clamp(24px,2.4vw,36px); color:var(--ox-blue); margin-top:11px; line-height:1.08; letter-spacing:-.018em; }
+  .proj p{ font-size:clamp(15px,1.1vw,17px); color:var(--mute); margin-top:15px; line-height:1.6; }
+  .proj .pj-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }
+  .proj .pj-tags span{ font-size:12px; font-weight:600; color:var(--ox-blue); background:rgba(0,33,71,.07); border-radius:30px; padding:6px 13px; }
+  @media (max-width:820px){ .proj{ grid-template-columns:1fr; gap:18px; } .proj:nth-child(even) .pj-img{ order:0; } }
+
+  .btn.tec{ background:var(--tec); color:#fff; }
+  .btn.tec:hover{ background:var(--tec-2); }
+  .btn.tec .arr{ stroke:#fff; }
+  html.ge .lhero-kicker,html.ge .pj-k{ font-weight:500; }
+  /* ---- Georgian: calmer display sizes + looser leading for the taller script ---- */
+  html.ge .lhero-head h1{ font-size:clamp(28px,4vw,40px); line-height:1.15; letter-spacing:-.005em; }
+  html.ge .lhero-lead p{ font-size:clamp(14px,1.05vw,16.5px); }
+  html.ge .lede{ font-size:clamp(14.5px,1.05vw,17.5px); line-height:1.62; }
+  html.ge .proj h3{ font-size:clamp(21px,2.1vw,31px); line-height:1.22; letter-spacing:-.005em; }
+  html.ge .proj p{ font-size:clamp(14px,1.05vw,16px); }
+</style>
+</head>
+<body class="tec-page">
+
+<header class="site-header" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <nav class="header-nav" aria-label="Supplementary"><a href="Entrant.html">Applicants</a><a href="IRO.html">International Relations</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a></nav>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+    <div class="header-pill">
+      <button id="searchOpen" aria-label="Search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 17 17"/></svg></button>
+      <span class="sep"></span>
+      <a href="TEC.html#book" class="pill-link">Book</a>
+      <span class="sep"></span>
+      <button data-menu-target="tec" aria-label="Menu"><span class="bars"><span></span><span></span><span></span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-label="Search IBSU">
+  <img class="so-watermark" src="assets/ibsu-logo-color.png" alt="" aria-hidden="true">
+  <button class="so-close" id="searchClose" aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5 19 19 M19 5 5 19"/></svg></button>
+  <div class="so-inner">
+    <h2>Search IBSU</h2>
+    <p>Search the IBSU website, the MIT partnership, the ORBIT platform, projects and Startup Hour.</p>
+    <div class="so-field"><input type="search" placeholder="Search the University website…" aria-label="Search"></div>
+    <div class="so-links"><a href="TEC.html">The Center</a><a href="TEC-Universal-AI.html">Universal AI</a><a href="TEC-MIT-IBSU.html">MIT × IBSU</a><a href="TEC-Orbit.html">Orbit</a></div>
+  </div>
+</div>
+
+<!-- ===================== HERO ===================== -->
+<section class="lhero" data-screen-label="Hero">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="TEC.html">Technical &amp; Entrepreneurial Center</a><span>/</span>Projects</nav>
+    <div class="lhero-head">
+      <div>
+        <span class="lhero-kicker" data-reveal>IBSU · In action</span>
+        <h1 data-reveal>Ideas, <em>in motion</em></h1>
+      </div>
+      <div class="lhero-lead" data-reveal>
+        <p>Ideathons, startup contests, meetings with founders and international partnerships — the projects through which the center turns student ideas into ventures.</p>
+      </div>
+    </div>
+    <div class="lhero-card" data-reveal>
+      <img src="assets/photos/group.png" alt="Students presenting projects at the Technical & Entrepreneurial Center">
+      <div class="hl">
+        <span>Ideathon</span><span>UNI4VERSE</span><span>Founder meetings</span><span>Startup Grind</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== INTRO ===================== -->
+<section class="section" id="intro" data-screen-label="Intro">
+  <div class="container">
+    <div class="shead" data-reveal><h2>What the center has run</h2></div>
+    <p class="lede" data-reveal>From two-day ideathons to national startup contests and a standing series of meetings with founders, the center's projects give students real practice — mentored, judged, and connected to the wider ecosystem.</p>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section class="section gray" id="projects" data-screen-label="Projects">
+  <div class="container">
+    <div class="proj" data-reveal>
+      <div class="pj-img"><img src="assets/photos/model.png" alt="Students at the Changes for Digital Education ideathon"></div>
+      <div>
+        <span class="pj-k">Ideathon</span>
+        <h3>Changes for Digital Education</h3>
+        <p>A two-day ideathon, organised by the center, where selected student teams worked on developing digital education — shaping innovative ideas and presenting them to a jury. Mentors from across the fields helped teams refine their ideas and develop them into future startups, working through real challenges in education and the technological solutions that could be applied widely.</p>
+        <div class="pj-tags"><span>2-day format</span><span>Student teams</span><span>Jury pitch</span><span>Mentored</span></div>
+      </div>
+    </div>
+
+    <div class="proj" data-reveal>
+      <div class="pj-img"><img src="assets/photos/stickers.png" alt="The UNI4VERSE startup contest"></div>
+      <div>
+        <span class="pj-k">Startup contest</span>
+        <h3>UNI4VERSE</h3>
+        <p>The center took part successfully in the inter-university startup contest UNI4VERSE, organised by Georgia's Innovation and Technology Agency to grow universities' and students' interest in innovation and technology. In the internal round, students developed and positioned their ideas around green economy and renewable resources — from solar and thermal efficiency and waste-to-energy to monitoring energy use, recycling construction waste and improving green mobility — guided by mentors from across the fields.</p>
+        <div class="pj-tags"><span>GITA</span><span>Green economy</span><span>Renewables</span><span>Inter-university</span></div>
+      </div>
+    </div>
+
+    <div class="proj" data-reveal>
+      <div class="pj-img"><img src="assets/photos/audience.png" alt="Meetings with startup founders"></div>
+      <div>
+        <span class="pj-k">Regular series</span>
+        <h3>Meetings with founders</h3>
+        <p>A standing part of the center's work — students and aspiring entrepreneurs share practical experience with successful founders. It's an ongoing process, continually bringing new inspiring stories, real business experience and valuable contacts. Thanks to the interactive format, participants can ask questions, discuss their own ideas and get practical advice for moving forward in the startup ecosystem.</p>
+        <div class="pj-tags"><span>Founders</span><span>Q&amp;A</span><span>Networking</span><span>Ongoing</span></div>
+      </div>
+    </div>
+
+    <div class="proj" data-reveal>
+      <div class="pj-img"><img src="assets/photos/anniversary.png" alt="Partnership with Startup Grind Georgia"></div>
+      <div>
+        <span class="pj-k">Partnership</span>
+        <h3>Startup Grind Georgia</h3>
+        <p>Another significant step toward strengthening the startup ecosystem. Through the collaboration, students and aspiring entrepreneurs get a unique chance to join an international network, attend inspiring events, meet successful entrepreneurs and gain practical knowledge. The partnership helps grow the University's startup culture and builds real connections to the business world.</p>
+        <div class="pj-tags"><span>International network</span><span>Events</span><span>Mentorship</span><span>Connections</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA (navy) ===================== -->
+<section class="section blue" id="cta" data-screen-label="Get involved">
+  <div class="container">
+    <div class="shead" data-reveal><h2>Have an idea of your own?</h2><a class="pill" href="TEC.html#startup-hour">Startup Hour</a></div>
+    <p class="lede" data-reveal style="color:#e3ebf5; max-width:74ch;">Bring it to the center. Book a one-to-one with an experienced mentor and take the first steps toward your startup.</p>
+    <div style="margin-top:28px;" data-reveal>
+      <a href="TEC.html#startup-hour" class="btn tec">Book a Startup Hour <svg class="arr" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" data-screen-label="Footer">
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-crest">
+        <div class="crest">
+          <img class="logo-img" src="assets/ibsu-logo-hires.webp" alt="IBSU — International Black Sea University">
+        </div>
+      </div>
+      <div class="foot-col"><h6>About Us</h6><ul>
+        <li><a href="About-University.html">University</a></li>
+        <li><a href="Mission.html">Mission, Vision &amp; Values</a></li>
+        <li><a href="Quality.html">Quality Assurance</a></li>
+        <li><a href="Research.html">Research Activity</a></li>
+        <li><a href="IRO.html">International Relations</a></li>
+        <li><a href="About-University.html#documentation">Documentation</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Information for</h6><ul>
+        <li><a href="Entrant.html">Prospective undergraduates</a></li>
+        <li><a href="Entrant.html">Prospective graduate students</a></li>
+        <li><a href="Student.html">Current IBSU students</a></li>
+        <li><a href="Vacancies.html">Staff &amp; vacancies</a></li>
+        <li><a href="News.html">Media</a></li>
+      </ul></div>
+      <div class="foot-col"><h6>Quick links</h6><ul>
+        <li><a href="https://emis.ibsu.edu.ge/login">EMIS IBSU</a></li>
+        <li><a href="FAQ.html">Any questions?</a></li>
+        <li><a href="Library.html">Library</a></li>
+        <li><a href="Contact.html">Map &amp; contact</a></li>
+        <li><a href="About-University.html#honorary">Honorary doctors</a></li>
+      </ul></div>
+    </div>
+    <div class="connect">
+      <h6>Connect with us</h6>
+      <div class="socials">
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M22.5 7.2c-.3-1.1-1.1-1.9-2.2-2.2C18.4 4.5 12 4.5 12 4.5s-6.4 0-8.3.5C2.6 5.3 1.8 6.1 1.5 7.2 1 9.1 1 12 1 12s0 2.9.5 4.8c.3 1.1 1.1 1.9 2.2 2.2 1.9.5 8.3.5 8.3.5s6.4 0 8.3-.5c1.1-.3 1.9-1.1 2.2-2.2.5-1.9.5-4.8.5-4.8s0-2.9-.5-4.8zM10 15.5v-7l6 3.5z"/></svg></a>
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 9V7c0-.8.5-1 1-1h2V2.5h-3c-2.5 0-4 1.7-4 4V9H7v3.5h3V21.5h4V12.5h2.7l.6-3.5z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="9" width="4" height="12" rx="0.5"/><circle cx="5" cy="5" r="2"/><path d="M10 9h3.8v1.7c.7-1.2 2.2-2 4-2 3.2 0 4.2 2 4.2 5V21h-4v-6c0-1.6-.6-2.7-2.1-2.7-1.5 0-2 1.1-2 2.6V21h-4z"/></svg></a>
+      </div>
+    </div>
+    <div class="foot-bottom">© 2026 IBSU · Concept recreation — not affiliated with the IBSU. · <a href="FAQ.html" style="color:inherit;border-bottom:1px solid currentColor;">FAQ</a> · <a href="Privacy.html" style="color:inherit;border-bottom:1px solid currentColor;">Privacy Policy</a> · <a href="Cookies.html" style="color:inherit;border-bottom:1px solid currentColor;">Cookie settings</a></div>
+  </div>
+</footer>
+
+<script>window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "The Center":"ცენტრი","MIT":"MIT","Startup Hour":"სტარტაპ საათი","Book":"დაჯავშნე","Search":"ძებნა","Orbit":"Orbit",
+  "Search the IBSU website, the MIT partnership, the ORBIT platform, projects and Startup Hour.":"მოძებნე IBSU-ის ვებსაიტი, MIT-თან პარტნიორობა, ORBIT პლატფორმა, პროექტები და სტარტაპ საათი.",
+  "Technical & Entrepreneurial Center":"ტექნოლოგიებისა და მეწარმეობის ცენტრი",
+  "IBSU · In action":"IBSU · მოქმედებაში",
+  "Ideas,":"იდეები,","in motion":"მოძრაობაში",
+  "Ideathons, startup contests, meetings with founders and international partnerships — the projects through which the center turns student ideas into ventures.":"იდეათონები, სტარტაპ კონკურსები, შეხვედრები დამფუძნებლებთან და საერთაშორისო პარტნიორობები — პროექტები, რომელთა მეშვეობითაც ცენტრი სტუდენტთა იდეებს ბიზნესებად აქცევს.",
+  "Ideathon":"იდეათონი","UNI4VERSE":"UNI4VERSE","Founder meetings":"შეხვედრები დამფუძნებლებთან","Startup Grind":"Startup Grind",
+  "What the center has run":"რა განახორციელა ცენტრმა",
+  "From two-day ideathons to national startup contests and a standing series of meetings with founders, the center's projects give students real practice — mentored, judged, and connected to the wider ecosystem.":"ორდღიანი იდეათონებიდან ეროვნულ სტარტაპ კონკურსებამდე და დამფუძნებლებთან რეგულარულ შეხვედრებამდე — ცენტრის პროექტები სტუდენტებს რეალურ პრაქტიკას აძლევს: მენტორობით, ჟიურის შეფასებით და ფართო ეკოსისტემასთან კავშირით.",
+  "Startup contest":"სტარტაპ კონკურსი","Regular series":"რეგულარული სერია","Partnership":"პარტნიორობა",
+  "Changes for Digital Education":"ცვლილებები ციფრული განათლებისთვის",
+  "A two-day ideathon, organised by the center, where selected student teams worked on developing digital education — shaping innovative ideas and presenting them to a jury. Mentors from across the fields helped teams refine their ideas and develop them into future startups, working through real challenges in education and the technological solutions that could be applied widely.":"ორდღიანი იდეათონი ცენტრის ორგანიზებით, სადაც შერჩეულმა სტუდენტურმა გუნდებმა იმუშავეს ციფრული განათლების განვითარებაზე — შეიმუშავეს ინოვაციური იდეები და წარადგინეს ჟიურის წინაშე. სხვადასხვა დარგის მენტორებმა დაეხმარნენ გუნდებს იდეების დახვეწასა და სამომავლო სტარტაპებად განვითარებაში, განათლების სფეროს რეალურ გამოწვევებსა და ფართოდ გამოსაყენებელ ტექნოლოგიურ გადაწყვეტილებებზე მუშაობით.",
+  "2-day format":"2-დღიანი ფორმატი","Student teams":"სტუდენტური გუნდები","Jury pitch":"ჟიურის წინაშე","Mentored":"მენტორობით",
+  "The center took part successfully in the inter-university startup contest UNI4VERSE, organised by Georgia's Innovation and Technology Agency to grow universities' and students' interest in innovation and technology. In the internal round, students developed and positioned their ideas around green economy and renewable resources — from solar and thermal efficiency and waste-to-energy to monitoring energy use, recycling construction waste and improving green mobility — guided by mentors from across the fields.":"ცენტრმა წარმატებით მიიღო მონაწილეობა საუნივერსიტეტო სტარტაპ კონკურსში UNI4VERSE, რომელიც საქართველოს ინოვაციებისა და ტექნოლოგიების სააგენტოს ორგანიზებით გაიმართა, უნივერსიტეტებისა და სტუდენტების ინოვაციებისა და ტექნოლოგიების მიმართ დაინტერესების ზრდის მიზნით. შიდა ეტაპზე სტუდენტებმა განავითარეს და სწორად მოახდინეს პოზიციონირება მწვანე ეკონომიკისა და განახლებადი რესურსების მიმართულებით — მზისა და თბური ენერგიის ეფექტიანობიდან და ნარჩენების ენერგეტიკული გამოყენებიდან ენერგიის მოხმარების მონიტორინგამდე, სამშენებლო ნარჩენების გადამუშავებამდე და მწვანე მობილობის გაუმჯობესებამდე — სხვადასხვა დარგის მენტორების ხელმძღვანელობით.",
+  "GITA":"GITA","Green economy":"მწვანე ეკონომიკა","Renewables":"განახლებადი ენერგია","Inter-university":"საუნივერსიტეტთაშორისი",
+  "Meetings with founders":"შეხვედრები დამფუძნებლებთან",
+  "A standing part of the center's work — students and aspiring entrepreneurs share practical experience with successful founders. It's an ongoing process, continually bringing new inspiring stories, real business experience and valuable contacts. Thanks to the interactive format, participants can ask questions, discuss their own ideas and get practical advice for moving forward in the startup ecosystem.":"ცენტრის მუშაობის მუდმივი ნაწილი — სტუდენტები და დამწყები მეწარმეები წარმატებულ დამფუძნებლებთან ერთად პრაქტიკულ გამოცდილებას იზიარებენ. ეს უწყვეტი პროცესია, რომელიც მუდმივად გვაწვდის ახალ ინსპირაციულ ისტორიებს, რეალურ ბიზნესგამოცდილებასა და ღირებულ კონტაქტებს. ინტერაქტიული ფორმატის წყალობით, მონაწილეებს შეუძლიათ დასვან კითხვები, განიხილონ საკუთარი იდეები და მიიღონ პრაქტიკული რჩევები სტარტაპ ეკოსისტემაში წინსვლისთვის.",
+  "Founders":"დამფუძნებლები","Q&A":"კითხვა-პასუხი","Networking":"ქსელური კავშირები","Ongoing":"მუდმივი",
+  "Startup Grind Georgia":"Startup Grind Georgia",
+  "Another significant step toward strengthening the startup ecosystem. Through the collaboration, students and aspiring entrepreneurs get a unique chance to join an international network, attend inspiring events, meet successful entrepreneurs and gain practical knowledge. The partnership helps grow the University's startup culture and builds real connections to the business world.":"კიდევ ერთი მნიშვნელოვანი ნაბიჯი სტარტაპ ეკოსისტემის გასაძლიერებლად. თანამშრომლობის ფარგლებში სტუდენტებსა და დამწყებ მეწარმეებს ეძლევათ უნიკალური შესაძლებლობა ჩაერთონ საერთაშორისო ქსელში, დაესწრონ ინსპირაციულ ღონისძიებებს, გაიცნონ წარმატებული მეწარმეები და მიიღონ პრაქტიკული ცოდნა. ეს პარტნიორობა ხელს უწყობს უნივერსიტეტის სტარტაპ კულტურის განვითარებას და სტუდენტებს რეალურ კავშირებს უქმნის ბიზნესის სამყაროსთან.",
+  "International network":"საერთაშორისო ქსელი","Events":"ღონისძიებები","Mentorship":"მენტორობა","Connections":"კავშირები",
+  "Have an idea of your own?":"გაქვს საკუთარი იდეა?",
+  "Bring it to the center. Book a one-to-one with an experienced mentor and take the first steps toward your startup.":"მოიტანე ცენტრში. დაჯავშნე ინდივიდუალური შეხვედრა გამოცდილ მენტორთან და გადადგი პირველი ნაბიჯები შენი სტარტაპისკენ.",
+  "Book a Startup Hour":"დაჯავშნე სტარტაპ საათი",
+  "Study":"სწავლა","Quick links":"სწრაფი ბმულები","TEC overview":"TEC მიმოხილვა",
+  "Programs":"პროგრამები","Schools":"სკოლები","IBSU Academy":"IBSU აკადემია","International Relations":"საერთაშორისო ურთიერთობები","Applicants":"აბიტურიენტი",
+  "About IBSU":"IBSU-ს შესახებ","News & events":"სიახლეები და ღონისძიებები","Jobs and vacancies":"სამსახური და ვაკანსიები","Map & contact":"რუკა და კონტაქტი","Any questions?":"გაქვს კითხვები?","Connect with us":"დაგვიკავშირდი","MIT × IBSU":"MIT × IBSU","Projects":"პროექტები"
+});</script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var hdr=document.getElementById('siteHeader');
+  function onScroll(){hdr.classList.toggle('solid',window.scrollY>80);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  var so=document.getElementById('searchOverlay');
+  document.getElementById('searchOpen').addEventListener('click',function(){so.classList.add('open');var i=so.querySelector('input');if(i)setTimeout(function(){i.focus();},80);});
+  document.getElementById('searchClose').addEventListener('click',function(){so.classList.remove('open');});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')so.classList.remove('open');});
+  var langToggle=document.getElementById('langToggle');
+  var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+  var revealEls=[].slice.call(document.querySelectorAll('[data-reveal]'));
+  function reveal(el){if(el.classList.contains('in'))return;el.classList.add('in');}
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){entries.forEach(function(en){if(en.isIntersecting){reveal(en.target);io.unobserve(en.target);}});},{rootMargin:'0px 0px -6% 0px',threshold:0.04});
+    revealEls.forEach(function(el){io.observe(el);});
+    function inView(){var vh=innerHeight||document.documentElement.clientHeight;revealEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<vh*0.96&&r.bottom>0)reveal(el);});}
+    requestAnimationFrame(inView);window.addEventListener('load',inView);
+    setTimeout(function(){revealEls.forEach(reveal);},2500);
+  }else{revealEls.forEach(reveal);}
+})();
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="menu-core.js?v=9"></script>
+</body>
+</html>

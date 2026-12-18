@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBSU · Language QA</title>
+<style>
+:root{--ink:#14202e;--mute:#6b7684;--line:#e3e7ec;--ok:#1f8a5b;--warn:#c98a12;--bad:#c0392b;--paper:#f7f8fa;}
+*{box-sizing:border-box;}
+body{margin:0;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5;}
+header{padding:28px 36px 18px;border-bottom:1px solid var(--line);background:#fff;position:sticky;top:0;z-index:5;}
+h1{margin:0;font-size:22px;letter-spacing:-0.01em;}
+.sub{color:var(--mute);margin-top:4px;font-size:13px;}
+.bar{height:6px;background:var(--line);border-radius:3px;margin-top:14px;overflow:hidden;}
+.bar i{display:block;height:100%;width:0%;background:var(--ink);transition:width .3s;}
+.stats{display:flex;gap:26px;margin-top:12px;font-size:13px;}
+.stats b{font-size:17px;display:block;}
+.stats .ok b{color:var(--ok);}.stats .warn b{color:var(--warn);}.stats .bad b{color:var(--bad);}
+main{padding:20px 36px 60px;}
+table{border-collapse:collapse;width:100%;background:#fff;border:1px solid var(--line);}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);background:#fff;}
+td.page{font-weight:600;white-space:nowrap;}
+.pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.05em;}
+.pill.ok{background:#e3f3ea;color:var(--ok);}
+.pill.warn{background:#faf0da;color:var(--warn);}
+.pill.bad{background:#f9e3e0;color:var(--bad);}
+.iss{font-size:12.5px;margin:2px 0;}
+.iss b{color:var(--bad);font-weight:700;}
+.iss .tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.05em;padding:1px 6px;border-radius:4px;margin-right:6px;vertical-align:1px;}
+.iss .tag.ge{background:#f9e3e0;color:var(--bad);}
+.iss .tag.en{background:#e6eefb;color:#2a5fc0;}
+.iss samp{font-family:ui-monospace,Menlo,monospace;font-size:11.5px;color:#333;background:#f2f4f7;padding:1px 5px;border-radius:4px;}
+#stage{position:fixed;left:-10000px;top:0;}
+#stage iframe{width:1280px;height:900px;border:0;}
+tr.okrow{display:none;}
+body.showall tr.okrow{display:table-row;}
+label.tgl{font-size:13px;color:var(--mute);display:inline-flex;gap:6px;align-items:center;margin-left:auto;cursor:pointer;}
+.hrow{display:flex;align-items:center;}
+a{color:inherit;}a:hover{color:var(--bad);}
+.legend{font-size:12px;color:var(--mute);margin-top:8px;}
+.legend b{color:var(--ink);}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div>
+      <h1>IBSU — language QA sweep</h1>
+      <div class="sub" id="status">Idle</div>
+    </div>
+    <label class="tgl"><input type="checkbox" id="showall"> show passing pages</label>
+  </div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="stats">
+    <span class="ok"><b id="n-ok">0</b>clean</span>
+    <span class="warn"><b id="n-warn">0</b>minor</span>
+    <span class="bad"><b id="n-bad">0</b>needs work</span>
+    <span><b id="n-done">0 / 0</b>checked</span>
+  </div>
+  <div class="legend">Each page is loaded twice — once forced to <b>ქართული</b>, once to <b>English</b>.
+    <span class="tag ge" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:#f9e3e0;color:#c0392b">GE</span> = English left untranslated while in Georgian.
+    <span class="tag en" style="display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px;background:#e6eefb;color:#2a5fc0">EN</span> = Georgian left showing while in English.</div>
+</header>
+<main>
+  <table>
+    <thead><tr><th style="width:230px">Page</th><th style="width:96px">Verdict</th><th>Untranslated / mismatched visible text (sampled)</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<div id="stage"></div>
+
+<script>
+var PAGES = [
+"index.html","About.html","Mission.html","Quality.html","Quality-Authorization.html","Quality-Accreditation.html","IRO.html","IRO-Admission.html","IRO-Partners.html","IRO-Experiences.html","IRO-News.html","Programs.html","Programs-Hub.html","Catalog.html","Bachelors.html","Program.html","Medical Program.html","Masters.html","Masters-Program.html","Masters-Exam-Topics.html","Masters-Tuition.html","Doctorate.html","Schools.html","School-Business.html","School-Law.html","School-Education.html","School-Computing.html","School-Medicine.html","Education-Journal.html","Languages.html","Academy.html","Library.html","Entrant.html","Navigator.html","Quiz.html","Quiz-Questions.html","Quiz-Result.html","Seasonal-Schools.html","Meet-the-Lecturers.html","Group-Visits.html","Student.html","Academic-Calendar.html","Student-Clubs.html","Student-Vacancies.html","IBSU-Blog.html","Career.html","TEC.html","TEC-MIT-IBSU.html","TEC-Orbit.html","TEC-Projects.html","News.html","News-IBSU.html","News-Schools.html","News-International.html","News-Scientific.html","News-Student.html","Announcements.html","Scientific-Journals.html","Events.html","IBSU-Media.html","NewsPost.html","Research.html","Research-Conferences.html","Research-Conference-American-Studies.html","Research-Conference-Student.html","Research-Conference-HALC.html","Research-Conference-Young-Researchers.html","Research-Projects.html","Research-Books.html","Staff.html","Contact.html","Vacancies.html","FAQ.html","Privacy.html","Cookies.html","Contemporary-Law-Journal.html","Journal.html",
+"Media.html","Media-About.html","Media-Club.html","Media-Contact.html","Media-News.html","Media-Reportage.html","Media-Story.html","Media-Interview.html","Media-Photo.html","Media-Multimedia.html","Media-Print.html","Media-Radio.html","Media-Theses.html","Media-Newspaper.html","Media-Students.html","Media-Post.html","Media-FAQ.html","Media-Privacy.html","Media-Cookies.html",
+"Clubs.html","Clubs-About.html","Clubs-Directory.html","Clubs-Profile.html","Clubs-Team.html","Clubs-Projects.html","Clubs-Project.html","Clubs-News.html","Clubs-NewsPost.html","Clubs-Calendar.html","Clubs-Join.html","Clubs-Contact.html","Clubs-FAQ.html","Clubs-Privacy.html","Clubs-Cookies.html",
+"Conf-IRCEELT.html","Conf-SilkRoad.html","Conf-Privacy.html","Conf-Cookies.html","Conf-FAQ.html"
+];
+
+/* Latin tokens that legitimately stay Latin in Georgian (brands, acronyms, codes). */
+var ALLOW = {};
+("ibsu mit tec ai phd md ba ma bsc msc mba usd gel geo eur en ge ka orbit pulse erasmus emis iro irceelt silkroad silk road qa faq cs eu us uk pdf doi issn isbn clj jebs jtst jss halc startmit gleen intel moderna dropbox amd bri osm live online uni4verse aulet aris ipn bmg bm wordpress facebook instagram youtube linkedin tiktok twitter telegram email www http https dreamscape vitascope delta ok id no vs am pm ects gpa iso cv hr it ui ux md phd").split(/\s+/).forEach(function(w){ ALLOW[w]=1; });
+/* English function words — their presence strongly implies an untranslated phrase. */
+var STOP = {};
+("the a an and or of to for with from in on at by is are was were be been this that these those our your their his her its as it we you they i he she how what why who when where which will would can could should more most all any each every read view learn about see explore discover find get join apply now new here your").split(/\s+/).forEach(function(w){ STOP[w]=1; });
+
+var rowsEl = document.getElementById('rows');
+var counts = { ok:0, warn:0, bad:0, done:0 };
+var CONCURRENCY = 1; /* sequential — the pages share one localStorage lang key, so parallel loads race and half-translate. One at a time = deterministic. */
+var queue = PAGES.slice();
+
+document.getElementById('showall').addEventListener('change', function(){ document.body.classList.toggle('showall', this.checked); });
+document.getElementById('n-done').textContent = '0 / ' + PAGES.length;
+
+var LANG_KEYS = ["ibsu-lang","ibsu-menu-lang","media-lang","clubs-lang","ibsu-conf-lang"];
+function forceLang(l){ try{ LANG_KEYS.forEach(function(k){ localStorage.setItem(k, l); }); }catch(e){} }
+
+function isVisible(node){
+  var el = node.parentElement;
+  if(!el) return false;
+  if(el.closest('script,style,noscript,template,svg,code,.no-i18n,[data-no-i18n]')) return false;
+  if(el.getClientRects().length === 0) return false;
+  var cs = el.ownerDocument.defaultView.getComputedStyle(el);
+  if(cs.visibility === 'hidden' || cs.display === 'none' || parseFloat(cs.opacity) === 0) return false;
+  return true;
+}
+
+/* Latin phrase detector: returns true if a text node looks like real,
+   untranslated English (>=2 content/function words beyond the allow-list). */
+function looksEnglish(t){
+  var latin = t.match(/[A-Za-z][A-Za-z'’.-]*/g);
+  if(!latin) return false;
+  var score = 0;
+  for(var i=0;i<latin.length;i++){
+    var raw = latin[i].replace(/[.'’-]+$/,'');
+    var w = raw.toLowerCase();
+    if(w.length < 2) continue;
+    if(ALLOW[w]) continue;
+    if(STOP[w]){ score += 1; continue; }
+    /* lowercase word >=3 chars that isn't an allowed token => likely real word */
+    if(raw === w && w.length >= 3) score += 1;
+    /* a single long word (>=8) even if capitalised is likely a real word */
+    else if(w.length >= 8) score += 1;
+  }
+  return score >= 2;
+}
+var GE_RE = /[\u10A0-\u10FF]/;
+/* Text that is legitimately identical in both languages — skip it in BOTH scans. */
+var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+var URL_RE   = /^(https?:\/\/|www\.)\S+$/i;
+var PHONE_RE = /^[+()\d][\d\s()+.\-]{5,}$/;
+function isNeutral(t){ return EMAIL_RE.test(t) || URL_RE.test(t) || PHONE_RE.test(t); }
+
+function collectNodes(doc){
+  var w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT, null);
+  var nodes = [], n;
+  while((n = w.nextNode())) nodes.push(n);
+  return nodes;
+}
+
+function scanGE(doc){ /* find English left over in Georgian mode */
+  var hits = [];
+  collectNodes(doc).forEach(function(node){
+    var t = node.nodeValue.trim();
+    if(t.length < 4) return;
+    if(!isVisible(node)) return;
+    if(GE_RE.test(t)) return;              /* has Georgian — fine (mixed lines ok) */
+    if(isNeutral(t)) return;               /* email / url / phone — same in both langs */
+    if(looksEnglish(t)) hits.push(t.replace(/\s+/g,' '));
+  });
+  return dedupe(hits);
+}
+function scanEN(doc){ /* find Georgian left over in English mode */
+  var hits = [];
+  collectNodes(doc).forEach(function(node){
+    var t = node.nodeValue.trim();
+    if(t.length < 2) return;
+    if(!isVisible(node)) return;
+    if(isNeutral(t)) return;
+    if(GE_RE.test(t)) hits.push(t.replace(/\s+/g,' '));
+  });
+  return dedupe(hits);
+}
+function dedupe(a){ var seen={}, out=[]; a.forEach(function(s){ if(!seen[s]){ seen[s]=1; out.push(s); } }); return out; }
+
+function addRow(page, geHits, enHits){
+  var total = geHits.length + enHits.length;
+  var verdict = total === 0 ? 'ok' : total <= 2 ? 'warn' : 'bad';
+  var tr = document.createElement('tr');
+  if(verdict==='ok') tr.className = 'okrow';
+  var td1 = document.createElement('td'); td1.className='page';
+  var a = document.createElement('a'); a.href = page; a.target = '_blank'; a.textContent = page; td1.appendChild(a);
+  var td2 = document.createElement('td');
+  var pill = document.createElement('span'); pill.className = 'pill ' + verdict;
+  pill.textContent = verdict==='ok' ? 'CLEAN' : verdict==='warn' ? 'MINOR' : 'FIX';
+  td2.appendChild(pill);
+  var td3 = document.createElement('td');
+  function block(hits, tag){
+    hits.slice(0,8).forEach(function(s){
+      var d = document.createElement('div'); d.className='iss';
+      var esc = s.length>140 ? s.slice(0,140)+'…' : s;
+      d.innerHTML = '<span class="tag '+tag+'">'+tag.toUpperCase()+'</span><samp></samp>';
+      d.querySelector('samp').textContent = esc;
+      td3.appendChild(d);
+    });
+    if(hits.length>8){ var m=document.createElement('div'); m.className='iss'; m.style.color='var(--mute)'; m.textContent='… +'+(hits.length-8)+' more'; td3.appendChild(m); }
+  }
+  block(geHits,'ge'); block(enHits,'en');
+  if(total===0){ td3.innerHTML='<span style="color:var(--mute)">clean — both languages consistent</span>'; }
+  tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+  rowsEl.appendChild(tr);
+  counts[verdict]++; counts.done++;
+  document.getElementById('n-ok').textContent = counts.ok;
+  document.getElementById('n-warn').textContent = counts.warn;
+  document.getElementById('n-bad').textContent = counts.bad;
+  document.getElementById('n-done').textContent = counts.done + ' / ' + PAGES.length;
+  document.getElementById('prog').style.width = (counts.done / PAGES.length * 100) + '%';
+}
+
+/* Quick offending-node count in the target direction — used to detect when
+   async translation has actually finished mutating the DOM. */
+function offendingCount(doc, lang){
+  var n = 0, w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT, null), node;
+  while((node = w.nextNode())){
+    var t = node.nodeValue.trim();
+    if(t.length < 2) continue;
+    if(isNeutral(t)) continue;
+    if(lang === 'en'){ if(GE_RE.test(t)) n++; }
+    else { if(t.length>=4 && !GE_RE.test(t) && looksEnglish(t)) n++; }
+  }
+  return n;
+}
+function loadOnce(page, lang){
+  return new Promise(function(resolve){
+    forceLang(lang);
+    var iframe = document.createElement('iframe');
+    document.getElementById('stage').appendChild(iframe);
+    var settled = false;
+    var to = setTimeout(function(){ done(null); }, 20000);
+    function done(doc){ if(settled) return; settled=true; clearTimeout(to); resolve({iframe:iframe, doc:doc}); }
+    iframe.addEventListener('load', function(){
+      var doc;
+      try{ doc = iframe.contentWindow.document; }catch(e){ return done(null); }
+      /* Settle loop: chrome injects late and translate() walks the whole DOM
+         asynchronously, so a fixed delay races it. Poll the offending-node
+         count until it is STABLE across two consecutive polls (translation
+         finished mutating) — then whatever remains is real. Min ~1.2s, max ~9s. */
+      var last = -1, stable = 0, elapsed = 0, START = 700, STEP = 450, MAX = 9000;
+      setTimeout(function tick(){
+        var c;
+        try{ c = offendingCount(doc, lang); }catch(e){ return done(doc); }
+        if(c === last){ stable++; } else { stable = 0; last = c; }
+        elapsed += STEP;
+        /* settled when count held steady twice, or when it hit zero, or timeout */
+        if((stable >= 2) || (c === 0 && elapsed >= 900) || elapsed >= MAX){ return done(doc); }
+        setTimeout(tick, STEP);
+      }, START);
+    });
+    iframe.src = encodeURI(page);
+  });
+}
+function drop(r){ try{ r.iframe.src='about:blank'; }catch(e){} setTimeout(function(){ r.iframe.remove(); },50); }
+
+async function checkPage(page){
+  var ge = [], en = [];
+  var r1 = await loadOnce(page, 'ge');
+  if(r1.doc && r1.doc.body){ try{ ge = scanGE(r1.doc); }catch(e){ ge=['(scan error: '+e.message+')']; } }
+  drop(r1);
+  var r2 = await loadOnce(page, 'en');
+  if(r2.doc && r2.doc.body){ try{ en = scanEN(r2.doc); }catch(e){ en=['(scan error: '+e.message+')']; } }
+  drop(r2);
+  addRow(page, ge, en);
+}
+
+async function run(){
+  document.getElementById('status').textContent = 'Running — each page loaded in Georgian, then English…';
+  async function worker(){ while(queue.length){ await checkPage(queue.shift()); } }
+  var ws = []; for(var i=0;i<CONCURRENCY;i++) ws.push(worker());
+  await Promise.all(ws);
+  forceLang('en');
+  document.getElementById('status').textContent = 'Done · ' + counts.bad + ' need work · ' + counts.warn + ' minor · ' + counts.ok + ' clean';
+  document.title = 'Lang QA: ' + counts.bad + ' fix / ' + counts.warn + ' minor / ' + counts.ok + ' ok';
+}
+run();
+</script>
+</body>
+</html>

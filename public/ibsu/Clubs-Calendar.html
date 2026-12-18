@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academic calendar — IBSU Student Clubs</title>
+<meta name="description" content="The IBSU academic calendar for 2025–26 — term dates, examination weeks and breaks, in the Gravity student-clubs design.">
+<link rel="stylesheet" href="clubs.css?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>
+/* ---- Academic calendar (Gravity-scoped) ---- */
+.akal-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:26px;}
+.akal-switch{display:flex;gap:8px;}
+.akal-legend{display:flex;flex-wrap:wrap;gap:10px 20px;margin-bottom:28px;}
+.akal-legend span{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);}
+.akal-legend i{width:16px;height:16px;border-radius:5px;flex:none;position:relative;}
+.akal-legend i.l-term{background:var(--volt);}
+.akal-legend i.l-exam{background:var(--magenta);}
+.akal-legend i.l-break{background:repeating-linear-gradient(135deg,#deded6,#deded6 3px,#f2f2ec 3px,#f2f2ec 6px);box-shadow:inset 0 0 0 1px var(--line);}
+.akal-legend i.l-event{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);}
+.akal-legend i.l-event::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:5px;height:5px;border-radius:50%;background:var(--ink);}
+
+.akal-grid-wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+@media(max-width:1180px){.akal-grid-wrap{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:860px){.akal-grid-wrap{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:520px){.akal-grid-wrap{grid-template-columns:1fr;}}
+
+.akal-month{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px 18px 20px;}
+.akal-month[data-out="1"]{display:none;}
+.akal-month h3{font-family:var(--display);font-weight:800;font-size:17px;text-transform:uppercase;letter-spacing:-0.01em;display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.akal-month h3 span{font-family:var(--mono);font-size:12px;color:var(--mute-2);font-weight:500;}
+.akal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:15px 0 6px;}
+.akal-dow span{font-family:var(--mono);font-size:10px;text-transform:uppercase;color:var(--mute-2);text-align:center;}
+.akal-days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.akal-d{aspect-ratio:1/1;display:grid;place-items:center;font-family:var(--mono);font-size:12.5px;color:var(--fg);border-radius:8px;position:relative;}
+.akal-d.empty{visibility:hidden;}
+.akal-d[data-k="term"]{background:rgba(216,255,51,.32);font-weight:600;}
+.akal-d[data-k="exam"]{background:var(--magenta);color:#fff;font-weight:600;}
+.akal-d[data-k="break"]{background:repeating-linear-gradient(135deg,#deded6,#deded6 3px,#f2f2ec 3px,#f2f2ec 6px);color:var(--mute);}
+.akal-d.event{box-shadow:inset 0 0 0 2px var(--ink);font-weight:700;}
+.akal-d.event::after{content:"";position:absolute;bottom:3.5px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:var(--ink);}
+.akal-d[data-k="exam"].event{box-shadow:inset 0 0 0 2px #0e0f13;}
+.akal-d[data-k="exam"].event::after{background:#fff;}
+
+/* key dates (on dark) */
+.kd-list{display:flex;flex-direction:column;}
+.kd-row{display:grid;grid-template-columns:118px 1fr auto;gap:22px;align-items:center;padding:20px 0;border-top:1px solid var(--ink-3);width:100%;text-align:left;background:transparent;border-left:0;border-right:0;border-bottom:0;color:inherit;font:inherit;cursor:pointer;transition:padding-left .16s ease;position:relative;}
+.kd-row:hover{padding-left:14px;}
+.kd-row::before{content:"";position:absolute;left:0;top:0;bottom:-1px;width:3px;background:var(--volt);transform:scaleY(0);transform-origin:top;transition:transform .16s ease;}
+.kd-row:hover::before{transform:scaleY(1);}
+.kd-row:focus-visible{outline:2px solid var(--volt);outline-offset:-2px;}
+.kd-row:last-child{border-bottom:1px solid var(--ink-3);}
+.kd-date{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute-2);}
+.kd-date b{font-family:var(--display);font-weight:900;font-size:30px;line-height:.9;color:#fff;display:block;margin-bottom:4px;letter-spacing:-0.02em;}
+.kd-main h3{font-family:var(--display);font-weight:800;font-size:clamp(17px,1.5vw,22px);text-transform:uppercase;letter-spacing:-0.01em;color:#fff;line-height:1.02;}
+.kd-tag{justify-self:end;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:30px;white-space:nowrap;}
+.kd-tag.term{background:var(--volt);color:#0e0f13;}
+.kd-tag.exam{background:var(--magenta);color:#fff;}
+.kd-tag.brk{background:rgba(255,255,255,.12);color:#fff;}
+@media(max-width:560px){
+  .kd-row{grid-template-columns:1fr auto;gap:8px 14px;}
+  .kd-date{grid-column:1 / -1;}
+  .kd-tag{align-self:start;}
+}
+.akal-d.clickable{cursor:pointer;transition:transform .12s ease,box-shadow .12s ease;}
+.akal-d.clickable:hover{transform:translateY(-1px);box-shadow:0 3px 0 0 var(--ink);}
+.akal-d[data-k="break"].clickable:hover{box-shadow:0 3px 0 0 var(--mute);}
+
+/* ---- detail drawer ---- */
+.akal-scrim{position:fixed;inset:0;background:rgba(14,15,19,.5);backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s;z-index:90;}
+.akal-scrim.on{opacity:1;visibility:visible;}
+.akal-drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,92vw);background:var(--ink);color:#fff;z-index:91;transform:translateX(100%);transition:transform .34s cubic-bezier(.5,0,.18,1);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(14,15,19,.35);}
+.akal-drawer.open{transform:translateX(0);}
+.dr-top{display:flex;justify-content:flex-end;padding:18px 18px 0;}
+.dr-close{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--ink-3);background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center;transition:background .15s,border-color .15s;}
+.dr-close:hover{background:var(--volt);border-color:var(--volt);color:#0e0f13;}
+.dr-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;}
+.dr-body{padding:14px 34px 40px;overflow-y:auto;}
+.dr-tag{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:6px 12px;border-radius:30px;margin-bottom:18px;}
+.dr-tag.term{background:var(--volt);color:#0e0f13;}
+.dr-tag.exam{background:var(--magenta);color:#fff;}
+.dr-tag.brk{background:rgba(255,255,255,.14);color:#fff;}
+.dr-dates{display:block;font-family:var(--mono);font-size:12.5px;letter-spacing:.04em;color:var(--volt);margin-bottom:10px;}
+.dr-body h2{font-family:var(--display);font-weight:900;font-size:clamp(26px,3.2vw,34px);line-height:.98;letter-spacing:-0.02em;text-transform:uppercase;margin-bottom:18px;}
+.dr-body p{font-size:15.5px;line-height:1.62;color:var(--mute-2);max-width:46ch;}
+.dr-facts{display:flex;flex-direction:column;margin-top:26px;border-top:1px solid var(--ink-3);}
+.dr-fact{display:flex;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--ink-3);}
+.dr-fact dt{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute-2);}
+.dr-fact dd{font-family:var(--display);font-weight:700;font-size:14px;color:#fff;text-align:right;}
+</style>
+</head>
+<body data-here="calendar">
+
+<section class="sub-hero" data-screen-label="Calendar hero">
+  <div class="hgrid"></div>
+  <div class="sh-inner">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="Clubs.html" data-en="Home" data-ge="მთავარი">Home</a><span>/</span><span data-en="Academic calendar" data-ge="აკადემიური კალენდარი">Academic calendar</span></nav>
+    <h1 data-reveal data-en="Academic<br><em>calendar</em>" data-ge="აკადემიური<br><em>კალენდარი</em>">Academic<br><em>calendar</em></h1>
+    <p class="sh-lead" data-reveal data-en="Term dates, examination weeks and breaks for the 2025–26 academic year — so you can plan your season around the season." data-ge="სემესტრების თარიღები, საგამოცდო კვირები და არდადეგები 2025–26 სასწავლო წლისთვის — დაგეგმე შენი სეზონი.">Term dates, examination weeks and breaks for the 2025–26 academic year — so you can plan your season around the season.</p>
+  </div>
+</section>
+
+<section class="sec" id="calendar" data-screen-label="Calendar grid">
+  <div class="wrap">
+    <div class="akal-toolbar" data-reveal>
+      <div class="sec-head" style="margin:0;display:block;">
+        <span class="ey" data-en="2025–26" data-ge="2025–26">2025–26</span>
+        <h2 style="font-size:clamp(26px,3vw,40px);" data-en="The year at a glance" data-ge="წელი ერთი შეხედვით">The year at a glance</h2>
+      </div>
+      <div class="akal-switch" id="semSwitch" role="tablist" aria-label="Semester">
+        <button class="chip is-active" data-sem="all" role="tab" data-en="Full year" data-ge="სრული წელი">Full year</button>
+        <button class="chip" data-sem="fall" role="tab" data-en="Autumn" data-ge="შემოდგომა">Autumn</button>
+        <button class="chip" data-sem="spring" role="tab" data-en="Spring" data-ge="გაზაფხული">Spring</button>
+      </div>
+    </div>
+    <div class="akal-legend" data-reveal>
+      <span><i class="l-term"></i><span data-en="Term &amp; teaching" data-ge="სემესტრი და სწავლება">Term &amp; teaching</span></span>
+      <span><i class="l-exam"></i><span data-en="Examinations" data-ge="გამოცდები">Examinations</span></span>
+      <span><i class="l-break"></i><span data-en="Holiday / break" data-ge="არდადეგები">Holiday / break</span></span>
+      <span><i class="l-event"></i><span data-en="Classes begin" data-ge="სწავლის დაწყება">Classes begin</span></span>
+    </div>
+    <div class="akal-grid-wrap" id="akalWrap" data-reveal></div>
+  </div>
+</section>
+
+<section class="sec dark" id="keydates" data-screen-label="Key dates">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div class="sh-l">
+        <span class="ey" data-en="Mark your calendar" data-ge="დაიმახსოვრე">Mark your calendar</span>
+        <h2 data-en="Key dates" data-ge="მნიშვნელოვანი თარიღები">Key dates</h2>
+      </div>
+    </div>
+    <div class="kd-list" data-reveal>
+      <button type="button" class="kd-row" data-p="f-teach1">
+        <span class="kd-date"><b>29</b> Sep 2025</span>
+        <div class="kd-main"><h3 data-en="Autumn semester begins — teaching starts" data-ge="იწყება საშემოდგომო სემესტრი — სწავლება">Autumn semester begins — teaching starts</h3></div>
+        <span class="kd-tag term" data-en="Autumn term" data-ge="საშემოდგომო">Autumn term</span>
+      </button>
+      <button type="button" class="kd-row" data-p="f-mid">
+        <span class="kd-date"><b>17</b> Nov 2025</span>
+        <div class="kd-main"><h3 data-en="Autumn midterm examination week — Nov 17–29" data-ge="საშემოდგომო შუალედური გამოცდები — 17–29 ნოემბერი">Autumn midterm examination week — Nov 17–29</h3></div>
+        <span class="kd-tag exam" data-en="Exams" data-ge="გამოცდები">Exams</span>
+      </button>
+      <button type="button" class="kd-row" data-p="winter">
+        <span class="kd-date"><b>29</b> Dec 2025</span>
+        <div class="kd-main"><h3 data-en="Christmas and New Year holidays — Dec 29 – Jan 11" data-ge="საშობაო და საახალწლო არდადეგები — 29 დეკ – 11 იან">Christmas and New Year holidays — Dec 29 – Jan 11</h3></div>
+        <span class="kd-tag brk" data-en="Holiday" data-ge="არდადეგები">Holiday</span>
+      </button>
+      <button type="button" class="kd-row" data-p="f-final">
+        <span class="kd-date"><b>02</b> Feb 2026</span>
+        <div class="kd-main"><h3 data-en="Autumn final examination period — Feb 2–14" data-ge="საშემოდგომო დასკვნითი გამოცდები — 2–14 თებერვალი">Autumn final examination period — Feb 2–14</h3></div>
+        <span class="kd-tag exam" data-en="Exams" data-ge="გამოცდები">Exams</span>
+      </button>
+      <button type="button" class="kd-row" data-p="s-teach1">
+        <span class="kd-date"><b>16</b> Mar 2026</span>
+        <div class="kd-main"><h3 data-en="Spring semester begins — teaching starts" data-ge="იწყება საგაზაფხულო სემესტრი — სწავლება">Spring semester begins — teaching starts</h3></div>
+        <span class="kd-tag term" data-en="Spring term" data-ge="საგაზაფხულო">Spring term</span>
+      </button>
+      <button type="button" class="kd-row" data-p="s-mid">
+        <span class="kd-date"><b>04</b> May 2026</span>
+        <div class="kd-main"><h3 data-en="Spring midterm examination week — May 4–16" data-ge="საგაზაფხულო შუალედური გამოცდები — 4–16 მაისი">Spring midterm examination week — May 4–16</h3></div>
+        <span class="kd-tag exam" data-en="Exams" data-ge="გამოცდები">Exams</span>
+      </button>
+      <button type="button" class="kd-row" data-p="s-final">
+        <span class="kd-date"><b>29</b> Jun 2026</span>
+        <div class="kd-main"><h3 data-en="Spring final examination period — Jun 29 – Jul 18" data-ge="საგაზაფხულო დასკვნითი გამოცდები — 29 ივნ – 18 ივლ">Spring final examination period — Jun 29 – Jul 18</h3></div>
+        <span class="kd-tag exam" data-en="Exams" data-ge="გამოცდები">Exams</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="sec" data-screen-label="CTA">
+  <div class="wrap">
+    <div class="cta-band" data-reveal>
+      <div class="cb-l">
+        <span class="cb-k" data-en="Plan your season" data-ge="დაგეგმე სეზონი">Plan your season</span>
+        <h2 data-en="Between exams,<br>there's a club for that" data-ge="გამოცდებს შორის<br>კლუბი ყოველთვისაა">Between exams,<br>there's a club for that</h2>
+      </div>
+      <div class="cb-r"><a class="btn" href="Clubs-Join.html"><span data-en="Join a club" data-ge="გაწევრიანდი">Join a club</span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<div class="akal-scrim" id="akalScrim"></div>
+<aside class="akal-drawer" id="akalDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Calendar period details">
+  <div class="dr-top"><button class="dr-close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="dr-body" id="drBody"></div>
+</aside>
+
+<script>
+window.IBSU_AKAL = {
+  months:[
+    {y:2025,m:8,sem:"fall"},{y:2025,m:9,sem:"fall"},{y:2025,m:10,sem:"fall"},
+    {y:2025,m:11,sem:"fall"},{y:2026,m:0,sem:"fall"},{y:2026,m:1,sem:"fall"},
+    {y:2026,m:2,sem:"spring"},{y:2026,m:3,sem:"spring"},{y:2026,m:4,sem:"spring"},
+    {y:2026,m:5,sem:"spring"},{y:2026,m:6,sem:"spring"}
+  ],
+  /* k: term | exam | break ; (months 0-indexed) */
+  ranges:[
+    {y:2025,m:8,d1:29,d2:30,k:"term",p:"f-teach1"},
+    {y:2025,m:9,d1:1,d2:31,k:"term",p:"f-teach1"},
+    {y:2025,m:10,d1:1,d2:16,k:"term",p:"f-teach1"},
+    {y:2025,m:10,d1:17,d2:29,k:"exam",p:"f-mid"},
+    {y:2025,m:10,d1:30,d2:30,k:"term",p:"f-teach2"},
+    {y:2025,m:11,d1:1,d2:28,k:"term",p:"f-teach2"},
+    {y:2025,m:11,d1:29,d2:31,k:"break",p:"winter"},
+    {y:2026,m:0,d1:1,d2:11,k:"break",p:"winter"},
+    {y:2026,m:0,d1:12,d2:24,k:"term",p:"f-teach2"},
+    {y:2026,m:1,d1:2,d2:21,k:"exam",p:"f-final"},
+    {y:2026,m:2,d1:16,d2:31,k:"term",p:"s-teach1"},
+    {y:2026,m:3,d1:1,d2:30,k:"term",p:"s-teach1"},
+    {y:2026,m:4,d1:1,d2:3,k:"term",p:"s-teach1"},
+    {y:2026,m:4,d1:4,d2:16,k:"exam",p:"s-mid"},
+    {y:2026,m:4,d1:17,d2:31,k:"term",p:"s-teach2"},
+    {y:2026,m:5,d1:1,d2:27,k:"term",p:"s-teach2"},
+    {y:2026,m:5,d1:29,d2:30,k:"exam",p:"s-final"},
+    {y:2026,m:6,d1:1,d2:25,k:"exam",p:"s-final"}
+  ],
+  events:[ {y:2025,m:8,d:29}, {y:2026,m:2,d:16} ],
+  /* period detail shown in the drawer */
+  periods:{
+    "f-teach1":{k:"term",sem:"fall",
+      tag_en:"Autumn term",tag_ge:"საშემოდგომო სემესტრი",
+      dates_en:"29 Sep – 16 Nov 2025",dates_ge:"29 სექ – 16 ნოე 2025",
+      title_en:"Autumn teaching begins",title_ge:"საშემოდგომო სწავლება იწყება",
+      body_en:"The academic year opens. Lectures, seminars and labs run on the published timetable — this is the longest uninterrupted teaching stretch of the semester, so it's the best window to settle into a club routine.",
+      body_ge:"იხსნება სასწავლო წელი. ლექციები, სემინარები და ლაბორატორიები მიმდინარეობს განრიგის მიხედვით — ეს სემესტრის ყველაზე გრძელი უწყვეტი სასწავლო მონაკვეთია, იდეალური დრო კლუბურ რიტმში ჩასართავად.",
+      facts:[["en:Weeks","Weeks 1–7"],["ge:კვირები","1–7 კვირა"]]},
+    "f-mid":{k:"exam",sem:"fall",
+      tag_en:"Examinations",tag_ge:"გამოცდები",
+      dates_en:"17 – 29 Nov 2025",dates_ge:"17 – 29 ნოე 2025",
+      title_en:"Autumn midterm examination week",title_ge:"საშემოდგომო შუალედური გამოცდები",
+      body_en:"Mid-semester assessments across all schools. Many clubs pause regular sessions during exam weeks — check each club's channel for adjusted times.",
+      body_ge:"სემესტრის შუა შეფასებები ყველა სკოლაში. ბევრი კლუბი ამ პერიოდში წყვეტს რეგულარულ შეხვედრებს — შეამოწმე კლუბის არხი განახლებული განრიგისთვის.",
+      facts:[["en:Type","Midterm"],["ge:ტიპი","შუალედური"]]},
+    "f-teach2":{k:"term",sem:"fall",
+      tag_en:"Autumn term",tag_ge:"საშემოდგომო სემესტრი",
+      dates_en:"30 Nov 2025 – 24 Jan 2026",dates_ge:"30 ნოე 2025 – 24 იან 2026",
+      title_en:"Teaching continues",title_ge:"სწავლება გრძელდება",
+      body_en:"The second teaching block, bridging the winter holidays. Coursework deadlines cluster here before the final exam period opens in February.",
+      body_ge:"სწავლების მეორე ბლოკი, ზამთრის არდადეგების გადაკვეთით. საკურსო დავალებების ვადები აქ გროვდება თებერვლის დასკვნით გამოცდებამდე.",
+      facts:[["en:Weeks","Weeks 8–15"],["ge:კვირები","8–15 კვირა"]]},
+    "winter":{k:"break",sem:"fall",
+      tag_en:"Holiday",tag_ge:"არდადეგები",
+      dates_en:"29 Dec 2025 – 11 Jan 2026",dates_ge:"29 დეკ 2025 – 11 იან 2026",
+      title_en:"Christmas & New Year holidays",title_ge:"საშობაო და საახალწლო არდადეგები",
+      body_en:"The university closes for the winter break. No classes or exams — campus services run on a reduced schedule.",
+      body_ge:"უნივერსიტეტი იხურება ზამთრის არდადეგებზე. ლექციები და გამოცდები არ ტარდება — სერვისები შემცირებული განრიგით მუშაობს.",
+      facts:[["en:Status","Campus closed"],["ge:სტატუსი","კამპუსი დაკეტილია"]]},
+    "f-final":{k:"exam",sem:"fall",
+      tag_en:"Examinations",tag_ge:"გამოცდები",
+      dates_en:"2 – 14 Feb 2026 · make-up 9 – 21 Feb",dates_ge:"2 – 14 თებ 2026 · აღდგენა 9 – 21 თებ",
+      title_en:"Autumn final examinations",title_ge:"საშემოდგომო დასკვნითი გამოცდები",
+      body_en:"Final assessments close the autumn semester. The make-up window follows for students who qualify. Grades are published after the period ends.",
+      body_ge:"დასკვნითი შეფასებები ხურავს საშემოდგომო სემესტრს. შემდეგ მოდის აღდგენითი პერიოდი დაშვებული სტუდენტებისთვის. ნიშნები ქვეყნდება პერიოდის დასრულების შემდეგ.",
+      facts:[["en:Type","Finals + make-up"],["ge:ტიპი","დასკვნითი + აღდგენა"]]},
+    "s-teach1":{k:"term",sem:"spring",
+      tag_en:"Spring term",tag_ge:"საგაზაფხულო სემესტრი",
+      dates_en:"16 Mar – 3 May 2026",dates_ge:"16 მარ – 3 მაი 2026",
+      title_en:"Spring teaching begins",title_ge:"საგაზაფხულო სწავლება იწყება",
+      body_en:"The spring semester opens. Fresh timetable, new courses — and clubs relaunch their season with recruitment drives and open sessions.",
+      body_ge:"იხსნება საგაზაფხულო სემესტრი. ახალი განრიგი, ახალი კურსები — კლუბები იწყებენ ახალ სეზონს გაწევრიანებითა და ღია შეხვედრებით.",
+      facts:[["en:Weeks","Weeks 1–7"],["ge:კვირები","1–7 კვირა"]]},
+    "s-mid":{k:"exam",sem:"spring",
+      tag_en:"Examinations",tag_ge:"გამოცდები",
+      dates_en:"4 – 16 May 2026",dates_ge:"4 – 16 მაი 2026",
+      title_en:"Spring midterm examination week",title_ge:"საგაზაფხულო შუალედური გამოცდები",
+      body_en:"Mid-semester assessments across all schools. Plan club commitments around your exam timetable.",
+      body_ge:"სემესტრის შუა შეფასებები ყველა სკოლაში. დაგეგმე კლუბური აქტივობები საგამოცდო განრიგის გათვალისწინებით.",
+      facts:[["en:Type","Midterm"],["ge:ტიპი","შუალედური"]]},
+    "s-teach2":{k:"term",sem:"spring",
+      tag_en:"Spring term",tag_ge:"საგაზაფხულო სემესტრი",
+      dates_en:"17 May – 27 Jun 2026",dates_ge:"17 მაი – 27 ივნ 2026",
+      title_en:"Teaching continues",title_ge:"სწავლება გრძელდება",
+      body_en:"The final teaching block of the academic year. Projects and presentations wrap up before finals.",
+      body_ge:"სასწავლო წლის ბოლო სასწავლო ბლოკი. პროექტები და პრეზენტაციები სრულდება დასკვნით გამოცდებამდე.",
+      facts:[["en:Weeks","Weeks 8–15"],["ge:კვირები","8–15 კვირა"]]},
+    "s-final":{k:"exam",sem:"spring",
+      tag_en:"Examinations",tag_ge:"გამოცდები",
+      dates_en:"29 Jun – 18 Jul 2026 · make-up 6 – 25 Jul",dates_ge:"29 ივნ – 18 ივლ 2026 · აღდგენა 6 – 25 ივლ",
+      title_en:"Spring final examinations",title_ge:"საგაზაფხულო დასკვნითი გამოცდები",
+      body_en:"Final assessments close the academic year, followed by the make-up window. After this, the summer break begins.",
+      body_ge:"დასკვნითი შეფასებები ხურავს სასწავლო წელს, რასაც მოჰყვება აღდგენითი პერიოდი. ამის შემდეგ იწყება ზაფხულის არდადეგები.",
+      facts:[["en:Type","Finals + make-up"],["ge:ტიპი","დასკვნითი + აღდგენა"]]}
+  }
+};
+
+(function(){
+  var EN_M=["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var GE_M=["იანვარი","თებერვალი","მარტი","აპრილი","მაისი","ივნისი","ივლისი","აგვისტო","სექტემბერი","ოქტომბერი","ნოემბერი","დეკემბერი"];
+  var EN_D=["Mo","Tu","We","Th","Fr","Sa","Su"];
+  var GE_D=["ორ","სა","ოთ","ხუ","პა","შა","კვ"];
+  var cal=window.IBSU_AKAL, wrap=document.getElementById('akalWrap');
+
+  function dayMap(y,m){
+    var map={};
+    cal.ranges.forEach(function(r){ if(r.y===y&&r.m===m){ for(var d=r.d1;d<=r.d2;d++){ map[d]={k:r.k,p:r.p}; } } });
+    return map;
+  }
+  function eventSet(y,m){
+    var s={}; cal.events.forEach(function(e){ if(e.y===y&&e.m===m) s[e.d]=1; }); return s;
+  }
+  function build(){
+    var ge=document.documentElement.classList.contains('ge');
+    var MN=ge?GE_M:EN_M, DN=ge?GE_D:EN_D;
+    var html='';
+    cal.months.forEach(function(mo){
+      var first=new Date(mo.y,mo.m,1);
+      var startDow=(first.getDay()+6)%7; /* Mon=0 */
+      var days=new Date(mo.y,mo.m+1,0).getDate();
+      var map=dayMap(mo.y,mo.m), ev=eventSet(mo.y,mo.m);
+      html+='<div class="akal-month" data-sem="'+mo.sem+'"><h3>'+MN[mo.m]+' <span>'+mo.y+'</span></h3>';
+      html+='<div class="akal-dow">'+DN.map(function(d){return '<span>'+d+'</span>';}).join('')+'</div>';
+      html+='<div class="akal-days">';
+      for(var i=0;i<startDow;i++){ html+='<span class="akal-d empty"></span>'; }
+      for(var d=1;d<=days;d++){
+        var cell=map[d], cls='akal-d', attr='';
+        if(cell){ attr=' data-k="'+cell.k+'"'; if(cell.p){ attr+=' data-p="'+cell.p+'"'; cls+=' clickable'; } }
+        if(ev[d]){ cls+=' event'; }
+        html+='<span class="'+cls+'"'+attr+'>'+d+'</span>';
+      }
+      html+='</div></div>';
+    });
+    wrap.innerHTML=html;
+    applySem(currentSem);
+  }
+
+  var currentSem='all';
+  function applySem(sem){
+    currentSem=sem;
+    wrap.querySelectorAll('.akal-month').forEach(function(el){
+      el.setAttribute('data-out',(sem==='all'||el.getAttribute('data-sem')===sem)?'0':'1');
+    });
+  }
+
+  document.getElementById('semSwitch').addEventListener('click',function(e){
+    var b=e.target.closest('button[data-sem]'); if(!b) return;
+    this.querySelectorAll('button').forEach(function(x){x.classList.remove('is-active');});
+    b.classList.add('is-active');
+    applySem(b.getAttribute('data-sem'));
+  });
+
+  /* ---- detail drawer ---- */
+  var dr=document.getElementById('akalDrawer'),
+      scrim=document.getElementById('akalScrim'),
+      drBody=document.getElementById('drBody'),
+      lastFocus=null;
+  var KTAG={term:'term',exam:'exam',break:'brk'};
+
+  function openPeriod(id){
+    var p=cal.periods[id]; if(!p) return;
+    var ge=document.documentElement.classList.contains('ge');
+    var pick=function(en,gge){return ge?gge:en;};
+    var facts=(p.facts||[]).map(function(f){
+      var lab=f[0], val=f[1];
+      var isGe=lab.indexOf('ge:')===0, isEn=lab.indexOf('en:')===0;
+      if((ge&&isEn)||(!ge&&isGe)) return '';
+      return '<div class="dr-fact"><dt>'+lab.replace(/^(en|ge):/,'')+'</dt><dd>'+val+'</dd></div>';
+    }).join('');
+    drBody.innerHTML=
+      '<span class="dr-tag '+(KTAG[p.k]||'')+'">'+pick(p.tag_en,p.tag_ge)+'</span>'+
+      '<span class="dr-dates">'+pick(p.dates_en,p.dates_ge)+'</span>'+
+      '<h2>'+pick(p.title_en,p.title_ge)+'</h2>'+
+      '<p>'+pick(p.body_en,p.body_ge)+'</p>'+
+      (facts?'<dl class="dr-facts">'+facts+'</dl>':'');
+    lastFocus=document.activeElement;
+    dr.classList.add('open'); scrim.classList.add('on');
+    dr.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    dr.querySelector('.dr-close').focus();
+  }
+  function closeDrawer(){
+    dr.classList.remove('open'); scrim.classList.remove('on');
+    dr.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  wrap.addEventListener('click',function(e){
+    var c=e.target.closest('.akal-d[data-p]'); if(!c) return;
+    openPeriod(c.getAttribute('data-p'));
+  });
+  var kdList=document.querySelector('.kd-list');
+  if(kdList) kdList.addEventListener('click',function(e){
+    var r=e.target.closest('.kd-row[data-p]'); if(!r) return;
+    openPeriod(r.getAttribute('data-p'));
+  });
+  scrim.addEventListener('click',closeDrawer);
+  dr.querySelector('.dr-close').addEventListener('click',closeDrawer);
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&dr.classList.contains('open')) closeDrawer(); });
+
+  build();
+  document.addEventListener('clubs-lang',build);
+})();
+</script>
+<script src="clubs-chrome.js?v=1"></script>
+</body>
+</html>

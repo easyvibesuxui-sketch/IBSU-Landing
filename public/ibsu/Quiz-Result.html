@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head><script src="./_runtime/open-from-disk.js" data-key="70fb9d30-f7a5-47f7-be1e-1ced3038493d"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your result — Choose a profession — IBSU</title>
+<meta name="description" content="The IBSU profession quiz — your result: the school and programmes that match how you think.">
+<link rel="stylesheet" href="IBSU-design.css?v=9">
+<link rel="stylesheet" href="quiz.css?v=10">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400;1,8..60,600&family=Hanken+Grotesk:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('has-js');</script>
+<style>html{background:#e9e6e0;}body{background:transparent;}</style>
+<style id="qzlegal">.qz-legal{position:relative;z-index:3;margin-top:clamp(28px,4vw,56px);padding:16px 0;font-size:13.5px;color:rgba(0,33,71,.72);background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px);border-top:1px solid rgba(0,33,71,.12)}.qz-legal .container{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:center;justify-content:space-between}.qz-legal nav{display:flex;flex-wrap:wrap;gap:22px}.qz-legal a{color:var(--ox-blue,#00205c);text-decoration:none;border-bottom:1px solid rgba(0,33,71,.28)}.qz-legal a:hover{border-color:var(--ox-blue,#00205c)}</style>
+</head>
+<body class="qz-page">
+
+<div id="liquidHint" aria-hidden="true">Move to reveal</div>
+<div class="qz-geo" aria-hidden="true">
+  <svg class="qz-shape s1" viewBox="0 0 60 60"><polygon points="30,5 55,52 5,52"/></svg>
+  <svg class="qz-shape s2" viewBox="0 0 60 60"><circle cx="30" cy="30" r="25"/></svg>
+  <svg class="qz-shape s3" viewBox="0 0 60 60"><rect x="7" y="7" width="46" height="46"/></svg>
+  <svg class="qz-shape s4" viewBox="0 0 60 60"><polygon points="30,4 56,30 30,56 4,30"/></svg>
+  <svg class="qz-shape s5" viewBox="0 0 60 60"><path d="M30 8v44M8 30h44"/></svg>
+  <svg class="qz-shape s6" viewBox="0 0 60 60"><polygon points="30,5 49,17 49,43 30,55 11,43 11,17"/></svg>
+</div>
+
+<header class="site-header solid" id="siteHeader" data-screen-label="Header">
+  <div class="container header-row">
+    <a href="index.html" class="crest" aria-label="IBSU — International Black Sea University">
+      <img class="logo-img" src="assets/ibsu-logo-white.png" alt="IBSU — International Black Sea University">
+    </a>
+    <div class="lang-switch">
+      <button type="button" class="lang-toggle" id="langToggle" data-lang="en" aria-label="Switch language">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="10" cy="10" r="7.5"/><path d="M2.5 10h15M10 2.5c2.2 2 3.4 4.8 3.4 7.5S12.2 15.5 10 17.5C7.8 15.5 6.6 12.7 6.6 10S7.8 4.5 10 2.5Z"/></svg>
+        <span class="lt-code">GE</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="qz-stage">
+
+  <!-- ===================== RESULT ===================== -->
+  <section class="qz-view qz-result on" id="qzResult" data-screen-label="Quiz result">
+    <div class="container">
+      <div class="qz-result-inner" id="qzResultInner"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+/* page-specific Georgian dictionary. Result text translated in-app by quiz-result.js. */
+window.IBSU_KA = Object.assign(window.IBSU_KA || {}, {
+  "School of Business":"ბიზნესის სკოლა","School of Law":"სამართლის სკოლა",
+  "Computer Science & Architecture":"კომპიუტერული მეცნიერებისა და არქიტექტურის სკოლა",
+  "Education, Humanities & Social Sciences":"განათლების, ჰუმანიტარულ და სოციალურ მეცნიერებათა სკოლა",
+  "School of Medicine":"მედიცინის სკოლა",
+  "Move to reveal":"გადააადგილე, რომ გამოაჩინო"
+});
+</script>
+<script src="marble-bg.js?v=9"></script>
+<script src="i18n-pages.js?v=1"></script>
+<script src="i18n-pages2.js?v=5"></script>
+<script src="i18n.js?v=7"></script>
+<script>
+(function(){
+  var langToggle=document.getElementById('langToggle');
+  var ltCode=langToggle?langToggle.querySelector('.lt-code'):null;
+  function setLang(l){var ge=(l==='ge');document.documentElement.lang=ge?'ka':'en';document.documentElement.classList.toggle('ge',ge);if(langToggle){langToggle.dataset.lang=l;}if(ltCode){ltCode.textContent=ge?'EN':'GE';}if(window.IBSU_i18n) window.IBSU_i18n.translate(ge);document.dispatchEvent(new CustomEvent('quizlang',{detail:ge}));try{localStorage.setItem('ibsu-lang',l);}catch(e){}}
+  if(langToggle){langToggle.addEventListener('click',function(){setLang(langToggle.dataset.lang==='ge'?'en':'ge');});}
+  try{var saved=localStorage.getItem('ibsu-lang');if(saved)setLang(saved);}catch(e){}
+})();
+</script>
+<script src="quiz-data.js?v=1"></script>
+<script src="quiz-result.js?v=3"></script>
+<footer class="qz-legal">
+  <div class="container">
+    <span>© 2026 International Black Sea University</span>
+    <nav>
+      <a href="Privacy.html">Privacy Policy</a>
+      <a href="Cookies.html">Cookie settings</a>
+      <a href="FAQ.html">FAQ</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
