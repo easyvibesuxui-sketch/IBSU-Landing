@@ -2,7 +2,7 @@
 // the intro plays on its own to step 1, then each ArrowDown press must play exactly one step and rest there.
 //   npm run build && npm run preview -- --port 4174 --strictPort
 //   node scripts/shots.mjs <output-dir> [base-url] [extra query, e.g. &lang=ka]
-// CHROME_PATH picks the browser binary (default /opt/pw-browsers/chromium).
+// CHROME_PATH picks the browser binary (default /opt/pw-browsers/chromium). NO_MARBLE=1 on a server without a GPU.
 import { chromium } from 'playwright';
 
 const STEPS = [0.07, 0.41, 0.6, 0.85, 1]; // = STEPS in src/story.js
@@ -14,6 +14,8 @@ for (const [name, vp] of [['d', { width: 1440, height: 900 }], ['m', { width: 39
   const page = await browser.newPage({ viewport: { width: vp.width, height: vp.height }, hasTouch: vp.hasTouch, isMobile: vp.isMobile });
   page.on('pageerror', (e) => errors.push(name + ': ' + e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(name + ' console: ' + m.text()));
+  // NO_MARBLE=1: skip the site's WebGL marble background, which runs at ~2 fps in GPU-less headless Chromium
+  if (process.env.NO_MARBLE) await page.route('**/marble-bg.js', (r) => r.fulfill({ body: '', contentType: 'text/javascript' }));
   await page.goto(`${BASE}?x=1${EXTRA}`, { waitUntil: 'load' });
   await page.waitForFunction(() => document.querySelector('.story')?.classList.contains('has-video'), null, { timeout: 30000 })
     .catch(() => errors.push(name + ': video did not load (keyframe fallback shown)'));
@@ -24,7 +26,7 @@ for (const [name, vp] of [['d', { width: 1440, height: 900 }], ['m', { width: 39
     await page.waitForTimeout(i >= 3 ? 2200 : 1200);
     const st = await page.evaluate(() => ({ p: window.ibsuStory.p, step: window.ibsuStory.step }));
     if (st.step !== i + 1 || Math.abs(st.p - STEPS[i]) > 1e-3) errors.push(`${name}: expected step ${i + 1} at ${STEPS[i]}, got ${JSON.stringify(st)}`);
-    await page.screenshot({ path: `${SP}/${name}-step-${i + 1}.png` });
+    await page.screenshot({ path: `${SP}/${name}-step-${i + 1}.png`, timeout: 120000 }); // the open site is heavy to paint
     if (i < STEPS.length - 1) {
       // a second press while travelling must be absorbed (one gesture = one step)
       await page.keyboard.press('ArrowDown');

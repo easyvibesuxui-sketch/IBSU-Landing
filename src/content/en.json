@@ -36,9 +36,7 @@
       "girl": ["Medicine", "Education, Humanities & Social Sciences"]
     },
     "replay": "Replay the intro",
-    "stepsLabel": "Story steps",
-    "stepOf": "Step {n} of {total}",
-    "steps": ["The first page", "Core memories", "What will I study?", "Into the laptop", "Study at IBSU"]
+    "stepOf": "Step {n} of {total}"
   },
   "hero": {
     "eyebrow": "International Black Sea University · Tbilisi",

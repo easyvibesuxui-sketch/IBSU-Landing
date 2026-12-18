@@ -90,46 +90,41 @@ html.js { overflow: hidden; overscroll-behavior: none; }
 :lang(ka) .card__label { font-size: .8rem; line-height: 1.26; }
 :lang(ka) .card__eyebrow { letter-spacing: .04em; }
 
-/* ─── "What will I study?": thought bubbles over the friends (D) ─── */
+/* ─── "What will I study?": thought bubbles over the friends (D) ───
+   The bubble is Kling artwork (media/thought-cloud.webp 935 × 620 and the two-puff trail media/thought-trail.webp,
+   keyed by scripts/d/thought_bubble.py). Only the question and the school names are real text, laid on the
+   cloud's flat middle. The trail points down-right as generated; each layout turns it towards the friend's head. */
 .story__thoughts { position: absolute; inset: 0; pointer-events: none; }
 .thought { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; visibility: hidden; --pop: 0; }
 .thought__cloud {
-  position: absolute; width: clamp(214px, 17vw, 268px); padding: 18px 24px 20px;
-  border-radius: 32% 36% 34% 32% / 36% 36% 40% 38%;
-  background: color-mix(in srgb, var(--warm) 95%, transparent); color: var(--ink-warm);
-  box-shadow: 0 18px 50px -16px rgba(30, 20, 5, .55), 0 0 0 1px rgba(255, 255, 255, .5) inset;
+  --cw: clamp(330px, 26vw, 390px);   /* padding in % would follow the zero-width anchor, so it follows --cw */
+  position: absolute; box-sizing: border-box; width: var(--cw); aspect-ratio: 935 / 620;
+  display: grid; align-content: center; padding: calc(var(--cw) * .11) calc(var(--cw) * .15) calc(var(--cw) * .12) calc(var(--cw) * .16);
+  background: center / 100% 100% no-repeat; color: var(--ink-warm);
+  filter: drop-shadow(0 16px 26px rgba(30, 20, 5, .35));
   transform: scale(calc(.86 + .14 * var(--pop))); transition: none;
 }
-/* puffs around the cloud edge */
-.thought__cloud::before, .thought__cloud::after {
-  content: ""; position: absolute; border-radius: 50%; background: inherit; z-index: -1;
-}
-.thought__cloud::before { width: 46%; aspect-ratio: 1; left: 8%; top: -16%; }
-.thought__cloud::after { width: 38%; aspect-ratio: 1; right: 6%; top: -11%; }
-:lang(ka) .thought__cloud { width: clamp(250px, 21vw, 312px); }
-:lang(ka) .thought__list li { font-size: .8rem; }
-.thought__q { margin: 0 0 10px; text-align: center; font: italic 400 1.04rem/1.1 var(--serif); color: color-mix(in srgb, var(--ink-warm) 75%, var(--gold)); }
-.thought__list { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+:lang(ka) .thought__cloud { --cw: clamp(360px, 28vw, 410px); }
+.thought__q { margin: 0 0 8px; text-align: center; font: italic 400 1.04rem/1.1 var(--serif); color: color-mix(in srgb, var(--ink-warm) 72%, #7a5410); }
+.thought__list { display: grid; gap: 5px; margin: 0; padding: 0; list-style: none; text-align: center; }
 .thought__list li {
-  display: flex; gap: 8px; align-items: baseline;
-  font: 600 .86rem/1.22 var(--sans); color: var(--ink-warm);
+  font: 600 .86rem/1.2 var(--sans); color: var(--ink-warm);
   animation: think 4.8s calc(var(--i) * 1.6s) infinite both;
 }
-.thought__list li::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); translate: 0 -1px; box-shadow: 0 0 0 3px var(--gold-soft); }
+:lang(ka) .thought__list li { font-size: .76rem; line-height: 1.24; }
+:lang(ka) .thought__q { font-size: .96rem; }
 @keyframes think { 0%, 100% { opacity: .72; } 12%, 30% { opacity: 1; } 42% { opacity: .72; } }
-.thought__dot { position: absolute; border-radius: 50%; background: color-mix(in srgb, var(--warm) 95%, transparent); box-shadow: 0 6px 16px -6px rgba(30, 20, 5, .5); }
-.thought__dot--1 { width: 9px; height: 9px; }
-.thought__dot--2 { width: 14px; height: 14px; }
-.thought__dot--3 { width: 20px; height: 20px; }
-/* Boy (left of the pair): the cloud floats to the left of his head; girl: to the right of hers */
-.thought--boy .thought__cloud { right: 104px; top: -40px; }
-.thought--boy .thought__dot--1 { left: -44px; top: -16px; }
-.thought--boy .thought__dot--2 { left: -66px; top: -24px; }
-.thought--boy .thought__dot--3 { left: -94px; top: -30px; }
-.thought--girl .thought__cloud { left: 92px; bottom: 8px; }
-.thought--girl .thought__dot--1 { left: 30px; top: -24px; }
-.thought--girl .thought__dot--2 { left: 46px; top: -38px; }
-.thought--girl .thought__dot--3 { left: 64px; top: -52px; }
+.thought__trail {
+  position: absolute; width: 64px; aspect-ratio: 189 / 198;
+  background: center / contain no-repeat;
+  filter: drop-shadow(0 8px 12px rgba(30, 20, 5, .3)); opacity: var(--pop);
+}
+/* Boy (left of the pair): the cloud floats to the left of his head, the trail runs down-right to it;
+   girl: the cloud floats to the right of her head, the trail (mirrored) runs down-left to it */
+.thought--boy .thought__cloud { right: 100px; top: -96px; }
+.thought--boy .thought__trail { left: -102px; top: -62px; }
+.thought--girl .thought__cloud { left: 96px; top: -96px; }
+.thought--girl .thought__trail { left: 38px; top: -52px; scale: -1 1; }
 
 /* ─── The IBSU snitch (D v2, Kling) ───
    A keyed Kling loop of the golden IBSU logo with feathered wings (media/snitch-sprite.webp, one cell per frame;
@@ -169,34 +164,6 @@ html.js { overflow: hidden; overscroll-behavior: none; }
 }
 @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(8px); opacity: 0; } 100% { opacity: 0; } }
 
-/* ─── Step indicator (1–5) ─── */
-.stepper {
-  position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); translate: -50% 0; z-index: 30;
-  display: flex; align-items: center; gap: 6px; padding: 4px 6px 4px 8px; border-radius: var(--pill);
-  background: color-mix(in srgb, #0b0a08 62%, transparent); border: 1px solid var(--gold-line);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-  color: var(--warm); font: 500 .7rem/1 var(--mono); letter-spacing: .12em;
-}
-.stepper__list { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
-.stepper button[data-step] {
-  --fill: 0;
-  display: grid; justify-items: center; gap: 5px; min-width: 34px; min-height: 36px; padding: 6px 4px 7px; border: 0; border-radius: 10px;
-  background: none; color: color-mix(in srgb, var(--warm) 55%, transparent); font: inherit; cursor: pointer;
-}
-.stepper button[data-step] b { font-weight: 500; font-variant-numeric: tabular-nums; }
-.stepper button[data-step] i {
-  display: block; width: 22px; height: 2px; border-radius: 2px;
-  background: linear-gradient(90deg, var(--gold) calc(var(--fill) * 100%), color-mix(in srgb, #fff 22%, transparent) 0);
-}
-.stepper button.is-done { color: var(--warm); }
-.stepper button[aria-current] { color: var(--gold); }
-.stepper button[aria-current] b { text-shadow: 0 0 12px var(--gold-glow); }
-.stepper button:hover { color: var(--warm); background: color-mix(in srgb, #fff 6%, transparent); }
-.stepper button:focus-visible, .replay:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
-.stepper__name { min-width: 15ch; padding: 0 8px 0 4px; color: var(--warm); text-transform: uppercase; white-space: nowrap; }
-:lang(ka) .stepper__name { text-transform: none; letter-spacing: .02em; font-size: .74rem; }
-.stepper.is-moving .stepper__name { color: color-mix(in srgb, var(--warm) 60%, transparent); }
-
 /* ─── Laptop screen → the new IBSU site (live, framed) ─── */
 .story__backdrop { position: absolute; inset: 0; background: #060504; opacity: 0; pointer-events: none; }
 .screen {
@@ -210,19 +177,20 @@ html.js { overflow: hidden; overscroll-behavior: none; }
   background: radial-gradient(circle, #fffaf0 0, rgba(255, 226, 150, .85) 18%, rgba(255, 190, 70, .35) 42%, transparent 70%);
   opacity: 0; pointer-events: none; mix-blend-mode: screen;
 }
-/* Site open: it is the page now; the step indicator shrinks to a corner pill with "Replay the intro" */
+/* Site open: it is the page now; "Replay the intro" sits in the bottom-left corner */
 .site-open .screen { position: fixed; pointer-events: auto; z-index: 20; }
 .site-open .nav { opacity: 0; visibility: hidden; }
-.site-open .stepper__name { display: none; }
 .nav { transition: opacity .4s var(--ease-out), visibility .4s; }
 .replay {
-  display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; margin-left: 4px; cursor: pointer;
-  border: 0; border-left: 1px solid var(--gold-line); border-radius: 0 var(--pill) var(--pill) 0; background: none; color: var(--warm);
-  font: 500 .8rem/1 var(--sans); letter-spacing: 0; white-space: nowrap;
+  position: fixed; left: max(16px, env(safe-area-inset-left)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 30;
+  display: inline-flex; align-items: center; gap: 8px; padding: 0 16px; cursor: pointer;
+  background: color-mix(in srgb, #0b0a08 72%, transparent); color: var(--warm); border: 1px solid var(--gold-line);
+  font: 500 .8rem/1 var(--sans);
 }
 .replay[hidden] { display: none; }
 .replay svg { width: 14px; height: 14px; }
-.replay:hover { color: var(--gold); }
+.replay:hover { background: #0b0a08; }
+.replay:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
 @media (max-width: 720px) {
   /* Phone: at step 2 the four cards form a 2 × 2 grid of compact framed cards below the friends' faces
@@ -244,27 +212,21 @@ html.js { overflow: hidden; overscroll-behavior: none; }
   .card[data-card="1"], .card[data-card="3"] { left: auto; right: 12px; }
   .card[data-card="0"], .card[data-card="1"] { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 160px); }
   .card[data-card="2"], .card[data-card="3"] { bottom: calc(max(18px, env(safe-area-inset-bottom)) + 64px); }
-  /* Phone: both heads sit at the screen edges, so the bubbles stack in the middle column below them */
-  .thought__cloud, :lang(ka) .thought__cloud { width: min(214px, 56vw); padding: 14px 20px 16px; }
-  .thought__q { font-size: .92rem; margin-bottom: 7px; }
-  .thought__list li { font-size: .78rem; }
-  .thought--boy .thought__cloud { right: auto; left: 64px; bottom: auto; top: 112px; }
-  .thought--boy .thought__dot--1 { left: 44px; top: 80px; }
-  .thought--boy .thought__dot--2 { left: 52px; top: 94px; }
-  .thought--boy .thought__dot--3 { display: none; }
-  .thought--girl .thought__cloud { left: auto; right: 74px; bottom: auto; top: 236px; }
-  :lang(ka) .thought__list li { font-size: .72rem; line-height: 1.28; }
-  :lang(ka) .thought__q { font-size: .86rem; }
-  .thought--girl .thought__dot--1 { left: -38px; top: 100px; }
-  .thought--girl .thought__dot--2 { left: -50px; top: 128px; }
-  .thought--girl .thought__dot--3 { left: -62px; top: 160px; }
-  /* Phone: age on the left, the steps on the right; the hint and the step name are left out */
+  /* Phone: both heads sit at the screen edges, so the bubbles stack below them, the boy's on the left, the girl's
+     on the right; each trail runs up from its cloud towards its friend's head */
+  .thought__cloud, :lang(ka) .thought__cloud { --cw: min(250px, 64vw); }
+  .thought__q { font-size: .9rem; margin-bottom: 5px; }
+  .thought__list { gap: 3px; }
+  .thought__list li { font-size: .76rem; line-height: 1.16; }
+  :lang(ka) .thought__list li { font-size: .68rem; line-height: 1.22; }
+  :lang(ka) .thought__q { font-size: .82rem; }
+  .thought__trail { width: 46px; }
+  .thought--boy .thought__cloud { right: auto; left: -13px; top: 96px; }
+  .thought--boy .thought__trail { left: 18px; top: 46px; scale: -1 -1; }
+  .thought--girl .thought__cloud { left: auto; right: -14px; top: 214px; }
+  .thought--girl .thought__trail { left: -46px; top: 158px; scale: 1 -1; }
   .story__hud { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
-  .story__hint, .stepper__name { display: none; }
-  .stepper { left: auto; right: 12px; translate: none; padding: 2px 4px; }
-  .stepper button[data-step] { min-width: 30px; }
-  .stepper button[data-step] i { width: 16px; }
-  .site-open .stepper { right: 50%; translate: 50% 0; }
+  .story__hint { display: none; }
   .chapter--right { left: var(--gutter); right: auto; text-align: left; }
   .chapter--right .chapter__n { justify-content: flex-start; }
 }

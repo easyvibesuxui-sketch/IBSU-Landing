@@ -58,23 +58,8 @@ const current = () => {           // the last step reached (0-based); -1 before 
 };
 const goal = () => STEPS.findIndex((s) => Math.abs(s - glide.target) < 1e-6);
 
-const stepsEl = document.querySelector('[data-stepper]');
-const dots = [...stepsEl.querySelectorAll('[data-step]')];
-const live = stepsEl.querySelector('[data-stepper-live]');
-const name = stepsEl.querySelector('[data-stepper-name]');
-function paint() {
-  story.render(glide.p);
-  const k = current();
-  const shown = glide.on ? goal() : k; // while travelling, the label already names where the film is heading
-  name.textContent = shown < 0 ? '' : t(`story.steps.${shown}`);
-  dots.forEach((d, i) => {
-    const from = i ? STEPS[i - 1] : 0;
-    d.style.setProperty('--fill', String(Math.min(1, Math.max(0, (glide.p - from) / (STEPS[i] - from)))));
-    d.classList.toggle('is-done', i <= k);
-    if (i === k && !glide.on) d.setAttribute('aria-current', 'step'); else d.removeAttribute('aria-current');
-  });
-  stepsEl.classList.toggle('is-moving', glide.on);
-}
+const live = document.querySelector('[data-step-live]');
+const paint = () => story.render(glide.p);
 let announced = -1;
 function announce() {
   const k = current();
@@ -161,9 +146,6 @@ addEventListener('keydown', (e) => {
   e.preventDefault();
   request(dir);
 });
-
-// Step indicator: each number is a button that plays straight to that step
-dots.forEach((d, i) => d.addEventListener('click', () => goTo(i, Math.abs(i - Math.max(0, current())) > 1 ? 2.5 : 1)));
 
 // ── Intro: once the film can play, it runs on its own from the first frame to step 1 (the snitch flies out of
 // the book). ?step=N (1–5) or ?p=0.41 open the story at that point without the intro (visual checks).

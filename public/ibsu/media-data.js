@@ -15,7 +15,7 @@ window.MEDIA = (function () {
     { key: 'interview',  file: 'Media-Interview.html',  en: 'Interview',       ge: 'ინტერვიუ' },
     { key: 'photo',      file: 'Media-Photo.html',      en: 'Photo reportage', ge: 'ფოტორეპორტაჟი' },
     { key: 'multimedia', file: 'Media-Multimedia.html', en: 'Multimedia',      ge: 'მულტიმედია' },
-    { key: 'print',      file: 'Media-Print.html',      en: 'Print media',     ge: 'ბეჭდური მედია' }
+    { key: 'print',      file: null,                    en: 'Print media',     ge: 'ბეჭდური მედია' } // no page yet (owner, AIL-187): label only, no desk or links
   ];
 
   // format → icon + label

@@ -44,7 +44,7 @@ window.MediaRender = (function () {
   };
 
   function catLabel(key) { var c = M.categories.find(function (x) { return x.key === key; }); return c ? (ge() ? c.ge : c.en) : key; }
-  function catFile(key) { var c = M.categories.find(function (x) { return x.key === key; }); return c ? c.file : '#'; }
+  function catFile(key) { var c = M.categories.find(function (x) { return x.key === key; }); return c && c.file ? c.file : 'Media.html'; }
 
   function byDate(a, b) { return a.date < b.date ? 1 : -1; }
   function inCat(s, key) { return s.cats.indexOf(key) !== -1; }
@@ -63,7 +63,7 @@ window.MediaRender = (function () {
   /* ---- HUB: desks ---- */
   function hubDesks(id) {
     var el = document.getElementById(id); if (!el) return;
-    el.innerHTML = M.categories.map(function (c, i) {
+    el.innerHTML = M.categories.filter(function (c) { return c.file; }).map(function (c, i) {
       var meta = CAT[c.key];
       return '<a class="desk" href="' + c.file + '" data-reveal data-reveal-delay="' + (i % 3) + '" style="--dk:' + meta.acc + '">' +
         '<span class="dk-img"><img src="' + meta.img + '" alt=""></span>' +

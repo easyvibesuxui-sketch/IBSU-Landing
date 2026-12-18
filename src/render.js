@@ -45,15 +45,17 @@ export function renderContent() {
       ]),
     ])));
 
-  // "What will I study?": a thought bubble over each friend, with real IBSU schools
+  // "What will I study?": a Kling thought bubble over each friend (media/thought-cloud.webp, thought-trail.webp;
+  // scripts/d/thought_bubble.py) with the question and real IBSU schools as text on top
   fill('[data-thoughts]', ['boy', 'girl'].map((who) =>
     h('div', { class: `thought thought--${who}`, 'data-thought': who }, [
-      h('div', { class: 'thought__cloud' }, [
+      h('div', { class: 'thought__cloud', style: 'background-image:url(media/thought-cloud.webp)' }, [
         h('p', { class: 'thought__q', i18n: 'story.thoughts.question' }),
         h('ul', { class: 'thought__list' }, t(`story.thoughts.${who}`, 'en').map((_, i) =>
           h('li', { style: `--i:${i}`, i18n: `story.thoughts.${who}.${i}` }))),
       ]),
-      h('i', { class: 'thought__dot thought__dot--1' }), h('i', { class: 'thought__dot thought__dot--2' }), h('i', { class: 'thought__dot thought__dot--3' }),
+      // the Kling trail (two puffs) leading from the cloud to the friend's head
+      h('i', { class: 'thought__trail', 'aria-hidden': 'true', style: 'background-image:url(media/thought-trail.webp)' }),
     ])));
 
   // C's page sections are not part of D (the new site opens instead); render them only where they exist
