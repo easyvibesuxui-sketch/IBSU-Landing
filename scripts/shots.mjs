@@ -15,7 +15,7 @@ for (const [name, vp] of [['d', { width: 1440, height: 900 }], ['m', { width: 39
   page.on('pageerror', (e) => errors.push(name + ': ' + e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(name + ' console: ' + m.text()));
   // NO_MARBLE=1: skip the site's WebGL marble background, which runs at ~2 fps in GPU-less headless Chromium
-  if (process.env.NO_MARBLE) await page.route('**/marble-bg.js', (r) => r.fulfill({ body: '', contentType: 'text/javascript' }));
+  if (process.env.NO_MARBLE) await page.route(/marble-bg\.js/, (r) => r.fulfill({ body: '', contentType: 'text/javascript' }));
   await page.goto(`${BASE}?x=1${EXTRA}`, { waitUntil: 'load' });
   await page.waitForFunction(() => document.querySelector('.story')?.classList.contains('has-video'), null, { timeout: 30000 })
     .catch(() => errors.push(name + ': video did not load (keyframe fallback shown)'));

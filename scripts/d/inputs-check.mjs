@@ -4,9 +4,14 @@ const b = await chromium.launch({ executablePath: process.env.CHROME_PATH });
 const out = [];
 const wait = (page) => page.waitForFunction(() => !window.ibsuStory.busy, null, { timeout: 30000, polling: 50 });
 const st = (page) => page.evaluate(() => window.ibsuStory.step);
+// BASE=<url> checks another copy (default: vite preview on 4174); NO_MARBLE=1 skips the site's WebGL background,
+// which runs at ~2 fps in GPU-less headless Chromium and stalls the last step
+const BASE = process.env.BASE || 'http://127.0.0.1:4174/';
+const guard = (target) => process.env.NO_MARBLE && target.route(/marble-bg\.js/, (r) => r.fulfill({ body: '', contentType: 'text/javascript' }));
 {
   const page = await b.newPage({ viewport: { width: 1440, height: 900 } });
-  await page.goto('http://127.0.0.1:4174/', { waitUntil: 'load' });
+  await guard(page);
+  await page.goto(BASE, { waitUntil: 'load' });
   await page.waitForFunction(() => window.ibsuStory.step === 1, null, { timeout: 30000 });
   await wait(page);
   await page.mouse.move(700, 400);
@@ -46,8 +51,9 @@ const st = (page) => page.evaluate(() => window.ibsuStory.step);
 }
 {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  await guard(ctx);
   const page = await ctx.newPage();
-  await page.goto('http://127.0.0.1:4174/', { waitUntil: 'load' });
+  await page.goto(BASE, { waitUntil: 'load' });
   await page.waitForFunction(() => window.ibsuStory.step === 1, null, { timeout: 30000 });
   await wait(page);
   const cdp = await ctx.newCDPSession(page);
@@ -66,8 +72,9 @@ const st = (page) => page.evaluate(() => window.ibsuStory.step);
 }
 {
   const ctx = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
+  await guard(ctx);
   const page = await ctx.newPage();
-  await page.goto('http://127.0.0.1:4174/', { waitUntil: 'load' });
+  await page.goto(BASE, { waitUntil: 'load' });
   await page.waitForTimeout(800);
   out.push('reduced: start step ' + await st(page));
   await page.keyboard.press('ArrowDown'); await page.waitForTimeout(600);
