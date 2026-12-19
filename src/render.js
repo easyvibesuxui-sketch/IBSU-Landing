@@ -21,6 +21,13 @@ const fill = (sel, nodes) => document.querySelector(sel)?.replaceChildren(...nod
 // On a phone they become a 2 × 2 grid of compact cards below the friends' faces (story.css).
 const CARD_POS = [['61%', '36%', -3], ['78%', '34%', 2.5], ['63%', '63%', 2], ['80%', '61%', -2.5]];
 
+// The school buttons in the thought bubbles open that school's page on the owner's Claude Design IBSU site (public/ibsu/),
+// in the same order as story.thoughts.boy / .girl in content/*.json
+const SCHOOL_PAGES = {
+  boy: ['School-Business.html', 'School-Computing.html', 'School-Law.html'],
+  girl: ['School-Medicine.html', 'School-Education.html'],
+};
+
 export function renderContent() {
   // № 01 sits right (the friends read on the left); the rest sit left, clear of the memory cards
   fill('[data-chapters]', each('story.chapters', (c, i, k) =>
@@ -46,13 +53,20 @@ export function renderContent() {
     ])));
 
   // "What will I study?": a Kling thought bubble over each friend (media/thought-cloud.webp, thought-trail.webp;
-  // scripts/d/thought_bubble.py) with the question and real IBSU schools as text on top
+  // scripts/d/thought_bubble.py) with the question as a label and each school as its own button: Kling button art
+  // (media/school-button.webp, lit: school-button-hover.webp; scripts/d/school_button.py) under real text, linking
+  // to that school's page on the IBSU site
   fill('[data-thoughts]', ['boy', 'girl'].map((who) =>
     h('div', { class: `thought thought--${who}`, 'data-thought': who }, [
       h('div', { class: 'thought__cloud', style: 'background-image:url(media/thought-cloud.webp)' }, [
         h('p', { class: 'thought__q', i18n: 'story.thoughts.question' }),
         h('ul', { class: 'thought__list' }, t(`story.thoughts.${who}`, 'en').map((_, i) =>
-          h('li', { style: `--i:${i}`, i18n: `story.thoughts.${who}.${i}` }))),
+          h('li', {}, [
+            h('a', { class: 'thought__school', href: `ibsu/${SCHOOL_PAGES[who][i]}`, style: 'border-image-source:url(media/school-button.webp)' }, [
+              h('span', { class: 'thought__lit', 'aria-hidden': 'true', style: 'border-image-source:url(media/school-button-hover.webp)' }),
+              h('span', { class: 'thought__name', i18n: `story.thoughts.${who}.${i}` }),
+            ]),
+          ]))),
       ]),
       // the Kling trail (two puffs) leading from the cloud to the friend's head
       h('i', { class: 'thought__trail', 'aria-hidden': 'true', style: 'background-image:url(media/thought-trail.webp)' }),
