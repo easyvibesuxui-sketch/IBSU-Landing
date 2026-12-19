@@ -145,7 +145,9 @@ export function createEngine({ reduced }) {
   }
   // Images and 9-slice paper (border-image) of a scene get their sources
   function paint(rootEl) {
-    rootEl.querySelectorAll('img[data-art]').forEach((img) => { img.src = srcOf(img.dataset.art); });
+    // A layer hidden in this mode (display: none) keeps no source: its art may not exist in the other set
+    const shown = (el) => { for (let e = el.closest('.lyr'); e; e = e.parentElement?.closest('.lyr')) if (e.style.display === 'none') return false; return true; };
+    rootEl.querySelectorAll('img[data-art]').forEach((img) => { if (shown(img)) img.src = srcOf(img.dataset.art); });
     rootEl.querySelectorAll('[data-bi]').forEach((el) => { el.style.borderImageSource = `url(${srcOf(el.dataset.bi)})`; });
     const g = rootEl.querySelector('.grain');
     if (g) g.style.backgroundImage = `url(${srcOf('grain')})`;
@@ -258,11 +260,10 @@ export function createEngine({ reduced }) {
 
   let lastW = innerWidth, lastMode = mode();
   addEventListener('resize', () => {
-    const m = mode();
-    if (m !== lastMode) { lastMode = m; reloadArt(); }
-    if (innerWidth === lastW && Math.abs(innerHeight - vh) < 1) return;
-    lastW = innerWidth;
-    measure();
+    const m = mode(), changed = m !== lastMode;
+    lastMode = m;
+    if (innerWidth !== lastW || Math.abs(innerHeight - vh) >= 1) { lastW = innerWidth; measure(); }
+    if (changed) reloadArt(); // after measure, so layers hidden in the new mode are known
   });
   addEventListener('pointermove', (e) => {
     if (e.pointerType !== 'mouse') return;
