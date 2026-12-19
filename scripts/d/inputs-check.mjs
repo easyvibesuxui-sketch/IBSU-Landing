@@ -27,10 +27,10 @@ const guard = (target) => process.env.NO_MARBLE && target.route(/marble-bg\.js/,
   await wait(page);
   out.push(`wheel stream -> step ${await st(page)} (want 2) in ${Date.now() - t0} ms`);
   // travel timing per step
-  for (const k of [3, 4, 5]) {
+  for (const k of [3, 4]) {
     t0 = Date.now(); await page.waitForTimeout(200); await page.mouse.wheel(0, 120);
     await page.waitForFunction(() => window.ibsuStory.busy, null, { timeout: 2000 }).catch(() => {});
-    await page.waitForFunction(() => !window.ibsuStory.busy, null, { timeout: 30000, polling: 50 });
+    await page.waitForFunction(() => !window.ibsuStory.busy, null, { timeout: 40000, polling: 50 });
     out.push(`wheel -> step ${await st(page)} (want ${k}), ${Date.now() - t0} ms incl. hold`);
   }
   out.push('site open: ' + await page.evaluate(() => document.documentElement.classList.contains('site-open')));
@@ -46,7 +46,7 @@ const guard = (target) => process.env.NO_MARBLE && target.route(/marble-bg\.js/,
   await page.keyboard.press('Home'); await wait(page);
   out.push('Home -> step ' + await st(page) + ' (want 1)');
   await page.click('.nav__skip'); await wait(page);
-  out.push('Skip -> step ' + await st(page) + ' (want 5), site-open ' + await page.evaluate(() => document.documentElement.classList.contains('site-open')));
+  out.push('Skip -> step ' + await st(page) + ' (want 4), site-open ' + await page.evaluate(() => document.documentElement.classList.contains('site-open')));
   await page.close();
 }
 {
@@ -79,9 +79,9 @@ const guard = (target) => process.env.NO_MARBLE && target.route(/marble-bg\.js/,
   out.push('reduced: start step ' + await st(page));
   await page.keyboard.press('ArrowDown'); await page.waitForTimeout(600);
   out.push('reduced: ArrowDown -> step ' + await st(page) + ' p ' + await page.evaluate(() => window.ibsuStory.p));
-  for (let i = 0; i < 3; i++) { await page.keyboard.press('ArrowDown'); await page.waitForTimeout(600); }
+  for (let i = 0; i < 2; i++) { await page.keyboard.press('ArrowDown'); await page.waitForTimeout(600); }
   out.push('reduced: end step ' + await st(page) + ', site-open ' + await page.evaluate(() => document.documentElement.classList.contains('site-open')));
-  await page.screenshot({ path: process.argv[2] + '/reduced-5.png' });
+  await page.screenshot({ path: process.argv[2] + '/reduced-4.png' });
   await ctx.close();
 }
 console.log(out.join('\n'));

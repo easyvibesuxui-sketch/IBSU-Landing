@@ -17,7 +17,7 @@ import './styles/motion.css';
 
 import { initI18n, onLangChange, t } from './i18n.js';
 import { renderContent } from './render.js';
-import { initStory, STEPS } from './story.js';
+import { initStory, STEPS, FILM_RATE, VIDEO_END } from './story.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add('js', reduced ? 'motion-reduced' : 'motion-ok');
@@ -40,17 +40,19 @@ const setSiteOpen = (open) => {
 };
 const story = initStory({ reduced, onSiteState: (s) => { nav.dataset.phase = s; setSiteOpen(s === 'site'); } });
 
-// ── Five sticky steps (AIL-187). The story never scrolls: the stage stays pinned and every wheel gesture,
-// swipe or key press plays the film on to the next step (or back to the previous one) and holds there.
-// The camera travels at one steady cruise speed with soft ease in and out; input while travelling (and for a
-// short hold after arriving) is absorbed, so each gesture is exactly one step. Reduced motion: steps cut.
-const CRUISE = 0.06;   // story lengths per second while travelling
-const RAMP = 0.7;      // seconds to reach / leave cruise speed
-const HOLD = 450;      // ms each step rests before the next gesture counts
+// ── Four sticky steps (AIL-202). The story never scrolls: the stage stays pinned and every wheel gesture,
+// swipe or key press plays the film on to the next step and holds there. Forward, the film plays at its own real
+// speed (each clip is one act that ends on a calm pose), easing in and out; after the film the push-in, dive and
+// ink run a little quicker. Back, the previous step's frame cross-fades in (acting played backwards looks wrong).
+// Input while travelling (and for a short hold after arriving) is absorbed, so each gesture is exactly one step.
+// Reduced motion: steps cut.
+const END_RATE = 0.075; // story lengths per second for the ending (push-in, dive, ink)
+const RAMP = 0.6;       // seconds to reach / leave full speed
+const HOLD = 450;       // ms each step rests before the next gesture counts
 const params = new URLSearchParams(location.search);
 const glide = { p: 0, v: 0, target: 0, on: false, boost: 1 };
-let heldUntil = 0;
-const busy = () => glide.on || performance.now() < heldUntil;
+let heldUntil = 0, cutting = false;
+const busy = () => glide.on || cutting || performance.now() < heldUntil;
 const current = () => {           // the last step reached (0-based); -1 before the intro has played
   let k = -1;
   STEPS.forEach((s, i) => { if (glide.p >= s - 0.002) k = i; });
@@ -69,7 +71,16 @@ function announce() {
 }
 
 function travel(target, boost = 1) {
-  if (reduced) { glide.p = target; glide.target = target; heldUntil = performance.now() + HOLD; paint(); announce(); return; }
+  story.rest(false);
+  if (reduced) { glide.p = target; glide.target = target; heldUntil = performance.now() + HOLD; paint(); announce(); story.rest(true); return; }
+  if (target < glide.p - 1e-6) {   // back: cross-fade to that step's own frame
+    glide.on = false; glide.v = 0; cutting = true;
+    story.cutTo(target, () => {
+      glide.p = glide.target = target; cutting = false;
+      heldUntil = performance.now() + HOLD; paint(); announce(); story.rest(true);
+    });
+    return;
+  }
   glide.target = target;
   glide.boost = boost;
   glide.on = true;
@@ -77,7 +88,7 @@ function travel(target, boost = 1) {
 gsap.ticker.add((_, deltaMs) => {
   if (!glide.on) return;
   const dt = Math.min(deltaMs, 50) / 1000;
-  const vMax = CRUISE * glide.boost, acc = vMax / RAMP;
+  const vMax = (glide.p < VIDEO_END ? FILM_RATE : END_RATE) * glide.boost, acc = vMax / RAMP;
   const d = glide.target - glide.p;
   const dir = Math.sign(d);
   const want = dir * Math.min(vMax, Math.sqrt(2 * acc * Math.abs(d)));
@@ -88,7 +99,7 @@ gsap.ticker.add((_, deltaMs) => {
   glide.p = arrived ? glide.target : next;
   if (arrived) { glide.on = false; glide.v = 0; heldUntil = performance.now() + HOLD; }
   paint();
-  if (arrived) announce();
+  if (arrived) { announce(); story.rest(true); }
 });
 
 // One step in a direction; false when there is nowhere to go (the site is open, or before the intro has played)
@@ -147,18 +158,19 @@ addEventListener('keydown', (e) => {
   request(dir);
 });
 
-// ── Intro: once the film can play, it runs on its own from the first frame to step 1 (the snitch flies out of
-// the book). ?step=N (1–5) or ?p=0.41 open the story at that point without the intro (visual checks).
+// ── Intro: once the film can play, it runs on its own from the first frame to step 1 (the friends reading).
+// ?step=N (1–4) or ?p=0.41 open the story at that point without the intro (visual checks).
 let introDone = false;
 function playIntro() {
   introDone = true;
   glide.p = 0; glide.v = 0;
+  story.snap(); // straight back to the first frame, no rewind
   paint();
   travel(STEPS[0]);
 }
 const startAt = params.has('step') ? STEPS[Math.min(STEPS.length, Math.max(1, +params.get('step'))) - 1] : params.has('p') ? +params.get('p') : null;
 if (startAt !== null && Number.isFinite(startAt)) {
-  introDone = true; glide.p = glide.target = startAt; paint(); announce();
+  introDone = true; glide.p = glide.target = startAt; paint(); announce(); story.rest(true);
 } else if (reduced) {
   introDone = true; glide.p = glide.target = STEPS[0]; paint(); announce();
 } else {

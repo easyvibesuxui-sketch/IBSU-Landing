@@ -6,9 +6,18 @@ import { gsap } from 'gsap';
 // ignore it still work.
 export const SITE_URL = 'ibsu/index.html?embed=1';
 
-// Story timeline, as fractions of the whole story (0 → 1). The story no longer scrolls: main.js moves p from
-// one of the five steps below to the next and calls render(p) on every frame.
-const VIDEO_END = 0.78;           // video (or keyframe fallback) plays across 0 → VIDEO_END
+// The film (AIL-202): five Kling clips of 122 frames at 24 fps, joined by scripts/encode.mjs. Each clip is one act
+// and starts and ends on a calm held pose: C1 reading, C2 memories, C3 into the hall ("What will I study?"),
+// C4 to the laptop, C5 scrolling.
+const FPS = 24;
+const CLIP = 122;
+const FILM = 5 * CLIP;            // frames in the film
+// Story timeline, as fractions of the whole story (0 → 1). The story never scrolls: main.js moves p from one of
+// the four steps below to the next and calls render(p) on every frame.
+export const VIDEO_END = 0.78;    // video (or keyframe fallback) plays across 0 → VIDEO_END
+const at = (f) => (f / (FILM - 1)) * VIDEO_END;   // film frame → story position
+// p per second when the film plays at its real speed (main.js travels at this speed through the film)
+export const FILM_RATE = VIDEO_END / ((FILM - 1) / FPS);
 const ZOOM = [0.785, 0.85];       // the camera pushes in until the screen fills the view; the snitch settles into the IBSU logo
 const DIVE = [0.85, 0.88];        // the snitch folds its wings and dives into the laptop screen
 const INK = [0.875, 0.97];        // the new IBSU site spreads from the dive point like ink until it fills the view
@@ -20,31 +29,39 @@ const INK_BLOBS = [[0, 0, 0, 1], [0.12, -0.08, 0.08, 0.9], [-0.14, 0.1, 0.12, 0.
 // Laptop screen corners (TL, TR, BR, BL) in the final video frame, as fractions of the 16:9 frame.
 const SCREEN_QUAD = [[0.3754, 0.4096], [0.6398, 0.4096], [0.6398, 0.7015], [0.3754, 0.7015]];
 const FRAME_ASPECT = 16 / 9;
-const FPS = 24;
 // Where the subject is (x as a fraction of the frame) over video time 0 → 1. On narrow screens
 // object-fit: cover crops most of the 16:9 frame, so the visible window follows the two friends.
-// In the hall (≈0.7–0.85) both heads and their thought bubbles have to fit a phone's width.
-const FOCUS = [[0, 0.25], [0.2, 0.26], [0.4, 0.32], [0.6, 0.36], [0.7, 0.43], [0.745, 0.485], [0.85, 0.5], [1, 0.5]];
+// In the hall (C3's end) both heads and their thought bubbles have to fit a phone's width.
+const FOCUS = [[0, 0.3], [0.2, 0.42], [0.27, 0.4], [0.4, 0.39], [0.47, 0.42], [0.56, 0.48], [0.6, 0.49], [0.8, 0.5], [1, 0.5]];
 const focusAt = (t) => {
   const i = Math.max(1, FOCUS.findIndex(([k]) => k >= t));
   const [t0, x0] = FOCUS[i - 1], [t1, x1] = FOCUS[i];
   return x0 + (x1 - x0) * clamp01((t - t0) / (t1 - t0 || 1));
 };
-// The five steps (owner brief, AIL-187): 1 intro + the snitch comes out of the book, 2 memory cards,
-// 3 thought bubbles ("What will I study?"), 4 the snitch lands on the laptop screen, 5 the new site is open.
-export const STEPS = [0.07, 0.41, 0.6, 0.85, 1];
-// Captions: № 01 rests on step 1, № 02 and № 04 play on the way between steps, № 03 rests on step 2
-const CHAPTERS = [[0.01, 0.13], [0.15, 0.3], [0.32, 0.48], [0.635, 0.775]];
-// Memory cards: on the way to step 2 they arrive one by one as the friends grow up; at step 2 all four are in
-// view, fully; on the way to step 3 they leave together.
-const CARDS_IN = [0.2, 0.26, 0.32, 0.38], CARD_FADE = 0.03, CARDS_OUT = [0.43, 0.47];
-const THOUGHTS = 0.6, THOUGHT_HOLD = 0.014, THOUGHT_FADE = 0.028;
+// The four steps (owner brief, AIL-202): 1 reading a book, 2 memories, 3 "What will I study?", 4 they walk to the
+// laptop and scroll, and the new site opens. Steps 1–3 rest on the last frame of clips 1–3, so a rest never
+// freezes a movement.
+export const STEPS = [at(CLIP - 1), at(2 * CLIP - 1), at(3 * CLIP - 1), 1];
+// Captions [in from, in to, out from, out to] in film frames: № 01 rests on step 1 (reading); № 02 "a little light"
+// plays as the light rises from the book; № 03 "growing up" plays as they grow up into the hall; № 04 on the way to
+// the laptop. Steps 2 and 3 rest without a caption: the memory cards and the bubbles are the content there.
+const CHAPTERS = [[14, 44, CLIP + 2, CLIP + 26], [CLIP + 12, CLIP + 34, CLIP + 66, CLIP + 86],
+  [2 * CLIP + 10, 2 * CLIP + 32, 2 * CLIP + 74, 2 * CLIP + 92], [3 * CLIP + 12, 3 * CLIP + 40, 5 * CLIP - 24, 5 * CLIP - 4]];
+// Memory cards come out of the book's light one by one as the friends look up (film frames), with a little spring;
+// on the way to the hall they drift up into the swirling light and fade
+const CARDS_IN = [CLIP + 50, CLIP + 60, CLIP + 70, CLIP + 80], CARD_RISE = 24;
+const CARDS_OUT = 2 * CLIP + 4, CARD_LEAVE = 26;
+const BOOK = [0.43, 0.76];        // where the book's light is in the frame
+// Thought bubbles: the boy starts thinking a beat before the girl; both are full when the step rests
+const THINK = { boy: [3 * CLIP - 30, 3 * CLIP - 1], girl: [3 * CLIP - 22, 3 * CLIP - 1] }, THINK_OUT = 14;
 // Head centres in the hall shot (video frame → frame fractions), measured on the frames; the bubbles hang off them
 const HEADS = {
-  boy: [[436, 0.42, 0.16], [450, 0.378, 0.18], [465, 0.372, 0.185], [530, 0.372, 0.185]],
-  girl: [[436, 0.59, 0.27], [450, 0.595, 0.26], [465, 0.604, 0.264], [530, 0.602, 0.264]],
+  boy: [[3 * CLIP - 40, 0.378, 0.186], [3 * CLIP + 10, 0.376, 0.185]],
+  girl: [[3 * CLIP - 40, 0.607, 0.26], [3 * CLIP + 10, 0.609, 0.259]],
 };
-const AGE = [[0.15, 6], [0.6, 18]];
+const AGE = [[CLIP + 10, 6], [3 * CLIP - 10, 18]];
+// Rests: the film breathes on the clip's last HOLD_WIN seconds (a slow ping-pong), so a resting step is alive
+const HOLD_WIN = 0.55, HOLD_PERIOD = 3.2;
 // The Kling snitch: the IBSU logo's own gold stripes are its wings; a keyed wing-beat loop (media/snitch-sprite.*,
 // scripts/d/snitch_sprite.py) played in real time
 const FLAP_FPS = 30;              // the generated beat takes 1.65 s; played at ≈1.3 s per beat
@@ -58,8 +75,6 @@ const envelope = (p, a, b, edge = 0.25) => {
   const x = range(p, a, b);
   return Math.min(1, x / edge, (1 - x) / edge);
 };
-// Full within ±hold of the centre, fading out over the next `fade`
-const around = (p, c, hold, fade) => clamp01(1 - (Math.abs(p - c) - hold) / fade);
 const track = (keys, f) => {
   if (f <= keys[0][0]) return keys[0].slice(1);
   for (let i = 1; i < keys.length; i++) {
@@ -104,7 +119,7 @@ export function initStory({ reduced, onSiteState }) {
   const tell = (msg) => { try { site.contentWindow?.postMessage(msg, location.origin); } catch {} };
   site.addEventListener('load', () => { if (revealed) tell('ibsu:reveal'); });
 
-  // Snitch path: per video frame [x, y, size, opacity, vx, vy] in frame fractions (scripts/d/snitch_path.py)
+  // Snitch path: per video frame [x, y, size, opacity, vx, vy] in frame fractions (scripts/d/snitch_path4.py)
   let path = null;
   fetch('media/snitch-path.json').then((r) => r.json()).then((d) => { path = d.frames; render(lastP); }).catch(() => {});
   const pathAt = (f) => {
@@ -130,10 +145,17 @@ export function initStory({ reduced, onSiteState }) {
     render(lastP);
   }).catch(() => {});
 
-  // ── Video: all-intra encode makes currentTime seeks cheap; lerp for smoothness
+  // ── Video: short-GOP encode makes currentTime seeks cheap. The film follows targetTime at real speed; it catches
+  // up faster only when it is far behind (a rest's breathing, Skip, Home / End).
   let hasVideo = false;
   let targetTime = 0;
   let shownTime = 0;
+  let restSince = 0;               // the step rests: the film breathes on the clip's last HOLD_WIN seconds
+  let frozen = false;              // a cut back to an earlier step is cross-fading: the film holds still
+  let jump = false;                // after a cut: go straight to the new time
+  let cutPending = false, cutFrom = null, cutGoal = 0;
+  const cut = { a: 0 };            // 0 → 1: the still of the step we go back to covers the film
+  const cutImg = story.querySelector('[data-cut]');
   if (!reduced) {
     // VP9 is about half the size; fall back to H.264 where WebM/VP9 isn't solid (older Safari)
     const ext = video.canPlayType('video/webm; codecs="vp9"') === 'probably' ? 'webm' : 'mp4';
@@ -142,27 +164,62 @@ export function initStory({ reduced, onSiteState }) {
     video.addEventListener('error', () => { hasVideo = false; story.dispatchEvent(new Event('story:ready')); }, { once: true });
     video.load();
   }
-  gsap.ticker.add(() => {
-    if (hasVideo) {
+  gsap.ticker.add((_, deltaMs) => {
+    if (hasVideo && !frozen) {
       if (video.seeking) { if (wasReady) render(lastP); else placeFollowers(); return; }
+      const dt = Math.min(deltaMs, 50) / 1000;
+      let goal = targetTime;
+      if (restSince && lastP < VIDEO_END) {
+        const k = (performance.now() - restSince) / 1000;
+        goal = targetTime - HOLD_WIN * 0.5 * (1 - Math.cos((2 * Math.PI * k) / HOLD_PERIOD));
+      }
       // Once the screen phase starts, jump straight to the last frame: the push-in is measured on it
-      shownTime = lastP >= ZOOM[0] ? targetTime : shownTime + (targetTime - shownTime) * 0.18;
+      if (jump || lastP >= ZOOM[0]) { shownTime = goal; jump = false; }
+      else {
+        const gap = goal - shownTime, max = dt * (2.2 + 4 * Math.abs(gap));
+        shownTime += Math.max(-max, Math.min(max, gap));
+      }
       if (Math.abs(video.currentTime - shownTime) > 1 / 60) video.currentTime = shownTime;
+      else if (cutPending) {
+        // the film is on the step's own frame under the still: hand back to it
+        cutPending = false;
+        gsap.to(cut, { a: 0, duration: 0.22, ease: 'power1.out', onUpdate: () => { cutImg.style.opacity = cut.a.toFixed(3); placeFollowers(); } });
+      }
       if (endReady() !== wasReady) { render(lastP); return; }
     }
     placeFollowers(); // the snitch and the bubbles follow the frame that is actually on screen; the wings beat on
   });
+
+  // Going back a step: the step's own frame (a still from the film) cross-fades over the film, then the film jumps
+  // there underneath. Playing acting backwards looks wrong, so going back never rewinds the film.
+  function cutTo(p, done) {
+    if (!hasVideo || reduced) { done(); return; }
+    restSince = 0; frozen = true;
+    const vp = range(p, 0, VIDEO_END);
+    const j = Math.round(vp * (frames.length - 1));
+    cutImg.src = frames[j].currentSrc || frames[j].src;
+    cutImg.style.objectPosition = video.style.objectPosition;
+    const from = lastP;
+    cutFrom = from; cutGoal = p;   // captions cross-fade between the two steps instead of replaying what lies between
+    gsap.to(cut, {
+      a: 1, duration: 0.3, ease: 'power1.inOut',
+      onUpdate: () => { cutImg.style.opacity = cut.a.toFixed(3); render(lerp(from, p, cut.a)); },
+      onComplete: () => { frozen = false; jump = true; cutPending = true; cutFrom = null; done(); },
+    });
+  }
+  const rest = (on) => { restSince = on && !reduced ? performance.now() : 0; };
 
   let siteState = null;
   // The zoom only lines up with the video's final frame
   const endReady = () => !hasVideo || !video.duration || (!video.seeking && video.readyState >= 2 && video.currentTime >= video.duration - 0.12);
   let wasReady = true;
   let lastP = 0;
+  const cardBox = { W: 0, H: 0, c: [] };   // the cards' resting centres (layout, without transforms)
   // Frame → stage mapping (object-fit: cover + the FOCUS pan), refreshed by render()
   const geo = { fw: 1, fh: 1, ox: 0, oy: 0, vp: 0, W: 1, H: 1, settle: 0, dive: 0 };
   const shownFrame = () => {
-    if (hasVideo && video.duration) return Math.min(video.currentTime, video.duration) * FPS;
-    return geo.vp * 604;
+    if (hasVideo && video.duration) return Math.max(0, Math.min(video.currentTime, video.duration) * FPS - 0.5);
+    return geo.vp * (FILM - 1);
   };
 
   function placeFollowers() {
@@ -195,7 +252,7 @@ export function initStory({ reduced, onSiteState }) {
       }
       snitch.style.setProperty('--w', `${w.toFixed(1)}px`);
       snitch.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg) scale(${s.toFixed(3)})`;
-      snitch.style.opacity = (vis * (1 - range(dive, 0.7, 1))).toFixed(3);
+      snitch.style.opacity = (vis * (1 - range(dive, 0.7, 1)) * (1 - cut.a)).toFixed(3);
       snitch.classList.toggle('is-diving', dive > 0);
       // wings: one frame of the Kling loop per tick (a still frame for reduced motion); folded away as it lands
       const k = reduced ? 0 : Math.floor((performance.now() / 1000) * FLAP_FPS) % sprite.frames;
@@ -223,7 +280,8 @@ export function initStory({ reduced, onSiteState }) {
     const pos = `${left * 100}% 50%`;
     video.style.objectPosition = pos;
     frames.forEach((img) => { img.style.objectPosition = pos; });
-    if (hasVideo && video.duration) targetTime = vp * (video.duration - 0.05);
+    // the middle of film frame vp · (FILM − 1), so a rest shows exactly the clip's last frame
+    if (hasVideo && video.duration) targetTime = Math.min(video.duration - 0.01, (vp * (FILM - 1) + 0.5) / FPS);
     if (!hasVideo) {
       const f = vp * (frames.length - 1);
       frames.forEach((img, i) => {
@@ -233,38 +291,63 @@ export function initStory({ reduced, onSiteState }) {
       });
     }
 
-    // memory cards: they arrive one by one on the way to step 2 and leave together after it
-    const out = 1 - range(p, CARDS_OUT[0], CARDS_OUT[1]);
+    // memory cards: each comes out of the book's light with a little spring and settles into its place (the tilt
+    // settles too); on the way to the hall they drift up into the swirling light, one after another, and fade
+    const W0 = stage.clientWidth, H0 = stage.clientHeight;
+    if (cardBox.W !== W0 || cardBox.H !== H0) {
+      cardBox.W = W0; cardBox.H = H0;
+      cardBox.c = cards.map((el) => [el.offsetLeft + el.offsetWidth / 2, el.offsetTop + el.offsetHeight / 2]);
+    }
+    const fw0 = Math.max(W0, H0 * FRAME_ASPECT);
+    const left0 = fw0 > W0 ? clamp01((focusAt(range(p, 0, VIDEO_END)) * fw0 - W0 / 2) / (fw0 - W0)) : 0.5;
+    const book = [-(fw0 - W0) * left0 + BOOK[0] * fw0, (H0 - fw0 / FRAME_ASPECT) / 2 + BOOK[1] * (fw0 / FRAME_ASPECT)];
+    const spring = gsap.parseEase('back.out(1.5)'), rise = gsap.parseEase('power2.in');
     const cardsIn = cards.map((el, i) => {
-      const c = CARDS_IN[i];
-      const e = Math.min(range(p, c - CARD_FADE, c), out);
-      el.style.opacity = e;
+      const k = range(p, at(CARDS_IN[i]), at(CARDS_IN[i] + CARD_RISE));
+      const o = range(p, at(CARDS_OUT + i * 4), at(CARDS_OUT + i * 4 + CARD_LEAVE));
+      const e = Math.min(range(k, 0, 0.35), 1 - o);
+      el.style.opacity = e.toFixed(3);
       el.style.visibility = e > 0 ? 'visible' : 'hidden';
-      if (!reduced) el.style.transform = `translate3d(0, ${((1 - e) * 22).toFixed(1)}px, 0) scale(${(0.92 + 0.08 * e).toFixed(3)})`;
+      if (!reduced) {
+        const s = spring(k), r = rise(o), [cx, cy] = cardBox.c[i];
+        const dx = (book[0] - cx) * (1 - s), dy = (book[1] - cy) * (1 - s) - 90 * r;
+        const turn = (i % 2 ? 1 : -1) * 14 * (1 - s) + (i % 2 ? -4 : 4) * r;
+        el.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) rotate(${turn.toFixed(2)}deg) scale(${(0.35 + 0.65 * s - 0.12 * r).toFixed(3)})`;
+      }
       return e;
     });
 
     // chapters (on a phone the cards take the lower third at step 2, so № 03 steps aside for them)
     const cardsAll = Math.min(...cardsIn);
     chapters.forEach((el, i) => {
-      const [a, b] = CHAPTERS[i];
-      const e = envelope(p, a, b) * (i === 2 && small.matches ? 1 - cardsAll : 1);
+      const [a, b, c, d] = CHAPTERS[i].map(at);
+      const shown = (q) => Math.min(range(q, a, b), 1 - range(q, c, d));
+      const e = (cutFrom === null ? shown(p) : lerp(shown(cutFrom), shown(cutGoal), cut.a)) * (i === 2 && small.matches ? 1 - cardsAll : 1);
       el.style.opacity = e;
-      el.style.transform = reduced ? '' : `translate3d(0, ${(1 - e) * (p < (a + b) / 2 ? 28 : -28)}px, 0)`;
+      el.style.transform = reduced ? '' : `translate3d(0, ${(1 - e) * (p < (b + c) / 2 ? 28 : -28)}px, 0)`;
       el.style.filter = reduced ? '' : `blur(${(1 - e) * 8}px)`;
     });
 
-    // thought bubbles in the hall
-    const th = around(p, THOUGHTS, THOUGHT_HOLD, THOUGHT_FADE);
-    thoughts.forEach((el, i) => {
-      const e = clamp01(th * 1.25 - i * 0.25); // the boy starts thinking a beat before the girl
-      el.style.opacity = e;
+    // thought bubbles in the hall: the trail grows out of the head, then the cloud swells from it with a soft
+    // spring, then the school buttons arrive one by one; they leave quickly once the step moves on
+    const leave = range(p, STEPS[2], at(3 * CLIP - 1 + THINK_OUT));
+    const swell = gsap.parseEase('back.out(1.7)');
+    thoughts.forEach((el) => {
+      const [a, b] = THINK[el.dataset.thought];
+      const e = Math.min(range(p, at(a), at(b)), 1 - leave);
+      el.style.opacity = e > 0 ? 1 : 0;
       el.style.visibility = e > 0 ? 'visible' : 'hidden';
-      el.style.setProperty('--pop', e.toFixed(3));
+      const trail = range(e, 0, 0.35), cloud = range(e, 0.2, 0.75);
+      el.style.setProperty('--trail', trail.toFixed(3));
+      el.style.setProperty('--cloud', range(cloud, 0, 0.4).toFixed(3));
+      el.style.setProperty('--swell', (reduced ? 1 : swell(cloud)).toFixed(3));
+      el.querySelectorAll('.thought__list li').forEach((li, j) => {
+        li.style.setProperty('--b', range(e, 0.55 + 0.08 * j, 0.8 + 0.08 * j).toFixed(3));
+      });
     });
 
     // HUD: age counter; the "how to move on" hint only while resting on step 1
-    const a = range(p, AGE[0][0], AGE[1][0]);
+    const a = range(p, at(AGE[0][0]), at(AGE[1][0]));
     age.textContent = String(Math.round(AGE[0][1] + a * (AGE[1][1] - AGE[0][1]))).padStart(2, '0');
     hint.classList.toggle('is-on', Math.abs(p - STEPS[0]) < 0.004);
     hud.style.opacity = 1 - range(p, ZOOM[0] - 0.04, ZOOM[0]);
@@ -321,5 +404,5 @@ export function initStory({ reduced, onSiteState }) {
   }
 
   render(0);
-  return { render, loadSite, hasVideo: () => hasVideo, el: story };
+  return { render, loadSite, cutTo, rest, snap: () => { jump = true; }, hasVideo: () => hasVideo, el: story };
 }

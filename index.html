@@ -42,6 +42,7 @@
         <img src="media/frames/k6.webp" alt="" data-frame="5" />
       </div>
       <video class="story__video" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+      <img class="story__cut" alt="" aria-hidden="true" data-cut />
       <!-- Memory cards sit inside the camera layer, under the snitch, so it flies in front of them -->
       <div class="story__memories" data-memories></div>
       <!-- The IBSU snitch (Kling): the golden IBSU logo whose own gold stripes flutter as wings, a keyed loop
@@ -75,7 +76,7 @@
   </section>
   <div id="hero-end" aria-hidden="true"></div>
 
-  <!-- No visible step indicator (owner, AIL-187): the five steps are behaviour only. Screen readers still hear "Step n of 5". -->
+  <!-- No visible step indicator (owner, AIL-187): the four steps (AIL-202) are behaviour only. Screen readers still hear "Step n of 4". -->
   <span class="sr-only" aria-live="polite" data-step-live></span>
   <!-- Shown once the site is open: back to the start of the intro -->
   <button class="replay nav__pill" type="button" data-replay hidden>

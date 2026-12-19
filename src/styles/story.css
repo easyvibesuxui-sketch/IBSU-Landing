@@ -17,6 +17,8 @@ html.js { overflow: hidden; overscroll-behavior: none; }
 .story__video { object-fit: cover; opacity: 0; transition: opacity .6s; }
 .story.has-video .story__video { opacity: 1; }
 .story.has-video .story__frames { visibility: hidden; }
+/* Going back a step: that step's still cross-fades over the film (story.js cutTo) */
+.story__cut { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; }
 
 .story__vignette {
   position: absolute; inset: 0; pointer-events: none;
@@ -47,7 +49,9 @@ html.js { overflow: hidden; overscroll-behavior: none; }
 .chapter__line .w { display: inline-block; }
 .chapter--right { left: auto; right: var(--gutter); text-align: right; }
 .chapter--right .chapter__n { justify-content: flex-end; }
-/* № 03 rests beside the memory cards (they start at 61 % of the width) */
+/* № 01 rests beside the open book on step 1, so it keeps to the right edge */
+@media (min-width: 721px) { .chapter--right { max-width: min(420px, 28vw); } }
+/* № 03 plays beside the memory cards as they leave (they start at 61 % of the width) */
 .chapter[data-chapter="2"] { max-width: min(640px, 57vw - var(--gutter)); }
 
 /* ─── Core memories: photo cards in a Kling-made gold frame (D v2) ───
@@ -95,14 +99,15 @@ html.js { overflow: hidden; overscroll-behavior: none; }
    keyed by scripts/d/thought_bubble.py). Only the question and the school names are real text, laid on the
    cloud's flat middle. The trail points down-right as generated; each layout turns it towards the friend's head. */
 .story__thoughts { position: absolute; inset: 0; pointer-events: none; }
-.thought { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; visibility: hidden; --pop: 0; }
+.thought { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; visibility: hidden; --trail: 0; --cloud: 0; --swell: 0; }
 .thought__cloud {
   --cw: clamp(345px, 27.5vw, 405px);   /* padding in % would follow the zero-width anchor, so it follows --cw */
   position: absolute; box-sizing: border-box; width: var(--cw); min-height: calc(var(--cw) * 620 / 935);
   display: grid; align-content: center; padding: calc(var(--cw) * .115) calc(var(--cw) * .125) calc(var(--cw) * .125) calc(var(--cw) * .13);
   background: center / 100% 100% no-repeat; color: var(--ink-warm);
   filter: drop-shadow(0 16px 26px rgba(30, 20, 5, .35));
-  transform: scale(calc(.86 + .14 * var(--pop))); transition: none;
+  /* the cloud swells out of its trail (story.js: --cloud fades it in, --swell is a soft spring 0 → 1) */
+  opacity: var(--cloud); transform: scale(calc(.5 + .5 * var(--swell))); transform-origin: var(--from, 50% 100%); transition: none;
 }
 :lang(ka) .thought__cloud { --cw: clamp(360px, 28vw, 410px); }
 .thought__q { margin: 0 0 9px; text-align: center; font: italic 400 1.04rem/1.1 var(--serif); color: color-mix(in srgb, var(--ink-warm) 72%, #7a5410); }
@@ -110,6 +115,7 @@ html.js { overflow: hidden; overscroll-behavior: none; }
 /* Each school is its own button: the Kling felt capsule (rest) 9-sliced as a border image, so its round gold ends
    stay round and the felt middle stretches with the name; the lit Kling capsule fades in on hover and focus */
 .thought__list { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; text-align: center; }
+.thought__list li { --b: 1; opacity: var(--b); transform: translateY(calc((1 - var(--b)) * 7px)); }   /* buttons arrive one by one */
 .thought__school {
   --bt: .62em; --bs: 1.3em;           /* border-image widths keep the art's slice ratio (56 : 116 of 228 px) */
   position: relative; display: block; box-sizing: border-box;
@@ -135,13 +141,14 @@ html.js { overflow: hidden; overscroll-behavior: none; }
 .thought__trail {
   position: absolute; width: 64px; aspect-ratio: 189 / 198;
   background: center / contain no-repeat;
-  filter: drop-shadow(0 8px 12px rgba(30, 20, 5, .3)); opacity: var(--pop);
+  filter: drop-shadow(0 8px 12px rgba(30, 20, 5, .3)); opacity: var(--trail);
+  transform: scale(calc(.3 + .7 * var(--trail))); transform-origin: var(--head, 100% 100%);   /* grows out of the head */
 }
 /* Boy (left of the pair): the cloud floats to the left of his head, the trail runs down-right to it;
    girl: the cloud floats to the right of her head, the trail (mirrored) runs down-left to it */
-.thought--boy .thought__cloud { right: 100px; top: -60px; }   /* low enough to clear the IBSU logo at 1280 × 720 */
+.thought--boy .thought__cloud { right: 100px; top: -60px; --from: 100% 60%; }   /* low enough to clear the IBSU logo at 1280 × 720 */
 .thought--boy .thought__trail { left: -102px; top: -46px; }
-.thought--girl .thought__cloud { left: 96px; top: -96px; }
+.thought--girl .thought__cloud { left: 96px; top: -96px; --from: 0% 70%; }
 .thought--girl .thought__trail { left: 38px; top: -52px; scale: -1 1; }
 
 /* ─── The IBSU snitch (D v2, Kling) ───
@@ -239,9 +246,9 @@ html.js { overflow: hidden; overscroll-behavior: none; }
   :lang(ka) .thought__school { font-size: .66rem; line-height: 1.2; }
   :lang(ka) .thought__q { font-size: .82rem; }
   .thought__trail { width: 46px; }
-  .thought--boy .thought__cloud { right: auto; left: -13px; top: 96px; }
+  .thought--boy .thought__cloud { right: auto; left: -13px; top: 96px; --from: 15% 0%; }
   .thought--boy .thought__trail { left: 18px; top: 46px; scale: -1 -1; }
-  .thought--girl .thought__cloud { left: auto; right: -14px; top: 230px; }   /* clear of the boy's taller bubble (3 buttons) */
+  .thought--girl .thought__cloud { left: auto; right: -14px; top: 230px; --from: 85% 0%; }   /* clear of the boy's taller bubble (3 buttons) */
   .thought--girl .thought__trail { left: -46px; top: 170px; scale: 1 -1; }
   .story__hud { padding-bottom: max(32px, calc(env(safe-area-inset-bottom) + 16px)); }
   .story__hint { display: none; }
