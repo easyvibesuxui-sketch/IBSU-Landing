@@ -45,8 +45,10 @@ const HEADS = {
   girl: [[436, 0.59, 0.27], [450, 0.595, 0.26], [465, 0.604, 0.264], [530, 0.602, 0.264]],
 };
 const AGE = [[0.15, 6], [0.6, 18]];
-// The Kling snitch: a keyed wing-beat loop (media/snitch-sprite.*, scripts/d/snitch_sprite.py) played in real time
-const FLAP_FPS = 54;              // the generated beat is slow (1.4 s); a snitch flutters (≈0.6 s per beat)
+// The Kling snitch: the IBSU logo's own gold stripes are its wings; a keyed wing-beat loop (media/snitch-sprite.*,
+// scripts/d/snitch_sprite.py) played in real time
+const FLAP_FPS = 30;              // the generated beat takes 1.65 s; played at ≈1.3 s per beat
+const FIREFLY_LIFT = 0.42;        // the logo sits this many firefly-body widths above the film's firefly
 
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -180,7 +182,10 @@ export function initStory({ reduced, onSiteState }) {
       const s = 1 - 0.88 * dive * dive;
       // On a phone the crop follows the friends and the film's firefly is mostly off screen, so the snitch keeps
       // to the screen edge nearest to it, up in the clear band above the friends' heads, until it flies into view.
-      let sx = ox + x * fw, sy = oy + y * fh;
+      // The film's own firefly (a bulb with two pale light wings above it) flies under the logo: the logo rides a
+      // little higher than the bulb so its globe and lettering hide those light wings and the trail comes out from
+      // under IBSU. On the laptop it settles exactly on the path again.
+      let sx = ox + x * fw, sy = oy + y * fh - FIREFLY_LIFT * size * fw * 1.3 * (1 - settle);
       if (phone && settle === 0) {
         const m = w * 0.5 + 6;
         const cx = Math.min(geo.W - m, Math.max(m, sx));
