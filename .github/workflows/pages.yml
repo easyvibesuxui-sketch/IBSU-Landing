@@ -5,7 +5,8 @@ name: Deploy to GitHub Pages
 #   B (claude/ibsu-landing-b)    → /IBSU-Landing/b/
 #   C (claude/ibsu-landing-c)    → /IBSU-Landing/c/
 #   D (claude/ibsu-landing-d)    → /IBSU-Landing/d/
-# Pushes to B, C and D trigger this workflow via workflow_dispatch (see trigger-pages.yml there).
+#   F (claude/ibsu-landing-f)    → /IBSU-Landing/f/
+# Pushes to B, C, D and F trigger this workflow via workflow_dispatch (see trigger-pages.yml there).
 on:
   push:
     branches: [claude/nifty-heisenberg-aqmakx]
@@ -42,6 +43,10 @@ jobs:
         with:
           ref: claude/ibsu-landing-d
           path: d
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/ibsu-landing-f
+          path: f
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -57,6 +62,9 @@ jobs:
       - name: Build D
         working-directory: d
         run: npm ci && npm run build
+      - name: Build F
+        working-directory: f
+        run: npm ci && npm run build
       - name: Combine
         run: |
           mkdir site
@@ -67,6 +75,8 @@ jobs:
           cp -r c/dist/. site/c/
           mkdir site/d
           cp -r d/dist/. site/d/
+          mkdir site/f
+          cp -r f/dist/. site/f/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
