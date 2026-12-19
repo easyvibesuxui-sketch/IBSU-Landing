@@ -5,3 +5,11 @@ assets-src/cand/
 assets-src/d/story-baked.mp4
 assets-src/d/k*-baked.png
 __pycache__/
+
+# F: local engine test fixtures (never shipped)
+public/_dev/
+public/media/f/_dev/
+
+# F: local check scripts and run state (never shipped)
+_shots/
+.f-build-state.md

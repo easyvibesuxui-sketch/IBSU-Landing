@@ -1,33 +1,26 @@
-# IBSU — Applicants landing
+# IBSU F · paper-cut parallax landing
 
-This is a storytelling landing page for applicants to International Black Sea University. Scrolling drives a video: a child reads in the dark, grows up while core memories drift past, then opens the IBSU site on a laptop. The laptop screen then becomes the live hero with the **Start** button, followed by programmes, admission, tuition, dates and FAQ. The page is in English and Georgian.
+One long scroll story in four cut-paper scenes (AIL-207, plan AIL-203):
 
-```bash
-npm install
-npm run dev       # local dev
-npm run encode    # rebuild web media from assets-src/ (Kling sources)
-npm run build     # static site in dist/
-```
+1. The first page: a boy and a girl read a book; the IBSU snitch flies out of it.
+2. Memories: four memory boxes open one by one.
+3. "What will I study?": the label, and the school pennants (desktop) or paper tags (narrow screens), each a link to its IBSU school page (same pages as D).
+4. They walk to the laptop; the view pushes into the screen, the screen tears open and the IBSU site (`/d/ibsu/`) takes over.
 
-## Stack
-- Vite with vanilla JS
-- GSAP ScrollTrigger and Lenis
-- Self-hosted fonts via @fontsource
+Every picture is a Kling layer from `/opt/projects/knowledge/artifacts/ibsu/f/assets/` (desktop set in `public/media/f/d`, phone set in `public/media/f/p`, snitch sprite, logo, memory photos and the site screenshot in `public/media/f/x`). Code only places and moves them, and draws the real text on 9-slice Kling paper.
 
-| Path | What it holds |
-|---|---|
-| `src/content/{en,ka}.json` | All copy. The DOM is built once and language switches rewrite every `data-i18n` node. |
-| `src/story.js` | Scroll-scrubbed story: the video (or a keyframe crossfade), chapters, memory orbs, and the screen-to-hero transition. |
-| `src/render.js` | Builds the section lists from the content files. |
-| `src/main.js` | Smooth scrolling, reveals and parallax. |
+## Run
 
-The story timeline is set by the constants at the top of `src/story.js`.
+    npm ci
+    npm run dev        # http://localhost:5173
+    npm run build      # dist/ (relative base, works under /IBSU-Landing/f/)
+    npx vite preview
 
-## Media
-The Kling sources go in `assets-src/`, and `npm run encode` writes `public/media/`:
-- `assets-src/clips/c1.mp4` … `c4.mp4` become `story-{1080,720}.webm` (VP9, preferred) and `.mp4` (H.264 fallback). They are encoded with a short GOP (keyframe every 8 frames), so scrubbing seeks quickly.
-- `assets-src/keyframes/k1.png` … `k5.png` become `frames/k*.webp`. These are used as the fallback before the video loads and for reduced motion.
-- `assets-src/memories/{kindergarten,school,sport,parents,grandparents,friends}.png` become the memory orbs.
+## Code
 
-## Content
-The copy in `src/content/{en,ka}.json` and the programme and fee data in `src/content/programs.js` come from [ibsu.edu.ge/entrant](https://ibsu.edu.ge/entrant/) as of 2026-09-28. That covers fees, internal grants, code 064, trainings and contacts. Re-check these every admission season.
+- `src/engine.js`: sticky stages, depth planes P0-P5 (scroll speed, pointer depth, paper hinge), per-scene lazy loading, one rAF loop (transform and opacity only), reduced-motion still scenes.
+- `src/scenes.js`: the four scenes, their layers, interactions and the snitch paths.
+- `src/main.js`: Lenis, the snitch layer, the site frame at the end, keyboard focus, skip and replay.
+- `src/styles/f.css`, `src/content/{en,ka}.json`, `src/i18n.js` (EN / GE toggle, as in D).
+
+For checks, `window.F.go('memories', 0.5)` scrolls the story to a scene and its progress.
