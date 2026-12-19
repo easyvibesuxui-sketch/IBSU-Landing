@@ -121,8 +121,8 @@ html.js { overflow: hidden; overscroll-behavior: none; }
 }
 /* Boy (left of the pair): the cloud floats to the left of his head, the trail runs down-right to it;
    girl: the cloud floats to the right of her head, the trail (mirrored) runs down-left to it */
-.thought--boy .thought__cloud { right: 100px; top: -96px; }
-.thought--boy .thought__trail { left: -102px; top: -62px; }
+.thought--boy .thought__cloud { right: 100px; top: -60px; }   /* low enough to clear the IBSU logo at 1280 × 720 */
+.thought--boy .thought__trail { left: -102px; top: -46px; }
 .thought--girl .thought__cloud { left: 96px; top: -96px; }
 .thought--girl .thought__trail { left: 38px; top: -52px; scale: -1 1; }
 
