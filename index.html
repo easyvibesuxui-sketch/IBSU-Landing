@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title data-i18n="meta.title">IBSU — Applicants</title>
   <meta name="description" data-i18n-attr="content:meta.description" content="" />
-  <meta name="theme-color" content="#00205c" />
-  <link rel="preload" as="image" href="media/f/d/s1-sky.webp" media="(min-width: 721px)" fetchpriority="high" />
-  <link rel="preload" as="image" href="media/f/p/s1-sky.webp" media="(max-width: 720px)" fetchpriority="high" />
+  <meta name="theme-color" content="#f6f2ec" />
+  <link rel="preload" as="image" href="media/f/bg/bg-still.webp" fetchpriority="high" />
 </head>
 <body>
   <a class="skip-link" href="#site" data-skip data-i18n="nav.skip">Skip the story</a>
@@ -30,15 +29,18 @@
     </div>
   </header>
 
+  <!-- The one quiet background behind all four steps: the Kling paper landscape loop (main.js picks video or still) -->
+  <div class="bg" data-bg aria-hidden="true"><span class="bg__grain"></span></div>
+
   <h1 class="sr-only" data-i18n="hero.title">Georgia’s first English-language university.</h1>
 
-  <!-- The story: four cut-paper scenes (src/scenes.js), every picture a Kling layer -->
+  <!-- The story: four steps of Kling subjects in front of the background (src/scenes.js) -->
   <main class="picture" data-picture data-i18n-attr="aria-label:story.label" aria-label="IBSU story"></main>
 
   <!-- The IBSU snitch (D's Kling sprite) flies across the scenes -->
   <div class="snitch" data-snitch aria-hidden="true"><span class="snitch__fly"></span><img class="snitch__logo" alt="" /></div>
 
-  <!-- The IBSU site shows through the torn laptop screen at the end and then becomes the page -->
+  <!-- The IBSU site: the laptop screen grows to fill the view, cross-fades to it, and it becomes the page -->
   <div class="site" id="site" data-site aria-hidden="true">
     <iframe title="IBSU — Study at IBSU" tabindex="-1"></iframe>
   </div>

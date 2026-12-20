@@ -3,7 +3,6 @@ import Lenis from 'lenis';
 import '@fontsource-variable/source-serif-4/opsz.css';
 import '@fontsource-variable/source-serif-4/opsz-italic.css';
 import '@fontsource-variable/hanken-grotesk';
-import '@fontsource/spline-sans-mono/500.css';
 import '@fontsource/noto-sans-georgian/georgian-400.css';
 import '@fontsource/noto-sans-georgian/georgian-600.css';
 import '@fontsource/noto-serif-georgian/georgian-400.css';
@@ -27,8 +26,8 @@ const nav = document.querySelector('.nav');
 const live = document.querySelector('[data-step-live]');
 
 let avoidVer = 0; // bumped whenever text boxes may have moved (resize, language, fonts)
-// ── The IBSU snitch (D's Kling sprite: the golden logo whose own gold stripes beat as wings). One fixed layer
-// above every scene, so it can cross the torn joins; each scene says where it wants it (stage fractions).
+// ── The IBSU snitch (D's Kling sprite: the golden logo whose own gold stripes beat as wings), the one gold thing
+// on screen. One fixed layer above every step; each step says where it wants it (stage fractions).
 const snitch = (() => {
   const el = document.querySelector('[data-snitch]');
   const fly = el.querySelector('.snitch__fly');
@@ -37,10 +36,10 @@ const snitch = (() => {
   const cx = SPRITE.logo[0] + SPRITE.globe[0] * SPRITE.logo[2], cy = SPRITE.logo[1] + SPRITE.globe[1] * SPRITE.logo[3];
   Object.assign(logo.style, { left: `${SPRITE.logo[0] * 100}%`, top: `${SPRITE.logo[1] * 100}%`, width: `${SPRITE.logo[2] * 100}%` });
   let wants = new Map(), loaded = false, last = null, dodge = { x: 0, y: 0 }, spin = 0, hide = 0, lastNow = 0;
-  // F4 · it never covers text: each scene's text papers (plates, memory labels, the ribbon, pennant and tag
-  // patches) are measured once the scene stands, in stage coordinates (no layout reads per frame); the snitch
-  // fades out while it crosses one of them and comes back on the far side
-  const TEXT = '.plate, .mbox__label, .ribbon, .pen__body, .tag__body';
+  // F4 · it never covers text: each step's text (the line, memory captions, the label, pennant and tag patches)
+  // is measured once the step stands, in stage coordinates (no layout reads per frame); the snitch fades out while
+  // it crosses one of them and comes back on the far side
+  const TEXT = '.line__text, .mbox__label, .study-q, .pen__body, .tag__body';
   const boxes = (sc) => {
     const pass = sc.dp >= 0.15 ? 2 : 1; // pass 1 as the scene arrives, pass 2 once every pop-up has settled
     if (sc.avoidVer === avoidVer && sc.avoidPass >= pass) return sc.avoid;
@@ -75,7 +74,7 @@ const snitch = (() => {
       if (!pick) { el.style.opacity = '0'; el.style.visibility = 'hidden'; last = null; hide = 0; return; }
       load();
       const size = pick.size || (mode() === 'phone' ? 92 : 124);
-      const off = Math.max(0, -pick.scene.dp) * vh;
+      const off = 0; // stages are fixed in v2: nothing slides in under the snitch
       let x = pick.x * vw, y = pick.y * vh + off;
       // I8 · it darts away from a pointer that comes within 120 px, then springs back
       const dx = x - pointer.cx, dy = y - pointer.cy, d = Math.hypot(dx, dy);
@@ -112,17 +111,79 @@ const snitch = (() => {
   };
 })();
 
-// ── The IBSU site: it loads in a frame near the end, shows through the rip, then becomes the page (as in D)
+// ── The background: one Kling paper landscape loop behind all four steps (spec v2 section 4.1, AIL-214).
+// WCAG 2.2.2 without a pause button: it plays 5 s on load and then rests on its frame; it plays again while the
+// visitor scrolls and eases to a stop about 3 s after the scroll ends (slower over the last second, then pause).
+// Paused while the tab is hidden and once the IBSU site takes over. Reduced motion or Save-Data: the still only.
+const bg = (() => {
+  const el = document.querySelector('[data-bg]');
+  const saveData = !!navigator.connection?.saveData;
+  const STILL = 'media/f/bg/bg-still.webp';
+  // the existing Kling grain tile, over the background only (multiply, about 5 %), keeps the upscaled paper crisp
+  el.querySelector('.bg__grain').style.backgroundImage = 'url(media/f/d/grain.webp)';
+  let video = null;
+  if (reduced || saveData) {
+    const img = document.createElement('img');
+    img.className = 'bg__media';
+    img.alt = ''; img.src = STILL; img.decoding = 'async';
+    el.prepend(img);
+  } else {
+    video = document.createElement('video');
+    video.className = 'bg__media';
+    Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'auto', poster: STILL, disablePictureInPicture: true });
+    video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
+    [['media/f/bg/bg-loop.webm', 'video/webm'], ['media/f/bg/bg-loop.mp4', 'video/mp4']].forEach(([src, type]) => {
+      const so = document.createElement('source'); so.src = src; so.type = type; video.append(so);
+    });
+    el.prepend(video);
+  }
+  const RUN = 2000, EASE_OUT = 1000; // full speed until RUN after the last scroll, then slower over EASE_OUT
+  let until = performance.now() + 5000 - EASE_OUT; // first 5 s on load
+  let held = false, endK = 0, rate = 1, playing = false;
+  const tick = (now) => {
+    if (!video) return;
+    const left = until + EASE_OUT - now;
+    const want = !held && endK < 1 && !document.hidden && left > 0;
+    if (want) {
+      const r = left >= EASE_OUT ? 1 : Math.max(0.2, Math.round((left / EASE_OUT) * 20) / 20);
+      if (r !== rate) { rate = r; video.playbackRate = r; }
+      if (!playing) { playing = true; video.play().catch(() => { playing = false; }); }
+    } else if (playing) { playing = false; video.pause(); }
+  };
+  addEventListener('scroll', () => { until = Math.max(until, performance.now() + RUN); }, { passive: true });
+  document.addEventListener('visibilitychange', () => tick(performance.now()));
+  return {
+    tick,
+    // the laptop screen fills the view: the loop stops and fades out (k 0 -> 1)
+    end(k) {
+      if (k === endK) return;
+      endK = k;
+      el.style.opacity = k > 0 ? (1 - k).toFixed(3) : '';
+      el.style.visibility = k >= 1 ? 'hidden' : '';
+    },
+    hold(on) { held = on; },
+  };
+})();
+
+// ── The IBSU site: it loads in a frame near the end; once the laptop screen fills the view the photo on it
+// cross-fades to the live site, which then becomes the page (as in D)
 let lenis = null;
+let siteK = -1;
 const site = {
   load() { if (!frame.src) frame.src = SITE_URL; },
-  reveal(on) { siteEl.classList.toggle('is-shown', on); },
+  reveal(k) {
+    if (k === siteK) return;
+    siteK = k;
+    siteEl.classList.toggle('is-shown', k > 0);
+    siteEl.style.opacity = k > 0 && k < 1 ? k.toFixed(3) : '';
+  },
   open(on) {
     root.classList.toggle('site-open', on);
     siteEl.setAttribute('aria-hidden', String(!on));
     frame.tabIndex = on ? 0 : -1;
     replay.hidden = !on;
     nav.dataset.phase = on ? 'site' : 'story';
+    bg.hold(on);
     if (on) {
       lenis?.stop();
       try { frame.contentWindow?.postMessage('ibsu:reveal', new URL(SITE_URL).origin); } catch {}
@@ -133,21 +194,20 @@ const site = {
 frame.addEventListener('load', () => { if (root.classList.contains('site-open')) { try { frame.contentWindow?.postMessage('ibsu:reveal', new URL(SITE_URL).origin); } catch {} } });
 
 const E = createEngine({ reduced });
-const scenes = buildScenes(E, snitch, site);
+const scenes = buildScenes(E, snitch, site, bg);
 scenes.forEach((s) => picture.append(s.section));
 initI18n();
 
 if (!reduced) lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true, syncTouch: false, autoRaf: false });
 E.onFrame((f) => snitch.render(f));
+E.onFrame(({ now }) => bg.tick(now));
 
-// Screen readers hear "Step n of 4" when the story reaches a new step (no visible step counter: owner rule)
+// Screen readers hear "Step n of 4" when the story reaches a new step (no visible step counter: owner rule).
+// Every step is light in v2, so the nav keeps one look (no tone switch).
 let step = -1;
 E.onFrame(({ scenes: list }) => {
   let k = 0;
   list.forEach((s, i) => { if (s.dp > -0.5) k = i; });
-  let top = 0;
-  list.forEach((s, i) => { if (s.dp > -0.06) top = i; });
-  nav.dataset.tone = ['dark', 'light', 'dark', 'light'][top];
   if (k !== step) { step = k; live.textContent = t('story.stepOf').replace('{n}', k + 1).replace('{total}', list.length); }
 });
 onLangChange(() => { step = -1; avoidVer++; });
@@ -192,7 +252,7 @@ laptop.screen.addEventListener('click', () => {
   scrollToY(maxY(), true);
 });
 
-// The story nav fades out while the rip opens (laptop q 0.90 to 0.95), so only the photo's own header is there
+// The story nav fades out while the photo cross-fades to the site (laptop q 0.90 to 0.95), so only the site's header is there
 // when the site takes over. Once gone it leaves the tab order and the AX tree; scrolling back brings it back.
 const NAV_FADE = [0.9, 0.95];
 let navO = 1;
@@ -217,9 +277,9 @@ document.querySelectorAll('[data-skip]').forEach((a) => a.addEventListener('clic
 // Replay the intro: close the site and start again from the first page
 replay.addEventListener('click', () => {
   site.open(false);
-  site.reveal(false);
+  site.reveal(0);
   scrollToY(0);
-  E.measure(); // redraws every scene once, so the laptop scene drops its end state (rip) even while off screen
+  E.measure(); // redraws every scene once, so the laptop scene drops its end state even while off screen
   setNav(1);
   document.querySelector('.nav__logo')?.focus({ preventScroll: true });
 });
