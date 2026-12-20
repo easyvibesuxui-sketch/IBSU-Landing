@@ -242,8 +242,10 @@ function doors(b, key) {
       if (my !== token) return;
       const other = v === clips.o ? clips.c : clips.o;
       other.pause();
+      // clip to clip is a cut on the new clip's first frame (it starts where the doors are), never a fade: a fade
+      // would show the closed poster under the window for a frame (AIL-224 F1)
       other.classList.add('is-instant'); other.classList.remove('is-shown');
-      v.classList.remove('is-instant'); v.classList.add('is-shown');
+      v.classList.add('is-instant', 'is-shown');
       active = v;
       showStill(false, false); // the clip covers the window from now on (its last frame stays on screen)
       shown?.();
@@ -447,7 +449,12 @@ function sceneStudy(E, snitch) {
     li.style.setProperty('--i', String(idx));
     list.append(li);
   });
-  s.add({ name: 'tags', src: null, x: 50, y: 22, ay: 0, w: 'min(560px, calc(100vw - 40px))', cls: 'tags-layer', children: [list], phone: { y: '156px', w: 'min(350px, calc(100vw - 40px))' } });
+  const tagsL = s.add({ name: 'tags', src: null, x: 50, y: 22, ay: 0, w: 'min(560px, calc(100vw - 40px))', cls: 'tags-layer', children: [list], phone: { y: '156px', w: 'min(350px, calc(100vw - 40px))' } });
+  // bottom of the phone tag column in stage px (it grows with the Georgian names and on narrow phones)
+  let tagsBottom = 0;
+  const tagsMeasure = () => { tagsBottom = tagsL.el.offsetTop + tagsL.el.offsetHeight; };
+  if (window.ResizeObserver) new ResizeObserver(tagsMeasure).observe(tagsL.el);
+  s.measure = tagsMeasure;
   s.links = [...pennants, ...list.querySelectorAll('a')];
   s.links.forEach((a) => {
     a.dataset.focusQ = '0.5';
@@ -466,7 +473,7 @@ function sceneStudy(E, snitch) {
   s.clip.append(q);
 
   let down = false;
-  s.update = ({ q: sq, dp, still }) => {
+  s.update = ({ q: sq, dp, vh, still }) => {
     // pennants and tags unroll from the top once the step has nearly arrived (time-based, staggered)
     const want = still || dp > -0.25;
     if (want !== down && (want || dp < -0.7)) { down = want; s.section.classList.toggle('is-down', down); }
@@ -479,8 +486,19 @@ function sceneStudy(E, snitch) {
     const ang = Math.PI * (1.05 + u * 2.3);
     const cx = lerp(-0.1, 1.1, smooth(u)), rx = 0.2 * Math.sin(Math.PI * u);
     const x = cx + Math.cos(ang) * rx * 0.6;
-    // (phone: the tags fill the top of the screen, so it loops low, over the kids)
-    const y = (isPhone() ? 0.8 : 0.16) + Math.sin(ang) * (isPhone() ? 0.05 : 0.09) * Math.sin(Math.PI * u) + (1 - Math.sin(Math.PI * u)) * -0.08;
+    const arc = Math.sin(Math.PI * u);
+    let y;
+    if (isPhone()) {
+      // phone: the tags fill the top of the screen, so it loops low, over the kids, and its body (about 21 px above
+      // the globe with the bob) stays under the last tag; on short phones the loop gets flatter (AIL-224 F3)
+      const H = vh || innerHeight, CLEAR = 29;
+      const amp = Math.min(0.05 * H, Math.max(0, (H - tagsBottom - 70) / 2));
+      const base = Math.max(0.8 * H, tagsBottom + CLEAR + amp);
+      const lift = Math.max(0, Math.min(0.08 * H, base - tagsBottom - CLEAR));
+      y = (base + Math.sin(ang) * amp * arc - (1 - arc) * lift) / H;
+    } else {
+      y = 0.16 + Math.sin(ang) * 0.09 * arc + (1 - arc) * -0.08;
+    }
     snitch.want(s, { x, y, s: 1, o: 1, fly: 1 });
   };
   return s;

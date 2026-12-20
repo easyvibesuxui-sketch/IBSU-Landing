@@ -114,10 +114,11 @@ const snitch = (() => {
 // ── The background: one Kling paper landscape loop behind all four steps (spec v2 section 4.1, AIL-214).
 // WCAG 2.2.2 without a pause button: it plays 5 s on load and then rests on its frame; it plays again while the
 // visitor scrolls and eases to a stop about 3 s after the scroll ends (slower over the last second, then pause).
-// Paused while the tab is hidden and once the IBSU site takes over. Reduced motion or Save-Data: the still only.
+// Paused while the tab is hidden and once the IBSU site takes over. Reduced motion, Save-Data or 2g: the still only.
 const bg = (() => {
   const el = document.querySelector('[data-bg]');
-  const saveData = !!navigator.connection?.saveData;
+  // the same test as the memory clips (NO_CLIPS): Save-Data and 2g get the still only (AIL-224 F2)
+  const saveData = !!navigator.connection?.saveData || /2g$/.test(navigator.connection?.effectiveType || '');
   const STILL = 'media/f/bg/bg-still.webp';
   // the existing Kling grain tile, over the background only (multiply, about 5 %), keeps the upscaled paper crisp
   el.querySelector('.bg__grain').style.backgroundImage = 'url(media/f/d/grain.webp)';
