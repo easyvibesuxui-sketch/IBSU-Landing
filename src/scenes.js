@@ -189,7 +189,11 @@ function sceneRead(E, snitch) {
     if (s.flight !== null) f = Math.max(f, clamp((now - s.flight) / 2600));
     if (f <= 0 || f >= 1 || still) { snitch.want(s, null); return; }
     const [bx, by] = s.book || [0.42, 0.7];
-    const [x, y] = bpath([[bx, by - 0.04], [bx + 0.1, by - 0.42], [0.72, 0.12], [1.12, -0.12]], EASE.inOut(f));
+    // it flies out over the top of the plate (desktop) or out to the right under it (phone, where the plate
+    // spans the width), so it never parks on the text
+    const P = isPhone() ? [[bx, by - 0.04], [bx + 0.14, by - 0.3], [0.86, 0.44], [1.16, 0.38]]
+      : [[bx, by - 0.04], [bx + 0.04, by - 0.52], [0.5, -0.02], [1.12, -0.14]];
+    const [x, y] = bpath(P, EASE.inOut(f));
     snitch.want(s, { x, y, s: lerp(0.35, 1, range(f, 0, 0.18)), o: range(f, 0, 0.12) });
   };
   return s;
@@ -269,7 +273,9 @@ function sceneMemories(E, snitch) {
     // the snitch comes back from the top right and visits each box as its doors open
     const T = s.tops || [[0.2, 0.4], [0.4, 0.4], [0.6, 0.4], [0.8, 0.4]];
     const keys = [[0.02, 1.12, -0.1]];
-    T.forEach(([x, y], i) => { keys.push([BEATS[i] - 0.02, x, y - 0.03], [BEATS[i] + 0.08, x, y - 0.03]); });
+    // it settles on the roof of each box (below the plate, above the label of the box over it on phone)
+    const dy = isPhone() ? 0.035 : 0.06;
+    T.forEach(([x, y], i) => { keys.push([BEATS[i] - 0.02, x, y + dy], [BEATS[i] + 0.08, x, y + dy]); });
     keys.push([0.92, -0.14, 0.05]);
     if (q <= 0.02 || q >= 0.92) { snitch.want(s, null); return; }
     const [x, y, fly] = hop(keys, q, 0.08);
@@ -287,7 +293,7 @@ const TILT = [-2, 1.5, -1, 2, -1.5];
 // Text patches (x, y, w, h) per file, measure.json
 const PEN_PATCH = { navy: [0.2567, 0.3015, 0.5134, 0.318], blue: [0.2462, 0.3076, 0.5192, 0.3186], amber: [0.2471, 0.3031, 0.5171, 0.3216], pink: [0.2649, 0.307, 0.5075, 0.318], yellow: [0.2548, 0.305, 0.5133, 0.3216] };
 const PEN_SIZE = { navy: [261, 544], blue: [260, 543], amber: [263, 541], pink: [268, 544], yellow: [263, 541] };
-const TAG_PATCH = { navy: [0.2226, 0.0756, 0.5661, 0.6977], blue: [0.2316, 0.1538, 0.5253, 0.6978], amber: [0.2208, 0.0756, 0.5677, 0.7035], pink: [0.2212, 0.0647, 0.5241, 0.7588], yellow: [0.2225, 0.0813, 0.5559, 0.6888] };
+const TAG_PATCH = { navy: [0.2226, 0.0756, 0.5661, 0.6977], blue: [0.2316, 0.1538, 0.5253, 0.6978], amber: [0.2208, 0.0756, 0.5677, 0.7035], pink: [0.2212, 0.0647, 0.5241, 0.7588], yellow: [0.1683, 0.0116, 0.6296, 0.711] };
 const TAG_SIZE = { navy: [900, 157], blue: [900, 169], amber: [900, 157], pink: [900, 160], yellow: [900, 165] };
 
 function slices(patch, size) {
@@ -412,7 +418,8 @@ function sceneStudy(E, snitch) {
     const ang = Math.PI * (1.05 + u * 2.3);
     const cx = lerp(-0.1, 1.1, smooth(u)), rx = 0.2 * Math.sin(Math.PI * u);
     const x = cx + Math.cos(ang) * rx * 0.6;
-    const y = (isPhone() ? 0.2 : 0.16) + Math.sin(ang) * 0.09 * Math.sin(Math.PI * u) + (1 - Math.sin(Math.PI * u)) * -0.08;
+    // (phone: the tags fill the top of the screen, so it loops low, over the kids)
+    const y = (isPhone() ? 0.8 : 0.16) + Math.sin(ang) * (isPhone() ? 0.05 : 0.09) * Math.sin(Math.PI * u) + (1 - Math.sin(Math.PI * u)) * -0.08;
     snitch.want(s, { x, y, s: 1, o: 1, fly: 1 });
   };
   s.string = string;
@@ -422,6 +429,8 @@ function sceneStudy(E, snitch) {
 // ═══════════════════════════ S4 · The next chapter, and the ending ═══════════════════════════
 const SCREEN = [0.3, 0.052, 0.357, 0.337]; // s4-desk screen (measure.json)
 const KX = [0.2, 0.4, 0.7, 1, 1.4]; // phone camera pan per plane (Aurelia S4)
+const SEAT = [0.273, 0.732]; // centres of the seated boy and girl across s4-seated (alpha mass)
+const SHOT = { d: [1440, 1700], p: [390, 1000] }; // site photos media/f/{d,p}/site-shot.webp, in CSS px of the page
 
 function sceneLaptop(E, snitch, site) {
   const s = shell(E, { id: 'laptop', life: 440, dwell: 440, tear: 'tear-grey', label: 'ch-3' });
@@ -457,24 +466,26 @@ function sceneLaptop(E, snitch, site) {
   const plateL = s.add({ name: 'plate-laptop', src: null, plane: 5, x: 6, ax: 0, y: 14, ay: 0, w: 'clamp(300px, 32vw, 460px)', children: [pl], phone: { x: 50, ax: 0.5, y: 10.5, w: 'calc(100vw - 28px)' } });
 
   // The laptop screen: a real button over the Kling screen. The snitch lands on it and becomes the plain logo,
-  // then a real screenshot of the IBSU site scrolls on it (it is the site, not drawn art).
+  // then a photo of the IBSU home page (the site, not drawn art) scrolls on it and comes back to its top.
   const screen = h('button', 'screen hit', { type: 'button', 'data-i18n-attr': 'aria-label:story.laptop', 'aria-label': t('story.laptop', 'en') });
   screen.dataset.focusQ = '0.5';
   const view = h('span', 'screen__view');
-  const shot = art('media/f/x/site-shot.webp', 'screen__shot');
+  const shot = art('site-shot', 'screen__shot');
   const slogo = art('media/f/x/logo-gold.webp', 'screen__logo');
   view.append(shot);
   screen.append(view, slogo);
   s.stage.append(screen);
 
-  // The rip: two halves of the full-screen screenshot pull apart on Kling torn paper and show the live site
+  // The rip: two halves of the full-screen photo pull apart on Kling torn paper and show the live site. The photo
+  // is the top of the home page at this screen size, placed exactly where the live site opens, so the halves and
+  // the gap between them show the same page.
   const rip = h('div', 'rip', { 'aria-hidden': 'true' });
   const halves = ['a', 'b'].map((k) => {
     const half = h('div', `rip__half rip__half--${k}`);
     const clipEl = h('div', 'rip__clip');
     const rs = h('div', 'rip__screen');
     const rv = h('span', 'screen__view');
-    const rshot = art('media/f/x/site-shot.webp', 'screen__shot');
+    const rshot = art('site-shot', 'screen__shot');
     rv.append(rshot); rs.append(rv); clipEl.append(rs);
     const edge = art('tear-cream', 'rip__edge');
     half.append(clipEl, edge);
@@ -485,20 +496,31 @@ function sceneLaptop(E, snitch, site) {
 
   let R = null; // geometry, from measure()
   s.measure = ({ vw, vh }) => {
-    const g = { ...desk.def, ...(isPhone() ? desk.def.phone : {}) };
+    const ph = isPhone();
+    const g = { ...desk.def, ...(ph ? desk.def.phone : {}) };
     const w = desk.el.offsetWidth, hh = desk.el.offsetHeight;
     const left = (g.x / 100) * vw - 0.5 * w, top = (g.y / 100) * vh - hh;
     const sx = left + SCREEN[0] * w, sy = top + SCREEN[1] * hh, sw = SCREEN[2] * w, sh = SCREEN[3] * hh;
-    const camEnd = isPhone() ? 1.6 * vw : 0;
+    const camEnd = ph ? 1.6 * vw : 0;
     const S = Math.max(vw / sw, vh / sh) * 1.04;
     R = { sx, sy, sw, sh, camEnd, S, vw, vh };
     Object.assign(screen.style, { left: `${sx}px`, top: `${sy}px`, width: `${sw}px`, height: `${sh}px` });
     cam.style.transformOrigin = `${sx + sw / 2 - camEnd}px ${sy + sh / 2}px`;
-    // the shot is 640 x 1600: how far it can scroll inside the screen
-    R.scrollMax = Math.max(0, 1 - (sh / sw) / 2.5);
+    // The site photo, in screen units: at the end of the push the screen is S times bigger, so a photo vw / S wide
+    // whose top sits vh / S above the screen centre fills the view exactly as the live site does. At rest it is
+    // scaled up (z0) about its top centre to fill the screen width.
+    const [cw, ch] = SHOT[ph ? 'p' : 'd'];
+    const colW = vw / S;
+    R.col = { l: (sw - colW) / 2, t: (sh - vh / S) / 2 };
+    R.z0 = sw / colW;
+    R.scrollPct = (Math.max(0, Math.min(0.8 * vh, ch - vh)) / ch) * 100;
+    const place = { left: `${(R.col.l / sw) * 100}%`, top: `${(R.col.t / sh) * 100}%`, width: `${(colW / sw) * 100}%` };
+    [shot, ...halves.map((H) => H.rshot)].forEach((img) => Object.assign(img.style, place));
     halves.forEach((H) => Object.assign(H.rs.style, { left: `${vw / 2 - (sw * S) / 2}px`, top: `${vh / 2 - (sh * S) / 2}px`, width: `${sw * S}px`, height: `${sh * S}px` }));
+    // where the two seated kids are in the room (stage px): the walk ends there
+    const sg = { ...seated.def, ...(ph ? seated.def.phone : {}) };
+    R.seat = SEAT.map((f) => (sg.x / 100) * vw + (f - 0.5) * seated.el.offsetWidth);
     // torn edges along the seam (desktop: vertical seam, phone: horizontal)
-    const ph = isPhone();
     halves.forEach((H, i) => {
       const len = ph ? vw * 1.3 : vh * 1.3, thick = len * (259 / 2560);
       Object.assign(H.edge.style, {
@@ -512,31 +534,44 @@ function sceneLaptop(E, snitch, site) {
     });
   };
 
-  const BEAT = { walk: [0.02, 0.36], land: [0.3, 0.42], seat: [0.34, 0.41], logo: [0.42, 0.46], shot: [0.47, 0.51], scroll: [0.51, 0.65], push: [0.66, 0.86], rip: [0.87, 0.97] };
+  const BEAT = { walk: [0.02, 0.36], seat: 0.365, land: [0.3, 0.42], logo: [0.42, 0.46], shot: [0.47, 0.51], scroll: [0.51, 0.6, 0.69], push: [0.66, 0.86], rip: [0.87, 0.97] };
   s.beat = BEAT;
   let opened = false;
-  s.update = ({ q, dp, vw, vh, still }) => {
+  let seatK = 0; // 0 = the walking pair, 1 = the seated pair (a short timed swap, never scrubbed by the scroll)
+  s.update = ({ q, dp, vw, vh, dt, still }) => {
     tearMotion(s, dp, vh);
     if (!R) return;
     const ph = isPhone();
-    const camX = still ? R.camEnd : (ph ? R.camEnd * EASE.inOut(range(q, 0.02, 0.4)) : 0);
-    // walk: x scrubbed by scroll, two frames swapped every 46 px, plus the puppet bob (distance-driven)
+    // walk: the boy goes from the door to his chair; the girl follows a step behind and in the last part of the
+    // walk goes round behind him to her own chair. Positions are scrubbed by the scroll; two frames swapped every
+    // 46 px of each child's own path, plus the puppet bob (distance-driven, so they stop when the scroll stops).
     const wq = still ? 1 : range(q, ...BEAT.walk);
-    const x0 = ph ? 0.1 * vw : -0.08 * vw, x1 = ph ? 1.86 * vw : 0.55 * vw;
-    [boy, girl].forEach((L, i) => {
-      const back = i ? (ph ? 0.12 : 0.05) * vw : 0;
-      const x = lerp(x0, x1, wq) - back;
-      const dist = Math.max(0, x - x0);
+    const [bEnd, gEnd] = R.seat;
+    const x0 = ph ? 0.1 * vw : -0.08 * vw, back = (ph ? 0.12 : 0.05) * vw;
+    const bx = lerp(x0, bEnd, wq);
+    const round = smooth(range(wq, 0.55, 1));
+    const gx = bx - back * (1 - round) + (gEnd - bEnd) * round;
+    // phone: the camera follows the pair (it starts once they reach the middle and frames the desk as they sit)
+    let camX = 0;
+    if (still) camX = R.camEnd;
+    else if (ph) {
+      const raw = (bx + gx) / 2 - lerp(0.5 * vw, (bEnd + gEnd) / 2 - R.camEnd, wq), k = 0.12 * vw;
+      camX = clamp(raw <= -k ? 0 : raw >= k ? raw : (raw + k) ** 2 / (4 * k), 0, R.camEnd);
+    }
+    // they reach the chairs, then the standing pair turns into the seated pair in a quick 250 ms swap
+    seatK = still ? 1 : clamp(seatK + ((q >= BEAT.seat ? 1 : -1) * (dt || 16)) / 250);
+    const swap = smooth(seatK);
+    [[boy, bx, x0], [girl, gx, x0 - back]].forEach(([L, x, start]) => {
+      const dist = Math.max(0, x - start);
       const phase = (dist / 46) * Math.PI;
       L.ex = x - camX * KX[3];
       L.ey = -Math.abs(Math.sin(phase)) * 7;
       L.er = Math.sin(phase) * 1.8;
-      const frameB = Math.floor(dist / 46) % 2 === 1;
-      L.el.classList.toggle('is-b', frameB);
-      L.eo = still ? 0 : 1 - range(q, ...BEAT.seat);
+      L.el.classList.toggle('is-b', Math.floor(dist / 46) % 2 === 1);
+      L.eo = still ? 0 : 1 - swap;
     });
-    seated.eo = still ? 1 : range(q, ...BEAT.seat) * (1 - range(q, 0.7, 0.8));
-    // phone: the camera pans with them; nearer planes pan more
+    seated.eo = still ? 1 : swap * (1 - range(q, 0.7, 0.8));
+    // phone: the room pans with the camera; nearer planes pan more
     s.layers.forEach((L) => {
       if (L === boy || L === girl || L.plane === 5) return;
       L.ex = -camX * KX[L.plane];
@@ -550,22 +585,25 @@ function sceneLaptop(E, snitch, site) {
     cam.style.transform = e > 0 ? `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${S.toFixed(4)})` : '';
     cam.classList.toggle('is-pushing', e > 0 && e < 1);
     fg.forEach((L) => { L.ey = e * 0.45 * vh; L.eo = 1 - e; });
-    screen.style.transform = `translate3d(${(-camX + (ph ? R.camEnd - camX : 0) * 0 + dx).toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${S.toFixed(4)})`;
-    // logo on the screen (the landed snitch), then the site screenshot scrolls
+    screen.style.transform = `translate3d(${(dx - camX).toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${S.toFixed(4)})`;
+    // logo on the screen (the landed snitch), then the site photo scrolls down a little and back to the top
     const lg = still ? 0 : range(q, ...BEAT.logo) * (1 - range(q, BEAT.shot[0], BEAT.shot[1]));
     slogo.style.opacity = lg.toFixed(3);
     const so = still ? 1 : range(q, ...BEAT.shot);
     view.style.opacity = so.toFixed(3);
-    const sc = still ? 0 : EASE.inOut(range(q, ...BEAT.scroll)) * 0.55;
-    const shift = `0 ${(-sc * R.scrollMax * 100).toFixed(2)}%`;
-    shot.style.translate = shift;
+    const [s0, s1, s2] = BEAT.scroll;
+    const sc = still ? 0 : EASE.inOut(range(q, s0, s1)) - EASE.inOut(range(q, s1, s2));
+    // as the screen grows the photo eases from filling the screen width to its exact place in the view
+    const z = R.z0 ** (1 - e), ty = -R.col.t * (1 - e);
+    const scroll = `scale(${z.toFixed(4)}) translate3d(0,${(-sc * R.scrollPct).toFixed(3)}%,0)`;
+    shot.style.transform = `translate3d(0,${ty.toFixed(2)}px,0) ${scroll}`;
     // the rip
     const r = still ? 0 : range(q, ...BEAT.rip);
     const ripping = r > 0;
     s.section.classList.toggle('is-ripping', ripping);
     if (ripping) site.load();
     halves.forEach((H, i) => {
-      H.rshot.style.translate = shift;
+      H.rshot.style.transform = `translate3d(0,${(ty * R.S).toFixed(2)}px,0) ${scroll}`;
       const d = EASE.in(r) * 0.62 * (ph ? vh : vw) * (i ? 1 : -1);
       H.half.style.transform = ph ? `translate3d(0,${d.toFixed(1)}px,0)` : `translate3d(${d.toFixed(1)}px,0,0)`;
       H.edge.style.opacity = range(r, 0, 0.06).toFixed(3);
@@ -580,14 +618,14 @@ function sceneLaptop(E, snitch, site) {
     const scrX = (R.sx + R.sw / 2 - camX) / vw, scrY = (R.sy + R.sh / 2) / vh;
     let x, y, sc2 = 1, fold = 0, fly = 1;
     if (q < 0.04) { snitch.want(s, null); return; }
+    const wait = ph ? [0.78, 0.4] : [0.62, 0.3]; // by the window, clear of the plate
     if (q < BEAT.land[0]) {
       const k = range(q, 0.04, 0.12);
-      x = lerp(-0.12, ph ? 0.78 : 0.62, EASE.out(k)); y = lerp(0.08, 0.3, EASE.out(k)) + Math.sin(q * 60) * 0.008;
+      x = lerp(-0.12, wait[0], EASE.out(k)); y = lerp(0.08, wait[1], EASE.out(k)) + Math.sin(q * 60) * 0.008;
       fly = k < 1 ? 1 : 0.4;
     } else {
       const k = EASE.inOut(range(q, ...BEAT.land));
-      const from = [ph ? 0.78 : 0.62, 0.3];
-      [x, y] = bpath([from, [from[0] + 0.06, 0.12], [scrX, scrY - 0.18], [scrX, scrY]], k);
+      [x, y] = bpath([wait, [wait[0] + 0.06, wait[1] - 0.18], [scrX, scrY - 0.18], [scrX, scrY]], k);
       sc2 = lerp(1, 0.9, k);
       fold = range(q, BEAT.logo[0] - 0.02, BEAT.logo[1]);
     }

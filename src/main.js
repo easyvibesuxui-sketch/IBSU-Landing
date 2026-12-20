@@ -26,6 +26,7 @@ const replay = document.querySelector('[data-replay]');
 const nav = document.querySelector('.nav');
 const live = document.querySelector('[data-step-live]');
 
+let avoidVer = 0; // bumped whenever text boxes may have moved (resize, language, fonts)
 // ── The IBSU snitch (D's Kling sprite: the golden logo whose own gold stripes beat as wings). One fixed layer
 // above every scene, so it can cross the torn joins; each scene says where it wants it (stage fractions).
 const snitch = (() => {
@@ -35,7 +36,26 @@ const snitch = (() => {
   const SPRITE = { frames: 40, cols: 6, rows: 7, aspect: 88 / 160, logo: [0.0511, 0.0232, 0.8978, 0.9565], globe: [0.4953, 0.2811] };
   const cx = SPRITE.logo[0] + SPRITE.globe[0] * SPRITE.logo[2], cy = SPRITE.logo[1] + SPRITE.globe[1] * SPRITE.logo[3];
   Object.assign(logo.style, { left: `${SPRITE.logo[0] * 100}%`, top: `${SPRITE.logo[1] * 100}%`, width: `${SPRITE.logo[2] * 100}%` });
-  let wants = new Map(), loaded = false, last = null, dodge = { x: 0, y: 0 }, spin = 0;
+  let wants = new Map(), loaded = false, last = null, dodge = { x: 0, y: 0 }, spin = 0, hide = 0, lastNow = 0;
+  // F4 · it never covers text: each scene's text papers (plates, memory labels, the ribbon, pennant and tag
+  // patches) are measured once the scene stands, in stage coordinates (no layout reads per frame); the snitch
+  // fades out while it crosses one of them and comes back on the far side
+  const TEXT = '.plate, .mbox__label, .ribbon, .pen__body, .tag__body';
+  const boxes = (sc) => {
+    const pass = sc.dp >= 0.15 ? 2 : 1; // pass 1 as the scene arrives, pass 2 once every pop-up has settled
+    if (sc.avoidVer === avoidVer && sc.avoidPass >= pass) return sc.avoid;
+    if (sc.dp < -0.05) return sc.avoidVer === avoidVer ? sc.avoid : null;
+    const st = sc.stage.getBoundingClientRect();
+    sc.avoid = [...sc.section.querySelectorAll(TEXT)].flatMap((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.width < 2 || r.height < 2) return [];
+      const cs = getComputedStyle(el), patch = el.matches('.pen__body, .tag__body'); // the cream patch only
+      const [bl, bt, br, bb] = patch ? [cs.borderLeftWidth, cs.borderTopWidth, cs.borderRightWidth, cs.borderBottomWidth].map(parseFloat) : [0, 0, 0, 0];
+      return [[r.left + bl - st.left, r.top + bt - st.top, r.right - br - st.left, r.bottom - bb - st.top]];
+    });
+    sc.avoidVer = avoidVer; sc.avoidPass = pass;
+    return sc.avoid;
+  };
   const load = () => {
     if (loaded) return; loaded = true;
     fly.style.backgroundImage = 'url(media/f/x/snitch-sprite.webp)';
@@ -52,7 +72,7 @@ const snitch = (() => {
         if (w && scenes[i].vis && w.o > 0.001) { pick = w; break; }
       }
       wants = new Map([...wants].filter(([i]) => scenes[i].vis));
-      if (!pick) { el.style.opacity = '0'; el.style.visibility = 'hidden'; last = null; return; }
+      if (!pick) { el.style.opacity = '0'; el.style.visibility = 'hidden'; last = null; hide = 0; return; }
       load();
       const size = pick.size || (mode() === 'phone' ? 92 : 124);
       const off = Math.max(0, -pick.scene.dp) * vh;
@@ -67,10 +87,20 @@ const snitch = (() => {
       last = { x, y };
       const tilt = clamp(vx * 0.6, -14, 14) + (now - spin < 600 ? ((now - spin) / 600) * 360 : 0);
       const bob = Math.sin(now / 286) * 6 * (1 - (pick.fold || 0));
+      // how much of its body (a little inside the sprite box) lies over text right now
+      const sc = pick.s ?? 1, bw = size * sc * 0.4, bh = size * SPRITE.aspect * sc * 0.4;
+      const bx = x - size * cx + size / 2, by = y + bob - size * SPRITE.aspect * cy + (size * SPRITE.aspect) / 2;
+      let cover = 0;
+      (boxes(pick.scene) || []).forEach(([l, t, r, b]) => {
+        const ix = Math.min(bx + bw, r) - Math.max(bx - bw, l), iy = Math.min(by + bh, b + off) - Math.max(by - bh, t + off);
+        if (ix > 0 && iy > 0) cover = Math.max(cover, (ix * iy) / (4 * bw * bh));
+      });
+      const dt = Math.min(64, lastNow ? now - lastNow : 16); lastNow = now;
+      hide += (clamp(cover * 8) - hide) * (1 - 0.78 ** (dt / 16.7));
       el.style.width = `${size}px`; el.style.height = `${size * SPRITE.aspect}px`;
       el.style.marginLeft = `${-size * cx}px`; el.style.marginTop = `${-size * SPRITE.aspect * cy}px`;
-      el.style.transform = `translate3d(${x.toFixed(1)}px,${(y + bob).toFixed(1)}px,0) rotate(${tilt.toFixed(1)}deg) scale(${(pick.s ?? 1).toFixed(3)})`;
-      el.style.opacity = String(pick.o ?? 1);
+      el.style.transform = `translate3d(${x.toFixed(1)}px,${(y + bob).toFixed(1)}px,0) rotate(${tilt.toFixed(1)}deg) scale(${sc.toFixed(3)})`;
+      el.style.opacity = ((pick.o ?? 1) * (1 - hide)).toFixed(3);
       el.style.visibility = 'visible';
       // wing beat: 30 fps through the 40 cells; it glides (holds a frame) when it barely moves
       const flap = (pick.fly ?? 1) > 0.25 || Math.abs(vx) > 0.6;
@@ -120,11 +150,12 @@ E.onFrame(({ scenes: list }) => {
   nav.dataset.tone = ['dark', 'light', 'dark', 'light'][top];
   if (k !== step) { step = k; live.textContent = t('story.stepOf').replace('{n}', k + 1).replace('{total}', list.length); }
 });
-onLangChange(() => { step = -1; });
+onLangChange(() => { step = -1; avoidVer++; });
+addEventListener('resize', () => { avoidVer++; });
 
 E.start({ lenis });
-document.fonts?.ready.then(() => E.measure());
-addEventListener('load', () => { E.measure(); setTimeout(() => snitch.load(), 600); });
+document.fonts?.ready.then(() => { E.measure(); avoidVer++; });
+addEventListener('load', () => { E.measure(); avoidVer++; setTimeout(() => snitch.load(), 600); });
 
 // Reduced motion: the site is a normal block after the last scene; it loads as it comes near and is reachable
 if (reduced) {

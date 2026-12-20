@@ -7,7 +7,7 @@ One long scroll story in four cut-paper scenes (AIL-207, plan AIL-203):
 3. "What will I study?": the label, and the school pennants (desktop) or paper tags (narrow screens), each a link to its IBSU school page (same pages as D).
 4. They walk to the laptop; the view pushes into the screen, the screen tears open and the IBSU site (`/d/ibsu/`) takes over.
 
-Every picture is a Kling layer from `/opt/projects/knowledge/artifacts/ibsu/f/assets/` (desktop set in `public/media/f/d`, phone set in `public/media/f/p`, snitch sprite, logo, memory photos and the site screenshot in `public/media/f/x`). Code only places and moves them, and draws the real text on 9-slice Kling paper.
+Every picture is a Kling layer from `/opt/projects/knowledge/artifacts/ibsu/f/assets/` (desktop set in `public/media/f/d`, phone set in `public/media/f/p`, snitch sprite, logo and memory photos in `public/media/f/x`). The laptop screen and the rip use a photo of the live IBSU home page at each size (`site-shot.webp` in `d/` at 1440 px wide, `p/` at 390 px, both from scroll 0 down), so the torn halves show the same page that opens. Code only places and moves them, and draws the real text on 9-slice Kling paper.
 
 ## Run
 
