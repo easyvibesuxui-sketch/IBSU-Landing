@@ -5,7 +5,7 @@
 :root {
   --paper: #f7f4ee;  /* dominant base */
   --sky: #f6f2ec;    /* the loop's sky as the browser decodes it (AIL-214): page fill above the video on phones */
-  --navy: #00205c;   /* all text, the pills, the school pennants, the inner focus ring */
+  --navy: #00205c;   /* all text, the pill borders, the inner focus ring */
   --gold: #ffcb2e;   /* the snitch (art) and the outer focus ring only: never text, never behind text */
   --serif: "Source Serif 4 Variable", "Noto Serif Georgian", Georgia, serif;
   --sans: "Hanken Grotesk Variable", "Noto Sans Georgian", system-ui, sans-serif;
@@ -162,30 +162,25 @@ ul { margin: 0; padding: 0; list-style: none; }
 .book.is-lit { translate: 0 -4px; transition: translate .16s var(--paper-out); }
 .book { transition: translate .24s var(--paper-out); }
 
-/* ─── S2 · memory boxes (I3) ─── */
+/* ─── S2 · memory boxes (I3): the window holds the closed still (poster), the open still and the two Kling clips;
+   the peach frame lies over them. Clips swap on their first frame (no fade); the stills cross-fade in 200 ms. ─── */
 .mbox { position: relative; width: 100%; height: 100%; }
 .mbox__frame { position: absolute; inset: 0; width: 100% !important; height: 100% !important; z-index: 2; }
-.mbox__win { position: absolute; z-index: 1; overflow: hidden; transition: transform .48s var(--hinge); transform-origin: 50% 60%; }
-.mbox__photo { width: 100% !important; height: 100% !important; object-fit: cover; }
-.mbox__doors { position: absolute; z-index: 3; perspective: 700px; pointer-events: none; }
-.door { position: absolute; top: -1%; height: 102% !important; width: 53% !important; transition: transform .34s var(--paper-in); }
-.door--a { left: -1.5%; transform-origin: 0 50%; }
-.door--b { right: -1.5%; transform-origin: 100% 50%; }
-.mbox.is-hover:not(.is-open) .door--a { transform: rotateY(-14deg); transition: transform .22s var(--paper-out); }
-.mbox.is-hover:not(.is-open) .door--b { transform: rotateY(14deg); transition: transform .22s var(--paper-out); }
-.mbox.is-open .door--a { transform: rotateY(-110deg); transition: transform .56s var(--hinge); }
-.mbox.is-open .door--b { transform: rotateY(110deg); transition: transform .56s var(--hinge) 60ms; }
-.mbox.is-lifted .mbox__win { z-index: 4; transform: scale(1.12); }
-.mbox__btn { position: absolute; inset: 0; z-index: 5; border: 0; background: none; cursor: pointer; border-radius: 6px; }
+.mbox__win { position: absolute; z-index: 1; overflow: hidden; }
+.lyr .mbox__still, .mbox__clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.mbox__open, .mbox__clip { opacity: 0; transition: opacity .2s var(--paper-out); }
+.mbox__clip { display: block; z-index: 1; pointer-events: none; }
+.mbox__open.is-shown, .mbox__clip.is-shown { opacity: 1; }
+.mbox__open.is-instant, .mbox__clip.is-instant { transition: none; }
+/* the button covers the box and, through its caption, the caption too: one hit area, no dead gap between them */
+.mbox__btn { position: absolute; inset: 0; z-index: 5; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 6px; }
 .mbox__label {
-  position: absolute; left: 50%; top: calc(100% + 0.8svh); translate: -50% 0; z-index: 6;
+  position: absolute; left: 50%; top: 100%; translate: -50% 0; padding-top: 0.8svh; display: block;
   font: 500 14px/1.4 var(--sans); color: var(--navy); white-space: nowrap; text-align: center;
-  transition: scale .48s var(--hinge);
 }
-.mbox.is-lifted .mbox__label { scale: 1.08; }
 @media (max-width: 720px) { .mbox__label { white-space: normal; width: max(100%, 40vw); } .mbox__label span:last-child { white-space: nowrap; } } /* the name may wrap between words, never inside "Age 6" */
 
-/* ─── S3 · five navy pennants on the string (desktop), five navy tags (narrow screens) (I4) ─── */
+/* ─── S3 · five pastel pennants on the twine string (desktop), five pastel tags (narrow screens) (I4) ─── */
 .string .lyr__in > .art { position: relative; z-index: 2; pointer-events: none; }
 .pen { --pw: clamp(136px, 12.4vw, 180px); position: absolute; z-index: 1; width: var(--pw); translate: -50% 0; rotate: var(--tilt); transform-origin: 50% 0; text-decoration: none; display: block; transition: rotate .24s var(--paper-out), translate .24s var(--paper-out); border-radius: 4px; }
 .pen:hover, .pen:focus-visible { rotate: 0deg; translate: -50% -4px; transition-duration: .16s; }
@@ -255,8 +250,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .motion-reduced .stage { position: relative; }
 .motion-reduced .lyr__in, .motion-reduced .pen, .motion-reduced .lyr__in.is-pulse { animation: none !important; }
 .motion-reduced .pen__roll, .motion-reduced .tag__roll { transform: none; opacity: 1; transition: none; }
-.motion-reduced .door, .motion-reduced .mbox__win, .motion-reduced .pen, .motion-reduced .book, .motion-reduced .line__text { transition: none !important; }
-.motion-reduced .mbox.is-lifted .mbox__win { transform: none; }
+.motion-reduced .pen, .motion-reduced .book, .motion-reduced .line__text { transition: none !important; }
 .motion-reduced .site { position: relative; z-index: 11; height: 100svh; visibility: visible; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }

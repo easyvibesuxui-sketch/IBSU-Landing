@@ -1,10 +1,11 @@
 // The four steps of the owner's story, plus the ending inside the laptop (v2, AIL-203).
 // v2 (Aurelia's spec design/v2/spec.md, AIL-213): one shared Kling background loop behind every step (main.js), and
 // in front of it only the subjects: the children with the book, the four memory boxes, the children with the five
-// navy school pennants, the walk to the laptop. Text sits straight on the paper, navy, no plates.
+// school pennants, the walk to the laptop. Text sits straight on the paper, navy, no plates.
+// v3 (AIL-221): one pastel per school on the pennants and tags, a twine string, and memory boxes that open on hover.
 // Layer names are the Kling files in media/f/{d,p}/. Code only places, moves and swaps the art.
 
-import { h, art, layer, EASE, clamp, lerp, range, bpath, media, mode } from './engine.js';
+import { h, art, layer, EASE, clamp, lerp, range, bpath, media, mode, phoneQuery } from './engine.js';
 import { t, plain } from './i18n.js';
 
 export const SITE_URL = 'https://easyvibesuxui-sketch.github.io/IBSU-Landing/d/ibsu/index.html?embed=1';
@@ -139,28 +140,174 @@ function sceneRead(E, snitch) {
 }
 
 // ═══════════════════════════ S2 · Memories ═══════════════════════════
+// v3 (AIL-221 spec sections 3 and 4): every box starts closed and opens while the visitor is with it. The window
+// shows Kling art only: the closed still (poster), the open still (the memory photo behind the folded doors) and the
+// two Kling clips, doors opening and the same frames reversed. The peach frame (s2-box) lies over them.
 const WIN = [0.1792, 0.2708, 0.6392, 0.5897]; // s2-box window (measure.json)
+const CLIP_S = 38 / 24; // length of the open / close clips (38 frames at 24 fps)
+const HOVER_IN = 80, HOVER_OUT = 250; // ms the mouse rests on a box before it opens / stays out before it closes
+const PEEK_S = 0.3; // the snitch peek: this much of the open clip, then back from the mirrored point
+const net = navigator.connection;
+// Reduced motion, Save-Data and 2g get no clips at all: the stills cross-fade (200 ms)
+const NO_CLIPS = matchMedia('(prefers-reduced-motion: reduce)').matches || !!net?.saveData || /2g$/.test(net?.effectiveType || '');
+
 function memoryBox(i, m) {
   const k = `story.memories.${i}`;
   const box = h('div', 'mbox');
   const win = h('div', 'mbox__win', { id: `memory-${i}` });
-  const photo = art(`media/f/x/memory-${m.k}.webp`, 'mbox__photo');
+  const shut = art(`s2-mem-${m.k}-closed`, 'mbox__still');
+  // the open still is the memory photo: it keeps the photo's alt text
+  const photo = art(`s2-mem-${m.k}-open`, 'mbox__still mbox__open');
   photo.dataset.i18nAttr = `alt:${k}.label`; photo.alt = t(`${k}.label`, 'en');
-  photo.removeAttribute('aria-hidden');
-  win.append(photo);
-  const doors = h('div', 'mbox__doors');
-  doors.append(art('s2-door-a', 'door door--a'), art('s2-door-b', 'door door--b'));
+  win.append(shut, photo);
   const frame = art('s2-box', 'mbox__frame');
-  // caption: Small style, centred under the box, no label paper
-  const label = h('p', 'mbox__label', { id: `memory-label-${i}` });
+  // the caption sits inside the button, so the box and its caption are one hit area (Small style, no label paper)
+  const label = h('span', 'mbox__label', { id: `memory-label-${i}` });
   label.append(txt(h('span'), `${k}.label`), document.createTextNode(' · '), txt(h('span'), `${k}.age`));
-  const btn = h('button', 'mbox__btn hit', { type: 'button', 'aria-expanded': 'false', 'aria-controls': win.id, 'aria-labelledby': label.id });
-  [win, doors].forEach((el) => {
-    el.style.left = `${WIN[0] * 100}%`; el.style.top = `${WIN[1] * 100}%`;
-    el.style.width = `${WIN[2] * 100}%`; el.style.height = `${WIN[3] * 100}%`;
+  const btn = h('button', 'mbox__btn hit', { type: 'button', 'aria-expanded': 'false', 'aria-controls': win.id });
+  btn.append(label);
+  Object.assign(win.style, { left: `${WIN[0] * 100}%`, top: `${WIN[1] * 100}%`, width: `${WIN[2] * 100}%`, height: `${WIN[3] * 100}%` });
+  box.append(win, frame, btn);
+  const b = { box, btn, label, win, photo };
+  b.doors = doors(b, m.k);
+  return b;
+}
+
+// The doors of one box. Clips exist only when allowed (NO_CLIPS) and once armed (step 2 about a screen away);
+// until a clip can play, open / close is a 200 ms cross-fade between the stills.
+function doors(b, key) {
+  const D = CLIP_S;
+  let open = false; // the asked-for state (aria-expanded)
+  let clips = null; // { o: open clip, c: close clip }
+  let active = null; // the clip on screen, or null (the stills are on screen)
+  let stillOpen = false; // the open still is shown (cross-fade path)
+  let token = 0; // bumped on every new motion, so a late frame callback of an old one does nothing
+  let peekT = 0;
+
+  const video = (dir) => {
+    const v = h('video', `mbox__clip mbox__clip--${dir}`, { muted: '', playsinline: '', preload: 'none', 'aria-hidden': 'true', disablepictureinpicture: '', disableremoteplayback: '' });
+    v.muted = true; v.playsInline = true;
+    b.win.append(v);
+    return v;
+  };
+  const sources = () => {
+    const set = isPhone() ? 'p' : 'd';
+    Object.entries(clips).forEach(([k, v]) => {
+      v.replaceChildren(...['webm', 'mp4'].map((ext) => h('source', '', { src: `media/f/${set}/s2-mem-${key}-${k === 'o' ? 'open' : 'close'}.${ext}`, type: `video/${ext}` })));
+      v.preload = 'auto';
+      v.load();
+    });
+  };
+  const ready = (v) => v.readyState >= 3;
+  const showStill = (on, fade) => {
+    stillOpen = on;
+    b.photo.classList.toggle('is-shown', on);
+    b.photo.classList.toggle('is-instant', !fade);
+  };
+  const hideClip = (fade) => {
+    if (!active) return;
+    const v = active;
+    active = null;
+    v.pause();
+    v.classList.toggle('is-instant', !fade);
+    v.classList.remove('is-shown');
+  };
+  const dur = () => (clips && clips.o.duration > 0 ? clips.o.duration : D);
+  // where the doors are now, in seconds of the open clip (0 shut, dur() wide open)
+  const pos = () => {
+    const d = dur();
+    if (active === clips?.o) return active.ended ? d : active.currentTime;
+    if (active === clips?.c) return d - (active.ended ? d : active.currentTime);
+    return stillOpen ? d : 0;
+  };
+  const moving = () => !!active && !active.paused && !active.ended;
+  // the 200 ms cross-fade between the stills (no clip, clip not ready yet, or play() refused)
+  const fade = (on) => {
+    token++;
+    showStill(on, true);
+    hideClip(true);
+    if (clips) { clips.o.pause(); clips.c.pause(); }
+  };
+  // play `dir` ('o' or 'c') from the mirrored point of where the doors are now (t_close = D - t_open), so they
+  // never jump; `shown` runs once the clip's first frame is on screen
+  const run = (dir, from = pos(), shown = null) => {
+    const v = clips?.[dir];
+    if (!v || !ready(v)) { fade(dir === 'o'); return; }
+    if (active === v && moving()) return; // already on its way
+    const d = dur();
+    const my = ++token;
+    if (active && active !== v) active.pause(); // the old clip holds its frame until the new one has one
+    v.currentTime = Math.min(dir === 'o' ? from : d - from, d - 0.001);
+    const swap = () => {
+      if (my !== token) return;
+      const other = v === clips.o ? clips.c : clips.o;
+      other.pause();
+      other.classList.add('is-instant'); other.classList.remove('is-shown');
+      v.classList.remove('is-instant'); v.classList.add('is-shown');
+      active = v;
+      showStill(false, false); // the clip covers the window from now on (its last frame stays on screen)
+      shown?.();
+    };
+    v.play().then(() => {
+      if (my !== token) return;
+      if (v.requestVideoFrameCallback) v.requestVideoFrameCallback(swap); else swap();
+    }).catch(() => { if (my === token) fade(dir === 'o'); });
+  };
+
+  const api = {
+    get open() { return open; },
+    arm() {
+      if (clips || NO_CLIPS) return;
+      clips = { o: video('open'), c: video('close') };
+      sources();
+    },
+    // the phone / desktop set changed: reload the clips of the new set and show the right still meanwhile
+    reset() {
+      if (!clips) return;
+      token++; clearTimeout(peekT);
+      hideClip(false);
+      showStill(open, false);
+      sources();
+    },
+    set(on) {
+      if (on === open) return;
+      open = on;
+      b.btn.setAttribute('aria-expanded', String(on));
+      clearTimeout(peekT);
+      run(on ? 'o' : 'c');
+    },
+    // Snitch peek: the doors crack open (the first PEEK_S of the open clip) and shut from the mirrored point.
+    // Returns false when it could not run now (no clip yet), so the caller may try again on a later frame.
+    peek() {
+      if (open || moving() || pos() > 0.01) return true; // already open or moving: nothing to show, count it as done
+      if (!clips || !ready(clips.o) || !ready(clips.c)) return false;
+      run('o', 0, () => { peekT = setTimeout(() => { if (!open) run('c'); }, PEEK_S * 1000); });
+      return true;
+    },
+  };
+  return api;
+}
+
+// Who keeps a box open: a resting mouse / pen, keyboard focus, or a pin (click, Enter / Space, touch tap)
+function bindBox(b) {
+  let hover = false, focus = false, pinned = false, tIn = 0, tOut = 0;
+  const sync = () => b.doors.set(pinned || hover || focus);
+  const mouse = (e) => e.pointerType === 'mouse' || e.pointerType === 'pen';
+  b.btn.addEventListener('pointerenter', (e) => {
+    if (!mouse(e)) return;
+    clearTimeout(tOut);
+    tIn = setTimeout(() => { hover = true; sync(); }, HOVER_IN);
   });
-  box.append(win, frame, doors, btn, label);
-  return { box, btn, label, state: 0 };
+  b.btn.addEventListener('pointerleave', (e) => {
+    if (!mouse(e)) return;
+    clearTimeout(tIn);
+    tOut = setTimeout(() => { hover = false; sync(); }, HOVER_OUT);
+  });
+  // a mouse or touch press also focuses the button: only keyboard focus (focus-visible) opens the box
+  b.btn.addEventListener('focus', () => { focus = b.btn.matches(':focus-visible'); sync(); });
+  b.btn.addEventListener('blur', () => { focus = false; sync(); });
+  // click, Enter / Space and a touch tap all arrive here: pin, or unpin on the second press
+  b.btn.addEventListener('click', () => { pinned = !pinned; sync(); });
 }
 
 function sceneMemories(E, snitch) {
@@ -182,18 +329,22 @@ function sceneMemories(E, snitch) {
   });
   s.clip.append(storyLine([2], 'ch-2'));
 
-  // I3 · memory boxes: closed -> doors open; open -> the photo lifts forward; lifted -> it settles back.
-  // The doors also open by themselves, one by one, as the story reaches each box.
-  const open = (b) => { if (b.state) return; b.state = 1; b.box.classList.add('is-open'); b.btn.setAttribute('aria-expanded', 'true'); };
-  s.boxes.forEach((b) => {
-    b.btn.addEventListener('click', () => {
-      if (!b.state) open(b);
-      else { b.state = b.state === 1 ? 2 : 1; b.box.classList.toggle('is-lifted', b.state === 2); }
-    });
-    b.btn.addEventListener('pointerenter', () => b.box.classList.add('is-hover'));
-    b.btn.addEventListener('pointerleave', () => b.box.classList.remove('is-hover'));
-  });
+  // I3 · memory boxes: closed on load, open while the visitor is with them (bindBox). Scrolling no longer opens them.
+  s.boxes.forEach(bindBox);
   const BEATS = [0.15, 0.3, 0.45, 0.6];
+  // the clips start loading when step 2 is about one screen away (preload="none" until then)
+  let armed = false;
+  E.onFrame(() => { if (!armed && s.dp > -1.1) { armed = true; s.boxes.forEach((b) => b.doors.arm()); } });
+  phoneQuery.addEventListener('change', () => s.boxes.forEach((b) => b.doors.reset()));
+  // Snitch peek (owner may drop it later: delete this block and the peek() call below): as the snitch lands on a
+  // roof, that box cracks its doors open and shuts them, once per box per page view, so a visitor learns they open
+  const peeked = s.boxes.map(() => false);
+  const peek = (q) => {
+    if (NO_CLIPS) return;
+    BEATS.forEach((beat, i) => {
+      if (!peeked[i] && q >= beat - 0.02 && q < beat + 0.08) peeked[i] = s.boxes[i].doors.peek();
+    });
+  };
 
   s.measure = ({ vw, vh }) => {
     s.tops = s.boxes.map((b) => {
@@ -203,9 +354,8 @@ function sceneMemories(E, snitch) {
     });
   };
   s.update = ({ q, dp, still }) => {
-    s.boxes.forEach((b, i) => { if (still || q >= BEATS[i]) open(b); });
     if (still || dp < 0) { snitch.want(s, null); return; }
-    // the snitch comes back from the top right and visits each box as its doors open
+    // the snitch comes back from the top right and settles on each roof in turn
     const T = s.tops || [[0.2, 0.4], [0.4, 0.4], [0.6, 0.4], [0.8, 0.4]];
     const keys = [[0.02, 1.12, -0.1]];
     // it settles on the roof of each box
@@ -215,6 +365,7 @@ function sceneMemories(E, snitch) {
     if (q <= 0.02 || q >= 0.92) { snitch.want(s, null); return; }
     const [x, y, fly] = hop(keys, q, 0.08);
     snitch.want(s, { x, y, s: 1, o: 1, fly });
+    peek(q);
   };
   return s;
 }
@@ -224,7 +375,8 @@ function sceneMemories(E, snitch) {
 // Peg centres x and the pennant top y (fractions of the string box), from the s3-string alpha.
 const PEGS = [[0.118, 0.425], [0.247, 0.535], [0.3815, 0.618], [0.611, 0.629], [0.8545, 0.464]];
 const TILT = [-2, 1.5, -1, 2, -1.5];
-// Text patch (x, y, w, h) and pixel size of the navy pennant and tag (measure.json): v2 uses the navy art five times
+// Text patch (x, y, w, h) and pixel size of the pennant and tag (measure.json): the v3 pastel art keeps the shape
+// and patch of the v2 navy art, so these stay
 const PEN_PATCH = [0.2567, 0.3015, 0.5134, 0.318], PEN_SIZE = [261, 544];
 const TAG_PATCH = [0.2226, 0.0756, 0.5661, 0.6977], TAG_SIZE = [900, 157];
 
@@ -238,6 +390,10 @@ function slices(patch, size) {
   };
 }
 
+// One pastel per school, left to right on the string (Business, Computer Science & Architecture, Law & State
+// Governance, Medicine, Education): the same colour on the pennant and on the phone tag
+const SCHOOL_COLOURS = ['rose', 'powder', 'butter', 'mint', 'lilac'];
+
 function schoolLink(kind, who, i, idx) {
   const key = `story.thoughts.${who}.${i}`;
   const a = h('a', `${kind} hit`, { href: `${IBSU}${SCHOOL_PAGES[who][i]}`, 'data-i18n-name': key, 'aria-label': plain(t(key, 'en')) });
@@ -246,7 +402,7 @@ function schoolLink(kind, who, i, idx) {
   const lit = h('span', `${kind}__lit`, { 'aria-hidden': 'true' });
   const name = txt(h('span', `${kind}__name`), key);
   const S = kind === 'pen' ? slices(PEN_PATCH, PEN_SIZE) : slices(TAG_PATCH, TAG_SIZE);
-  const file = kind === 'pen' ? 's3-pennant-navy' : 's3-tag-navy';
+  const file = `${kind === 'pen' ? 's3-pennant' : 's3-tag'}-${SCHOOL_COLOURS[idx]}`;
   const unit = kind === 'pen' ? 'var(--pw)' : 'var(--tw)';
   const bw = S.bw.map((v) => `calc(${unit} * ${v.toFixed(4)})`).join(' ');
   [body, lit].forEach((el, k) => paper(el, k ? `${file}-lit` : file, S.slice, bw));
@@ -275,7 +431,7 @@ function sceneStudy(E, snitch) {
     return L;
   });
 
-  // Desktop: five navy pennants on the string (links). Narrow screens: five navy tags stacked under the label.
+  // Desktop: five pastel pennants on the string (links). Narrow screens: five pastel tags stacked under the label.
   const order = [['boy', 0], ['boy', 1], ['boy', 2], ['girl', 0], ['girl', 1]];
   const pennants = order.map(([who, i], idx) => {
     const a = schoolLink('pen', who, i, idx);
