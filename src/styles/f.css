@@ -183,7 +183,7 @@ ul { margin: 0; padding: 0; list-style: none; }
   transition: scale .48s var(--hinge);
 }
 .mbox.is-lifted .mbox__label { scale: 1.08; }
-@media (max-width: 720px) { .mbox__label { white-space: normal; width: max(100%, 40vw); } .mbox__label span { white-space: nowrap; } } /* breaks at the dot, never inside "Age 6" */
+@media (max-width: 720px) { .mbox__label { white-space: normal; width: max(100%, 40vw); } .mbox__label span:last-child { white-space: nowrap; } } /* the name may wrap between words, never inside "Age 6" */
 
 /* ─── S3 · five navy pennants on the string (desktop), five navy tags (narrow screens) (I4) ─── */
 .string .lyr__in > .art { position: relative; z-index: 2; pointer-events: none; }
