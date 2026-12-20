@@ -169,7 +169,9 @@ ul { margin: 0; padding: 0; list-style: none; }
 .mbox__win { position: absolute; z-index: 1; overflow: hidden; }
 .lyr .mbox__still, .mbox__clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
 .mbox__open, .mbox__clip { opacity: 0; transition: opacity .2s var(--paper-out); }
-.mbox__clip { display: block; z-index: 1; pointer-events: none; }
+/* a hidden clip rests at .004, not 0: a <video> at 0 is not painted, so the first cut to 1 showed the shut poster for
+   one frame (AIL-225 F1). At .004 it stays painted and is too faint to see. */
+.mbox__clip { display: block; z-index: 1; pointer-events: none; opacity: .004; }
 .mbox__open.is-shown, .mbox__clip.is-shown { opacity: 1; }
 .mbox__open.is-instant, .mbox__clip.is-instant { transition: none; }
 /* the button covers the box and, through its caption, the caption too: one hit area, no dead gap between them */
