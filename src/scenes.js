@@ -166,9 +166,11 @@ function memoryBox(i, m) {
 function sceneMemories(E, snitch) {
   const s = shell(E, { id: 'memories', life: 260, label: 'ch-2' });
 
-  // four boxes in a row (about 190 x 280 px at 1440 x 900), bottom edge at 68 % of the height; phone: 2 x 2
-  const POS = [[20, 68], [40, 68], [60, 68], [80, 68]];
-  const PHONE = [[27, 56], [73, 56], [27, 86], [73, 86]];
+  // four boxes in a row (about 190 x 280 px at 1440 x 900), bottom edge at 75 % of the height, so all four stand
+  // on the hill band where it dips in the middle and on the right (the loop's hill crest is 55-71 %); phone: 2 x 2,
+  // low enough that a four-line Georgian line still clears the top roofs at 360 x 640
+  const POS = [[20, 75], [40, 75], [60, 75], [80, 75]];
+  const PHONE = [[27, 58.5], [73, 58.5], [27, 88], [73, 88]];
   s.boxes = t('story.memories', 'en').map((m, i) => {
     const b = memoryBox(i, m);
     b.L = s.add({
@@ -423,7 +425,8 @@ function sceneLaptop(E, snitch, site, bg) {
       L.el.classList.toggle('is-b', Math.floor(dist / 46) % 2 === 1);
       L.eo = still ? 0 : 1 - walkOut;
     });
-    seated.eo = still ? 1 : seatIn * (1 - range(q, 0.7, 0.8));
+    // the seated pair stays opaque through the push-in: the camera carries them out of frame (never half see-through)
+    seated.eo = still ? 1 : seatIn;
     const lo = still ? 1 : 1 - range(q, 0.62, 0.68);
     line.style.opacity = lo >= 1 ? '' : lo.toFixed(3);
     line.style.visibility = lo <= 0 ? 'hidden' : '';
@@ -449,7 +452,8 @@ function sceneLaptop(E, snitch, site, bg) {
     bg.end(still ? 0 : range(q, ...BEAT.bg));
     if (q > 0.3 && !still) site.load();
     site.reveal(still ? 0 : range(q, ...BEAT.site));
-    const end = !still && q >= 0.985;
+    // the site opens the moment its cross-fade ends, so there is no state where it shows but does not take the scroll
+    const end = !still && q >= BEAT.site[1];
     if (end !== opened) { opened = end; site.open(end); }
 
     // the snitch: waits in the sky during the walk, then dives onto the screen and folds into the logo

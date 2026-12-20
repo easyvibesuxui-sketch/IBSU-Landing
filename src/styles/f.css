@@ -143,6 +143,10 @@ ul { margin: 0; padding: 0; list-style: none; }
    height; it wraps (nothing has a fixed height) */
 :lang(ka) .line__text, :lang(ka) .study-q { font-style: normal; font-size: clamp(22px, 2.1vw, 34px); line-height: 1.3; }
 @media (max-width: 720px) { :lang(ka) .line__text, :lang(ka) .study-q { font-size: 22px; } }
+/* short phones (360 x 640): the line starts a little higher, so a four-line Georgian line clears the box roofs */
+@media (max-width: 720px) and (max-height: 700px) { .line { top: 88px; } }
+/* desktop: the Georgian line gets a wider measure (about 3 lines), so it stays clear of the memory box roofs */
+@media (min-width: 721px) { :lang(ka) .line__text { max-width: 30ch; } }
 
 /* ─── S1 · the book (I1) ─── */
 .book { position: absolute; inset: 0; }
@@ -190,7 +194,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .pen__body, .pen__lit, .tag__body, .tag__lit { display: block; border-style: solid; border-image-repeat: stretch; border-color: transparent; }
 .pen__lit, .tag__lit { position: absolute; inset: 0; opacity: 0; transition: opacity .22s var(--paper-out); pointer-events: none; }
 .pen:hover .pen__lit, .pen:focus-visible .pen__lit, .tag:hover .tag__lit, .tag:focus-visible .tag__lit, .tag:active .tag__lit { opacity: 1; }
-.pen__name, .tag__name { display: flex; align-items: center; justify-content: center; text-align: center; color: var(--navy); font: 600 14px/1.2 var(--sans); hyphens: manual; overflow-wrap: break-word; }
+/* the name sits above the lit paper (its own stacking layer), so hover / focus never covers it */
+.pen__name, .tag__name { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--navy); font: 600 14px/1.2 var(--sans); hyphens: manual; overflow-wrap: break-word; }
 /* Georgian school names: the pennants are a little wider and the names a little smaller, so the longest words
    fit the paper patch; at narrower widths the soft hyphens in ka.json break them instead of letting them spill */
 :lang(ka) .pen { --pw: clamp(144px, 13.2vw, 192px); }
@@ -235,10 +240,11 @@ ul { margin: 0; padding: 0; list-style: none; }
 .snitch__logo { position: absolute; height: auto; opacity: 0; }
 
 /* ─── The site (live, in a frame): cross-fades in over the full-view laptop screen, then becomes the page ─── */
-.site { position: fixed; inset: 0; z-index: 45; visibility: hidden; background: #fff; }
+.site { position: fixed; inset: 0; z-index: 45; visibility: hidden; background: #fff; pointer-events: none; }
+/* while it cross-fades in, the frame never takes the pointer: wheel and touch keep driving the story until it opens */
 .site.is-shown { visibility: visible; }
 .site iframe { display: block; width: 100%; height: 100%; border: 0; }
-.site-open .site { z-index: 60; visibility: visible; opacity: 1; }
+.site-open .site { z-index: 60; visibility: visible; opacity: 1; pointer-events: auto; }
 .site-open .nav, .site-open .snitch { opacity: 0; visibility: hidden; }
 /* Replay sits on the site, not on the paper: the ghost pill keeps a paper fill there so its label stays readable */
 .replay { position: fixed; right: 18px; bottom: 18px; z-index: 70; background: var(--paper); }
@@ -251,7 +257,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .motion-reduced .pen__roll, .motion-reduced .tag__roll { transform: none; opacity: 1; transition: none; }
 .motion-reduced .door, .motion-reduced .mbox__win, .motion-reduced .pen, .motion-reduced .book, .motion-reduced .line__text { transition: none !important; }
 .motion-reduced .mbox.is-lifted .mbox__win { transform: none; }
-.motion-reduced .site { position: relative; z-index: 11; height: 100svh; visibility: visible; }
+.motion-reduced .site { position: relative; z-index: 11; height: 100svh; visibility: visible; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }

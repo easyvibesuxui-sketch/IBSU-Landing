@@ -252,9 +252,10 @@ laptop.screen.addEventListener('click', () => {
   scrollToY(maxY(), true);
 });
 
-// The story nav fades out while the photo cross-fades to the site (laptop q 0.90 to 0.95), so only the site's header is there
-// when the site takes over. Once gone it leaves the tab order and the AX tree; scrolling back brings it back.
-const NAV_FADE = [0.9, 0.95];
+// The story nav fades out during the push-in (laptop q 0.74 to 0.80): the site photo on the screen carries the site's
+// own header, and its top reaches the nav band at about q 0.81 (desktop and phone), so there is one header at a time.
+// Once gone it leaves the tab order and the AX tree; scrolling back brings it back.
+const NAV_FADE = [0.74, 0.8];
 let navO = 1;
 const setNav = (o) => {
   o = Math.round(o * 1000) / 1000;
