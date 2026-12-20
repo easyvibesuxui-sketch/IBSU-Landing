@@ -217,7 +217,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* Georgian school names: the pennants are a little wider and the names a little smaller, so the longest words
    fit the cream patch; at narrower widths the soft hyphens in ka.json break them instead of letting them spill */
 :lang(ka) .pen { --pw: clamp(144px, 13.2vw, 192px); }
-:lang(ka) .pen__name { font-size: 11px; line-height: 1.25; padding: 0 2px; }
+:lang(ka) .pen__name { font-size: clamp(11px, calc(var(--pw) * 0.0632), 12px); line-height: 1.25; padding: 0 2px; } /* 12px from 1440 up */
 .pen.is-swing { animation: swing .9s var(--sway); }
 @keyframes swing { 0% { transform: rotate(0); } 25% { transform: rotate(3deg); } 55% { transform: rotate(-1.5deg); } 80% { transform: rotate(.5deg); } 100% { transform: rotate(0); } }
 .pen:active .pen__roll, .tag:active .tag__roll { scale: .97; transition: scale .11s; }

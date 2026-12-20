@@ -192,6 +192,20 @@ laptop.screen.addEventListener('click', () => {
   scrollToY(maxY(), true);
 });
 
+// The story nav fades out while the rip opens (laptop q 0.90 to 0.95), so only the photo's own header is there
+// when the site takes over. Once gone it leaves the tab order and the AX tree; scrolling back brings it back.
+const NAV_FADE = [0.9, 0.95];
+let navO = 1;
+const setNav = (o) => {
+  o = Math.round(o * 1000) / 1000;
+  if (o === navO) return;
+  navO = o;
+  nav.style.opacity = o >= 1 ? '' : o.toFixed(3);
+  nav.inert = o <= 0;
+  nav.style.visibility = o <= 0 ? 'hidden' : '';
+};
+if (!reduced) E.onFrame(() => setNav(1 - clamp((laptop.q - NAV_FADE[0]) / (NAV_FADE[1] - NAV_FADE[0]))));
+
 // Skip the story: straight to the end state (the site)
 document.querySelectorAll('[data-skip]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault();
@@ -206,6 +220,7 @@ replay.addEventListener('click', () => {
   site.reveal(false);
   scrollToY(0);
   E.measure(); // redraws every scene once, so the laptop scene drops its end state (rip) even while off screen
+  setNav(1);
   document.querySelector('.nav__logo')?.focus({ preventScroll: true });
 });
 

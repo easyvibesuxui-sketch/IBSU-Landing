@@ -10,6 +10,7 @@ export const t = (key, lang = current) =>
   key.split('.').reduce((node, part) => (node == null ? node : node[part]), dicts[lang]);
 
 export const lang = () => current;
+export const plain = (s) => s.replace(/\u00ad/g, ''); // without soft hyphens
 export const onLangChange = (fn) => listeners.add(fn);
 
 function initialLang() {
@@ -35,6 +36,11 @@ export function apply(next) {
       const value = t(key);
       if (typeof value === 'string') el.setAttribute(attr, value);
     });
+  });
+  // names that carry soft hyphens for line breaking: the accessible name is the same text without them
+  document.querySelectorAll('[data-i18n-name]').forEach((el) => {
+    const value = t(el.dataset.i18nName);
+    if (typeof value === 'string') el.setAttribute('aria-label', plain(value));
   });
   try { localStorage.setItem(STORE, next); } catch {}
   listeners.forEach((fn) => fn(next));

@@ -4,7 +4,7 @@
 // Code only places, moves and swaps the art; every visible picture is a Kling layer.
 
 import { h, art, layer, EASE, clamp, lerp, range, bpath, media, mode } from './engine.js';
-import { t } from './i18n.js';
+import { t, plain } from './i18n.js';
 
 export const SITE_URL = 'https://easyvibesuxui-sketch.github.io/IBSU-Landing/d/ibsu/index.html?embed=1';
 const IBSU = 'https://easyvibesuxui-sketch.github.io/IBSU-Landing/d/ibsu/';
@@ -308,11 +308,12 @@ function slices(patch, size) {
 
 function schoolLink(kind, who, i, idx) {
   const col = COLOURS[idx];
-  const a = h('a', `${kind} ${kind}--${col} hit`, { href: `${IBSU}${SCHOOL_PAGES[who][i]}` });
+  const key = `story.thoughts.${who}.${i}`;
+  const a = h('a', `${kind} ${kind}--${col} hit`, { href: `${IBSU}${SCHOOL_PAGES[who][i]}`, 'data-i18n-name': key, 'aria-label': plain(t(key, 'en')) });
   const roll = h('span', `${kind}__roll`);
   const body = h('span', `${kind}__body`);
   const lit = h('span', `${kind}__lit`, { 'aria-hidden': 'true' });
-  const name = txt(h('span', `${kind}__name`), `story.thoughts.${who}.${i}`);
+  const name = txt(h('span', `${kind}__name`), key);
   const S = kind === 'pen' ? slices(PEN_PATCH[col], PEN_SIZE[col]) : slices(TAG_PATCH[col], TAG_SIZE[col]);
   const file = kind === 'pen' ? `s3-pennant-${col}` : `s3-tag-${col}`;
   const unit = kind === 'pen' ? 'var(--pw)' : 'var(--tw)';
@@ -430,6 +431,7 @@ function sceneStudy(E, snitch) {
 const SCREEN = [0.3, 0.052, 0.357, 0.337]; // s4-desk screen (measure.json)
 const KX = [0.2, 0.4, 0.7, 1, 1.4]; // phone camera pan per plane (Aurelia S4)
 const SEAT = [0.273, 0.732]; // centres of the seated boy and girl across s4-seated (alpha mass)
+const SWAP_MS = 220, SWAP_IN = 120 / 220; // sit-down swap: seated pair in (120 ms), then the walkers out (100 ms)
 const SHOT = { d: [1440, 1700], p: [390, 1000] }; // site photos media/f/{d,p}/site-shot.webp, in CSS px of the page
 
 function sceneLaptop(E, snitch, site) {
@@ -558,9 +560,11 @@ function sceneLaptop(E, snitch, site) {
       const raw = (bx + gx) / 2 - lerp(0.5 * vw, (bEnd + gEnd) / 2 - R.camEnd, wq), k = 0.12 * vw;
       camX = clamp(raw <= -k ? 0 : raw >= k ? raw : (raw + k) ** 2 / (4 * k), 0, R.camEnd);
     }
-    // they reach the chairs, then the standing pair turns into the seated pair in a quick 250 ms swap
-    seatK = still ? 1 : clamp(seatK + ((q >= BEAT.seat ? 1 : -1) * (dt || 16)) / 250);
-    const swap = smooth(seatK);
+    // they reach the chairs, then the standing pair turns into the seated pair in a quick timed swap that is never
+    // a cross-fade: the seated pair comes in first, under the still opaque walkers (120 ms), and only then the
+    // walkers drop (100 ms), so no frame shows both pairs half see-through. Scrolling back runs it in reverse.
+    seatK = still ? 1 : clamp(seatK + ((q >= BEAT.seat ? 1 : -1) * (dt || 16)) / SWAP_MS);
+    const seatIn = smooth(clamp(seatK / SWAP_IN)), walkOut = smooth(clamp((seatK - SWAP_IN) / (1 - SWAP_IN)));
     [[boy, bx, x0], [girl, gx, x0 - back]].forEach(([L, x, start]) => {
       const dist = Math.max(0, x - start);
       const phase = (dist / 46) * Math.PI;
@@ -568,9 +572,9 @@ function sceneLaptop(E, snitch, site) {
       L.ey = -Math.abs(Math.sin(phase)) * 7;
       L.er = Math.sin(phase) * 1.8;
       L.el.classList.toggle('is-b', Math.floor(dist / 46) % 2 === 1);
-      L.eo = still ? 0 : 1 - swap;
+      L.eo = still ? 0 : 1 - walkOut;
     });
-    seated.eo = still ? 1 : swap * (1 - range(q, 0.7, 0.8));
+    seated.eo = still ? 1 : seatIn * (1 - range(q, 0.7, 0.8));
     // phone: the room pans with the camera; nearer planes pan more
     s.layers.forEach((L) => {
       if (L === boy || L === girl || L.plane === 5) return;
