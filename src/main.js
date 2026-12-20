@@ -9,7 +9,7 @@ import '@fontsource/noto-serif-georgian/georgian-400.css';
 import '@fontsource/noto-serif-georgian/georgian-600.css';
 import './styles/f.css';
 
-import { createEngine, clamp, lerp, mode } from './engine.js';
+import { createEngine, clamp, lerp, mode, SAVE_DATA } from './engine.js';
 import { buildScenes, SITE_URL } from './scenes.js';
 import { initI18n, onLangChange, t } from './i18n.js';
 
@@ -111,58 +111,137 @@ const snitch = (() => {
   };
 })();
 
-// ── The background: one Kling paper landscape loop behind all four steps (spec v2 section 4.1, AIL-214).
-// WCAG 2.2.2 without a pause button: it plays 5 s on load and then rests on its frame; it plays again while the
-// visitor scrolls and eases to a stop about 3 s after the scroll ends (slower over the last second, then pause).
-// Paused while the tab is hidden and once the IBSU site takes over. Reduced motion, Save-Data or 2g: the still only.
+// ── The background: one Kling paper landscape behind all four steps (spec v2 section 4.1, AIL-214).
+// v4 drift (extras spec motion.md section 5): the page draws the six Kling paper layers of that landscape itself
+// (sky, two clouds, back hills, middle hills, front ground) and moves each at its own speed: clouds drift slowly to
+// the right, the three hill layers sway together, the front fastest (1 : 1.8 : 3). The drift has its own clock with
+// the rule the loop had (WCAG 2.2.2 without a pause button): it runs 5 s on load and while the visitor scrolls, eases
+// to a stop over 1 s from 2 s after the last scroll, and stops while the tab is hidden and once the IBSU site takes
+// over. Reduced motion, Save-Data or 2g: the still only.
 const bg = (() => {
   const el = document.querySelector('[data-bg]');
-  // the same test as the memory clips (NO_CLIPS): Save-Data and 2g get the still only (AIL-224 F2)
-  const saveData = !!navigator.connection?.saveData || /2g$/.test(navigator.connection?.effectiveType || '');
+  const grain = el.querySelector('.bg__grain');
   const STILL = 'media/f/bg/bg-still.webp';
+  const GRAIN = 'url(media/f/d/grain.webp)';
   // the existing Kling grain tile, over the background only (multiply, about 5 %), keeps the upscaled paper crisp
-  el.querySelector('.bg__grain').style.backgroundImage = 'url(media/f/d/grain.webp)';
-  let video = null;
-  if (reduced || saveData) {
-    const img = document.createElement('img');
-    img.className = 'bg__media';
-    img.alt = ''; img.src = STILL; img.decoding = 'async';
-    el.prepend(img);
-  } else {
-    video = document.createElement('video');
-    video.className = 'bg__media';
-    Object.assign(video, { muted: true, loop: true, playsInline: true, preload: 'auto', poster: STILL, disablePictureInPicture: true });
-    video.setAttribute('muted', ''); video.setAttribute('playsinline', ''); video.setAttribute('aria-hidden', 'true');
-    [['media/f/bg/bg-loop.webm', 'video/webm'], ['media/f/bg/bg-loop.mp4', 'video/mp4']].forEach(([src, type]) => {
-      const so = document.createElement('source'); so.src = src; so.type = type; video.append(so);
+  grain.style.backgroundImage = GRAIN;
+  // the still: the whole background for reduced motion / Save-Data, and the fallback under the layers while they load
+  const img = document.createElement('img');
+  img.className = 'bg__media';
+  img.alt = ''; img.src = STILL; img.decoding = 'async';
+  el.prepend(img);
+  let held = false, endK = 0;
+  // the laptop screen fills the view: the background stops and fades out (k 0 -> 1)
+  const end = (k) => {
+    if (k === endK) return;
+    endK = k;
+    el.style.opacity = k > 0 ? (1 - k).toFixed(3) : '';
+    el.style.visibility = k >= 1 ? 'hidden' : '';
+  };
+  const hold = (on) => { held = on; };
+  if (reduced || SAVE_DATA) return { tick() {}, measure() {}, end, hold, backdrop: null };
+
+  // Layers: 1456 x 768 = the 1360 x 768 frame plus 48 px of extra art on each side (AIL-214 hand-off); the clouds
+  // are cropped to their alpha box + 8 px, [x, y, w, h] in layer px. v: cloud drift in % of the frame width per s;
+  // a: hill sway amplitude in % of the frame width; y: [px desktop, px phone, period s, phase] of the vertical sway.
+  const PAD = 48, FW = 1360, FH = 768;
+  const LAYERS = [
+    { n: 'base' },
+    { n: 'cloud-a', box: [305, 118, 215, 103], v: 0.31 },
+    { n: 'cloud-b', box: [872, 286, 215, 98], v: 0.44 },
+    { n: 'hills-back', a: 1.5, y: [2, 1.5, 11, 0] },
+    { n: 'hills-mid', a: 2.75, y: [3, 2, 8, 1.3] },
+    { n: 'ground', a: 4.5 },
+  ];
+  const sets = [];
+  // one set of the six layers in a frame box, before the grain of `box`
+  const build = (box, before) => {
+    const frame = document.createElement('div');
+    frame.className = 'bg__frame';
+    const els = LAYERS.map((L) => {
+      const im = document.createElement('img');
+      im.className = 'bg__layer'; im.alt = ''; im.decoding = 'async'; im.draggable = false;
+      im.src = `media/f/bg/layers/${L.n}.webp`;
+      const [x, y, w, hh] = L.box || [0, 0, FW + 2 * PAD, FH];
+      Object.assign(im.style, { left: `${((x - PAD) / FW) * 100}%`, top: `${(y / FH) * 100}%`, width: `${(w / FW) * 100}%`, height: `${(hh / FH) * 100}%` });
+      frame.append(im);
+      return { im, last: '' };
     });
-    el.prepend(video);
-  }
+    box.insertBefore(frame, before);
+    const set = { el: box, frame, els, on: true };
+    sets.push(set);
+    return set;
+  };
+  build(el, grain);
+
+  // geometry of the frame box (the box the video used): desktop cover, bottom-centred; phone and portrait 62svh
+  // tall, bottom-centred, its top quarter masked into the sky fill (CSS)
+  const tall = matchMedia('(max-aspect-ratio: 999/1000)');
+  let G = null;
+  const measure = (svh) => {
+    const cw = el.clientWidth, ch = el.clientHeight;
+    let W, H;
+    if (tall.matches) { H = 0.62 * (svh || ch); W = (H * 16) / 9; } else { W = Math.max(cw, (ch * 16) / 9); H = (W * 9) / 16; }
+    const left = (cw - W) / 2, top = ch - H;
+    // sideways room per side: the frame's overflow plus the extra art; each amplitude stays 4 px inside it
+    const room = Math.max(0, (W - cw) / 2) + (PAD / FW) * W;
+    G = { cw, W, left, room, phone: mode() === 'phone' };
+    root.style.setProperty('--bgh', `${ch}px`);
+    sets.forEach((s) => {
+      Object.assign(s.frame.style, { left: `${left.toFixed(1)}px`, top: `${top.toFixed(1)}px`, width: `${W.toFixed(1)}px`, height: `${H.toFixed(1)}px` });
+      s.els.forEach((e) => { e.last = ''; });
+    });
+  };
+
   const RUN = 2000, EASE_OUT = 1000; // full speed until RUN after the last scroll, then slower over EASE_OUT
   let until = performance.now() + 5000 - EASE_OUT; // first 5 s on load
-  let held = false, endK = 0, rate = 1, playing = false;
-  const tick = (now) => {
-    if (!video) return;
+  let t = 0;
+  const TAU = Math.PI * 2;
+  const tick = (now, dt) => {
+    if (!G) return;
     const left = until + EASE_OUT - now;
-    const want = !held && endK < 1 && !document.hidden && left > 0;
-    if (want) {
-      const r = left >= EASE_OUT ? 1 : Math.max(0.2, Math.round((left / EASE_OUT) * 20) / 20);
-      if (r !== rate) { rate = r; video.playbackRate = r; }
-      if (!playing) { playing = true; video.play().catch(() => { playing = false; }); }
-    } else if (playing) { playing = false; video.pause(); }
+    const run = !held && endK < 1 && !document.hidden;
+    const k = clamp(left / EASE_OUT);
+    t += (run ? k * k * (3 - 2 * k) : 0) * (dt || 0) / 1000;
+    const sway = Math.sin((TAU * t) / 30);
+    LAYERS.forEach((L, i) => {
+      let x = 0, y = 0;
+      if (L.v) {
+        // a cloud that leaves on the right comes back from the left (it waits off-screen by its width + 40 px)
+        const cw = (L.box[2] / FW) * G.W, base = G.left + ((L.box[0] - PAD) / FW) * G.W;
+        const span = G.cw + cw + 80;
+        const u = ((((base + (L.v / 100) * G.W * t + cw + 40) % span) + span) % span) - cw - 40;
+        x = u - base;
+      } else if (L.a) {
+        x = Math.min((L.a / 100) * G.W, G.room - 4) * sway;
+        if (L.y) y = L.y[G.phone ? 1 : 0] * Math.sin((TAU * t) / L.y[2] + L.y[3]);
+      }
+      const tr = x || y ? `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)` : '';
+      sets.forEach((s) => {
+        if (!s.on) return;
+        const e = s.els[i];
+        if (tr !== e.last) { e.last = tr; e.im.style.transform = tr; }
+      });
+    });
   };
   addEventListener('scroll', () => { until = Math.max(until, performance.now() + RUN); }, { passive: true });
-  document.addEventListener('visibilitychange', () => tick(performance.now()));
   return {
     tick,
-    // the laptop screen fills the view: the loop stops and fades out (k 0 -> 1)
-    end(k) {
-      if (k === endK) return;
-      endK = k;
-      el.style.opacity = k > 0 ? (1 - k).toFixed(3) : '';
-      el.style.visibility = k >= 1 ? 'hidden' : '';
+    measure,
+    // a copy of the background for a rising sheet (engine.js): same layers, same offsets, same grain
+    backdrop(stage) {
+      const box = document.createElement('div');
+      box.className = 'sheet-bg';
+      const g = document.createElement('span');
+      g.className = 'bg__grain'; g.style.backgroundImage = GRAIN;
+      box.append(g);
+      stage.prepend(box);
+      const set = build(box, g);
+      set.on = false;
+      return set;
     },
-    hold(on) { held = on; },
+    end,
+    hold,
   };
 })();
 
@@ -194,14 +273,14 @@ const site = {
 };
 frame.addEventListener('load', () => { if (root.classList.contains('site-open')) { try { frame.contentWindow?.postMessage('ibsu:reveal', new URL(SITE_URL).origin); } catch {} } });
 
-const E = createEngine({ reduced });
+const E = createEngine({ reduced, sheet: !reduced && !SAVE_DATA, backdrop: bg.backdrop });
 const scenes = buildScenes(E, snitch, site, bg);
 scenes.forEach((s) => picture.append(s.section));
 initI18n();
 
 if (!reduced) lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true, syncTouch: false, autoRaf: false });
 E.onFrame((f) => snitch.render(f));
-E.onFrame(({ now }) => bg.tick(now));
+E.onFrame(({ now, dt }) => bg.tick(now, dt));
 
 // Screen readers hear "Step n of 4" when the story reaches a new step (no visible step counter: owner rule).
 // Every step is light in v2, so the nav keeps one look (no tone switch).
@@ -212,11 +291,12 @@ E.onFrame(({ scenes: list }) => {
   if (k !== step) { step = k; live.textContent = t('story.stepOf').replace('{n}', k + 1).replace('{total}', list.length); }
 });
 onLangChange(() => { step = -1; avoidVer++; });
-addEventListener('resize', () => { avoidVer++; });
+addEventListener('resize', () => { avoidVer++; bg.measure(E.vh); }); // after the engine's own resize listener
 
 E.start({ lenis });
+bg.measure(E.vh);
 document.fonts?.ready.then(() => { E.measure(); avoidVer++; });
-addEventListener('load', () => { E.measure(); avoidVer++; setTimeout(() => snitch.load(), 600); });
+addEventListener('load', () => { E.measure(); bg.measure(E.vh); avoidVer++; setTimeout(() => snitch.load(), 600); });
 
 // Reduced motion: the site is a normal block after the last scene; it loads as it comes near and is reachable
 if (reduced) {

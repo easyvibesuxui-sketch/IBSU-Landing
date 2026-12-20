@@ -2,8 +2,10 @@
 // Every step is a tall section (its scroll length, unchanged from v1) with a fixed stage. The shared Kling
 // background loop sits behind all stages and never changes; only the subjects change. Between two steps (the one
 // screen of scroll where v1 had its torn join) the old step fades out and rises 24 px (ease-in), then the new one
-// fades in from 24 px below (ease-out), scrubbed by the scroll. Only transform and opacity change per frame, in one
-// rAF loop. Art is never drawn here: every picture is an <img> of a Kling layer.
+// fades in from 24 px below (ease-out), scrubbed by the scroll. v4 (AIL-232): instead of that cross-fade the new step
+// rises from below as a paper sheet with the Kling torn edge and covers the old one (Save-Data keeps the cross-fade).
+// Only transform and opacity change per frame, in one rAF loop. Art is never drawn here: every picture is an <img> of
+// a Kling layer.
 
 import { ART } from './art-sizes.js';
 
@@ -35,8 +37,20 @@ export const bpath = (P, t) => {
   return [0, 1].map((k) => u * u * u * P[0][k] + 3 * u * u * t * P[1][k] + 3 * u * t * t * P[2][k] + t * t * t * P[3][k]);
 };
 
-// Step cross-fade (spec v2 section 9): out over the first half of the hand-over screen, in over the second half
+// Step cross-fade (spec v2 section 9): out over the first half of the hand-over screen, in over the second half.
+// Only Save-Data / 2g still use it; everyone else gets the paper sheet (v4, below).
 const FADE_RISE = 24; // px
+
+// Save-Data and 2g: no clips, no extras (bird, pop-in, sheet, drift), the page looks as it did before v4
+const net = navigator.connection;
+export const SAVE_DATA = !!net?.saveData || /2g$/.test(net?.effectiveType || '');
+
+// v4 paper sheet (extras spec motion.md section 4): the incoming step rises from below like a sheet of paper with the
+// Kling torn edge (sheet-edge, AIL-231) along its top and covers the old step, scrubbed by the scroll over the
+// hand-over screen. File px of the edge art (layers.json): body = first fully solid row, shadowTop = the shadow
+// file's extra rows above the edge.
+const EDGE = { d: { w: 2560, body: 56, shadowTop: 24 }, p: { w: 1280, body: 28, shadowTop: 15 } };
+const SHADOW_LIFT = 3; // px: the shadow sits 3 px higher than the edge (motion.md 4.2)
 
 export const phoneQuery = matchMedia('(max-width: 720px)');
 export const mode = () => (phoneQuery.matches ? 'phone' : 'desktop');
@@ -102,18 +116,29 @@ function placeLayer(L) {
   st.translate = `${-(g.ax ?? 0.5) * 100}% ${-(g.ay ?? 1) * 100}%`;
 }
 
-export function createEngine({ reduced }) {
+// sheet: use the paper-sheet hand-over; backdrop(stage) puts a copy of the background into an incoming step's stage
+// and returns { el, on } (main.js drifts every copy that is on exactly like the fixed background)
+export function createEngine({ reduced, sheet = false, backdrop = null }) {
   const scenes = [];
   const pointer = { cx: -1e4, cy: -1e4, on: false };
   let vw = innerWidth, vh = innerHeight, stageH = vh;
   let lenis = null;
   let t0 = performance.now();
   const subs = [];
+  let sheetFrom = vh; // px the sheet travels: from fully below the screen (edge and shadow included) to 0
 
   function add(scene) {
     scene.layers = scene.layers || [];
     scene.index = scenes.length;
     scenes.push(scene);
+    if (sheet && scene.index) {
+      // the torn edge and its shadow ride on top of the sheet, outside the stage box (the fibres stick out above it)
+      const edge = h('div', 'sheet-edge', { 'aria-hidden': 'true' });
+      edge.append(art('sheet-edge-shadow', 'sheet-edge__shadow'), art('sheet-edge', 'sheet-edge__paper'));
+      scene.stage.after(edge);
+      scene.edge = edge;
+      scene.backdrop = backdrop?.(scene.stage) || null;
+    }
     return scene;
   }
 
@@ -151,6 +176,22 @@ export function createEngine({ reduced }) {
       s.layers.forEach(placeLayer);
     });
     scenes.forEach((s) => { s.top = s.section.offsetTop; });
+    if (sheet) {
+      // edge strip: 100vw (min 1440 px) on desktop, 200vw on phones, centred; the box is cut just below the solid
+      // body line, so only the fibres, the line and the shadow above them show
+      const E = EDGE[mode() === 'phone' ? 'p' : 'd'];
+      const w = mode() === 'phone' ? 2 * vw : Math.max(vw, 1440), k = w / E.w;
+      const body = E.body * k, above = E.shadowTop * k + SHADOW_LIFT;
+      sheetFrom = stageH + body + above;
+      scenes.forEach((s) => {
+        if (!s.edge) return;
+        s.edgeLift = body + above;
+        // whole px for the box: a clip edge on a fractional row blends the paper and its shadow into a dark line
+        Object.assign(s.edge.style, { width: `${w.toFixed(1)}px`, height: `${Math.round(above + body + 2)}px` });
+        s.edge.lastChild.style.top = `${above.toFixed(2)}px`;
+        s.lastE = null;
+      });
+    }
     scenes.forEach((s) => s.measure?.({ vw, vh: stageH, mode: mode() }));
     if (reduced && started) still();
     force = true;
@@ -171,11 +212,22 @@ export function createEngine({ reduced }) {
     }
     for (const s of scenes) {
       const next = scenes[s.index + 1];
-      // in: second half of the hand-over screen; out: first half of the next hand-over screen
-      const kin = s.index ? EASE.out(range(s.dp, -0.5, 0)) : 1;
-      const kout = next ? EASE.in(range(next.dp, -1, -0.5)) : 0;
-      s.op = kin * (1 - kout);
-      s.rise = (1 - kin) * FADE_RISE - kout * FADE_RISE;
+      let on;
+      if (sheet) {
+        // the sheet: linear in the scroll over the hand-over screen (Lenis gives it the video's inertia); the old
+        // step neither moves nor fades, it is only covered, and hidden once the sheet has landed
+        const enter = s.index ? range(s.dp, -1, 0) : 1;
+        s.op = enter > 0 && !(next && next.dp >= 0) ? 1 : 0;
+        s.rise = (1 - enter) * sheetFrom;
+        on = s.dp > -0.5 && !(next && next.dp > -0.5);
+      } else {
+        // in: second half of the hand-over screen; out: first half of the next hand-over screen
+        const kin = s.index ? EASE.out(range(s.dp, -0.5, 0)) : 1;
+        const kout = next ? EASE.in(range(next.dp, -1, -0.5)) : 0;
+        s.op = kin * (1 - kout);
+        s.rise = (1 - kin) * FADE_RISE - kout * FADE_RISE;
+        on = s.op > 0.5;
+      }
       const vis = s.op > 0.001;
       if (s.dp > -2.5) load(s);
       if (s.dp > -1.5 && next && s.q > 0.2) load(next);
@@ -183,13 +235,20 @@ export function createEngine({ reduced }) {
         s.vis = vis;
         s.section.classList.toggle('is-live', vis);
       }
-      const on = s.op > 0.5;
       if (on !== s.on) { s.on = on; s.section.classList.toggle('is-on', on); }
       // the stage's fade is written even on the frame it goes out of view, so it never stays half visible
       const o = s.op >= 0.999 ? '' : s.op.toFixed(3);
       const tr = Math.abs(s.rise) > 0.05 && vis ? `translate3d(0,${s.rise.toFixed(1)}px,0)` : '';
       if (o !== s.lastO) { s.stage.style.opacity = o; s.lastO = o; }
       if (tr !== s.lastT) { s.stage.style.transform = tr; s.lastT = tr; }
+      if (s.edge) {
+        // the edge and the background copy exist only while the sheet is on its way up; at the landing the copy
+        // lies exactly on the fixed background, so removing it changes nothing on screen
+        const rising = vis && s.rise > 0.05;
+        const et = rising ? `translate3d(-50%,${Math.round(s.rise - s.edgeLift)}px,0)` : 'none';
+        if (et !== s.lastE) { s.lastE = et; s.edge.style.transform = rising ? et : ''; s.edge.style.visibility = rising ? 'visible' : ''; }
+        if (s.backdrop && rising !== s.backdrop.on) { s.backdrop.on = rising; s.backdrop.el.style.visibility = rising ? 'visible' : ''; }
+      }
       if (!vis && !force) continue;
       const ctx = { q: s.q, p: s.p, dp: s.dp, now, dt, vw, vh: stageH, mode: mode(), pointer, reduced };
       s.update?.(ctx);

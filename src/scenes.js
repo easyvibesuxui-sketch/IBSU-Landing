@@ -5,7 +5,7 @@
 // v3 (AIL-221): one pastel per school on the pennants and tags, a twine string, and memory boxes that open on hover.
 // Layer names are the Kling files in media/f/{d,p}/. Code only places, moves and swaps the art.
 
-import { h, art, layer, EASE, clamp, lerp, range, bpath, media, mode, phoneQuery } from './engine.js';
+import { h, art, layer, EASE, clamp, lerp, range, bpath, media, mode, phoneQuery, SAVE_DATA } from './engine.js';
 import { t, plain } from './i18n.js';
 
 export const SITE_URL = 'https://easyvibesuxui-sketch.github.io/IBSU-Landing/d/ibsu/index.html?embed=1';
@@ -69,8 +69,30 @@ function shell(E, { id, life, dwell, label }) {
 }
 
 // ═══════════════════════════ S1 · The first page ═══════════════════════════
+// v4 bird (extras spec motion.md section 2): a small Kling paper-toy bird flies once across the sky, right to left,
+// behind the kids and the line, 1200 ms after load. Path: cubic Bézier in stage fractions, constant speed along its
+// length. Beat (Mondo on AIL-231): up / down at 12 fps for two beats, then a bound on the closed-wing pose.
+const BIRD = {
+  d: { P: [[1.06, 0.4], [0.74, 0.3], [0.37, 0.31], [-0.07, 0.4]], ms: 1700, rise: 3, anchor: [0.3341, 0.5635] },
+  p: { P: [[1.14, 0.36], [0.72, 0.27], [0.3, 0.27], [-0.14, 0.33]], ms: 1400, rise: 2, anchor: [0.3341, 0.5601] },
+};
+const FLAP = 1000 / 12, BOUND = 300;
+const birdPose = (ms) => {
+  const c = ms % (4 * FLAP + BOUND);
+  return c < 4 * FLAP ? (Math.floor(c / FLAP) % 2 ? 'down' : 'up') : 'fold';
+};
+
 function sceneRead(E, snitch) {
   const s = shell(E, { id: 'read', life: 200, label: 'ch-0' });
+
+  // the bird sits behind the kids (added first) and the line; it never covers text or a face. Reduced motion,
+  // Save-Data: no bird at all (no download)
+  const bird = EXTRAS ? s.add({
+    name: 's1-bird-up', x: 0, y: 0, w: '88px', ax: BIRD.d.anchor[0], ay: BIRD.d.anchor[1], cls: 'bird', imgCls: 'bird__pose bird__pose--up',
+    children: ['down', 'fold'].map((p) => art(`s1-bird-${p}`, `bird__pose bird__pose--${p}`)),
+    phone: { w: '56px', ay: BIRD.p.anchor[1] },
+  }) : null;
+  if (bird) bird.eo = 0;
 
   // The friends with the book, centred on the front ground; the light fan (s1-rays) and the loose page (s1-page)
   // sit on the book, the button over it
@@ -107,15 +129,67 @@ function sceneRead(E, snitch) {
   });
 
   s.flight = null; // time the visitor sent the snitch out (I1), or null
+  // bird: 'wait' until it may start, 'fly', then 'done' for the rest of this page load (an in-memory flag: a reload
+  // flies it again, a scroll back does not)
+  let birdState = bird ? 'wait' : 'done', birdAt = 0, birdT0 = 0, lut = null;
+  if (bird) {
+    const arm = () => { birdAt = performance.now() + 1200; };
+    if (document.readyState === 'complete') arm(); else addEventListener('load', arm, { once: true });
+    E.onFrame(({ now }) => {
+      if (birdState !== 'wait' || !birdAt || now < birdAt) return;
+      // the reader has left step 1 (or the page was restored further down): no bird for this page load
+      if (s.dp >= 0.3) { birdState = 'done'; return; }
+      // step 1 fully on screen, the tab visible, the snitch still in the book
+      if (s.op >= 0.99 && !document.hidden && s.flight === null && s.q < 0.45) { birdState = 'fly'; birdT0 = now; }
+    });
+  }
+  // the bird's path as an arc-length table in stage px, so it flies at constant speed
+  const birdLut = (vw, vh) => {
+    const P = BIRD[isPhone() ? 'p' : 'd'].P, N = 160, pts = [], cum = [0];
+    for (let i = 0; i <= N; i++) {
+      const [x, y] = bpath(P, i / N);
+      pts.push([x * vw, y * vh]);
+      if (i) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    }
+    return { pts, cum, L: cum[N] };
+  };
   s.measure = ({ vw, vh }) => {
     // the book's centre in stage fractions, from the kids layer box (no transforms: layout values only)
     const el = kids.el, g = { ...kids.def, ...(isPhone() ? kids.def.phone : {}) };
     const w = el.offsetWidth, hh = el.offsetHeight;
     const left = (g.x / 100) * vw - 0.5 * w, top = (g.y / 100) * vh - hh;
     s.book = [(left + 0.66 * w) / vw, (top + 0.6 * hh) / vh];
+    if (bird) {
+      lut = birdLut(vw, vh);
+      const [ax, ay] = BIRD[isPhone() ? 'p' : 'd'].anchor;
+      bird.el.style.transformOrigin = `${ax * 100}% ${ay * 100}%`; // it turns about its body
+    }
+  };
+  const flyBird = (now) => {
+    const B = BIRD[isPhone() ? 'p' : 'd'];
+    const ms = now - birdT0;
+    if (birdState !== 'fly' || !lut || ms >= B.ms) {
+      if (birdState === 'fly' && ms >= B.ms) birdState = 'done';
+      bird.eo = 0;
+      return;
+    }
+    // linear along the arc length (the owl in the owner's video flies at a constant speed)
+    const d = (ms / B.ms) * lut.L, { pts, cum } = lut;
+    let i = 1;
+    while (i < cum.length - 1 && cum[i] < d) i++;
+    const f = (d - cum[i - 1]) / (cum[i] - cum[i - 1] || 1);
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    const pose = birdPose(ms);
+    if (bird.el.dataset.pose !== pose) bird.el.dataset.pose = pose;
+    bird.ex = lerp(x0, x1, f);
+    bird.ey = lerp(y0, y1, f) - (pose === 'down' ? B.rise : 0);
+    // the nose follows the path (it flies left: climbing turns the nose up, clockwise), at most 8 deg
+    bird.er = clamp((-Math.atan2(y1 - y0, x0 - x1) * 180) / Math.PI, -8, 8);
+    bird.eo = 1;
   };
   let hintO = -1;
   s.update = ({ q, now, still }) => {
+    if (bird) { if (still) bird.eo = 0; else flyBird(now); }
     // the line swaps to chapter 02 in place at q 0.5 (300 ms cross-fade); reduced motion shows both lines
     line.children[0].classList.toggle('is-on', still ? true : q < 0.5);
     line.children[1].classList.toggle('is-on', still ? true : q >= 0.5);
@@ -147,9 +221,10 @@ const WIN = [0.1792, 0.2708, 0.6392, 0.5897]; // s2-box window (measure.json)
 const CLIP_S = 38 / 24; // length of the open / close clips (38 frames at 24 fps)
 const HOVER_IN = 80, HOVER_OUT = 250; // ms the mouse rests on a box before it opens / stays out before it closes
 const PEEK_S = 0.3; // the snitch peek: this much of the open clip, then back from the mirrored point
-const net = navigator.connection;
 // Reduced motion, Save-Data and 2g get no clips at all: the stills cross-fade (200 ms)
-const NO_CLIPS = matchMedia('(prefers-reduced-motion: reduce)').matches || !!net?.saveData || /2g$/.test(net?.effectiveType || '');
+const NO_CLIPS = matchMedia('(prefers-reduced-motion: reduce)').matches || SAVE_DATA;
+// ... and none of the v4 extras (bird, boxes pop-in and first box opening)
+const EXTRAS = !NO_CLIPS;
 
 function memoryBox(i, m) {
   const k = `story.memories.${i}`;
@@ -167,8 +242,11 @@ function memoryBox(i, m) {
   const btn = h('button', 'mbox__btn hit', { type: 'button', 'aria-expanded': 'false', 'aria-controls': win.id });
   btn.append(label);
   Object.assign(win.style, { left: `${WIN[0] * 100}%`, top: `${WIN[1] * 100}%`, width: `${WIN[2] * 100}%`, height: `${WIN[3] * 100}%` });
-  box.append(win, frame, btn);
-  const b = { box, btn, label, win, photo };
+  // the window and the frame hinge up together on arrival (v4 pop-in); the button and its caption never tilt
+  const pic = h('div', 'mbox__art');
+  pic.append(win, frame);
+  box.append(pic, btn);
+  const b = { box, btn, label, win, photo, pic };
   b.doors = doors(b, m.k);
   return b;
 }
@@ -183,6 +261,7 @@ function doors(b, key) {
   let stillOpen = false; // the open still is shown (cross-fade path)
   let token = 0; // bumped on every new motion, so a late frame callback of an old one does nothing
   let peekT = 0;
+  let demoing = false; // the first box's one-time opening on arrival is running (v4)
 
   const video = (dir) => {
     const v = h('video', `mbox__clip mbox__clip--${dir}`, { muted: '', playsinline: '', preload: 'none', 'aria-hidden': 'true', disablepictureinpicture: '', disableremoteplayback: '' });
@@ -276,7 +355,25 @@ function doors(b, key) {
       open = on;
       b.btn.setAttribute('aria-expanded', String(on));
       clearTimeout(peekT);
+      demoing = false;
       run(on ? 'o' : 'c');
+    },
+    get ready() { return !!clips && ready(clips.o) && ready(clips.c); },
+    // v4: the first box opens once by itself at real speed, holds open for `hold` s and closes (the same clip path
+    // as a hover). Returns false when it cannot run (no clips ready, or the doors are not shut and still).
+    demo(hold) {
+      if (open || moving() || pos() > 0.01 || !api.ready) return false;
+      demoing = true;
+      run('o', 0, () => { peekT = setTimeout(() => { demoing = false; if (!open) run('c'); }, (dur() + hold) * 1000); });
+      return true;
+    },
+    // the visitor took over a box: the opening stops and box 1 closes from where it is, unless the visitor keeps it
+    // open (set(true) right after this cancels the close)
+    stopDemo() {
+      if (!demoing) return;
+      demoing = false;
+      clearTimeout(peekT);
+      peekT = setTimeout(() => { if (!open) run('c'); }, 0);
     },
     // Snitch peek: the doors crack open (the first PEEK_S of the open clip) and shut from the mirrored point.
     // Returns false when it could not run now (no clip yet), so the caller may try again on a later frame.
@@ -290,15 +387,17 @@ function doors(b, key) {
   return api;
 }
 
-// Who keeps a box open: a resting mouse / pen, keyboard focus, or a pin (click, Enter / Space, touch tap)
-function bindBox(b) {
+// Who keeps a box open: a resting mouse / pen, keyboard focus, or a pin (click, Enter / Space, touch tap).
+// v4: the hit area is live while the box pops up; what the visitor asks for then is acted on once it stands (b.up).
+function bindBox(b, onUser) {
   let hover = false, focus = false, pinned = false, tIn = 0, tOut = 0;
-  const sync = () => b.doors.set(pinned || hover || focus);
+  const sync = () => { if (b.up) b.doors.set(pinned || hover || focus); };
+  b.sync = sync;
   const mouse = (e) => e.pointerType === 'mouse' || e.pointerType === 'pen';
   b.btn.addEventListener('pointerenter', (e) => {
     if (!mouse(e)) return;
     clearTimeout(tOut);
-    tIn = setTimeout(() => { hover = true; sync(); }, HOVER_IN);
+    tIn = setTimeout(() => { hover = true; onUser(); sync(); }, HOVER_IN);
   });
   b.btn.addEventListener('pointerleave', (e) => {
     if (!mouse(e)) return;
@@ -306,10 +405,10 @@ function bindBox(b) {
     tOut = setTimeout(() => { hover = false; sync(); }, HOVER_OUT);
   });
   // a mouse or touch press also focuses the button: only keyboard focus (focus-visible) opens the box
-  b.btn.addEventListener('focus', () => { focus = b.btn.matches(':focus-visible'); sync(); });
+  b.btn.addEventListener('focus', () => { focus = b.btn.matches(':focus-visible'); if (focus) onUser(); sync(); });
   b.btn.addEventListener('blur', () => { focus = false; sync(); });
   // click, Enter / Space and a touch tap all arrive here: pin, or unpin on the second press
-  b.btn.addEventListener('click', () => { pinned = !pinned; sync(); });
+  b.btn.addEventListener('click', () => { pinned = !pinned; onUser(); sync(); });
 }
 
 function sceneMemories(E, snitch) {
@@ -332,7 +431,11 @@ function sceneMemories(E, snitch) {
   s.clip.append(storyLine([2], 'ch-2'));
 
   // I3 · memory boxes: closed on load, open while the visitor is with them (bindBox). Scrolling no longer opens them.
-  s.boxes.forEach(bindBox);
+  let user = false; // the visitor has hovered, focused or pinned a box: the first box's opening never starts / stops
+  s.boxes.forEach((b) => {
+    b.up = !EXTRAS; // standing (reduced motion and Save-Data: from the start)
+    bindBox(b, () => { user = true; s.boxes[0].doors.stopDemo(); });
+  });
   const BEATS = [0.15, 0.3, 0.45, 0.6];
   // the clips start loading when step 2 is about one screen away (preload="none" until then)
   let armed = false;
@@ -344,9 +447,44 @@ function sceneMemories(E, snitch) {
   const peek = (q) => {
     if (NO_CLIPS) return;
     BEATS.forEach((beat, i) => {
-      if (!peeked[i] && q >= beat - 0.02 && q < beat + 0.08) peeked[i] = s.boxes[i].doors.peek();
+      if (!peeked[i] && s.boxes[i].up && q >= beat - 0.02 && q < beat + 0.08) peeked[i] = s.boxes[i].doors.peek();
     });
   };
+
+  // v4 pop-in (extras spec motion.md section 3): when step 2 has nearly landed the boxes stand up out of the hill one
+  // by one like a pop-up book (time-based, not scrubbed: the reader stops here to hover them). Back up until step 2
+  // is gone and they lie flat again for the next arrival. 400 ms after the last one stands, box 1 opens once by
+  // itself, holds 2.5 s and closes; it counts as box 1's snitch peek.
+  const POP = { ms: 560, gap: 150, fade: 140, cap: [300, 220], persp: { d: 900, p: 600 }, demo: 1410, wait: 2000, hold: 2.5 };
+  let popT0 = null, demo = 'idle', demoAt = 0;
+  if (EXTRAS) E.onFrame(({ now }) => {
+    if (popT0 === null && s.dp >= -0.1) {
+      popT0 = now;
+      if (demo === 'idle') { demo = 'wait'; demoAt = now + POP.demo; peeked[0] = true; }
+    } else if (popT0 !== null && s.dp < -0.95) {
+      popT0 = null;
+      if (demo === 'wait') { demo = 'idle'; peeked[0] = false; } // it never ran: it may on the next arrival
+    }
+    const persp = POP.persp[isPhone() ? 'p' : 'd'];
+    s.boxes.forEach((b, i) => {
+      const t = popT0 === null ? -1 : now - popT0 - i * POP.gap;
+      const k = clamp(t / POP.ms);
+      const tr = k >= 1 ? '' : `perspective(${persp}px) rotateX(${(-90 * (1 - EASE.hinge(k))).toFixed(2)}deg)`;
+      const o = clamp(t / POP.fade), co = clamp((t - POP.cap[0]) / POP.cap[1]);
+      const os = o >= 1 ? '' : o.toFixed(3), cs = co >= 1 ? '' : co.toFixed(3);
+      if (tr !== b.lastTr) { b.lastTr = tr; b.pic.style.transform = tr; }
+      if (os !== b.lastO) { b.lastO = os; b.pic.style.opacity = os; }
+      if (cs !== b.lastC) { b.lastC = cs; b.label.style.opacity = cs; }
+      const up = k >= 1;
+      if (up !== b.up) { b.up = up; if (up) b.sync(); }
+    });
+    if (demo === 'wait' && now >= demoAt) {
+      // only with the clips ready (it waits up to 2 s for them); the visitor always wins
+      if (user) demo = 'done';
+      else if (s.boxes[0].doors.ready) { demo = 'done'; if (!s.boxes[0].doors.demo(POP.hold)) peeked[0] = false; }
+      else if (now >= demoAt + POP.wait) { demo = 'done'; peeked[0] = false; }
+    }
+  });
 
   s.measure = ({ vw, vh }) => {
     s.tops = s.boxes.map((b) => {

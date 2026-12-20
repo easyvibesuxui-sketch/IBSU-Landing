@@ -94,6 +94,19 @@ ul { margin: 0; padding: 0; list-style: none; }
   }
 }
 .bg__grain { position: absolute; inset: 0; background-size: 512px 512px; mix-blend-mode: multiply; opacity: .05; }
+/* v4 drift: the six Kling layers in the frame box the video used (main.js sets its px box); phone and portrait: the
+   top quarter of the frame box fades into the sky fill, as the video did */
+.bg__frame { position: absolute; }
+.bg__layer { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-drag: none; }
+@media (max-aspect-ratio: 999/1000) {
+  .bg__frame { -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%); mask-image: linear-gradient(to bottom, transparent, #000 25%); }
+}
+
+/* v4 paper sheet (engine.js): while a step rises it carries a copy of the background (same layers and offsets) and
+   the Kling torn edge with its shadow along its top; both are gone once it has landed */
+.sheet-bg { position: absolute; left: 0; top: 0; width: 100%; height: var(--bgh, 100%); overflow: hidden; background: var(--sky); visibility: hidden; pointer-events: none; }
+.sheet-edge { position: fixed; left: 50%; top: 0; overflow: hidden; visibility: hidden; pointer-events: none; }
+.sheet-edge .art { position: absolute; left: 0; top: 0; width: 100%; height: auto; max-width: none; user-select: none; }
 
 /* ─── Steps: tall sections give the scroll length; the stages are fixed and cross-fade (engine.js) ─── */
 .picture { position: relative; z-index: 1; }
@@ -161,10 +174,16 @@ ul { margin: 0; padding: 0; list-style: none; }
 .book__btn { position: absolute; left: 15%; top: 57%; width: 81%; height: 33%; border: 0; background: none; cursor: pointer; border-radius: 12px; z-index: 3; }
 .book.is-lit { translate: 0 -4px; transition: translate .16s var(--paper-out); }
 .book { transition: translate .24s var(--paper-out); }
+/* v4 bird: three Kling poses on one canvas, one shown at a time (scenes.js picks the pose per frame) */
+.bird .lyr__in > .art { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.bird[data-pose="up"] .bird__pose--up, .bird[data-pose="down"] .bird__pose--down, .bird[data-pose="fold"] .bird__pose--fold { opacity: 1; }
 
 /* ─── S2 · memory boxes (I3): the window holds the closed still (poster), the open still and the two Kling clips;
    the peach frame lies over them. Clips swap on their first frame (no fade); the stills cross-fade in 200 ms. ─── */
 .mbox { position: relative; width: 100%; height: 100%; }
+/* the art of a box (window and frame) hinges up out of the hill on arrival (v4 pop-in, scenes.js); the button and its
+   caption stay upright */
+.mbox__art { position: absolute; inset: 0; transform-origin: 50% 100%; }
 .mbox__frame { position: absolute; inset: 0; width: 100% !important; height: 100% !important; z-index: 2; }
 .mbox__win { position: absolute; z-index: 1; overflow: hidden; }
 .lyr .mbox__still, .mbox__clip { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
