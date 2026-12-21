@@ -147,7 +147,7 @@ const bg = (() => {
     el.style.visibility = k >= 1 ? 'hidden' : '';
   };
   const hold = (on) => { held = on; };
-  if (reduced || SAVE_DATA) return { tick() {}, measure() {}, end, hold, backdrop: null };
+  if (reduced || SAVE_DATA) return { tick() {}, measure() {}, end, hold, backdrop: null, clouds() {}, dropClouds() {} };
 
   // Layers: 1456 x 768 = the 1360 x 768 frame plus 48 px of extra art on each side (AIL-214 hand-off); the clouds
   // are cropped to their alpha box + 8 px, [x, y, w, h] in layer px. v: cloud drift in % of the frame width per s;
@@ -233,9 +233,15 @@ const bg = (() => {
     });
   };
   addEventListener('scroll', () => { until = Math.max(until, performance.now() + RUN); }, { passive: true });
+  // step 3 has no clouds (motion.md 2, AIL-256 F3): its sheet copy never shows them, and the fixed background hides
+  // its two while step 3 is the landed step; both switches happen under a full-screen sheet, so nothing pops
+  const showClouds = (set, on) => LAYERS.forEach((L, i) => { if (L.v) set.els[i].im.style.visibility = on ? '' : 'hidden'; });
+  let cloudsOn = true;
   return {
     tick,
     measure,
+    clouds(on) { if (on !== cloudsOn) { cloudsOn = on; showClouds(sets[0], on); } },
+    dropClouds(set) { if (set) showClouds(set, false); },
     // a copy of the background for a rising sheet (engine.js): same layers, same offsets, same grain
     backdrop(stage) {
       const box = document.createElement('div');
@@ -289,6 +295,10 @@ initI18n();
 if (!reduced) lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1, smoothWheel: true, syncTouch: false, autoRaf: false });
 E.onFrame((f) => snitch.render(f));
 E.onFrame(({ now, dt }) => bg.tick(now, dt));
+// no clouds behind step 3: off once its sheet has landed, back once step 4's sheet has landed (or step 3's drops)
+const study = scenes.find((s) => s.id === 'study'), afterStudy = scenes[study.index + 1];
+bg.dropClouds(study.backdrop);
+E.onFrame(() => bg.clouds(!(study.rise <= 0.05 && !(afterStudy && afterStudy.rise <= 0.05))));
 
 // Screen readers hear "Step n of 4" when the story reaches a new step (no visible step counter: owner rule).
 // Every step is light in v2, so the nav keeps one look (no tone switch).

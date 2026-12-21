@@ -684,8 +684,9 @@ function sceneStudy(E, snitch) {
     return { el, i, on: false };
   });
 
-  s.add({ name: 's3-boy', x: 29, y: 108, h: '50svh', idle: 'breathe', dur: 3.4, phone: { x: 27, y: 106, h: '30svh' } });
-  s.add({ name: 's3-girl', x: 75, y: 108, h: '45svh', idle: 'breathe', dur: 3.9, phone: { x: 73, y: 106, h: '27svh' } });
+  // on short phones (under 700 px) the kids shrink a little, so their heads stay under the last tag (AIL-256 F2)
+  s.add({ name: 's3-boy', x: 29, y: 108, h: '50svh', idle: 'breathe', dur: 3.4, phone: { x: 27, y: 106, h: 'min(30svh, calc(30svh - (700px - 100svh) * 0.4))' } });
+  s.add({ name: 's3-girl', x: 75, y: 108, h: '45svh', idle: 'breathe', dur: 3.9, phone: { x: 73, y: 106, h: 'min(27svh, calc(27svh - (700px - 100svh) * 0.36))' } });
   // thought dots rising from each head towards that child's schools
   const DOTS = [['s3-dot-4', 31.5, 60, 1.5, 'boy'], ['s3-dot-2', 30, 54, 2.1, 'boy'], ['s3-dot-1', 27.5, 47.5, 2.8, 'boy'],
     ['s3-dot-4', 73, 63, 1.5, 'girl'], ['s3-dot-3', 74.5, 57, 2.1, 'girl'], ['s3-dot-1', 73, 50.5, 2.8, 'girl']];
@@ -974,7 +975,7 @@ function sceneStudy(E, snitch) {
     flakeFile(f, `s3-flake-${1 + Math.floor(Math.random() * 6)}`);
     f.el.style.width = px(f.size);
     f.on = true;
-    f.el.style.visibility = '';
+    f.el.style.visibility = 'visible'; // '' would fall back to the stylesheet's hidden (AIL-256 F1)
   };
   const snowTick = (dt, pen, vw, vh) => {
     const n = pen ? 7 : 4, colW = pen ? 200 : 100;
@@ -1009,7 +1010,7 @@ function sceneStudy(E, snitch) {
       const [x, y, size, rot] = sp;
       flakeFile(f, `s3-flake-${1 + i}`);
       f.el.style.width = px(size);
-      f.el.style.visibility = '';
+      f.el.style.visibility = 'visible';
       f.el.style.transform = `translate3d(${((x / 100) * vw - size / 2).toFixed(1)}px,${((y / 100) * vh - size / 2).toFixed(1)}px,0) rotate(${rot}deg)`;
     });
     snowKey = '';
