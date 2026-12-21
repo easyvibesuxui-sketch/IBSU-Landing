@@ -685,8 +685,12 @@ function sceneStudy(E, snitch) {
   });
 
   // on short phones (under 700 px) the kids shrink a little, so their heads stay under the last tag (AIL-256 F2)
-  s.add({ name: 's3-boy', x: 29, y: 108, h: '50svh', idle: 'breathe', dur: 3.4, phone: { x: 27, y: 106, h: 'min(30svh, calc(30svh - (700px - 100svh) * 0.4))' } });
-  s.add({ name: 's3-girl', x: 75, y: 108, h: '45svh', idle: 'breathe', dur: 3.9, phone: { x: 73, y: 106, h: 'min(27svh, calc(27svh - (700px - 100svh) * 0.36))' } });
+  const boy = s.add({ name: 's3-boy', x: 29, y: 108, h: '50svh', idle: 'breathe', dur: 3.4, phone: { x: 27, y: 106, h: 'min(30svh, calc(30svh - (700px - 100svh) * 0.4))' } });
+  const girl = s.add({ name: 's3-girl', x: 75, y: 108, h: '45svh', idle: 'breathe', dur: 3.9, phone: { x: 73, y: 106, h: 'min(27svh, calc(27svh - (700px - 100svh) * 0.36))' } });
+  // phones: the higher of the two faces (stage px; a face starts about 18 % down its child's box, under the hair),
+  // so the snitch's loop stays off the faces (owner, AIL-226); the kids hang from their bottom edge (ay 1)
+  let faceTop = Infinity;
+  const facesMeasure = () => { faceTop = Math.min(...[boy, girl].map((L) => L.el.offsetTop - 0.82 * L.el.offsetHeight)); };
   // thought dots rising from each head towards that child's schools
   const DOTS = [['s3-dot-4', 31.5, 60, 1.5, 'boy'], ['s3-dot-2', 30, 54, 2.1, 'boy'], ['s3-dot-1', 27.5, 47.5, 2.8, 'boy'],
     ['s3-dot-4', 73, 63, 1.5, 'girl'], ['s3-dot-3', 74.5, 57, 2.1, 'girl'], ['s3-dot-1', 73, 50.5, 2.8, 'girl']];
@@ -794,6 +798,7 @@ function sceneStudy(E, snitch) {
     snowGeo = { top: (WAVES[1].crest[pen ? 0 : 1] / 100) * vh, low: WAVES[1].low * waves[1].el.offsetHeight };
     if (pen) measurePens(vw, vh);
     tagsMeasure();
+    facesMeasure();
     fit();
   };
 
@@ -1037,13 +1042,15 @@ function sceneStudy(E, snitch) {
     const arc = Math.sin(Math.PI * u);
     let y;
     if (isPhone()) {
-      // phone: the tags fill the top of the screen, so it loops low, over the kids, and its body (about 21 px above
-      // the globe with the bob) stays under the last tag; on short phones the loop gets flatter (AIL-224 F3)
-      const H = vh || innerHeight, CLEAR = 29;
-      const amp = Math.min(0.05 * H, Math.max(0, (H - tagsBottom - 70) / 2));
-      const base = Math.max(0.8 * H, tagsBottom + CLEAR + amp);
-      const lift = Math.max(0, Math.min(0.08 * H, base - tagsBottom - CLEAR));
-      y = (base + Math.sin(ang) * amp * arc - (1 - arc) * lift) / H;
+      // phone: the tags fill the top of the screen, so it loops in the band between the last tag and the kids'
+      // heads: its top (about 21 px above the globe with the bob) stays under the last tag (AIL-224 F3) and its
+      // bottom (about 42 px under the globe with the bob) above both faces (AIL-226); a narrow band flattens the
+      // loop, and if there is no band at all the faces win
+      const H = vh || innerHeight, CLEAR = 29, BELOW = 42;
+      const lo = tagsBottom + CLEAR, hi = Math.min(faceTop, H) - BELOW;
+      const mid = hi >= lo ? (lo + hi) / 2 : hi;
+      const amp = Math.min(0.05 * H, Math.max(0, (hi - lo) / 2));
+      y = (mid + Math.sin(ang) * amp * arc) / H;
     } else {
       y = 0.16 + Math.sin(ang) * 0.09 * arc + (1 - arc) * -0.08;
     }
