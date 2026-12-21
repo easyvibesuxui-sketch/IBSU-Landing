@@ -29,6 +29,7 @@ export const EASE = {
   in: bez(0.64, 0, 0.78, 0),      // paper-in
   hinge: bez(0.34, 1.36, 0.64, 1), // pop-ups and doors: one small overshoot
   sway: bez(0.37, 0, 0.63, 1),
+  train: bez(0.3, 0.03, 0.38, 1),  // the owner's toy train: short pick-up, long braking tail (step 3 v4)
   inOut: (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2),
 };
 // Cubic Bézier point (paths in stage fractions)

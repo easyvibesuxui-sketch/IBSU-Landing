@@ -39,16 +39,24 @@ const snitch = (() => {
   // F4 · it never covers text: each step's text (the line, memory captions, the label, pennant and tag patches)
   // is measured once the step stands, in stage coordinates (no layout reads per frame); the snitch fades out while
   // it crosses one of them and comes back on the far side
-  const TEXT = '.line__text, .mbox__label, .study-q, .pen__body, .tag__body';
+  const TEXT = '.line__text, .mbox__label, .study-q, .pen__name, .tag__body';
+  // a pennant name's rest box: its pennant's static hit area plus the layout offsets inside it, so a swinging or
+  // still arriving pennant is measured where it comes to rest
+  const restRect = (el) => {
+    const a = el.closest('.pen'), r = a.getBoundingClientRect();
+    let x = 0, y = 0;
+    for (let e = el; e && e !== a; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+    return { left: r.left + x, top: r.top + y, right: r.left + x + el.offsetWidth, bottom: r.top + y + el.offsetHeight, width: el.offsetWidth, height: el.offsetHeight };
+  };
   const boxes = (sc) => {
     const pass = sc.dp >= 0.15 ? 2 : 1; // pass 1 as the scene arrives, pass 2 once every pop-up has settled
     if (sc.avoidVer === avoidVer && sc.avoidPass >= pass) return sc.avoid;
     if (sc.dp < -0.05) return sc.avoidVer === avoidVer ? sc.avoid : null;
     const st = sc.stage.getBoundingClientRect();
     sc.avoid = [...sc.section.querySelectorAll(TEXT)].flatMap((el) => {
-      const r = el.getBoundingClientRect();
+      const r = el.classList.contains('pen__name') ? restRect(el) : el.getBoundingClientRect();
       if (r.width < 2 || r.height < 2) return [];
-      const cs = getComputedStyle(el), patch = el.matches('.pen__body, .tag__body'); // the cream patch only
+      const cs = getComputedStyle(el), patch = el.matches('.tag__body'); // the cream patch only
       const [bl, bt, br, bb] = patch ? [cs.borderLeftWidth, cs.borderTopWidth, cs.borderRightWidth, cs.borderBottomWidth].map(parseFloat) : [0, 0, 0, 0];
       return [[r.left + bl - st.left, r.top + bt - st.top, r.right - br - st.left, r.bottom - bb - st.top]];
     });

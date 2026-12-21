@@ -201,34 +201,43 @@ ul { margin: 0; padding: 0; list-style: none; }
 }
 @media (max-width: 720px) { .mbox__label { white-space: normal; width: max(100%, 40vw); } .mbox__label span:last-child { white-space: nowrap; } } /* the name may wrap between words, never inside "Age 6" */
 
-/* ─── S3 · five pastel pennants on the twine string (desktop), five pastel tags (narrow screens) (I4) ─── */
-.string .lyr__in > .art { position: relative; z-index: 2; pointer-events: none; }
-.pen { --pw: clamp(136px, 12.4vw, 180px); position: absolute; z-index: 1; width: var(--pw); translate: -50% 0; rotate: var(--tilt); transform-origin: 50% 0; text-decoration: none; display: block; transition: rotate .24s var(--paper-out), translate .24s var(--paper-out); border-radius: 4px; }
-.pen:hover, .pen:focus-visible { rotate: 0deg; translate: -50% -4px; transition-duration: .16s; }
-.pen__roll, .tag__roll { display: block; position: relative; transform-origin: 50% 0; transform: scaleY(.2); opacity: 0; transition: transform .48s var(--hinge), opacity .2s; transition-delay: calc(var(--i, 0) * 80ms); }
-.is-down .pen__roll, .is-down .tag__roll { transform: none; opacity: 1; }
-.pen__body, .pen__lit, .tag__body, .tag__lit { display: block; border-style: solid; border-image-repeat: stretch; border-color: transparent; }
-.pen__lit, .tag__lit { position: absolute; inset: 0; opacity: 0; transition: opacity .22s var(--paper-out); pointer-events: none; }
-.pen:hover .pen__lit, .pen:focus-visible .pen__lit, .tag:hover .tag__lit, .tag:focus-visible .tag__lit, .tag:active .tag__lit { opacity: 1; }
-/* the name sits above the lit paper (its own stacking layer), so hover / focus never covers it */
-.pen__name, .tag__name { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--navy); font: 600 14px/1.2 var(--sans); hyphens: manual; overflow-wrap: break-word; }
-/* Georgian school names: the pennants are a little wider and the names a little smaller, so the longest words
-   fit the paper patch; at narrower widths the soft hyphens in ka.json break them instead of letting them spill */
-:lang(ka) .pen { --pw: clamp(144px, 13.2vw, 192px); }
-:lang(ka) .pen__name { font-size: clamp(11px, calc(var(--pw) * 0.0632), 12px); line-height: 1.25; padding: 0 2px; } /* 12px from 1440 up */
-.pen.is-swing { animation: swing .9s var(--sway); }
-@keyframes swing { 0% { transform: rotate(0); } 25% { transform: rotate(3deg); } 55% { transform: rotate(-1.5deg); } 80% { transform: rotate(.5deg); } 100% { transform: rotate(0); } }
-.pen:active .pen__roll, .tag:active .tag__roll { scale: .97; transition: scale .11s; }
+/* ─── S3 · v4 paper-toy train (AIL-228): the twine and five pennants on pegs (pennant mode), five tags (tag mode),
+   three paper waves and a few paper flakes behind them. Every picture is a Kling <img> or 9-slice; scenes.js places
+   and moves them. ─── */
+.snow { position: absolute; inset: 0; pointer-events: none; }
+.snow .flake { position: absolute; left: 0; top: 0; height: auto; max-width: none; visibility: hidden; user-select: none; }
+.wave .lyr__in > .art { max-width: none; }
+/* the pennant <a> is the static hit area (rest box, peg top to tip); only the art inside it moves */
+.pen { position: absolute; display: block; text-decoration: none; border-radius: 4px; cursor: pointer; }
+.pen * { pointer-events: none; }
+.pen__car, .pen__swing, .pen__art { position: absolute; display: block; }
+.pen__car { inset: 0; }
+/* the swing group is a point at the pivot (the peg on the twine); every piece hangs from it */
+.pen__swing { width: 0; height: 0; transform-origin: 0 0; transition: translate .22s var(--paper-out); }
+.pen__art { left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transition: scale .11s; }
+.lyr .pen .art { position: absolute; max-width: none; height: auto; }
+.pen__shadow { translate: 0 6px; transform-origin: 50% 0; transition: translate .22s var(--paper-out), scale .22s var(--paper-out), opacity .22s var(--paper-out); }
+/* hover / keyboard focus: the pennant lifts 6 px and its shadow grows and softens (no lit art, no colour change) */
+.pen.is-lift .pen__swing { translate: 0 -6px; transition-duration: .16s; }
+.pen.is-lift .pen__shadow { translate: 0 12px; scale: 1.02; opacity: .727; transition-duration: .16s; } /* 22 % -> 16 % ink */
+.pen:active .pen__art { scale: .97; }
+.pen__name { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--navy); font: 600 13px/1.2 var(--sans); hyphens: manual; overflow-wrap: normal; }
+.pen__txt { display: block; }
+:lang(ka) .pen__name { font-size: clamp(11px, calc(var(--pw) * 0.0698), 12px); line-height: 1.25; }
 
 .tags-layer { --tw: min(560px, calc(100vw - 40px)); }
 .tags { display: flex; flex-direction: column; gap: 12px; }
 .tag { position: relative; display: block; text-decoration: none; border-radius: 4px; }
-.tag__roll { transform: scaleX(.2); transform-origin: 0 50%; }
-.tag__name { font-size: 15px; padding: 2px calc(var(--tw) * 0.03); } /* clear of the label's pointed ends */
+.tag__roll { display: block; position: relative; transition: translate .22s var(--paper-out), scale .11s; }
+.tag:hover .tag__roll, .tag:focus-visible .tag__roll { translate: 0 -3px; transition-duration: .16s, .11s; }
+.tag:active .tag__roll { scale: .97; }
+.tag__body { display: block; border-style: solid; border-image-repeat: stretch; border-color: transparent; }
+.tag__name { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--navy); font: 600 15px/1.2 var(--sans); hyphens: manual; overflow-wrap: break-word; padding: 2px calc(var(--tw) * 0.03); } /* clear of the label's pointed ends */
 @media (max-width: 720px) { .tags-layer { --tw: min(350px, calc(100vw - 40px)); } }
 :lang(ka) .tag__name { font-size: 14px; line-height: 1.25; padding-block: 3px; }
+/* one mode at a time (the same rule as penQuery in scenes.js) */
 @media (min-width: 1100px) and (min-aspect-ratio: 6/5) { .tags-layer { display: none !important; } }
-@media (max-width: 1099px), (max-aspect-ratio: 6/5) { .string { display: none !important; } }
+@media not all and (min-width: 1100px) and (min-aspect-ratio: 6/5) { .twine, .pens { display: none !important; } }
 .lyr__in.is-pulse { animation: dotpulse .6s var(--hinge); transform-origin: 50% 50%; }
 @keyframes dotpulse { 40% { transform: scale(1.35); } }
 
@@ -269,9 +278,10 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* ─── Reduced motion: still steps of about one screen each, read top to bottom; everything stays reachable ─── */
 .motion-reduced .scene { height: auto !important; margin-top: 0 !important; }
 .motion-reduced .stage { position: relative; }
-.motion-reduced .lyr__in, .motion-reduced .pen, .motion-reduced .lyr__in.is-pulse { animation: none !important; }
-.motion-reduced .pen__roll, .motion-reduced .tag__roll { transform: none; opacity: 1; transition: none; }
-.motion-reduced .pen, .motion-reduced .book, .motion-reduced .line__text { transition: none !important; }
+.motion-reduced .lyr__in, .motion-reduced .lyr__in.is-pulse { animation: none !important; }
+/* step 3: the hover lift and the shadow change apply at once (motion.md 10) */
+.motion-reduced .pen__swing, .motion-reduced .pen__shadow, .motion-reduced .pen__art, .motion-reduced .tag__roll { transition: none !important; }
+.motion-reduced .book, .motion-reduced .line__text { transition: none !important; }
 .motion-reduced .site { position: relative; z-index: 11; height: 100svh; visibility: visible; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
