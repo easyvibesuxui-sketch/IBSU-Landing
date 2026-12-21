@@ -235,8 +235,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .tag__name { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--navy); font: 600 15px/1.2 var(--sans); hyphens: manual; overflow-wrap: break-word; padding: 2px calc(var(--tw) * 0.03); } /* clear of the label's pointed ends */
 @media (max-width: 720px) { .tags-layer { --tw: min(350px, calc(100vw - 40px)); } }
 :lang(ka) .tag__name { font-size: 14px; line-height: 1.25; padding-block: 3px; }
-/* short phones: a tighter tag column, so the last tag ends above the kids' heads (AIL-256 F2) */
-@media (max-width: 720px) and (max-height: 700px) {
+/* short phones: a tighter tag column, so the last tag ends above the kids' heads (AIL-256 F2, F2b: up to 740px tall) */
+@media (max-width: 720px) and (max-height: 740px) {
   .tags { gap: 6px; }
   :lang(ka) .tag__name { font-size: 13px; line-height: 1.15; padding-block: 1px; }
 }
