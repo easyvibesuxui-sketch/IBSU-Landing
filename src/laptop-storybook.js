@@ -228,7 +228,14 @@ export function sceneLaptopStorybook(E, snitch, site, bg, shell) {
     // the screen covers the view: the shared background stops and fades out, then the photo cross-fades to the site
     bg.end(still ? 0 : range(q, ...BEAT.bg));
     if (q > 0.3 && !still) site.load();
-    site.reveal(still ? 0 : range(q, ...BEAT.site));
+    const rev = still ? 0 : range(q, ...BEAT.site);
+    // The photo only matches the live site's layout at the two widths it was taken at (1440 / 390); elsewhere its text
+    // would show twice through the cross-fade. It softens (about 14 px on the stage) as the site comes in, so the
+    // hand-over reads as the site coming into focus, never as double text.
+    const blur = rev > 0 ? (14 * smooth(clamp(rev / 0.45))) / (R.sc * R.S) : 0;
+    const bk = blur > 0 ? `blur(${blur.toFixed(3)}px)` : '';
+    if (view.style.filter !== bk) view.style.filter = bk;
+    site.reveal(rev);
     // the site opens the moment its cross-fade ends, so there is no state where it shows but does not take the scroll
     const end = !still && q >= BEAT.site[1];
     if (end !== opened) { opened = end; site.open(end); }
