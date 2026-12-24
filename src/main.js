@@ -39,7 +39,7 @@ const snitch = (() => {
   // F4 · it never covers text: each step's text (the line, memory captions, the label, pennant and tag patches)
   // is measured once the step stands, in stage coordinates (no layout reads per frame); the snitch fades out while
   // it crosses one of them and comes back on the far side
-  const TEXT = '.line__text, .mbox__label, .study-q, .pen__name, .tag__body';
+  const TEXT = '.line__text, .mbox__label, .study-q, .pen__name, .tag__body, .sb-q, .sb-name';
   // a pennant name's rest box: its pennant's static hit area plus the layout offsets inside it, so a swinging or
   // still arriving pennant is measured where it comes to rest
   const restRect = (el) => {
