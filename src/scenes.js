@@ -6,6 +6,8 @@
 // v4 (AIL-228): step 3 becomes a paper-toy train of pennants on the twine, with paper waves and snow.
 // Storybook test (AIL-295): step 3 is the owner's storybook 2.5D Kling scene instead (study-storybook.js).
 // Storybook step 1 (AIL-304): the children read on a bench, then walk after the light (read-storybook.js).
+// Storybook step 2 (AIL-304): the four memory cabinets stand on a Kling snowy hill in the same gold frame; the doors
+// open with one Kling clip, composited over four Kling memory paintings (sceneMemories, media/f/sb2).
 // Layer names are the Kling files in media/f/{d,p}/. Code only places, moves and swaps the art.
 
 import { h, art, layer, EASE, clamp, lerp, range, bpath, media, mode, phoneQuery, SAVE_DATA } from './engine.js';
@@ -64,8 +66,9 @@ function shell(E, { id, life, dwell, label }) {
 // v3 (AIL-221 spec sections 3 and 4): every box starts closed and opens while the visitor is with it. The window
 // shows Kling art only: the closed still (poster), the open still (the memory photo behind the folded doors) and the
 // two Kling clips, doors opening and the same frames reversed. The peach frame (s2-box) lies over them.
-const WIN = [0.1792, 0.2708, 0.6392, 0.5897]; // s2-box window (measure.json)
-const CLIP_S = 38 / 24; // length of the open / close clips (38 frames at 24 fps)
+const WIN = [0.2544, 0.3543, 0.4978, 0.5995]; // s2-box window (storybook cabinet, step2/work/boxes.json)
+const BOX_AR = 0.5396; // s2-box width / height
+const CLIP_S = 32 / 24; // length of the open / close clips (32 frames at 24 fps)
 const HOVER_IN = 80, HOVER_OUT = 250; // ms the mouse rests on a box before it opens / stays out before it closes
 const PEEK_S = 0.3; // the snitch peek: this much of the open clip, then back from the mirrored point
 // Reduced motion, Save-Data and 2g get no clips at all: the stills cross-fade (200 ms)
@@ -258,24 +261,90 @@ function bindBox(b, onUser) {
   b.btn.addEventListener('click', () => { pinned = !pinned; onUser(); sync(); });
 }
 
+// The storybook backdrop of step 2 (AIL-304): Kling sky with the far academy, the snowy hill, the snow bank in front,
+// the step-3 gold frame (desktop image, phone 9-slice). Boxes [x, y, w, h] in % of the canvas (step2/work/s2.json).
+const SB2 = {
+  d: {
+    canvas: [2400, 1355],
+    boxes: { sky: [0, 0, 100, 100], mid: [0, 53.06, 100, 46.94], front: [0, 59.18, 100, 40.82] },
+    // the cabinets: centre x and base y (canvas fractions, the base sinks a little into the hill's snow) and height
+    cab: [[0.26, 0.612], [0.42, 0.598], [0.58, 0.598], [0.74, 0.611]], cabH: 0.33,
+    glide: 4, rise: 1.2,
+  },
+  p: {
+    canvas: [1350, 2329],
+    boxes: { sky: [0, 0, 100, 100], mid: [0, 46.642, 100, 53.358], front: [0, 86.639, 100, 13.361] },
+    cab: [[0.32, 0.54], [0.68, 0.54], [0.32, 0.79], [0.68, 0.79]], cabH: 0.16,
+    glide: 3, rise: 1.6,
+    frame: { src: 'p/frame', size: [1536, 2720], slice: [440, 380] },
+  },
+};
+const SB2_ORDER = ['sky', 'mid', 'front'];
+const SB2_DEPTH = { sky: 0.08, mid: 0.36, front: 1.15 };
+const sbPortrait = matchMedia('(max-aspect-ratio: 1/1)');
+const pct = (v) => `${v.toFixed(3)}%`;
+
 function sceneMemories(E, snitch) {
   const s = shell(E, { id: 'memories', life: 260, label: 'ch-2' });
+  s.clip.classList.add('sb-clip');
+  const canvas = h('div', 'sb sb2');
+  const wraps = {}, imgs = {};
+  SB2_ORDER.forEach((n) => {
+    const w = h('div', `sb__layer sb2__layer--${n}`);
+    const img = h('img', 'sb__img', { alt: '', decoding: 'async', draggable: 'false' });
+    w.append(img);
+    canvas.append(w);
+    wraps[n] = w; imgs[n] = img;
+  });
+  const fcanvas = h('div', 'sb sb1-fbox', { 'aria-hidden': 'true' });
+  const frameImg = h('img', 'sb__frame', { alt: '', decoding: 'async', draggable: 'false' });
+  fcanvas.append(frameImg);
+  const pframe = h('div', 'sb-pframe', { 'aria-hidden': 'true' });
+  s.clip.append(canvas, fcanvas, pframe);
 
-  // four boxes in a row (about 190 x 280 px at 1440 x 900), bottom edge at 75 % of the height, so all four stand
-  // on the hill band where it dips in the middle and on the right (the loop's hill crest is 55-71 %); phone: 2 x 2,
-  // low enough that a four-line Georgian line still clears the top roofs at 360 x 640
-  const POS = [[20, 75], [40, 75], [60, 75], [80, 75]];
-  const PHONE = [[27, 58.5], [73, 58.5], [27, 88], [73, 88]];
+  // the boxes stand on the hill and move with it (inside the hill's layer, above its picture)
   s.boxes = t('story.memories', 'en').map((m, i) => {
     const b = memoryBox(i, m);
-    b.L = s.add({
-      name: `mbox-${i}`, src: null, x: POS[i][0], y: POS[i][1], h: '31svh', w: `${(31 * 413) / 624}svh`, children: [b.box],
-      phone: { x: PHONE[i][0], y: PHONE[i][1], h: '21svh', w: `min(${(21 * 413) / 624}svh, 38vw)` },
-    });
+    b.slot = h('div', 'sb2-cab');
+    b.slot.append(b.box);
+    wraps.mid.append(b.slot);
     b.btn.dataset.focusQ = String(0.17 + i * 0.15);
     return b;
   });
-  s.clip.append(storyLine([2], 'ch-2'));
+  const line = storyLine([2], 'ch-2');
+  s.clip.append(line);
+
+  let set = null, key = '', G = null;
+  const setFor = () => (sbPortrait.matches ? 'p' : 'd');
+  const applySet = () => {
+    const k = setFor();
+    set = SB2[k];
+    canvas.dataset.set = k;
+    s.section.dataset.sbSet = k;
+    SB2_ORDER.forEach((n) => {
+      wraps[n].style.transform = ''; wraps[n].dataset.tr = '';
+      const [x, y, w, hh] = set.boxes[n];
+      Object.assign(imgs[n].style, { left: pct(x), top: pct(y), width: pct(w), height: pct(hh) });
+    });
+    const [cw, ch] = set.canvas;
+    s.boxes.forEach((b, i) => {
+      const [cx, base] = set.cab[i];
+      const hh = set.cabH * 100, ww = (set.cabH * BOX_AR * ch / cw) * 100;
+      Object.assign(b.slot.style, { left: pct(cx * 100 - ww / 2), top: pct(base * 100 - hh), width: pct(ww), height: pct(hh) });
+    });
+    frameImg.hidden = k !== 'd';
+    pframe.hidden = k !== 'p';
+    if (s.loaded) loadArt();
+    key = '';
+  };
+  const loadArt = () => {
+    const k = setFor();
+    SB2_ORDER.forEach((n) => { const src = `media/f/sb2/${k}/${n}.webp`; if (imgs[n].getAttribute('src') !== src) imgs[n].src = src; });
+    if (k === 'p') pframe.style.borderImageSource = `url(media/f/sb/${set.frame.src}.webp)`;
+    else if (frameImg.getAttribute('src') !== 'media/f/sb/d/frame.webp') frameImg.src = 'media/f/sb/d/frame.webp';
+  };
+  s.onLoad = () => loadArt();
+  sbPortrait.addEventListener('change', () => { applySet(); E.measure(); });
 
   // I3 · memory boxes: closed on load, open while the visitor is with them (bindBox). Scrolling no longer opens them.
   let user = false; // the visitor has hovered, focused or pinned a box: the first box's opening never starts / stops
@@ -334,19 +403,64 @@ function sceneMemories(E, snitch) {
   });
 
   s.measure = ({ vw, vh }) => {
-    s.tops = s.boxes.map((b) => {
-      const g = { ...b.L.def, ...(isPhone() ? b.L.def.phone : {}) };
-      const hh = b.L.el.offsetHeight;
-      return [g.x / 100, ((g.y / 100) * vh - hh * 1.02) / vh];
+    if (!set || canvas.dataset.set !== setFor()) applySet();
+    const ar = set.canvas[0] / set.canvas[1];
+    let W = Math.max(vw, vh * ar);
+    if (set === SB2.d) W = Math.min(W, vw / 0.8);
+    const H = W / ar, L = (vw - W) / 2, T = (vh - H) / 2;
+    [canvas, fcanvas].forEach((c) => Object.assign(c.style, { width: `${W.toFixed(1)}px`, height: `${H.toFixed(1)}px`, left: `${L.toFixed(1)}px`, top: `${T.toFixed(1)}px` }));
+    canvas.style.setProperty('--sw', `${W.toFixed(0)}px`);
+    if (set.frame) {
+      const f = set.frame, k = vw / f.size[0];
+      pframe.style.setProperty('--st', f.slice[0]);
+      pframe.style.setProperty('--sl', f.slice[1]);
+      pframe.style.setProperty('--bt', `${(f.slice[0] * k).toFixed(2)}px`);
+      pframe.style.setProperty('--bl', `${(f.slice[1] * k).toFixed(2)}px`);
+    }
+    G = { W, H, L, T };
+    // the story line: desktop, in the open sky at the upper left inside the frame; phones keep the shared spot
+    if (set === SB2.d) {
+      Object.assign(line.style, { left: `${(L + 0.1 * W).toFixed(1)}px`, top: `${Math.max(T + 0.12 * H, 88).toFixed(1)}px` });
+      line.style.setProperty('--lw', `${(0.36 * W).toFixed(1)}px`);
+    } else { line.style.left = ''; line.style.top = ''; line.style.removeProperty('--lw'); }
+    // the roofs, in stage fractions (the snitch lands on them)
+    s.tops = set.cab.map(([cx, base]) => [(L + cx * W) / vw, (T + (base - set.cabH * 0.97) * H) / vh]);
+    // each caption gets the room between its neighbours and the frame (Georgian wraps between words, never into
+    // the next caption or under the frame's side band)
+    const margin = set === SB2.d ? Math.max(L + 0.045 * W, 0) : 0.09 * vw;
+    const xs = set.cab.map(([cx]) => L + cx * W);
+    s.boxes.forEach((b, i) => {
+      const cx = xs[i];
+      const near = xs.filter((x, j) => j !== i && Math.abs(set.cab[j][1] - set.cab[i][1]) < 0.01).map((x) => Math.abs(x - cx));
+      const gap = near.length ? Math.min(...near) - 14 : 1e4;
+      const lw = Math.max(90, Math.min(gap, 2 * (cx - margin), 2 * (vw - margin - cx)));
+      b.label.style.width = `${lw.toFixed(0)}px`;
+    });
+    key = '';
+  };
+  // the camera: a slow glide and push-in, nearer layers move further (as steps 1 and 3)
+  const place = (p) => {
+    const e = smooth(p);
+    SB2_ORDER.forEach((n) => {
+      const d = SB2_DEPTH[n];
+      const sc = 1 + e * 0.06 * d;
+      const x = (0.5 - e) * set.glide * d, y = -e * set.rise * d;
+      const tr = `translate3d(${x.toFixed(3)}%,${y.toFixed(3)}%,0) scale(${sc.toFixed(4)})`;
+      if (wraps[n].dataset.tr !== tr) { wraps[n].dataset.tr = tr; wraps[n].style.transform = tr; }
     });
   };
   s.update = ({ q, dp, still }) => {
+    if (set && G) {
+      const p = still ? 0.3 : range(dp, 0, 2.6);
+      const k = `${set === SB2.d}|${p.toFixed(4)}`;
+      if (k !== key) { key = k; place(p); }
+    }
     if (still || dp < 0) { snitch.want(s, null); return; }
     // the snitch comes back from the top right and settles on each roof in turn
     const T = s.tops || [[0.2, 0.4], [0.4, 0.4], [0.6, 0.4], [0.8, 0.4]];
     const keys = [[0.02, 1.12, -0.1]];
-    // it settles on the roof of each box
-    const dy = isPhone() ? 0.035 : 0.06;
+    // it settles on the roof of each box (on the finial's shoulder, so it never covers the doors)
+    const dy = 0;
     T.forEach(([x, y], i) => { keys.push([BEATS[i] - 0.02, x, y + dy], [BEATS[i] + 0.08, x, y + dy]); });
     keys.push([0.92, -0.14, 0.05]);
     if (q <= 0.02 || q >= 0.92) { snitch.want(s, null); return; }
@@ -354,6 +468,7 @@ function sceneMemories(E, snitch) {
     snitch.want(s, { x, y, s: 1, o: 1, fly });
     peek(q);
   };
+  applySet();
   return s;
 }
 

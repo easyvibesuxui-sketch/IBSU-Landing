@@ -200,6 +200,16 @@ ul { margin: 0; padding: 0; list-style: none; }
   font: 500 14px/1.4 var(--sans); color: var(--navy); white-space: nowrap; text-align: center;
 }
 @media (max-width: 720px) { .mbox__label { white-space: normal; width: max(100%, 40vw); } .mbox__label span:last-child { white-space: nowrap; } } /* the name may wrap between words, never inside "Age 6" */
+/* storybook step 2 (AIL-304): each cabinet stands on the Kling hill inside the hill's layer (it moves with it); the
+   caption sits on the snow under it, 600 weight so it reads on the white */
+.sb2-cab { position: absolute; pointer-events: none; }
+.sb2-cab .art { display: block; user-select: none; -webkit-user-drag: none; }
+.sb2-cab .mbox__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+.sb2-cab .mbox__btn { pointer-events: auto; }
+.sb2-cab .mbox__label { font-weight: 600; padding-top: 0.4svh; white-space: normal; text-wrap: balance; }
+.sb2-cab .mbox__label span:last-child { white-space: nowrap; }
+[data-set="p"] .sb2-cab .mbox__label { font-size: 13px; line-height: 1.3; }
+.scene--memories[data-sb-set="d"] .line__text { max-width: var(--lw, 22ch); }
 
 /* ─── S3 · the storybook scene (AIL-295, study-storybook.js): the approved Kling layers on one canvas that covers the
    stage; the scroll moves it like a camera. The school names and the label are live text on the painted sky. ─── */
