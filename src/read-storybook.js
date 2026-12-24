@@ -321,6 +321,22 @@ export function sceneReadStorybook(E, snitch, shell) {
     const sg = walkAt('girl', ug), sb = walkAt('boy', ub);
     putWalker(walkers[1], sg, walkIn);
     putWalker(walkers[0], sb, walkIn);
+    // Where the screen crops the picture close (desktop up to about 1440 wide) the walkers' heads climb into the
+    // line's spot: the line fades out just before a walker reaches it and stays out for the rest of the walk; it
+    // comes back when they are on the bench again (scrolling back)
+    let away = false;
+    if (!still && set === SETS.d && standK > 0) {
+      away = s.lineAway;
+      if (!away) {
+        // a wide margin: the 0.3 s fade has ended before a walker's box touches the line
+        const lr = line.children[1].getBoundingClientRect(), m = 0.09 * E.vh;
+        away = walkers.some((w) => {
+          const r = w.el.getBoundingClientRect();
+          return r.right > lr.left - m && r.left < lr.right + m && r.top < lr.bottom + m && r.bottom > lr.top - m;
+        });
+      }
+    }
+    if (away !== s.lineAway) { s.lineAway = away; line.classList.toggle('is-away', away); }
 
     // the snitch: rises out of the book, waits over it, then flies ahead of the girl along the path and away
     if (still || dp >= 2) { snitch.want(s, null); return; }

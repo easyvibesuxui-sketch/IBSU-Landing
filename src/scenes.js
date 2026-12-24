@@ -19,7 +19,9 @@ import { sceneReadStorybook } from './read-storybook.js';
 import { sceneLaptopStorybook } from './laptop-storybook.js';
 import { navClear } from './frame-box.js';
 
-export const SITE_URL = 'https://easyvibesuxui-sketch.github.io/IBSU-Landing/d/ibsu/index.html?embed=1';
+// The IBSU site sits next to F on the same origin (GitHub Pages: /IBSU-Landing/f/ -> /IBSU-Landing/d/ibsu/; the test
+// link carries a copy at /d/ibsu/), so it reads the story's language from the shared 'ibsu-lang' key (i18n.js)
+export const SITE_URL = new URL('../d/ibsu/index.html?embed=1', location.href).href;
 const txt = (el, key) => { el.dataset.i18n = key; el.textContent = t(key, 'en'); return el; };
 const isPhone = () => mode() === 'phone';
 const smooth = (x) => x * x * (3 - 2 * x);

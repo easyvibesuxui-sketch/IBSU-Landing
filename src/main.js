@@ -264,6 +264,7 @@ const bg = (() => {
 // cross-fades to the live site, which then becomes the page (as in D)
 let lenis = null;
 let siteK = -1;
+const SITE_ORIGIN = new URL(SITE_URL).origin;
 const site = {
   load() { if (!frame.src) frame.src = SITE_URL; },
   reveal(k) {
@@ -281,12 +282,12 @@ const site = {
     bg.hold(on);
     if (on) {
       lenis?.stop();
-      try { frame.contentWindow?.postMessage('ibsu:reveal', new URL(SITE_URL).origin); } catch {}
+      try { frame.contentWindow?.postMessage('ibsu:reveal', SITE_ORIGIN); } catch {}
       frame.focus({ preventScroll: true });
     } else lenis?.start();
   },
 };
-frame.addEventListener('load', () => { if (root.classList.contains('site-open')) { try { frame.contentWindow?.postMessage('ibsu:reveal', new URL(SITE_URL).origin); } catch {} } });
+frame.addEventListener('load', () => { if (root.classList.contains('site-open')) { try { frame.contentWindow?.postMessage('ibsu:reveal', SITE_ORIGIN); } catch {} } });
 
 const E = createEngine({ reduced, sheet: !reduced && !SAVE_DATA, backdrop: bg.backdrop, beforeMeasure: (w, hh) => placeNav(nav, w, hh) });
 const scenes = buildScenes(E, snitch, site, bg);
@@ -310,6 +311,12 @@ E.onFrame(({ scenes: list }) => {
   if (k !== step) { step = k; live.textContent = t('story.stepOf').replace('{n}', k + 1).replace('{total}', list.length); }
 });
 onLangChange(() => { step = -1; avoidVer++; });
+// the site reads the language once, as it loads: a switch after it has loaded reloads it in the new language
+let frameLang = null;
+onLangChange((l) => {
+  if (frame.src && frameLang && frameLang !== l) { try { frame.contentWindow?.location.reload(); } catch {} }
+  frameLang = l;
+});
 addEventListener('resize', () => { avoidVer++; bg.measure(E.vh); }); // after the engine's own resize listener
 
 E.start({ lenis });
@@ -355,7 +362,7 @@ laptop.screen.addEventListener('click', () => {
 // The story nav fades out during the push-in (laptop q 0.74 to 0.80): the site photo on the screen carries the site's
 // own header, and its top reaches the nav band at about q 0.81 (desktop and phone), so there is one header at a time.
 // Once gone it leaves the tab order and the AX tree; scrolling back brings it back.
-const NAV_FADE = [0.74, 0.8];
+const NAV_FADE = [0.7, 0.76]; // gone before the photo's own pill row reaches it (AIL-313 F6)
 let navO = 1;
 const setNav = (o) => {
   o = Math.round(o * 1000) / 1000;
@@ -366,6 +373,9 @@ const setNav = (o) => {
   nav.style.visibility = o <= 0 ? 'hidden' : '';
 };
 if (!reduced) E.onFrame(() => setNav(1 - clamp((laptop.q - NAV_FADE[0]) / (NAV_FADE[1] - NAV_FADE[0]))));
+// reduced motion: the site is a block after the story; the story nav steps aside while the site reaches the nav band,
+// so its own header is the only one
+else new IntersectionObserver((es) => es.forEach((e) => setNav(e.isIntersecting ? 0 : 1)), { rootMargin: '0px 0px -88% 0px' }).observe(siteEl);
 
 // Skip the story: straight to the end state (the site)
 document.querySelectorAll('[data-skip]').forEach((a) => a.addEventListener('click', (e) => {

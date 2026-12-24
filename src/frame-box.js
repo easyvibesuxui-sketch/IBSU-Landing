@@ -6,7 +6,7 @@
 const D = { size: [2400, 1355], band: [178, 109], minShow: 0.8 }; // side and top band of media/f/sb/d/frame (px)
 // phone frame: top band 171 px; sideways the nav keeps clear of the corner ornament, which reaches 206 px in (the plain
 // side band is 141 px)
-const P = { width: 1536, band: [206, 171] };
+const P = { width: 1536, band: [206, 171], side: 141 };
 export const frameTall = matchMedia('(max-aspect-ratio: 1/1)');
 
 let clear = 88; // the lowest y the nav covers on the stage, plus a gap (set by placeNav)
@@ -28,6 +28,8 @@ export function placeNav(nav, vw, vh) {
   const { t, x } = frameInset(vw, vh);
   nav.style.setProperty('--fr-t', `${t.toFixed(1)}px`);
   nav.style.setProperty('--fr-x', `${x.toFixed(1)}px`);
+  // portrait: the plain side band, so the story lines start inside the picture, not on the frame's mat
+  document.documentElement.style.setProperty('--fr-side', frameTall.matches ? `${((P.side * vw) / P.width).toFixed(1)}px` : '0px');
   if (nav.dataset.phase === 'site') return;
   const b = nav.getBoundingClientRect().bottom;
   clear = Math.round(b + (vw <= 720 ? 18 : 22));

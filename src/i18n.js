@@ -2,7 +2,10 @@ import en from './content/en.json';
 import ka from './content/ka.json';
 
 const dicts = { en, ka };
+// shared with the IBSU site (same origin), which stores 'ge' / 'en': a Georgian story opens the Georgian site
 const STORE = 'ibsu-lang';
+const toStore = (l) => (l === 'ka' ? 'ge' : l);
+const fromStore = (v) => (v === 'ge' ? 'ka' : v);
 const listeners = new Set();
 let current = 'en';
 
@@ -17,7 +20,7 @@ function initialLang() {
   const q = new URLSearchParams(location.search).get('lang');
   if (q && dicts[q]) return q;
   try {
-    const saved = localStorage.getItem(STORE);
+    const saved = fromStore(localStorage.getItem(STORE));
     if (saved && dicts[saved]) return saved;
   } catch {}
   return 'en';
@@ -42,7 +45,7 @@ export function apply(next) {
     const value = t(el.dataset.i18nName);
     if (typeof value === 'string') el.setAttribute('aria-label', plain(value));
   });
-  try { localStorage.setItem(STORE, next); } catch {}
+  try { localStorage.setItem(STORE, toStore(next)); } catch {}
   listeners.forEach((fn) => fn(next));
 }
 

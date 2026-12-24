@@ -6,8 +6,8 @@
 // inside the desk's layer, under the children, so their heads stay in front of it. Every picture is a Kling file; code
 // only places and moves them, renders the story line and draws the screen's hit area.
 
-import { h, art, range, lerp, clamp, bpath, EASE, mode } from './engine.js';
-import { t } from './i18n.js';
+import { h, art, range, lerp, clamp, bpath, EASE, mode, media } from './engine.js';
+import { t, onLangChange } from './i18n.js';
 import { navClear } from './frame-box.js';
 
 const ROOT = 'media/f/sb4';
@@ -42,7 +42,8 @@ const MIN_SHOW = 0.8;
 // portrait: the children fill at least this share of the screen height; the canvas x (fraction) put at the screen
 // centre, between the children and the laptop
 const KIDS_P = 0.4, P_CX = 0.42;
-const SHOT = { d: [1440, 1700], p: [390, 1000] }; // site photos media/f/{d,p}/site-shot.webp, in CSS px of the page
+// site photos media/f/{d,p}/site-shot(-ka).webp (the home page in the story's language), in CSS px of the page
+const SHOT = { d: [1440, 1700], p: [390, 1000] };
 // where the snitch lands and the logo sits on the screen (fraction of the screen height): above the children's heads
 const LOGO_Y = 0.24;
 
@@ -84,6 +85,10 @@ export function sceneLaptopStorybook(E, snitch, site, bg, shell) {
   screen.dataset.focusQ = '0.5';
   const view = h('span', 'screen__view');
   const shot = art('site-shot', 'screen__shot');
+  onLangChange((l) => {
+    shot.dataset.art = l === 'ka' ? 'site-shot-ka' : 'site-shot';
+    if (shot.getAttribute('src')) shot.src = media(shot.dataset.art);
+  });
   const slogo = art('media/f/x/logo-gold.webp', 'screen__logo');
   view.append(shot);
   screen.append(view, slogo);
@@ -177,6 +182,9 @@ export function sceneLaptopStorybook(E, snitch, site, bg, shell) {
     // screen width.
     const [, ch] = SHOT[mode() === 'phone' ? 'p' : 'd'];
     const k = r.sc * S, colW = vw / k;
+    // at the end the photo is exactly the view's width; on tall screens (768 x 1024) it ends above the bottom and the
+    // screen's navy (the colour of the photo's last band) carries on under it, so its text is never cropped
+    R.endW = vw;
     R.col = { l: (r.lw - colW) / 2, t: (r.lh - vh / k) / 2 };
     R.z0 = r.lw / colW;
     R.scrollPct = (Math.max(0, Math.min(0.8 * vh, ch - vh)) / ch) * 100;
@@ -235,8 +243,11 @@ export function sceneLaptopStorybook(E, snitch, site, bg, shell) {
     view.style.opacity = so.toFixed(3);
     const [s0, s1, s2] = BEAT.scroll;
     const sc = still ? 0 : EASE.inOut(range(q, s0, s1)) - EASE.inOut(range(q, s1, s2));
-    // as the screen grows the photo eases from filling the screen width to its exact place in the view
-    const z = R.z0 ** (1 - e), ty = -R.col.t * (1 - e);
+    // as the screen grows the photo keeps covering the part of the screen in view (no empty strips beside it) and
+    // ends at its exact place in the view: its width on the stage is the screen's width while the screen is narrower
+    // than the view, then the view width plus the screen centre's way still to go on both sides
+    const scrW = R.w * S, off = Math.abs(R.cx - vw / 2) * (1 - e);
+    const z = Math.min(scrW, Math.max(R.endW, vw + 2 * off)) / ((vw / (R.sc * R.S)) * R.sc * S), ty = -R.col.t * (1 - e);
     shot.style.transform = `translate3d(0,${ty.toFixed(2)}px,0) scale(${z.toFixed(4)}) translate3d(0,${(-sc * R.scrollPct).toFixed(3)}%,0)`;
     // the screen covers the view: the shared background stops and fades out, then the photo cross-fades to the site
     bg.end(still ? 0 : range(q, ...BEAT.bg));
