@@ -177,8 +177,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .sb1-walker { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; visibility: hidden; }
 .is-live .sb1-walker { will-change: transform; }
 .sb1-walker__pose { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-drag: none; }
-.sb1-walker[data-pose="0"] .sb1-walker__pose--0, .sb1-walker[data-pose="1"] .sb1-walker__pose--1,
-.sb1-walker[data-pose="2"] .sb1-walker__pose--2, .sb1-walker[data-pose="3"] .sb1-walker__pose--3 { opacity: 1; }
+.sb1-walker__pose.is-on { opacity: 1; }
 .sb1-book { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 12px; pointer-events: auto; }
 .sb1-book[hidden] { display: none; }
 .scene--read[data-sb-set="d"] .line__text { max-width: var(--lw, 22ch); }

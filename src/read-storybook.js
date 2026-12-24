@@ -3,7 +3,8 @@
 // walk after it along the path toward the far academy and the memories. One Kling scene that the scroll moves like a
 // camera, as in step 3: sky with the far academy, the bench and the tree, the reading children, the light from the
 // pages (Kling's glow on black, shown with a screen blend), the snow bank in front, the step-3 gold frame on top. The
-// walk is four Kling poses per child swapped along the path. Every picture is a Kling file; code only places, moves
+// walk is one Kling walk cycle per child (frames of a Kling walk video) swapped along the path, one step per step
+// length walked. Every picture is a Kling file; code only places, moves
 // and swaps them, renders the two story lines and the scroll hint, and draws the book's hit area.
 
 import { h, art, range, lerp, clamp, bpath, EASE, mode, SAVE_DATA } from './engine.js';
@@ -48,10 +49,11 @@ const SETS = {
 };
 const ORDER = ['sky', 'mid', 'kids', 'light', 'walk', 'front'];
 const DEPTH = { sky: 0.08, mid: 0.36, kids: 0.62, light: 0.62, walk: 0.62, front: 1.15 };
-// walk poses: shared box per child (feet on the box bottom, the head on headX), work/s1.json
-const WALK = { boy: { aspect: 0.5115 }, girl: { aspect: 0.5268 } };
-const CYCLE = [0, 1, 2, 3, 2, 1]; // pose order along the path (Kling's four strides, there and back)
-const STEPS = { girl: 18, boy: 18 }; // pose changes over the whole path (three per step)
+// walk poses (style/walk3/walk.json): pose 0 = standing, 1..N = one walk cycle (two steps) from the Kling walk video,
+// one fixed box per child (the video's ground line and body sway are kept). hk = box height over the standing
+// figure's, step = one step's length in box heights (feet spread in the video), used to step at the pace walked
+const WALK = { boy: { aspect: 0.5255, hk: 1.0298, step: 0.2347 }, girl: { aspect: 0.635, hk: 1.0327, step: 0.2633 } };
+const POSES = 12;
 const portrait = matchMedia('(max-aspect-ratio: 1/1)');
 const MIN_SHOW = 0.8;
 
@@ -92,11 +94,11 @@ export function sceneReadStorybook(E, snitch, shell) {
     canvas.append(w);
     wraps[n] = w;
   });
-  // the walkers: four pose images each, one shown at a time
+  // the walkers: the standing pose and one walk cycle each, one image shown at a time
   const walkers = ['boy', 'girl'].map((who) => {
     const el = h('div', `sb1-walker sb1-walker--${who}`, { 'data-pose': '0' });
-    const poses = [1, 2, 3, 4].map((i) => {
-      const im = h('img', `sb1-walker__pose sb1-walker__pose--${i - 1}`, { alt: '', decoding: 'async', draggable: 'false' });
+    const poses = Array.from({ length: POSES + 1 }, (_, i) => {
+      const im = h('img', `sb1-walker__pose${i ? '' : ' is-on'}`, { alt: '', decoding: 'async', draggable: 'false' });
       im.dataset.src = `${ROOT}/w/${who}-${i}.webp`;
       el.append(im);
       return im;
@@ -159,7 +161,7 @@ export function sceneReadStorybook(E, snitch, shell) {
     const [bx, by, bw, bh] = set.book;
     Object.assign(btn.style, { left: pct(bx), top: pct(by), width: pct(bw), height: pct(bh) });
     walkers.forEach((w) => {
-      const hh = set.stand * 100;
+      const hh = set.stand * WALK[w.who].hk * 100;
       Object.assign(w.el.style, { height: pct(hh), width: `${(hh * WALK[w.who].aspect * set.canvas[1]) / set.canvas[0]}%` });
       w.last = '';
     });
@@ -265,24 +267,45 @@ export function sceneReadStorybook(E, snitch, shell) {
   };
 
   // a walker at path progress u (0 = standing at the bench): feet point, scale and pose
+  const scaleAt = (y) => { const [y0, y1, s1] = set.far; return lerp(1, s1, smooth(clamp((y0 - y) / (y0 - y1)))); };
+  // steps walked at path progress u: path length over the child's step length at its scale there (the steps get
+  // shorter as the child gets smaller), so the feet keep pace with the ground; one table per set and child
+  const stepTab = {};
+  const stepsAt = (who, u) => {
+    const k = (set === SETS.d ? 'd' : 'p') + who;
+    let tab = stepTab[k];
+    if (!tab) {
+      tab = stepTab[k] = new Float32Array(65);
+      const ar = set.canvas[0] / set.canvas[1], W = WALK[who];
+      let [px, py] = bpath(set.path[who], 0);
+      for (let i = 1; i <= 64; i++) {
+        const [x, y] = bpath(set.path[who], i / 64);
+        tab[i] = tab[i - 1] + Math.hypot((x - px) * ar, y - py) / (W.step * set.stand * W.hk * scaleAt((y + py) / 2));
+        px = x; py = y;
+      }
+    }
+    const f = clamp(u) * 64, i = Math.min(63, Math.floor(f));
+    return lerp(tab[i], tab[i + 1], f - i);
+  };
   const walkAt = (who, u) => {
     const [x, y] = bpath(set.path[who], u);
-    const [y0, y1, s1] = set.far;
-    const sc = lerp(1, s1, smooth(clamp((y0 - y) / (y0 - y1))));
-    const pose = u <= 0 ? 0 : CYCLE[Math.floor(u * STEPS[who]) % CYCLE.length];
-    return { x, y, sc, pose, phase: (u * STEPS[who]) / 3 };
+    const pose = u <= 0 ? 0 : 1 + (Math.floor(stepsAt(who, u) * (POSES / 2)) % POSES);
+    return { x, y, sc: scaleAt(y), pose };
   };
   const putWalker = (w, st, on) => {
     const el = w.el;
-    const pw = (set.stand * G.H * WALK[w.who].aspect);
-    const bob = st.pose === 0 && st.phase <= 0 ? 0 : -Math.abs(Math.sin(st.phase * Math.PI)) * 5 * st.sc;
-    const tx = st.x * G.W - pw / 2, ty = st.y * G.H - set.stand * G.H + bob;
+    const bh = set.stand * WALK[w.who].hk * G.H, pw = bh * WALK[w.who].aspect;
+    const tx = st.x * G.W - pw / 2, ty = st.y * G.H - bh; // the up and down of each step is in the Kling frames
     const tr = `translate3d(${tx.toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${st.sc.toFixed(4)})`;
     const o = on >= 0.999 ? '' : on.toFixed(3);
     if (tr !== w.last) { w.last = tr; el.style.transform = tr; }
     if (o !== w.lastO) { w.lastO = o; el.style.opacity = o; el.style.visibility = on <= 0.001 ? 'hidden' : 'visible'; }
     const ps = String(st.pose);
-    if (ps !== w.lastPose) { w.lastPose = ps; el.dataset.pose = ps; }
+    if (ps !== w.lastPose) {
+      w.poses[+w.lastPose].classList.remove('is-on');
+      w.poses[st.pose].classList.add('is-on');
+      w.lastPose = ps; el.dataset.pose = ps;
+    }
   };
   // canvas fraction -> stage fraction (at rest; the camera moves the layers a few % at most)
   const toStage = (fx, fy) => [(G.L + fx * G.W) / G.vw, (G.T + fy * G.H) / G.vh];
