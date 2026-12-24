@@ -161,19 +161,19 @@ ul { margin: 0; padding: 0; list-style: none; }
 /* desktop: the Georgian line gets a wider measure (about 3 lines), so it stays clear of the memory box roofs */
 @media (min-width: 721px) { :lang(ka) .line__text { max-width: 30ch; } }
 
-/* ─── S1 · the book (I1) ─── */
-.book { position: absolute; inset: 0; }
-.lyr .book .art { position: absolute; display: block; height: auto; }
-.lyr .book__rays { left: 39%; top: 52%; width: 38%; opacity: .6; transform-origin: 50% 100%; transition: opacity .22s var(--paper-out); }
-.book.is-glow .book__rays, .book.is-lit .book__rays { opacity: 1; }
-.book.is-flip .book__rays { animation: pulse .9s var(--sway); }
-@keyframes pulse { 50% { opacity: .7; } }
-.lyr .book__page { left: 59%; top: 61%; width: 19%; transform-origin: 0 60%; }
-.book.is-flip .book__page { animation: flip .7s cubic-bezier(.45, 0, .2, 1) forwards; }
-@keyframes flip { to { transform: perspective(500px) rotateY(-180deg); } }
-.book__btn { position: absolute; left: 15%; top: 57%; width: 81%; height: 33%; border: 0; background: none; cursor: pointer; border-radius: 12px; z-index: 3; }
-.book.is-lit { translate: 0 -4px; transition: translate .16s var(--paper-out); }
-.book { transition: translate .24s var(--paper-out); }
+/* ─── S1 · the storybook first page (AIL-304, read-storybook.js): the Kling scene on one canvas like step 3; the
+   light from the pages is Kling's glow on black, shown with a screen blend; the walk swaps four Kling poses ─── */
+.sb1__layer--light { mix-blend-mode: screen; }
+.sb1-birds, .sb1-fbox { position: absolute; pointer-events: none; }
+.sb1-birds { inset: 0; }
+.sb1-walker { position: absolute; left: 0; top: 0; transform-origin: 50% 100%; visibility: hidden; }
+.is-live .sb1-walker { will-change: transform; }
+.sb1-walker__pose { position: absolute; inset: 0; display: block; width: 100%; height: 100%; opacity: 0; user-select: none; -webkit-user-drag: none; }
+.sb1-walker[data-pose="0"] .sb1-walker__pose--0, .sb1-walker[data-pose="1"] .sb1-walker__pose--1,
+.sb1-walker[data-pose="2"] .sb1-walker__pose--2, .sb1-walker[data-pose="3"] .sb1-walker__pose--3 { opacity: 1; }
+.sb1-book { position: absolute; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 12px; pointer-events: auto; }
+.sb1-book[hidden] { display: none; }
+.scene--read[data-sb-set="d"] .line__text { max-width: var(--lw, 22ch); }
 /* v4 bird: three Kling poses on one canvas, one shown at a time (scenes.js picks the pose per frame) */
 .bird .lyr__in > .art { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .bird[data-pose="up"] .bird__pose--up, .bird[data-pose="down"] .bird__pose--down, .bird[data-pose="fold"] .bird__pose--fold { opacity: 1; }
@@ -279,7 +279,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .motion-reduced .scene { height: auto !important; margin-top: 0 !important; }
 .motion-reduced .stage { position: relative; }
 .motion-reduced .lyr__in, .motion-reduced .lyr__in.is-pulse { animation: none !important; }
-.motion-reduced .book, .motion-reduced .line__text { transition: none !important; }
+.motion-reduced .line__text { transition: none !important; }
 .motion-reduced .site { position: relative; z-index: 11; height: 100svh; visibility: visible; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }

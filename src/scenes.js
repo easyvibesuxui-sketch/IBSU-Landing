@@ -5,11 +5,13 @@
 // v3 (AIL-221): one pastel per school on the pennants and tags, a twine string, and memory boxes that open on hover.
 // v4 (AIL-228): step 3 becomes a paper-toy train of pennants on the twine, with paper waves and snow.
 // Storybook test (AIL-295): step 3 is the owner's storybook 2.5D Kling scene instead (study-storybook.js).
+// Storybook step 1 (AIL-304): the children read on a bench, then walk after the light (read-storybook.js).
 // Layer names are the Kling files in media/f/{d,p}/. Code only places, moves and swaps the art.
 
 import { h, art, layer, EASE, clamp, lerp, range, bpath, media, mode, phoneQuery, SAVE_DATA } from './engine.js';
 import { t } from './i18n.js';
 import { sceneStudyStorybook } from './study-storybook.js';
+import { sceneReadStorybook } from './read-storybook.js';
 
 export const SITE_URL = 'https://easyvibesuxui-sketch.github.io/IBSU-Landing/d/ibsu/index.html?embed=1';
 const txt = (el, key) => { el.dataset.i18n = key; el.textContent = t(key, 'en'); return el; };
@@ -56,150 +58,7 @@ function shell(E, { id, life, dwell, label }) {
   return s;
 }
 
-// ═══════════════════════════ S1 · The first page ═══════════════════════════
-// v4 bird (extras spec motion.md section 2): a small Kling paper-toy bird flies once across the sky, right to left,
-// behind the kids and the line, 1200 ms after load. Path: cubic Bézier in stage fractions, constant speed along its
-// length. Beat (Mondo on AIL-231): up / down at 12 fps for two beats, then a bound on the closed-wing pose.
-const BIRD = {
-  d: { P: [[1.06, 0.4], [0.74, 0.3], [0.37, 0.31], [-0.07, 0.4]], ms: 1700, rise: 3, anchor: [0.3341, 0.5635] },
-  p: { P: [[1.14, 0.36], [0.72, 0.27], [0.3, 0.27], [-0.14, 0.33]], ms: 1400, rise: 2, anchor: [0.3341, 0.5601] },
-};
-const FLAP = 1000 / 12, BOUND = 300;
-const birdPose = (ms) => {
-  const c = ms % (4 * FLAP + BOUND);
-  return c < 4 * FLAP ? (Math.floor(c / FLAP) % 2 ? 'down' : 'up') : 'fold';
-};
-
-function sceneRead(E, snitch) {
-  const s = shell(E, { id: 'read', life: 200, label: 'ch-0' });
-
-  // the bird sits behind the kids (added first) and the line; it never covers text or a face. Reduced motion,
-  // Save-Data: no bird at all (no download)
-  const bird = EXTRAS ? s.add({
-    name: 's1-bird-up', x: 0, y: 0, w: '88px', ax: BIRD.d.anchor[0], ay: BIRD.d.anchor[1], cls: 'bird', imgCls: 'bird__pose bird__pose--up',
-    children: ['down', 'fold'].map((p) => art(`s1-bird-${p}`, `bird__pose bird__pose--${p}`)),
-    phone: { w: '56px', ay: BIRD.p.anchor[1] },
-  }) : null;
-  if (bird) bird.eo = 0;
-
-  // The friends with the book, centred on the front ground; the light fan (s1-rays) and the loose page (s1-page)
-  // sit on the book, the button over it
-  const book = h('div', 'book');
-  const rays = art('s1-rays', 'book__rays');
-  const page = art('s1-page', 'book__page');
-  const btn = h('button', 'book__btn hit', { type: 'button', 'data-i18n-attr': 'aria-label:story.book', 'aria-label': t('story.book', 'en') });
-  btn.dataset.focusQ = '0.2';
-  book.append(rays, page, btn);
-  const kids = s.add({ name: 's1-kids', x: 50, y: 92, h: '64svh', children: [book], idle: 'breathe', dur: 3.4, phone: { y: 91, h: 'min(48svh, 104vw)' } });
-  s.kids = kids;
-
-  const line = storyLine([0, 1], 'ch-0');
-  s.clip.append(line);
-
-  // Scroll hint (D's text), Small style on the front ground; fades out after the first 80 px of scroll
-  const hint = txt(h('p', 'hint'), 'story.scroll');
-  s.clip.append(hint);
-
-  // I1 · the book: hover / focus lights the pages; click flips the loose page and lets the snitch out if it is
-  // still inside
-  let flipping = false;
-  const light = (on) => book.classList.toggle('is-lit', on);
-  btn.addEventListener('pointerenter', () => light(true));
-  btn.addEventListener('pointerleave', () => light(false));
-  btn.addEventListener('focus', () => light(true));
-  btn.addEventListener('blur', () => light(false));
-  btn.addEventListener('click', () => {
-    if (flipping) return;
-    flipping = true;
-    book.classList.remove('is-flip'); void book.offsetWidth; book.classList.add('is-flip');
-    setTimeout(() => { book.classList.remove('is-flip'); flipping = false; }, 2200);
-    if (s.flight === null) s.flight = performance.now();
-  });
-
-  s.flight = null; // time the visitor sent the snitch out (I1), or null
-  // bird: 'wait' until it may start, 'fly', then 'done' for the rest of this page load (an in-memory flag: a reload
-  // flies it again, a scroll back does not)
-  let birdState = bird ? 'wait' : 'done', birdAt = 0, birdT0 = 0, lut = null;
-  if (bird) {
-    const arm = () => { birdAt = performance.now() + 1200; };
-    if (document.readyState === 'complete') arm(); else addEventListener('load', arm, { once: true });
-    E.onFrame(({ now }) => {
-      if (birdState !== 'wait' || !birdAt || now < birdAt) return;
-      // the reader has left step 1 (or the page was restored further down): no bird for this page load
-      if (s.dp >= 0.3) { birdState = 'done'; return; }
-      // step 1 fully on screen, the tab visible, the snitch still in the book
-      if (s.op >= 0.99 && !document.hidden && s.flight === null && s.q < 0.45) { birdState = 'fly'; birdT0 = now; }
-    });
-  }
-  // the bird's path as an arc-length table in stage px, so it flies at constant speed
-  const birdLut = (vw, vh) => {
-    const P = BIRD[isPhone() ? 'p' : 'd'].P, N = 160, pts = [], cum = [0];
-    for (let i = 0; i <= N; i++) {
-      const [x, y] = bpath(P, i / N);
-      pts.push([x * vw, y * vh]);
-      if (i) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
-    }
-    return { pts, cum, L: cum[N] };
-  };
-  s.measure = ({ vw, vh }) => {
-    // the book's centre in stage fractions, from the kids layer box (no transforms: layout values only)
-    const el = kids.el, g = { ...kids.def, ...(isPhone() ? kids.def.phone : {}) };
-    const w = el.offsetWidth, hh = el.offsetHeight;
-    const left = (g.x / 100) * vw - 0.5 * w, top = (g.y / 100) * vh - hh;
-    s.book = [(left + 0.66 * w) / vw, (top + 0.6 * hh) / vh];
-    if (bird) {
-      lut = birdLut(vw, vh);
-      const [ax, ay] = BIRD[isPhone() ? 'p' : 'd'].anchor;
-      bird.el.style.transformOrigin = `${ax * 100}% ${ay * 100}%`; // it turns about its body
-    }
-  };
-  const flyBird = (now) => {
-    const B = BIRD[isPhone() ? 'p' : 'd'];
-    const ms = now - birdT0;
-    if (birdState !== 'fly' || !lut || ms >= B.ms) {
-      if (birdState === 'fly' && ms >= B.ms) birdState = 'done';
-      bird.eo = 0;
-      return;
-    }
-    // linear along the arc length (the owl in the owner's video flies at a constant speed)
-    const d = (ms / B.ms) * lut.L, { pts, cum } = lut;
-    let i = 1;
-    while (i < cum.length - 1 && cum[i] < d) i++;
-    const f = (d - cum[i - 1]) / (cum[i] - cum[i - 1] || 1);
-    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
-    const pose = birdPose(ms);
-    if (bird.el.dataset.pose !== pose) bird.el.dataset.pose = pose;
-    bird.ex = lerp(x0, x1, f);
-    bird.ey = lerp(y0, y1, f) - (pose === 'down' ? B.rise : 0);
-    // the nose follows the path (it flies left: climbing turns the nose up, clockwise), at most 8 deg
-    bird.er = clamp((-Math.atan2(y1 - y0, x0 - x1) * 180) / Math.PI, -8, 8);
-    bird.eo = 1;
-  };
-  let hintO = -1;
-  s.update = ({ q, now, still }) => {
-    if (bird) { if (still) bird.eo = 0; else flyBird(now); }
-    // the line swaps to chapter 02 in place at q 0.5 (300 ms cross-fade); reduced motion shows both lines
-    line.children[0].classList.toggle('is-on', still ? true : q < 0.5);
-    line.children[1].classList.toggle('is-on', still ? true : q >= 0.5);
-    line.classList.toggle('is-stacked', !!still);
-    const ho = still ? 1 : 1 - clamp(window.scrollY / 80);
-    if (ho !== hintO) { hintO = ho; hint.style.opacity = ho >= 1 ? '' : ho.toFixed(3); hint.style.visibility = ho <= 0 ? 'hidden' : ''; }
-    // book glow from q 0.35 (the light is about to come out)
-    book.classList.toggle('is-glow', q > 0.35 && q < 0.75);
-    // the snitch rises out of the book at q 0.45 and flies up and away to the right
-    if (q < 0.2) s.flight = null;
-    let f = range(q, 0.45, 0.95);
-    if (s.flight !== null) f = Math.max(f, clamp((now - s.flight) / 2600));
-    if (f <= 0 || f >= 1 || still) { snitch.want(s, null); return; }
-    const [bx, by] = s.book || [0.5, 0.65];
-    // it rises over the kids' heads and leaves to the top right, clear of the line at the top left
-    const P = isPhone() ? [[bx, by - 0.04], [bx + 0.14, by - 0.3], [0.86, 0.36], [1.16, 0.3]]
-      : [[bx, by - 0.04], [bx + 0.06, by - 0.5], [0.72, 0.02], [1.12, -0.12]];
-    const [x, y] = bpath(P, EASE.inOut(f));
-    snitch.want(s, { x, y, s: lerp(0.35, 1, range(f, 0, 0.18)), o: range(f, 0, 0.12) });
-  };
-  return s;
-}
+// ═══════════════════════════ S1 · The first page (read-storybook.js) ═══════════════════════════
 
 // ═══════════════════════════ S2 · Memories ═══════════════════════════
 // v3 (AIL-221 spec sections 3 and 4): every box starts closed and opens while the visitor is with it. The window
@@ -650,5 +509,5 @@ function sceneLaptop(E, snitch, site, bg) {
 }
 
 export function buildScenes(E, snitch, site, bg) {
-  return [sceneRead(E, snitch), sceneMemories(E, snitch), sceneStudyStorybook(E, snitch, shell), sceneLaptop(E, snitch, site, bg)];
+  return [sceneReadStorybook(E, snitch, shell), sceneMemories(E, snitch), sceneStudyStorybook(E, snitch, shell), sceneLaptop(E, snitch, site, bg)];
 }
