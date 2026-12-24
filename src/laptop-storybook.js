@@ -8,6 +8,7 @@
 
 import { h, art, range, lerp, clamp, bpath, EASE, mode } from './engine.js';
 import { t } from './i18n.js';
+import { navClear } from './frame-box.js';
 
 const ROOT = 'media/f/sb4';
 const FRAME = 'media/f/sb';
@@ -38,6 +39,9 @@ const FLY = { kids: 1.3, front: 1.6 };
 const DROP = { kids: 0.35, front: 0.3 };
 const portrait = matchMedia('(max-aspect-ratio: 1/1)');
 const MIN_SHOW = 0.8;
+// portrait: the children fill at least this share of the screen height; the canvas x (fraction) put at the screen
+// centre, between the children and the laptop
+const KIDS_P = 0.4, P_CX = 0.42;
 const SHOT = { d: [1440, 1700], p: [390, 1000] }; // site photos media/f/{d,p}/site-shot.webp, in CSS px of the page
 // where the snitch lands and the logo sits on the screen (fraction of the screen height): above the children's heads
 const LOGO_Y = 0.24;
@@ -138,9 +142,18 @@ export function sceneLaptopStorybook(E, snitch, site, bg, shell) {
   s.measure = ({ vw, vh }) => {
     if (!set || canvas.dataset.set !== setFor()) applySet();
     const ar = set.canvas[0] / set.canvas[1];
-    let W = Math.max(vw, vh * ar);
-    if (set === SETS.d) W = Math.min(W, vw / MIN_SHOW);
-    const H = W / ar, L = (vw - W) / 2, T = (vh - H) / 2;
+    let W = Math.max(vw, vh * ar), L, T;
+    if (set === SETS.d) {
+      W = Math.min(W, vw / MIN_SHOW);
+      L = (vw - W) / 2; T = (vh - W / ar) / 2;
+    } else {
+      // Portrait: the tall canvas is cropped closer, so the children are at least KIDS_P of the screen height; it
+      // keeps its bottom edge (their feet and the desk never leave the screen) and centres the children and the laptop
+      const kh = (set.boxes.kids[3] / 100) * (W / ar);
+      W *= Math.max(1, (KIDS_P * vh) / kh);
+      L = clamp(vw / 2 - P_CX * W, vw - W, 0); T = vh - W / ar;
+    }
+    const H = W / ar;
     [canvas, fcanvas].forEach((c) => Object.assign(c.style, { width: `${W.toFixed(1)}px`, height: `${H.toFixed(1)}px`, left: `${L.toFixed(1)}px`, top: `${T.toFixed(1)}px` }));
     if (typeof set.frame === 'object') {
       const f = set.frame, k = vw / f.size[0];
@@ -170,7 +183,7 @@ export function sceneLaptopStorybook(E, snitch, site, bg, shell) {
     Object.assign(shot.style, { left: `${(R.col.l / r.lw) * 100}%`, top: `${(R.col.t / r.lh) * 100}%`, width: `${(colW / r.lw) * 100}%` });
     // the story line: desktop, in the open sky above the far academy; phones keep the shared spot at the top
     if (set === SETS.d) {
-      Object.assign(line.style, { left: `${Math.max(L + 0.085 * W, 28).toFixed(1)}px`, top: `${Math.max(T + 0.085 * H, 88).toFixed(1)}px` });
+      Object.assign(line.style, { left: `${Math.max(L + 0.085 * W, 28).toFixed(1)}px`, top: `${Math.max(T + 0.085 * H, navClear()).toFixed(1)}px` });
       line.style.setProperty('--lw', `${(0.42 * W).toFixed(1)}px`);
     } else { line.style.left = ''; line.style.top = ''; line.style.removeProperty('--lw'); }
     key = '';

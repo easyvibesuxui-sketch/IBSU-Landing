@@ -8,6 +8,7 @@
 
 import { h, art, range, lerp, clamp, bpath, EASE, mode, SAVE_DATA } from './engine.js';
 import { t } from './i18n.js';
+import { navClear } from './frame-box.js';
 
 const ROOT = 'media/f/sb1';
 const FRAME = 'media/f/sb';
@@ -234,7 +235,7 @@ export function sceneReadStorybook(E, snitch, shell) {
     // the story line: desktop, in the open sky between the tree and the academy (on the tree trunk it would not
     // read); phones keep the shared spot at the top. The hint sits just above the frame's bottom band.
     if (set === SETS.d) {
-      Object.assign(line.style, { left: `${(L + 0.535 * W).toFixed(1)}px`, top: `${Math.max(T + 0.105 * H, 88).toFixed(1)}px` });
+      Object.assign(line.style, { left: `${(L + 0.535 * W).toFixed(1)}px`, top: `${Math.max(T + 0.105 * H, navClear()).toFixed(1)}px` });
       line.style.setProperty('--lw', `${(0.29 * W).toFixed(1)}px`);
       hint.style.bottom = `${(vh - (T + 0.905 * H)).toFixed(1)}px`;
     } else {

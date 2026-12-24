@@ -12,6 +12,7 @@ import './styles/f.css';
 import { createEngine, clamp, lerp, mode, SAVE_DATA } from './engine.js';
 import { buildScenes, SITE_URL } from './scenes.js';
 import { initI18n, onLangChange, t } from './i18n.js';
+import { placeNav } from './frame-box.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const root = document.documentElement;
@@ -287,7 +288,7 @@ const site = {
 };
 frame.addEventListener('load', () => { if (root.classList.contains('site-open')) { try { frame.contentWindow?.postMessage('ibsu:reveal', new URL(SITE_URL).origin); } catch {} } });
 
-const E = createEngine({ reduced, sheet: !reduced && !SAVE_DATA, backdrop: bg.backdrop });
+const E = createEngine({ reduced, sheet: !reduced && !SAVE_DATA, backdrop: bg.backdrop, beforeMeasure: (w, hh) => placeNav(nav, w, hh) });
 const scenes = buildScenes(E, snitch, site, bg);
 scenes.forEach((s) => picture.append(s.section));
 initI18n();

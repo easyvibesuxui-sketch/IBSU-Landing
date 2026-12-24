@@ -119,7 +119,7 @@ function placeLayer(L) {
 
 // sheet: use the paper-sheet hand-over; backdrop(stage) puts a copy of the background into an incoming step's stage
 // and returns { el, on } (main.js drifts every copy that is on exactly like the fixed background)
-export function createEngine({ reduced, sheet = false, backdrop = null }) {
+export function createEngine({ reduced, sheet = false, backdrop = null, beforeMeasure = null }) {
   const scenes = [];
   const pointer = { cx: -1e4, cy: -1e4, on: false };
   let vw = innerWidth, vh = innerHeight, stageH = vh;
@@ -193,6 +193,7 @@ export function createEngine({ reduced, sheet = false, backdrop = null }) {
         s.lastE = null;
       });
     }
+    beforeMeasure?.(vw, stageH); // the nav takes its place in the frame before the scenes place their lines below it
     scenes.forEach((s) => s.measure?.({ vw, vh: stageH, mode: mode() }));
     if (reduced && started) still();
     force = true;

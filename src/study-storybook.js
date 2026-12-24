@@ -44,6 +44,7 @@ const DEPTH = { sky: 0.08, town: 0.32, pennants: 0.5, children: 0.62, front: 1.1
 const PEN = [[0.1348, 0.2586, 0.2192, 0.7833], [0.2541, 0.346, 0.342, 0.8783], [0.3809, 0.3973, 0.4678, 0.9601],
   [0.5896, 0.3764, 0.676, 0.943], [0.7668, 0.2719, 0.8487, 0.7985]];
 const portrait = matchMedia('(max-aspect-ratio: 1/1)'); // the tall set
+const LAMP_X = 0.848; // desktop: the lamp post's left edge, as a fraction of the canvas width (in the d/front art)
 const MIN_SHOW = 0.8; // landscape: at least 80 % of the canvas width stays on screen (all five pennants)
 
 const smooth = (x) => x * x * (3 - 2 * x);
@@ -131,7 +132,7 @@ export function sceneStudyStorybook(E, snitch, shell) {
     if (!geo) return;
     links.forEach(({ a, name }) => {
       name.style.fontSize = '';
-      const room = a.classList.contains('sb-pen--below') ? geo.belowRoom(a) : geo.aboveRoom(a);
+      const room = a.classList.contains('sb-pen--side') ? 140 : a.classList.contains('sb-pen--below') ? geo.belowRoom(a) : geo.aboveRoom(a);
       let size = parseFloat(getComputedStyle(name).fontSize);
       while (name.offsetHeight > room && size > 10.5) { size -= 0.5; name.style.fontSize = `${size}px`; }
     });
@@ -140,7 +141,7 @@ export function sceneStudyStorybook(E, snitch, shell) {
     const tooWide = () => label.scrollWidth > label.clientWidth + 0.5;
     while (tooWide() && size > 16) { size -= 0.5; label.style.fontSize = `${size}px`; }
   };
-  onLangChange(() => requestAnimationFrame(fit));
+  onLangChange(() => requestAnimationFrame(() => { fit(); clearNav(); }));
 
   s.measure = ({ vw, vh }) => {
     if (!set || canvas.dataset.set !== setFor()) applySet();
@@ -172,7 +173,52 @@ export function sceneStudyStorybook(E, snitch, shell) {
       belowRoom: (a) => label.getBoundingClientRect().top - a.getBoundingClientRect().bottom - 14,
     };
     fit();
+    clearNav();
     key = '';
+  };
+  // Desktop: the nav sits inside the frame's opening, so a name above the rope that would run under the nav (the
+  // rightmost name, mostly) moves beside its pennant, into the open sky toward the next pennant (or the lamp, for the
+  // last one). Measured on the untransformed layer, with room for the camera's drift over the step (about 3 % of
+  // the canvas sideways). Portrait: the rope, the names and the label hang lower by as much as the nav needs.
+  let penDy = 0; // portrait: extra drop of the pennant layer, % of the canvas height
+  const clearNav = () => {
+    const nav = [...document.querySelectorAll('.nav__logo, .nav__right > *')].filter((e) => e.offsetWidth).map((e) => e.getBoundingClientRect());
+    const w = wraps.pennants, tr = w.style.transform;
+    // measured at the camera's closest pose (it lifts and grows the layer most at the end of the step)
+    const d = DEPTH.pennants;
+    w.style.transform = `translate3d(0,${(-set.rise * d).toFixed(3)}%,0) scale(${(set.base.pennants * (1 + 0.12 * d)).toFixed(4)})`;
+    if (set !== SETS.d) {
+      const c = s.clip.getBoundingClientRect(), navB = Math.max(...nav.map((n) => n.bottom));
+      const tops = links.filter(({ a }) => !a.classList.contains('sb-pen--below')).map(({ name }) => name.getBoundingClientRect()).filter((r) => r.width).map((r) => r.top - c.top);
+      penDy = tops.length ? (Math.max(0, navB + 10 - Math.min(...tops)) / parseFloat(canvas.style.height)) * 100 : 0;
+      w.style.transform = tr; key = '';
+      return;
+    }
+    penDy = 0;
+    const mx = 0.03 * parseFloat(canvas.style.width), my = 8;
+    const navB = Math.max(...nav.map((n) => n.bottom));
+    const c = s.clip.getBoundingClientRect(); // the stage may still be off screen (its sheet below): stage coordinates
+    const W = parseFloat(canvas.style.width), cl = parseFloat(canvas.style.left);
+    const pens = links.map(({ a }) => a.getBoundingClientRect());
+    links.forEach(({ a, name }, i) => {
+      a.classList.remove('sb-pen--side');
+      name.style.width = ''; name.style.top = '';
+      const rg = document.createRange();
+      rg.selectNodeContents(name);
+      const r = rg.getBoundingClientRect();
+      const b = { left: r.left - c.left, right: r.right - c.left, top: r.top - c.top, bottom: r.bottom - c.top };
+      const hit = r.width > 0 && nav.some((n) => b.left - mx < n.right && b.right + mx > n.left && b.top - my < n.bottom && b.bottom + my > n.top);
+      if (!hit) return;
+      // the room up to the next pennant, or up to the lamp post (LAMP_X of the canvas) for the last one
+      const next = i < links.length - 1 ? pens[i + 1].left - c.left : cl + LAMP_X * W;
+      a.classList.add('sb-pen--side');
+      name.style.width = `${Math.max(56, next - (pens[i].right - c.left) - 14).toFixed(0)}px`;
+      // a little under the rope, and always 12 px clear of the nav above it
+      const pt = pens[i].top - c.top;
+      name.style.top = `${Math.max(0.1 * pens[i].height, navB + 12 - pt).toFixed(1)}px`;
+    });
+    w.style.transform = tr;
+    fit();
   };
   portrait.addEventListener('change', () => { applySet(); E.measure(); });
 
@@ -182,7 +228,7 @@ export function sceneStudyStorybook(E, snitch, shell) {
     ORDER.forEach((n) => {
       const d = DEPTH[n];
       const sc = set.base[n] * (1 + e * 0.12 * d);
-      const x = (0.2 - e) * set.glide * d, y = -e * set.rise * d;
+      const x = (0.2 - e) * set.glide * d, y = -e * set.rise * d + (n === 'pennants' ? penDy : 0);
       const tr = `translate3d(${x.toFixed(3)}%,${y.toFixed(3)}%,0) scale(${sc.toFixed(4)})`;
       if (wraps[n].dataset.tr !== tr) { wraps[n].dataset.tr = tr; wraps[n].style.transform = tr; }
     });

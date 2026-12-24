@@ -17,6 +17,7 @@ import { t } from './i18n.js';
 import { sceneStudyStorybook } from './study-storybook.js';
 import { sceneReadStorybook } from './read-storybook.js';
 import { sceneLaptopStorybook } from './laptop-storybook.js';
+import { navClear } from './frame-box.js';
 
 export const SITE_URL = 'https://easyvibesuxui-sketch.github.io/IBSU-Landing/d/ibsu/index.html?embed=1';
 const txt = (el, key) => { el.dataset.i18n = key; el.textContent = t(key, 'en'); return el; };
@@ -423,7 +424,7 @@ function sceneMemories(E, snitch) {
     G = { W, H, L, T };
     // the story line: desktop, in the open sky at the upper left inside the frame; phones keep the shared spot
     if (set === SB2.d) {
-      Object.assign(line.style, { left: `${Math.max(L + 0.1 * W, 28).toFixed(1)}px`, top: `${Math.max(T + 0.12 * H, 88).toFixed(1)}px` });
+      Object.assign(line.style, { left: `${Math.max(L + 0.1 * W, 28).toFixed(1)}px`, top: `${Math.max(T + 0.12 * H, navClear()).toFixed(1)}px` });
       line.style.setProperty('--lw', `${(0.36 * W).toFixed(1)}px`);
     } else { line.style.left = ''; line.style.top = ''; line.style.removeProperty('--lw'); }
     // the roofs, in stage fractions (the snitch lands on them)
