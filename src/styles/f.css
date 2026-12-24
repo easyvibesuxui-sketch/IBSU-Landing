@@ -269,6 +269,15 @@ ul { margin: 0; padding: 0; list-style: none; }
 .screen__shot { position: absolute; max-width: none; height: auto; display: block; transform-origin: 50% 0; }
 .screen__logo { position: absolute; left: 50%; top: 50%; width: 46%; height: auto; translate: -50% -50%; opacity: 0; }
 
+/* storybook step 4 (AIL-304, laptop-storybook.js): the canvas rides in the camera; the children and the snow bank have
+   their own fly boxes (they grow faster in the push); the gold frame has its own box (it passes out of view). The
+   screen sits in the desk's layer, under the children; the logo sits in its upper part, above their heads. */
+.sb4-fly, .sb4-fwrap { position: absolute; inset: 0; pointer-events: none; }
+.sb4-fwrap { transform-origin: 50% 50%; }
+.is-live .sb4-fly { will-change: transform; }
+.sb4-screen .screen__logo { top: 24%; width: 34%; }
+.scene--laptop[data-sb-set="d"] .line__text { max-width: var(--lw, 22ch); }
+
 /* ─── The snitch ─── */
 .snitch { position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none; opacity: 0; visibility: hidden; will-change: transform; }
 .snitch__fly { position: absolute; inset: 0; background-repeat: no-repeat; background-size: 600% 700%; }

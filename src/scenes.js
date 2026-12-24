@@ -8,12 +8,15 @@
 // Storybook step 1 (AIL-304): the children read on a bench, then walk after the light (read-storybook.js).
 // Storybook step 2 (AIL-304): the four memory cabinets stand on a Kling snowy hill in the same gold frame; the doors
 // open with one Kling clip, composited over four Kling memory paintings (sceneMemories, media/f/sb2).
+// Storybook step 4 (AIL-304): the children sit at the laptop in the same gold frame, the camera flies into the screen
+// and the real site takes over (laptop-storybook.js, media/f/sb4).
 // Layer names are the Kling files in media/f/{d,p}/. Code only places, moves and swaps the art.
 
-import { h, art, layer, EASE, clamp, lerp, range, bpath, media, mode, phoneQuery, SAVE_DATA } from './engine.js';
+import { h, art, layer, EASE, clamp, lerp, range, media, mode, phoneQuery, SAVE_DATA } from './engine.js';
 import { t } from './i18n.js';
 import { sceneStudyStorybook } from './study-storybook.js';
 import { sceneReadStorybook } from './read-storybook.js';
+import { sceneLaptopStorybook } from './laptop-storybook.js';
 
 export const SITE_URL = 'https://easyvibesuxui-sketch.github.io/IBSU-Landing/d/ibsu/index.html?embed=1';
 const txt = (el, key) => { el.dataset.i18n = key; el.textContent = t(key, 'en'); return el; };
@@ -420,7 +423,7 @@ function sceneMemories(E, snitch) {
     G = { W, H, L, T };
     // the story line: desktop, in the open sky at the upper left inside the frame; phones keep the shared spot
     if (set === SB2.d) {
-      Object.assign(line.style, { left: `${(L + 0.1 * W).toFixed(1)}px`, top: `${Math.max(T + 0.12 * H, 88).toFixed(1)}px` });
+      Object.assign(line.style, { left: `${Math.max(L + 0.1 * W, 28).toFixed(1)}px`, top: `${Math.max(T + 0.12 * H, 88).toFixed(1)}px` });
       line.style.setProperty('--lw', `${(0.36 * W).toFixed(1)}px`);
     } else { line.style.left = ''; line.style.top = ''; line.style.removeProperty('--lw'); }
     // the roofs, in stage fractions (the snitch lands on them)
@@ -474,155 +477,8 @@ function sceneMemories(E, snitch) {
 
 // ═══════════════════════════ S3 · What will I study? (study-storybook.js) ═══════════════════════════
 
-// ═══════════════════════════ S4 · The next chapter, and the ending ═══════════════════════════
-const SCREEN = [0.3, 0.052, 0.357, 0.337]; // s4-desk screen (measure.json)
-const SEAT = [0.273, 0.732]; // centres of the seated boy and girl across s4-seated (alpha mass)
-const SWAP_MS = 220, SWAP_IN = 120 / 220; // sit-down swap: seated pair in (120 ms), then the walkers out (100 ms)
-const SHOT = { d: [1440, 1700], p: [390, 1000] }; // site photos media/f/{d,p}/site-shot.webp, in CSS px of the page
-
-function sceneLaptop(E, snitch, site, bg) {
-  const s = shell(E, { id: 'laptop', life: 440, dwell: 440, label: 'ch-3' });
-  const cam = h('div', 'cam');
-  s.clip.prepend(cam);
-  const add = (d) => s.add(d, cam);
-
-  // The desk and laptop stand on the front ground at the right; on phones they are in frame from the start
-  const desk = add({ name: 's4-desk', x: 77, y: 96, h: '44svh', phone: { x: 52, y: 93, h: '25svh' } });
-  const seated = add({ name: 's4-seated', x: 64, y: 106, h: '40svh', phone: { x: 36, y: 104, h: '24svh' } });
-  // walkers: two cut-paper frames each (a / b), swapped every step; the girl walks a little behind the boy
-  const walker = (who) => {
-    const b = art(`s4-${who}-b`, 'walk__b');
-    const L = add({ name: `s4-${who}-a`, x: 0, y: 99, h: who === 'boy' ? '50svh' : '46svh', imgCls: 'walk__a', children: [b], cls: `walker walker--${who}`, phone: { h: who === 'boy' ? '30svh' : '27.5svh' } });
-    L.b = b;
-    return L;
-  };
-  const girl = walker('girl');
-  const boy = walker('boy');
-  const line = storyLine([3], 'ch-3');
-  s.clip.append(line);
-
-  // The laptop screen: a real button over the Kling screen. The snitch lands on it and becomes the plain logo,
-  // then a photo of the IBSU home page (the site, not drawn art) scrolls on it and comes back to its top.
-  const screen = h('button', 'screen hit', { type: 'button', 'data-i18n-attr': 'aria-label:story.laptop', 'aria-label': t('story.laptop', 'en') });
-  screen.dataset.focusQ = '0.5';
-  const view = h('span', 'screen__view');
-  const shot = art('site-shot', 'screen__shot');
-  const slogo = art('media/f/x/logo-gold.webp', 'screen__logo');
-  view.append(shot);
-  screen.append(view, slogo);
-  s.stage.append(screen);
-
-  let R = null; // geometry, from measure()
-  s.measure = ({ vw, vh }) => {
-    const ph = isPhone();
-    const g = { ...desk.def, ...(ph ? desk.def.phone : {}) };
-    const w = desk.el.offsetWidth, hh = desk.el.offsetHeight;
-    const left = (g.x / 100) * vw - 0.5 * w, top = (g.y / 100) * vh - hh;
-    const sx = left + SCREEN[0] * w, sy = top + SCREEN[1] * hh, sw = SCREEN[2] * w, sh = SCREEN[3] * hh;
-    const S = Math.max(vw / sw, vh / sh) * 1.04;
-    R = { sx, sy, sw, sh, S, vw, vh };
-    Object.assign(screen.style, { left: `${sx}px`, top: `${sy}px`, width: `${sw}px`, height: `${sh}px` });
-    cam.style.transformOrigin = `${sx + sw / 2}px ${sy + sh / 2}px`;
-    // The site photo, in screen units: at the end of the push the screen is S times bigger, so a photo vw / S wide
-    // whose top sits vh / S above the screen centre fills the view exactly as the live site does. At rest it is
-    // scaled up (z0) about its top centre to fill the screen width.
-    const [, ch] = SHOT[ph ? 'p' : 'd'];
-    const colW = vw / S;
-    R.col = { l: (sw - colW) / 2, t: (sh - vh / S) / 2 };
-    R.z0 = sw / colW;
-    R.scrollPct = (Math.max(0, Math.min(0.8 * vh, ch - vh)) / ch) * 100;
-    Object.assign(shot.style, { left: `${(R.col.l / sw) * 100}%`, top: `${(R.col.t / sh) * 100}%`, width: `${(colW / sw) * 100}%` });
-    // where the two seated kids are (stage px): the walk ends there
-    const sg = { ...seated.def, ...(ph ? seated.def.phone : {}) };
-    R.seat = SEAT.map((f) => (sg.x / 100) * vw + (f - 0.5) * seated.el.offsetWidth);
-  };
-
-  // push: the screen grows to fill the view; fill: it stays there while the background stops and fades and the
-  // photo cross-fades to the live site (no torn-paper rip in v2)
-  const BEAT = { walk: [0.02, 0.36], seat: 0.365, land: [0.3, 0.42], logo: [0.42, 0.46], shot: [0.47, 0.51], scroll: [0.51, 0.6, 0.69], push: [0.66, 0.86], bg: [0.84, 0.88], site: [0.92, 0.97] };
-  s.beat = BEAT;
-  let opened = false;
-  let seatK = 0; // 0 = the walking pair, 1 = the seated pair (a short timed swap, never scrubbed by the scroll)
-  s.update = ({ q, dp, vw, vh, dt, still }) => {
-    if (!R) return;
-    const ph = isPhone();
-    // walk: the boy goes from the left edge to his chair; the girl follows a step behind and in the last part of
-    // the walk goes round behind him to her own chair. Positions are scrubbed by the scroll; two frames swapped
-    // every 46 px of each child's own path, plus the puppet bob (distance-driven, so they stop when the scroll stops).
-    const wq = still ? 1 : range(q, ...BEAT.walk);
-    const [bEnd, gEnd] = R.seat;
-    const x0 = ph ? -0.16 * vw : -0.08 * vw, back = (ph ? 0.14 : 0.05) * vw;
-    const bx = lerp(x0, bEnd, wq);
-    const round = smooth(range(wq, 0.55, 1));
-    const gx = bx - back * (1 - round) + (gEnd - bEnd) * round;
-    // they reach the chairs, then the standing pair turns into the seated pair in a quick timed swap that is never
-    // a cross-fade: the seated pair comes in first, under the still opaque walkers (120 ms), and only then the
-    // walkers drop (100 ms), so no frame shows both pairs half see-through. Scrolling back runs it in reverse.
-    seatK = still ? 1 : clamp(seatK + ((q >= BEAT.seat ? 1 : -1) * (dt || 16)) / SWAP_MS);
-    const seatIn = smooth(clamp(seatK / SWAP_IN)), walkOut = smooth(clamp((seatK - SWAP_IN) / (1 - SWAP_IN)));
-    [[boy, bx, x0], [girl, gx, x0 - back]].forEach(([L, x, start]) => {
-      const dist = Math.max(0, x - start);
-      const phase = (dist / 46) * Math.PI;
-      L.ex = x;
-      L.ey = -Math.abs(Math.sin(phase)) * 7;
-      L.er = Math.sin(phase) * 1.8;
-      L.el.classList.toggle('is-b', Math.floor(dist / 46) % 2 === 1);
-      L.eo = still ? 0 : 1 - walkOut;
-    });
-    // the seated pair stays opaque through the push-in: the camera carries them out of frame (never half see-through)
-    seated.eo = still ? 1 : seatIn;
-    const lo = still ? 1 : 1 - range(q, 0.62, 0.68);
-    line.style.opacity = lo >= 1 ? '' : lo.toFixed(3);
-    line.style.visibility = lo <= 0 ? 'hidden' : '';
-    // push into the screen: the desk scales around the screen until the screen fills the view (transform only)
-    const e = still ? 0 : EASE.inOut(range(q, ...BEAT.push));
-    const S = R.S ** e;
-    const scx = R.sx + R.sw / 2, scy = R.sy + R.sh / 2;
-    const dx = (vw / 2 - scx) * e, dy = (vh / 2 - scy) * e;
-    cam.style.transform = e > 0 ? `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${S.toFixed(4)})` : '';
-    cam.classList.toggle('is-pushing', e > 0 && e < 1);
-    screen.style.transform = `translate3d(${dx.toFixed(1)}px,${dy.toFixed(1)}px,0) scale(${S.toFixed(4)})`;
-    // logo on the screen (the landed snitch), then the site photo scrolls down a little and back to the top
-    const lg = still ? 0 : range(q, ...BEAT.logo) * (1 - range(q, BEAT.shot[0], BEAT.shot[1]));
-    slogo.style.opacity = lg.toFixed(3);
-    const so = still ? 1 : range(q, ...BEAT.shot);
-    view.style.opacity = so.toFixed(3);
-    const [s0, s1, s2] = BEAT.scroll;
-    const sc = still ? 0 : EASE.inOut(range(q, s0, s1)) - EASE.inOut(range(q, s1, s2));
-    // as the screen grows the photo eases from filling the screen width to its exact place in the view
-    const z = R.z0 ** (1 - e), ty = -R.col.t * (1 - e);
-    shot.style.transform = `translate3d(0,${ty.toFixed(2)}px,0) scale(${z.toFixed(4)}) translate3d(0,${(-sc * R.scrollPct).toFixed(3)}%,0)`;
-    // the screen fills the view: the background loop stops and fades out, then the photo cross-fades to the site
-    bg.end(still ? 0 : range(q, ...BEAT.bg));
-    if (q > 0.3 && !still) site.load();
-    site.reveal(still ? 0 : range(q, ...BEAT.site));
-    // the site opens the moment its cross-fade ends, so there is no state where it shows but does not take the scroll
-    const end = !still && q >= BEAT.site[1];
-    if (end !== opened) { opened = end; site.open(end); }
-
-    // the snitch: waits in the sky during the walk, then dives onto the screen and folds into the logo
-    if (still || dp < 0 || q >= BEAT.logo[1]) { snitch.want(s, null); return; }
-    const scrX = (R.sx + R.sw / 2) / vw, scrY = (R.sy + R.sh / 2) / vh;
-    let x, y, sc2 = 1, fold = 0, fly = 1;
-    if (q < 0.04) { snitch.want(s, null); return; }
-    const wait = ph ? [0.78, 0.4] : [0.62, 0.3]; // in the sky, clear of the line
-    if (q < BEAT.land[0]) {
-      const k = range(q, 0.04, 0.12);
-      x = lerp(-0.12, wait[0], EASE.out(k)); y = lerp(0.08, wait[1], EASE.out(k)) + Math.sin(q * 60) * 0.008;
-      fly = k < 1 ? 1 : 0.4;
-    } else {
-      const k = EASE.inOut(range(q, ...BEAT.land));
-      [x, y] = bpath([wait, [wait[0] + 0.06, wait[1] - 0.18], [scrX, scrY - 0.18], [scrX, scrY]], k);
-      sc2 = lerp(1, 0.9, k);
-      fold = range(q, BEAT.logo[0] - 0.02, BEAT.logo[1]);
-    }
-    snitch.want(s, { x, y, s: sc2, o: 1 - range(q, BEAT.logo[0], BEAT.logo[1]), fold, fly, size: R.sw * 0.62 });
-  };
-  s.cam = cam;
-  s.screen = screen;
-  return s;
-}
+// ═══════════════════════════ S4 · The last page, into the laptop (laptop-storybook.js) ═══════════════════════════
 
 export function buildScenes(E, snitch, site, bg) {
-  return [sceneReadStorybook(E, snitch, shell), sceneMemories(E, snitch), sceneStudyStorybook(E, snitch, shell), sceneLaptop(E, snitch, site, bg)];
+  return [sceneReadStorybook(E, snitch, shell), sceneMemories(E, snitch), sceneStudyStorybook(E, snitch, shell), sceneLaptopStorybook(E, snitch, site, bg, shell)];
 }
