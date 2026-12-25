@@ -243,16 +243,22 @@ export function initStory({ reduced, onSiteState }) {
       // little higher than the bulb so its globe and lettering hide those light wings and the trail comes out from
       // under IBSU. On the laptop it settles exactly on the path again.
       let sx = ox + x * fw, sy = oy + y * fh - FIREFLY_LIFT * size * fw * 1.3 * (1 - settle);
+      let fade = 1;
       if (phone && settle === 0) {
         const m = w * 0.5 + 6;
         const cx = Math.min(geo.W - m, Math.max(m, sx));
-        const k = clamp01(Math.abs(cx - sx) / m);
+        const band = Math.min(geo.H * 0.15, Math.max(96, sy));
+        // The friends fill a phone's width, so a long climb along the screen edge would cross a head (AIL-322): when
+        // the band is far from the path, the logo fades out at the edge and back in up in the band instead of sliding
+        const far = clamp01((Math.abs(band - sy) - 120) / 80);
+        const k = clamp01(Math.abs(cx - sx) / (m * (1 + 4 * far)));
         sx = cx;
-        sy = lerp(sy, Math.min(geo.H * 0.15, Math.max(96, sy)), k);
+        sy = lerp(lerp(sy, band, k), k < 0.5 ? sy : band, far);
+        fade = lerp(1, Math.abs(1 - 2 * k), far);
       }
       snitch.style.setProperty('--w', `${w.toFixed(1)}px`);
       snitch.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0) rotate(${tilt.toFixed(1)}deg) scale(${s.toFixed(3)})`;
-      snitch.style.opacity = (vis * (1 - range(dive, 0.7, 1)) * (1 - cut.a)).toFixed(3);
+      snitch.style.opacity = (vis * fade * (1 - range(dive, 0.7, 1)) * (1 - cut.a)).toFixed(3);
       snitch.classList.toggle('is-diving', dive > 0);
       // wings: one frame of the Kling loop per tick (a still frame for reduced motion); folded away as it lands
       const k = reduced ? 0 : Math.floor((performance.now() / 1000) * FLAP_FPS) % sprite.frames;
