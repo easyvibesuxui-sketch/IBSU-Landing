@@ -31,6 +31,17 @@ const SETS = {
     frame: { src: 'p/frame', size: [1536, 2720], slice: [440, 380] },
   },
 };
+// Desktop: the desk, the laptop and the children stand a little smaller about the foot of the desk (its centre at the
+// canvas bottom, so the desk keeps its ground), which brings the laptop's top down out from under the nav's language
+// and skip pills (they covered the screen's upper right corner at 1440 x 900, AIL-304 owner pick)
+const DESK_K = 0.9;
+{
+  const d = SETS.d, ax = d.boxes.desk[0] + d.boxes.desk[2] / 2, ay = 100;
+  const shrink = ([x, y, w, hh]) => [ax + (x - ax) * DESK_K, ay + (y - ay) * DESK_K, w * DESK_K, hh * DESK_K];
+  d.boxes.desk = shrink(d.boxes.desk);
+  d.boxes.kids = shrink(d.boxes.kids);
+  d.screen = shrink(d.screen);
+}
 const ORDER = ['sky', 'mid', 'desk', 'kids', 'front'];
 const DEPTH = { sky: 0.08, mid: 0.3, desk: 0.62, kids: 0.62, front: 1.15 };
 // In the push the nearer layers grow faster than the screen (the camera passes between the children's heads and

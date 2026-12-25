@@ -279,7 +279,13 @@ const SB2 = {
   },
   p: {
     canvas: [1350, 2329],
-    boxes: { sky: [0, 0, 100, 100], mid: [0, 46.642, 100, 53.358], front: [0, 86.639, 100, 13.361] },
+    // the sky sits higher and a little left of where it was drawn, so the far academy stands on its own far hill above
+    // the cabinets' roofs and clear of the frame's right band instead of under the near hill's crest (the hill and the
+    // snow bank still cover the canvas below the crest; the sky's right edge, at 92 %, stays outside the view on every
+    // portrait screen, iPads included). The sky's top is the highest it may go: on short phones with a long story
+    // line it comes down (to skyLow at most) so the spires start below the line (fitSky).
+    boxes: { sky: [-8, -18, 100, 100], mid: [0, 46.642, 100, 53.358], front: [0, 86.639, 100, 13.361] },
+    spire: 0.398, skyLow: -6,
     cab: [[0.32, 0.54], [0.68, 0.54], [0.32, 0.79], [0.68, 0.79]], cabH: 0.16,
     glide: 3, rise: 1.6,
     frame: { src: 'p/frame', size: [1536, 2720], slice: [440, 380] },
@@ -321,6 +327,15 @@ function sceneMemories(E, snitch) {
   s.clip.append(line);
 
   let set = null, key = '', G = null;
+  // portrait: the academy's spires start below the story line (its laid-out bottom in the clip, so language, fonts and
+  // screen size all count; offsets ignore the line's own fade transforms)
+  const fitSky = () => {
+    if (!set || !set.spire || !G) return;
+    if (!line.offsetHeight) return; // not laid out yet: keep the last place
+    const want = ((line.offsetTop + line.offsetHeight + 10 - G.T) / G.H - set.spire) * 100;
+    imgs.sky.style.top = pct(clamp(want, set.boxes.sky[1], set.skyLow));
+  };
+  if (typeof ResizeObserver === 'function') new ResizeObserver(() => fitSky()).observe(line);
   const setFor = () => (sbPortrait.matches ? 'p' : 'd');
   const applySet = () => {
     const k = setFor();
@@ -424,7 +439,7 @@ function sceneMemories(E, snitch) {
       pframe.style.setProperty('--bl', `${(f.slice[1] * k).toFixed(2)}px`);
     }
     G = { W, H, L, T };
-    // the story line: desktop, in the open sky at the upper left inside the frame; phones keep the shared spot
+    fitSky();
     if (set === SB2.d) {
       Object.assign(line.style, { left: `${Math.max(L + 0.1 * W, 28).toFixed(1)}px`, top: `${Math.max(T + 0.12 * H, navClear()).toFixed(1)}px` });
       line.style.setProperty('--lw', `${(0.36 * W).toFixed(1)}px`);
