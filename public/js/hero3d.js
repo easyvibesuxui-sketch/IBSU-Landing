@@ -9,7 +9,7 @@
 
    three.js r186, WebGLRenderer. No build step. */
 import * as THREE from './vendor/three.module.min.js';
-import { buildContent, UI } from './content3d.js?v=20';
+import { buildContent, UI } from './content3d.js?v=21';
 import { buildHall } from './hall.js?v=10';
 
 /* ---------- The hall, measured on the plate (assets/hall/plate.webp, in its pixels) ---------- */
