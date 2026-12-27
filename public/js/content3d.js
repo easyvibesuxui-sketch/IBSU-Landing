@@ -139,8 +139,8 @@ export function buildContent(at, end, lang = 'en') {
   /* Card is hidden while the camera is between paintings. */
   const CARD_RANGES = [
     [at('ch1', 0.9), at('ch1', 7.4)],
-    [at('ch2', 1.3), at('ch2', 9.0)],
-    [at('ch3', 1.6), at('ch3', 8.4)],
+    [at('ch2', 1.3), at('ch2', 8.4)],
+    [at('ch3', 3.4), at('ch3', 8.8)],
   ];
 
   /* Rail is visible from the first painting to the way out. */
@@ -159,10 +159,10 @@ export function buildContent(at, end, lang = 'en') {
     { id: 'gates', type: 'title', range: [at('ch1', 3.6), at('ch1', 6.6)], ...t.gates, width: W, phoneWidth: 320 },
     { id: 'sky', type: 'center', range: [at('ch1', 8.6), at('ch2', 0.5)], text: t.sky, phoneWidth: 300 },
     { id: 'ch2', type: 'title', range: [at('ch2', 1.3), at('ch2', 4.6)], ...t.library, width: W, phoneWidth: 320 },
-    { id: 'yard', type: 'title', range: [at('ch2', 5.8), at('ch2', 9.0)], ...t.yard, width: W, phoneWidth: 320 },
-    { id: 'soon', type: 'center', range: [at('ch2', 9.4), at('ch3', 1.2)], text: t.soon, phoneWidth: 260 },
-    { id: 'ch3', type: 'title', range: [at('ch3', 1.6), at('ch3', 4.8)], ...t.grad, width: W, phoneWidth: 320 },
-    { id: 'world', type: 'title', range: [at('ch3', 5.4), at('ch3', 8.4)], ...t.world, width: W, phoneWidth: 320 },
+    { id: 'yard', type: 'title', range: [at('ch2', 5.8), at('ch2', 8.4)], ...t.yard, width: W, phoneWidth: 320 },
+    { id: 'soon', type: 'center', range: [at('ch2', 8.6), at('ch3', 2.6)], text: t.soon, phoneWidth: 260 },
+    { id: 'ch3', type: 'title', range: [at('ch3', 3.4), at('ch3', 6.0)], ...t.grad, width: W, phoneWidth: 320 },
+    { id: 'world', type: 'title', range: [at('ch3', 6.4), at('ch3', 8.8)], ...t.world, width: W, phoneWidth: 320 },
     {
       id: 'finale', type: 'title', range: [at('out', 3.9), at('return', 0.55)], ...t.finale, width: W, phoneWidth: 320,
       bodyRange: [at('out', 3.9), at('finale', 3.1)],   // paragraph gives way to the buttons

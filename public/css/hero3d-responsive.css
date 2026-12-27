@@ -148,3 +148,14 @@
 @media (min-width: 1681px) and (min-height: 901px) {
   :root { --u: max(1px, min(100vw / 1680, 100vh / 900)); }
 }
+
+/* ---- IBSU G: Georgian sizes per layout (Georgian words are longer and have no capitals) ---- */
+@media (min-width: 768px) and (max-width: 1023px) and (min-height: 561px) {
+  .is-ka .title__text { font-size: 52px; line-height: 1.04; }
+}
+@media (max-width: 767px), (orientation: landscape) and (max-height: 560px) {
+  .is-ka .title__text { font-size: min(32px, 8.2vw); line-height: 1.08; letter-spacing: 0; }
+  .is-ka .header__logo { font-size: 16px; }
+  .is-ka .btn-frame { font-size: 17px; }
+  .is-ka .overlay__title { font-size: 30px; }
+}
