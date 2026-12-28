@@ -154,17 +154,20 @@ export function buildContent(at, end, lang = 'en') {
      type 'center' : one line in the middle of the screen
      width         : paragraph width in design pixels (1440 grid)
      phoneWidth    : its width on a phone (390 grid), where every paragraph sits in the middle of the screen
-     <br class="wide"> in a title breaks the line on a computer only */
+     <br class="wide"> in a title breaks the line on a computer only
+     strong        : the title sits over the cream book page, so it gets a heavier label and a stronger dark halo
+     bodyAt 'table': the paragraph sits over the table (computer) or above the heads (portrait), clear of the faces
+     at 'top'      : the centre line sits above the children's heads instead of across their faces */
   const W = lang === 'ka' ? 276 : 244;   // Georgian words are longer
   const SCENES = [
     { id: 'hero', type: 'title', ranges: [[0, at('in', 1.6)], [at('return', 4.84), end + 1]], ...t.hero, width: W, phoneWidth: 240 },
-    { id: 'yard', type: 'title', range: [at('ch1', 0.6), at('ch1', 3.0)], ...t.yard, width: W, phoneWidth: 320 },
+    { id: 'yard', type: 'title', range: [at('ch1', 0.6), at('ch1', 3.0)], ...t.yard, width: W, phoneWidth: 320, strong: true },
     { id: 'ball', type: 'title', range: [at('ch1', 5.2), at('ch1', 8.0)], ...t.ball, width: W, phoneWidth: 320 },
     { id: 'friends', type: 'title', range: [at('ch1', 8.8), at('ch1', 11.2)], ...t.friends, width: W, phoneWidth: 320 },
     { id: 'school', type: 'center', range: [at('ch1', 11.5), at('ch2', 1.4)], text: t.school, phoneWidth: 300 },
     { id: 'classroom', type: 'title', range: [at('ch2', 8.4), at('ch2', 12.2)], ...t.classroom, width: W, phoneWidth: 320 },
-    { id: 'birthday', type: 'title', range: [at('ch2', 16.4), at('ch2', 19.4)], ...t.birthday, width: W, phoneWidth: 320 },
-    { id: 'wish', type: 'center', range: [at('ch2', 19.6), at('ch3', 2.2)], text: t.wish, phoneWidth: 280 },
+    { id: 'birthday', type: 'title', range: [at('ch2', 16.4), at('ch2', 19.4)], ...t.birthday, width: W, phoneWidth: 320, bodyAt: 'table' },
+    { id: 'wish', type: 'center', range: [at('ch2', 19.6), at('ch3', 2.2)], text: t.wish, phoneWidth: 280, at: 'top' },
     { id: 'ibsu', type: 'title', range: [at('ch3', 8.6), at('ch3', 11.4)], ...t.ibsu, width: W, phoneWidth: 320 },
     { id: 'stairs', type: 'title', range: [at('ch3', 11.8), at('ch3', 14.6)], ...t.stairs, width: W, phoneWidth: 320 },
     { id: 'screen', type: 'center', range: [at('out', 0.2), at('out', 1.8)], text: t.screen, phoneWidth: 280 },

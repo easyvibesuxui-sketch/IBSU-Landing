@@ -153,6 +153,12 @@
   :root { --u: max(1px, min(100vw / 1680, 100vh / 900)); }
 }
 
+/* ---- IBSU G: lines kept off the children's faces at the birthday table (AIL-371 F2).
+   Only `top` changes, so every layout keeps its own sideways/centre transform. ---- */
+.center--top { top: max(19%, 92px); }
+.body--table { top: 70%; }
+@media (orientation: portrait) { .body--table { top: max(19%, 92px); } }
+
 /* ---- IBSU G: Georgian sizes per layout (Georgian words are longer and have no capitals) ---- */
 @media (min-width: 768px) and (max-width: 1023px) and (min-height: 561px) {
   .is-ka .title__text { font-size: 52px; line-height: 1.04; }

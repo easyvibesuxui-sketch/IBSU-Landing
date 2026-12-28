@@ -150,6 +150,12 @@ img { display: block; }
 
 /* The small lines sit over the film's brightest middle (sunlit clouds, the lit gates): a soft dark halo keeps them readable. */
 .body, .center { text-shadow: 0 0 2px rgba(10, 8, 6, 0.95), 0 0 6px rgba(10, 8, 6, 0.8), 0 0 16px rgba(10, 8, 6, 0.7), 0 0 36px rgba(10, 8, 6, 0.55); }
+/* The same halo under the chapter label and title (the yard title falls on the cream book page). */
+.title__label { text-shadow: 0 0 2px rgba(10, 8, 6, 0.95), 0 0 6px rgba(10, 8, 6, 0.8), 0 0 16px rgba(10, 8, 6, 0.7); }
+.title__text { text-shadow: 0 0 3px rgba(10, 8, 6, 0.85), 0 0 12px rgba(10, 8, 6, 0.6), 0 0 32px rgba(10, 8, 6, 0.45); }
+.title--strong .title__label { font-weight: 400; text-shadow: 0 0 2px rgba(10, 8, 6, 1), 0 0 5px rgba(10, 8, 6, 0.95), 0 0 12px rgba(10, 8, 6, 0.85), 0 0 28px rgba(10, 8, 6, 0.7); }
+.title--strong .title__text { text-shadow: 0 0 2px rgba(10, 8, 6, 1), 0 0 6px rgba(10, 8, 6, 0.95), 0 0 16px rgba(10, 8, 6, 0.8), 0 0 40px rgba(10, 8, 6, 0.7), 0 0 80px rgba(10, 8, 6, 0.55); }
+.body--strong { text-shadow: 0 0 2px rgba(10, 8, 6, 1), 0 0 5px rgba(10, 8, 6, 0.95), 0 0 12px rgba(10, 8, 6, 0.85), 0 0 28px rgba(10, 8, 6, 0.7); }
 
 /* Shared enter / exit */
 .title, .body, .center { opacity: 0; visibility: hidden; transition-property: opacity, visibility, bottom; transition-duration: var(--fade), 0s, 700ms; transition-timing-function: var(--ease); transition-delay: 0s, var(--fade), 0s; }

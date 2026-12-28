@@ -9,7 +9,7 @@
 
    three.js r186, WebGLRenderer. No build step. */
 import * as THREE from './vendor/three.module.min.js';
-import { buildContent, UI } from './content3d.js?v=23';
+import { buildContent, UI } from './content3d.js?v=24';
 import { buildHall } from './hall.js?v=11';
 
 /* ---------- The hall, measured on the plate (assets/hall/plate.webp, in its pixels) ---------- */
@@ -1068,13 +1068,13 @@ const railItems = [...document.querySelectorAll('.rail__item')];
 const unit = (n) => `calc(var(--u) * ${n})`;
 for (const scene of SCENES) {
   if (scene.type === 'center') {
-    scene.el = Object.assign(document.createElement('p'), { className: 'center', textContent: scene.text });
+    scene.el = Object.assign(document.createElement('p'), { className: 'center' + (scene.at === 'top' ? ' center--top' : ''), textContent: scene.text });
     if (scene.phoneWidth) scene.el.style.setProperty('--wm', `${scene.phoneWidth}px`);
     el('centers').append(scene.el);
     continue;
   }
-  scene.el = Object.assign(document.createElement('div'), { className: 'title' + (scene.id === 'hero' || scene.id === 'finale' ? ' title--dim' : '') });
-  scene.bodyEl = Object.assign(document.createElement('p'), { className: 'body' });
+  scene.el = Object.assign(document.createElement('div'), { className: 'title' + (scene.id === 'hero' || scene.id === 'finale' ? ' title--dim' : '') + (scene.strong ? ' title--strong' : '') });
+  scene.bodyEl = Object.assign(document.createElement('p'), { className: 'body' + (scene.strong ? ' body--strong' : '') + (scene.bodyAt === 'table' ? ' body--table' : '') });
   fillScene(scene, scene);
   if (scene.phoneWidth) scene.bodyEl.style.setProperty('--wm', `${scene.phoneWidth}px`);
   el('titles').append(scene.el); el('bodies').append(scene.bodyEl);
