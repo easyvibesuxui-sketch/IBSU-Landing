@@ -329,3 +329,11 @@ button.header__about:hover { opacity: 0.6; }
 /* the finale offers two framed buttons, one above the other */
 .btn-frame--site { top: calc(50% - var(--u) * 38); }
 .btn-frame--again { top: calc(50% + var(--u) * 38); }
+
+/* ---- IBSU G: the IBSU site, first in the screen on the stand, then the page (js/hero3d.js placeSite) ---- */
+.site { position: absolute; left: 0; top: 0; width: 0; height: 0; overflow: hidden; opacity: 0; visibility: hidden; pointer-events: none; background: #fff; }
+.site iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; background: #fff; }
+.site.is-live { pointer-events: auto; }
+.stage.has-site .header, .stage.has-site .fade { opacity: 0; visibility: hidden; pointer-events: none; }
+.stage.has-site .btn-frame--again { left: auto; top: auto; right: var(--pad); bottom: var(--pad); transform: none; z-index: 5; }
+.site-live .cursor { opacity: 0 !important; }

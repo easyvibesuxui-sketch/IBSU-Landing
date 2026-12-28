@@ -9,8 +9,8 @@
 
    three.js r186, WebGLRenderer. No build step. */
 import * as THREE from './vendor/three.module.min.js';
-import { buildContent, UI } from './content3d.js?v=22';
-import { buildHall } from './hall.js?v=10';
+import { buildContent, UI } from './content3d.js?v=23';
+import { buildHall } from './hall.js?v=11';
 
 /* ---------- The hall, measured on the plate (assets/hall/plate.webp, in its pixels) ---------- */
 const PLATE = { w: 2688, h: 1520 };
@@ -39,10 +39,10 @@ const sstep = (a, b, v) => smooth(clamp((v - a) / (b - a)));
 const lerp = (a, b, t) => a + (b - a) * t;
 
 /* ---------- Timeline, in seconds of scroll ---------- */
-const FILM_AT_PORTAL = 120;   // the frame of chapter I at which the film is entered: the first frames, where it only sets off from the whole painting, are not shown
-const FILM_ORIGIN = 120;     // the frame the texts and the sound of chapter I count their seconds from (where the film used to be entered)
-const CH1_END = 361, CH2_END = 241;
-const CH3_EXIT = 242;        // last frame of chapter III: the camera has pulled back to the whole of the last painting and is still easing back
+const FILM_AT_PORTAL = 72;    // the frame of chapter I at which the film is entered: the first frames, where it only sets off from the whole painting, are not shown
+const FILM_ORIGIN = 72;      // the frame the texts and the sound of chapter I count their seconds from (where the film used to be entered)
+const CH1_END = 362, CH2_END = 482;   // IBSU G round 4: ch1 = yard -> book -> football -> friends, ch2 = school picture -> classroom -> satchel -> birthday
+const CH3_EXIT = 362;        // last frame of chapter III: the camera has pulled back to the whole of the last painting and is still easing back
 const REAL_HALL = true;   // IBSU G: always the real 3D hall (the template's photograph hall and its plates are not shipped);   // the hall is real geometry (js/hall.js); ?hall=photo shows the earlier one, a photograph on flat planes
 const LENS = 0.45;             // (the real hall) how much wider the lens is at the frame than across the hall: 0.45 → 1.45 times
 /* (The real hall) The flight keeps to the axis of the hall. The camera sinks to just above the floor, runs along it,
@@ -58,35 +58,39 @@ const DIVE = {
   // Where the dive ends is where the film begins: on frame FILM_AT_PORTAL the film's own camera has moved in until it shows
   // just this part of the painting (measured by tools/film_in_painting.py, which finds each frame in the painting). So the
   // painting, enlarged `by` times about the point `focus`, lies exactly under that frame, and one is exchanged for the other.
-  by: 1.1752,                 // how many times larger than the screen the painting is there
-  focus: [0.526, 0.495],     // the point of the painting that stays where it is on screen as it grows (0…1 from the left, 0…1 from the bottom)
-  push: 0.00174,              // how fast the film is moving in on that frame (the logarithm of its growth, per frame): the dive arrives at this pace, and the painting keeps to it under the film while any of it is seen
+  by: 1.385,                 // how many times larger than the screen the painting is there
+  focus: [0.519, 0.438],     // the point of the painting that stays where it is on screen as it grows (0…1 from the left, 0…1 from the bottom)
+  push: 0.00913,              // how fast the film is moving in on that frame (the logarithm of its growth, per frame): the dive arrives at this pace, and the painting keeps to it under the film while any of it is seen
   develop: 0,                // film frames over which the film comes up out of the painting (short: the film's camera is moving fast, and what is near it soon stands otherwise than in the painting)
 };
+/* IBSU G: the white screen on the stand in chapter III's last frame (measured on the film: share of its width from the
+   left, of its height from the top), and how the site comes into it. */
+const SCREEN = { l: 0.4085, t: 0.4545, r: 0.5967, b: 0.6790 };
+const SITE_URL = new URL('../d/ibsu/index.html?embed=1', location.href).href;   // the IBSU site sits beside G on the same origin (as F's ending)
 const SWAP_OUT = [0.42, 0.86];   // on the way out the film's last frame is exchanged for the painting while it is small on screen, where the two cannot be told apart
 /* How far chapter I has pushed in by its frame p (log of its scale against the painting), measured on the film. */
-const pushIn = (p) => 0.00095 * p + 3.276e-06 * p * p;
-const pushRate = (p) => 0.00095 + 0.000006552 * p;
+const pushIn = (p) => -0.0001116 * p + 6.4188e-05 * p * p;
+const pushRate = (p) => -0.0001116 + 1.283760e-04 * p;
 const PULL_OUT = 0.012;          // how fast chapter III is still pulling back on its last frame, per second
 const FILM = { w: 854, h: 480 };   // the unit the registers below are measured in (the films themselves may be larger)
 /* painting = s × film + t (in film pixels): how the film frame sits against the painting at each portal, measured */
-const REG_IN = { s: 0.9998, tx: 0.17, ty: 1.05 };
+const REG_IN = { s: 0.999, tx: 0.39, ty: 1.29 };
 const REG_OUT = { s: 1.0005, tx: -0.11, ty: 1.38 };
 const REG_FROM = 3, REG_TO = 18;   // film frames over which the register is let go on the way in (the film is pushing in by then)
 /* Where two clips meet, the first slows into the join and the next picks up again: the camera all but stops and
    starts. So the film runs faster across the join (frames per frame of scroll, by film frame) and the pace holds. */
 const bump = (f, a, m, b) => sstep(a, m, f) * (1 - sstep(m, b, f));   // IBSU G: 0 → 1 at m → 0
 const RATE = {
-  ch1: (f) => 1 + 1.4 * bump(f, 226, 240, 256),
-  ch2: (f) => 1 + 1.6 * bump(f, 46, 60, 72) + 1.4 * bump(f, 106, 120, 136),
-  ch3: (f) => 1 + 1.4 * bump(f, 88, 116, 138),
+  ch1: (f) => 1 + 1.4 * bump(f, 226, 241, 256),
+  ch2: (f) => 1 + 1.4 * bump(f, 226, 241, 256),
+  ch3: (f) => 1 + 1.4 * bump(f, 226, 241, 256),
 };
 /* On an upright screen only the middle of the film is in view. Where the subject of a scene stands to one side,
    the picture is slid across to it: [film frame, the point of the frame's width that is brought to the centre]. */
 const FOCUS = {   // IBSU G: our films keep their subjects in the middle
-  ch1: [[0, 0.5], [361, 0.5]],
-  ch2: [[0, 0.5], [241, 0.5]],
-  ch3: [[0, 0.5], [242, 0.5]],
+  ch1: [[0, 0.5], [362, 0.5]],
+  ch2: [[0, 0.5], [482, 0.5]],
+  ch3: [[0, 0.5], [362, 0.5]],
 };
 const SEGS = [
   { id: 'hero', dur: 0.4 },                                                            // the hall at rest: a touch of scroll and the camera is on its way
@@ -94,15 +98,15 @@ const SEGS = [
   { id: 'ch1', dur: (CH1_END - FILM_AT_PORTAL) / 24, film: 0, from: FILM_AT_PORTAL, to: CH1_END, origin: FILM_ORIGIN },
   { id: 'ch2', dur: CH2_END / 24, film: 1, from: 0, to: CH2_END },
   { id: 'ch3', dur: CH3_EXIT / 24, film: 2, from: 0, to: CH3_EXIT },
-  { id: 'out', dur: 5.5 },                                                             // back out through the frame, into the ruined hall
-  { id: 'finale', dur: 6.4 },                                                          // the ruined hall at rest
+  { id: 'out', dur: 5.5 },                                                             // IBSU G: into the screen on the stand: the IBSU site lights it and comes to fill the page
+  { id: 'finale', dur: 6.4 },                                                          // the IBSU site, live and usable
   { id: 'return', dur: 5.5 },                                                          // the hall is rebuilt; ends exactly as 'hero' begins
 ];
 /* Where each of the film's first frames sits in the painting (tools/film_in_painting.py): [frame, how many times the
    film's camera has moved in, then the part of the painting the frame shows: left, top, width, height, as shares of the
    painting]. Up to the frame the film is entered on, the film is the painting seen from nearer and nearer, so each of
    these frames can be laid over the painting exactly where it belongs. */
-const FILM_IN_PAINTING = [[0, 1.0002, 0.0002, 0.0033, 0.9998, 0.9945], [4, 1.0041, 0.0022, 0.0052, 0.9959, 0.9907], [8, 1.0081, 0.0043, 0.0072, 0.992, 0.9868], [12, 1.0122, 0.0064, 0.0092, 0.988, 0.9828], [16, 1.0164, 0.0086, 0.0113, 0.9838, 0.9787], [20, 1.0208, 0.0108, 0.0134, 0.9797, 0.9745], [24, 1.0252, 0.013, 0.0155, 0.9754, 0.9702], [28, 1.0299, 0.0153, 0.0177, 0.971, 0.9659], [32, 1.0346, 0.0176, 0.0199, 0.9666, 0.9615], [36, 1.0394, 0.02, 0.0222, 0.962, 0.957], [40, 1.0444, 0.0224, 0.0245, 0.9574, 0.9524], [44, 1.0496, 0.0249, 0.0269, 0.9528, 0.9478], [48, 1.0548, 0.0274, 0.0293, 0.948, 0.943], [52, 1.0602, 0.0299, 0.0317, 0.9432, 0.9382], [56, 1.0658, 0.0325, 0.0341, 0.9383, 0.9333], [60, 1.0715, 0.0351, 0.0366, 0.9333, 0.9284], [64, 1.0773, 0.0378, 0.0392, 0.9282, 0.9234], [68, 1.0833, 0.0405, 0.0417, 0.9231, 0.9183], [72, 1.0894, 0.0432, 0.0443, 0.9179, 0.9131], [76, 1.0957, 0.046, 0.047, 0.9127, 0.9079], [80, 1.1021, 0.0488, 0.0496, 0.9074, 0.9026], [84, 1.1087, 0.0516, 0.0523, 0.902, 0.8972], [88, 1.1154, 0.0545, 0.0551, 0.8965, 0.8918], [92, 1.1223, 0.0574, 0.0578, 0.891, 0.8863], [96, 1.1293, 0.0603, 0.0606, 0.8855, 0.8808], [100, 1.1366, 0.0632, 0.0634, 0.8799, 0.8752], [104, 1.1439, 0.0662, 0.0663, 0.8742, 0.8696], [108, 1.1515, 0.0692, 0.0692, 0.8684, 0.8639], [112, 1.1592, 0.0723, 0.0721, 0.8627, 0.8581], [116, 1.1671, 0.0753, 0.075, 0.8568, 0.8523], [120, 1.1752, 0.0784, 0.0779, 0.8509, 0.8465]];   // (a smooth curve through the measurements, which scatter a little from frame to frame: laid by the raw figures the film would tremble on the painting and run unevenly)
+const FILM_IN_PAINTING = [[0,  1.001,  0.0005,  0.0035,  0.999,  0.9938], [4,  1.0016,  0.0008,  0.0039,  0.9984,  0.9932], [8,  1.0042,  0.0021,  0.0053,  0.9958,  0.9906], [12,  1.0089,  0.0045,  0.0079,  0.9912,  0.9859], [16,  1.0157,  0.008,  0.0117,  0.9845,  0.9793], [20,  1.0247,  0.0125,  0.0165,  0.9759,  0.9707], [24,  1.0359,  0.0179,  0.0224,  0.9653,  0.9603], [28,  1.0493,  0.0243,  0.0293,  0.953,  0.948], [32,  1.0652,  0.0317,  0.0372,  0.9388,  0.9339], [36,  1.0834,  0.0399,  0.046,  0.923,  0.9181], [40,  1.1043,  0.0489,  0.0558,  0.9056,  0.9008], [44,  1.1279,  0.0588,  0.0664,  0.8866,  0.882], [48,  1.1543,  0.0693,  0.0777,  0.8663,  0.8618], [52,  1.1838,  0.0805,  0.0898,  0.8447,  0.8403], [56,  1.2165,  0.0923,  0.1025,  0.822,  0.8177], [60,  1.2528,  0.1046,  0.1158,  0.7982,  0.794], [64,  1.2927,  0.1174,  0.1295,  0.7736,  0.7695], [68,  1.3367,  0.1306,  0.1438,  0.7481,  0.7442], [72,  1.385,  0.1441,  0.1583,  0.722,  0.7182]];   // (a smooth curve through the measurements, which scatter a little from frame to frame: laid by the raw figures the film would tremble on the painting and run unevenly)
 function filmInPainting(p) {   // …for any moment between them
   const T = FILM_IN_PAINTING; let i = 1;
   while (i < T.length - 1 && T[i][0] < p) i++;
@@ -260,7 +264,7 @@ const pictureMaterial = new THREE.ShaderMaterial({
     uCrop: { value: 1 }, uShift: { value: new THREE.Vector2() }, uReg: { value: 1 }, uRegS: { value: REG_IN.s }, uRegT: { value: new THREE.Vector2(REG_IN.tx, REG_IN.ty) },
     uTexel: { value: new THREE.Vector2(1 / 1920, 1 / 1080) }, uSharp: { value: 0.55 }, uTurn: { value: 0 },
     uInto: { value: 1 }, uFocus: { value: new THREE.Vector2(DIVE.focus[0], DIVE.focus[1]) }, uFilmZoom: { value: 1 }, uDevelop: { value: 0 }, tNoise: { value: null },
-    uRect: { value: new THREE.Vector4() }, uHole: { value: new THREE.Vector4(0.5039, 0.4988, 1.1752, 1.1814) },   // uHole: the middle of what the film's first shown frame shows of the painting (from the left, from the bottom), and one over its width and height
+    uRect: { value: new THREE.Vector4() }, uHole: { value: new THREE.Vector4(0.5051, 0.4825, 1.385, 1.3923) },   // uHole: the middle of what the film's first shown frame shows of the painting (from the left, from the bottom), and one over its width and height
   },
   vertexShader: WORLD_VERT,
   fragmentShader: /* glsl */`
@@ -1105,7 +1109,7 @@ function applyLang(lang) {
 }
 let chapterIndex = -1, lastUI = -1;
 applyLang(LANG);
-el('langBtn').addEventListener('click', () => { applyLang(LANG === 'ka' ? 'en' : 'ka'); lastUI = -1; dirty = true; });
+el('langBtn').addEventListener('click', () => { applyLang(LANG === 'ka' ? 'en' : 'ka'); lastUI = -1; dirty = true; if (siteFrame.src) siteFrame.src = SITE_URL; });   // IBSU G: the site reads the language as it loads
 function updateUI(p) {
   for (const scene of SCENES) {
     const on = (scene.ranges || [scene.range]).some((r) => inRange(p, r));
@@ -1123,7 +1127,8 @@ function updateUI(p) {
     railItems.forEach((item, i) => item.classList.toggle('is-current', i === ci));
   }
   railItems.forEach((item, i) => item.style.setProperty('--p', clamp((p - CHAPTERS[i].start) / (CHAPTERS[i].end - CHAPTERS[i].start)).toFixed(4)));
-  againBtn.classList.toggle('is-on', inRange(p, AGAIN_RANGE)); el('siteBtn').classList.toggle('is-on', inRange(p, AGAIN_RANGE));
+  againBtn.classList.toggle('is-on', inRange(p, AGAIN_RANGE));   // IBSU G: the site itself is on screen there, so no "Open the IBSU site" button
+  if (p >= CHAPTERS[2].start) loadSite();   // the site is fetched while chapter III plays, so it is there when the screen lights
   const word = ui(inRange(p, HINT_AGAIN_RANGE) ? 'watchAgain' : 'stepInside');
   if (word !== hintWord.textContent) hintWord.textContent = word;
 }
@@ -1203,6 +1208,45 @@ let seenValid = false;
 let lastFilm = null, lastP = 0, onFilm = false, heldOf = null;   // onFilm: the picture's two frames are frames of a film (not the painting)
 const shift = new THREE.Matrix4();
 
+/* IBSU G: the IBSU site, first in the screen on the stand, then the page. Its layout is always the page's size; it is
+   scaled down to fit the screen (contain) and the box around it clips it to what is on the page. */
+const siteV0 = new THREE.Vector3(), siteV1 = new THREE.Vector3();
+const siteBox = Object.assign(document.createElement('div'), { className: 'site' });
+const siteFrame = Object.assign(document.createElement('iframe'), { title: 'International Black Sea University', tabIndex: -1 });
+siteFrame.setAttribute('aria-hidden', 'true');
+siteBox.append(siteFrame);
+canvas.after(siteBox);
+let siteWas = '';
+function loadSite() { if (!siteFrame.src) siteFrame.src = SITE_URL; }
+function placeSite(show, live, r) {
+  const vw = window.innerWidth, vh = window.innerHeight;
+  let key = show.toFixed(3) + (live ? 'L' : '');
+  let box = '', inner = '';
+  if (show > 0.001 && r) {
+    const x0 = Math.max(0, r.x), y0 = Math.max(0, r.y), x1 = Math.min(vw, r.x + r.w), y1 = Math.min(vh, r.y + r.h);
+    const s = Math.min(1, r.w / vw, r.h / vh);
+    const ix = r.x + (r.w - s * vw) / 2, iy = r.y + (r.h - s * vh) / 2;
+    box = `${x0.toFixed(1)}px,${y0.toFixed(1)}px,${Math.max(0, x1 - x0).toFixed(1)}px,${Math.max(0, y1 - y0).toFixed(1)}px`;
+    inner = `translate(${(ix - x0).toFixed(2)}px, ${(iy - y0).toFixed(2)}px) scale(${s.toFixed(5)})`;
+    key += box + inner + vw + 'x' + vh;
+  }
+  if (key === siteWas) return;
+  siteWas = key;
+  if (show > 0.001) loadSite();
+  siteBox.style.opacity = show.toFixed(3);
+  siteBox.style.visibility = show > 0.001 ? 'visible' : 'hidden';
+  if (box) {
+    const [l, t, w, h] = box.split(',');
+    Object.assign(siteBox.style, { left: l, top: t, width: w, height: h });
+    Object.assign(siteFrame.style, { width: `${vw}px`, height: `${vh}px`, transform: inner });
+  }
+  siteBox.classList.toggle('is-live', live);
+  stage.classList.toggle('has-site', live);
+  document.documentElement.classList.toggle('site-live', live);
+  siteFrame.tabIndex = live ? 0 : -1;
+  if (live) siteFrame.removeAttribute('aria-hidden'); else siteFrame.setAttribute('aria-hidden', 'true');
+}
+
 function update(dt) {
   const max = document.documentElement.scrollHeight - window.innerHeight;
   target = max > 0 ? clamp(window.scrollY / max) : 0;
@@ -1242,6 +1286,7 @@ function update(dt) {
   let fog = 1, dustAmount = 1, hazeAmount = 0.4, glow = 0, reg = 0, regSet = REG_IN;
   let film = null, p = 0, inFilm = false;
   let into = 1, nearer = 1, dove = 0, develop = 0, filmZoom = 1, rect = null;   // the dive into the painting (see DIVE)
+  let screenGo = 0, siteShow = 0, siteLive = false;   // IBSU G: the way into the screen (0 → 1), the site over it, the site in use
 
   switch (g.id) {
     case 'in': {
@@ -1275,20 +1320,19 @@ function update(dt) {
       if (p > g.to - 36 && films[g.film + 1]) films[g.film + 1].want(SEGS.find((x) => x.film === g.film + 1).from, 1);
       if (p < g.from + 36 && g.film > 0) films[g.film - 1].want(SEGS.find((x) => x.film === g.film - 1).to - 1, -1);
       break;
-    case 'out':
-      // the film was pulling back; the camera takes over at the same speed and rolls to a stop in the hall
-      e = 1 - run(u, PULL_OUT * g.dur * (view.fill + WINDOW_DEPTH) / (F - view.fill), 0);
-      film = films[2]; p = CH3_EXIT; regSet = REG_OUT; reg = sstep(0, 0.3, u);   // the frozen last frame settles onto the painting's exact place before the two are exchanged
-      live = 1 - sstep(SWAP_OUT[0], SWAP_OUT[1], u);
-      paint = 1; restore = 0; fog = 0; dustAmount = 0.7 * sstep(0.04, 0.3, u); hazeAmount = 0.6 * sstep(0.04, 0.3, u);
-      break;
-    case 'finale':
-      paint = 1; restore = 0; fog = 0; dustAmount = 0.7; hazeAmount = 0.6;
+    case 'out': case 'finale':
+      // IBSU G: no way back into the hall. Chapter III ends before the screen on the stand; the camera goes on into
+      // it: the film's last frame is enlarged about the screen, which slides to the middle of the page, while the IBSU
+      // site lights the screen and grows with it until it is the page (finale: the site itself, to be used).
+      e = 1; live = 1; inFilm = true; fog = 0; dustAmount = 0; hazeAmount = 0;
+      film = films[2]; p = CH3_EXIT; rect = [0, 0, 1, 1];
+      screenGo = g.id === 'out' ? run(u, 0.35, 0) : 1;
+      siteShow = g.id === 'out' ? sstep(0.04, 0.26, u) : 1; siteLive = g.id === 'finale';
       break;
     case 'return':
-      // first the painting turns back into the first one, then the hall around it, then the fog returns
-      paint = 1 - sstep(0, 0.5, u); restore = sstep(0.14, 0.86, u); fog = sstep(0.5, 1, u);
-      dustAmount = lerp(0.7, 1, u); hazeAmount = lerp(0.6, 0.4, u); glow = Math.sin(Math.PI * clamp(u / 0.75)) * 0.3;
+      // the site gives way to the first hall, and the fog comes back
+      siteShow = 1 - sstep(0, 0.45, u); fog = sstep(0.3, 1, u);
+      dustAmount = lerp(0.4, 1, u); glow = Math.sin(Math.PI * clamp(u / 0.75)) * 0.3;
       break;
   }
 
@@ -1369,6 +1413,28 @@ function update(dt) {
     pu.uCrop.value = 1; pu.uShift.value.set(0, 0);
   }
   pu.uPaint.value = paint;
+  // IBSU G: into the screen. Where the picture lies on the page (its corners, projected), how far it must be enlarged
+  // for the screen to cover the page, and where the screen then lies: the site is fitted into it.
+  let siteRect = null;
+  if (screenGo > 0) {
+    camera.updateMatrixWorld();
+    const c0 = siteV0.set(picture.position.x - picture.scale.x / 2, picture.position.y + picture.scale.y / 2, picture.position.z).project(camera);
+    const c1 = siteV1.set(picture.position.x + picture.scale.x / 2, picture.position.y - picture.scale.y / 2, picture.position.z).project(camera);
+    const cw = canvas.clientWidth, chh = canvas.clientHeight;
+    const L = (c0.x + 1) / 2 * cw, T = (1 - c0.y) / 2 * chh, Wp = (c1.x - c0.x) / 2 * cw, Hp = (c0.y - c1.y) / 2 * chh;
+    const fx = (SCREEN.l + SCREEN.r) / 2, fy = 1 - (SCREEN.t + SCREEN.b) / 2, sw = SCREEN.r - SCREEN.l, sh = SCREEN.b - SCREEN.t;
+    const zEnd = Math.max(cw / (sw * Wp), chh / (sh * Hp)) * 1.03;
+    into = Math.exp(Math.log(zEnd) * screenGo);
+    const k = smooth(clamp(screenGo * 1.25));   // the screen's middle reaches the page's middle a little before the end
+    const ux = (cw / 2 - L) / Wp, uy = 1 - (chh / 2 - T) / Hp;   // the page's middle, in the picture's units
+    const shx = (fx - ux) * k, shy = (fy - uy) * k;
+    pu.uShift.value.set(shx, shy); pu.uFocus.value.set(fx, fy);
+    const toPage = (ax, ay) => [L + (fx + (ax - fx) * into - shx) * Wp, T + (1 - (fy + (ay - fy) * into - shy)) * Hp];
+    const [x0, y0] = toPage(SCREEN.l, 1 - SCREEN.t), [x1, y1] = toPage(SCREEN.r, 1 - SCREEN.b);
+    siteRect = { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
+  } else pu.uFocus.value.set(DIVE.focus[0], DIVE.focus[1]);
+  if (g.id === 'finale') siteRect = { x: 0, y: 0, w: window.innerWidth, h: window.innerHeight };
+  placeSite(siteShow, siteLive, siteRect);
   if (film) {
     p = clamp(p, 0, film.count - 1.001);
     const i = Math.floor(p);
@@ -1387,7 +1453,7 @@ function update(dt) {
     const B = exact && pace <= 0.75 ? film.get(i + 1) || A : A;
     if (A) {
       pu.tA.value = A; pu.tB.value = B; pu.uMix.value = B === A ? 0 : p - i; pu.uTexel.value.set(1 / A.image.width, 1 / A.image.height); onFilm = true; heldOf = film;
-      if (rect) rect = filmInPainting((A.userData.frame ?? i) + pu.uMix.value);   // …and it is laid on the painting where that frame belongs, not where the wanted one would
+      if (rect && g.id === 'in') rect = filmInPainting((A.userData.frame ?? i) + pu.uMix.value);   // …and it is laid on the painting where that frame belongs, not where the wanted one would
     }
     // No frame of this film is ready yet (a chapter reached in one jump): the frame that was on screen stays until
     // one is. The painting is never put there instead: it would flash.
@@ -1418,9 +1484,7 @@ function update(dt) {
   // camera is really moving: stop the scroll and it settles.
   let close = 0;
   if (g.id === 'in') close = sstep(DIVE.from - 0.05, 0.99, u);   // the painting is seen whole and sharp as the frame is reached; the streaks gather as the dive sets off
-  else if (g.id === 'out') close = sstep(0.6, 0.99, e);
   else if (g.id === 'ch1') close = 1 - sstep(0, 30, p - FILM_AT_PORTAL);
-  else if (g.id === 'ch3') close = sstep(CH3_EXIT - 18, CH3_EXIT, p);
   const moving = hold ? 1 : jumped ? 0 : clamp(Math.abs(t - before) / Math.max(dt, 0.004) / 0.45);   // the timeline's seconds per second: from under half the natural pace it is all there
   const rushGoal = hall3d && !reducedMotion ? close * moving : 0;
   rush = hold ? rushGoal : rush + (rushGoal - rush) * (1 - Math.exp(-dt * 8));
@@ -1561,7 +1625,7 @@ canvas.addEventListener('webglcontextrestored', () => {
 const at = moment;   // a moment: `sec` seconds into a part
 const SOUND_MASTER = 0.7;
 const SOUND_TRACKS = [
-  { src: 'assets/audio/night.m4a', points: [[0, 0.6], [at('in', 2), 0.6], [at('in', 5.2), 0], [at('ch3', 2.5), 0], [at('ch3', 6), 1], [at('return', 1.5), 1], [T_TOTAL, 0.6]] },
+  { src: 'assets/audio/night.m4a', points: [[0, 0.6], [at('in', 2), 0.6], [at('in', 5.2), 0], [at('ch3', 2.5), 0], [at('ch3', 6), 1], [at('out', 1), 1], [at('out', 5), 0], [at('return', 1.5), 0], [T_TOTAL, 0.6]] },   // IBSU G: quiet while the IBSU site is on screen
   { src: 'assets/audio/noon.m4a', points: [[at('in', 2), 0], [at('in', 5.2), 1], [at('ch2', 8.6), 1], [at('ch3', 4), 0]] },   // IBSU G: day through chapters I and II, evening from chapter III
 ];
 const Sound = (() => {
@@ -1678,8 +1742,8 @@ Promise.all([
   ...['ch1', 'ch2', 'ch3'].map((name) => bin(`assets/film/${name}-3d-${smallScreen ? '720' : 'hd'}.bin`)),
   probeBitmaps(),
   // the real hall: the pictures for its materials and the bust for its niches
-  ...(REAL_HALL ? [...['floor', 'marble', 'plaster', 'bust', 'bust-normal', 'frame', 'frame-normal', 'frame-arm'].map((name) => track(loadTexture(`assets/hall/${name}.webp`, false))), track(fetch('assets/hall/bust.bin').then((r) => r.arrayBuffer()))] : []),
-]).then(async ([plate, ruin, floorBase, painting, painting2, ch1, ch2, ch3, , floor, marble, plaster, bustMap, bustNormal, frameMap, frameNormal, frameArm, bust]) => {
+  ...(REAL_HALL ? [...['floor', 'marble', 'plaster', 'bust', 'bust-normal', 'frame', 'frame-normal', 'frame-arm', 'damask'].map((name) => track(loadTexture(`assets/hall/${name}.webp`, false))), track(fetch('assets/hall/bust.bin').then((r) => r.arrayBuffer()))] : []),
+]).then(async ([plate, ruin, floorBase, painting, painting2, ch1, ch2, ch3, , floor, marble, plaster, bustMap, bustNormal, frameMap, frameNormal, frameArm, damask, bust]) => {
   const buffers = [ch1, ch2, ch3];
   plateMaterial.uniforms.tPlate.value = plate; plateMaterial.uniforms.tRuin.value = ruin; plateMaterial.uniforms.tBase.value = floorBase;
   const pu = pictureMaterial.uniforms;
@@ -1688,7 +1752,7 @@ Promise.all([
   films[0].want(0, 1);
   resize();
   window.addEventListener('resize', resize);
-  if (hall3d) hall3d.setAssets({ floor, marble, plaster, bustMap, bustNormal, frame: frameMap, frameNormal, frameArm, bust });
+  if (hall3d) hall3d.setAssets({ floor, marble, plaster, bustMap, bustNormal, frame: frameMap, frameNormal, frameArm, damask, bust });
   update(0);
   if (hall3d) hall3d.bakeEnv(renderer, scene);
   await renderer.compileAsync(scene, camera);   // build every shader before the first frame, so nothing stalls later

@@ -9,7 +9,7 @@ export default function App() {
       <div className="preloader" id="preloader" role="status" aria-live="polite">
         <p className="preloader__top caps" data-ui="preTop">IBSU, Tbilisi, since 1995</p>
         <div className="preloader__frame" id="preFrame">
-          <p className="preloader__title display" data-ui="name">Four Years<br />at IBSU</p>
+          <p className="preloader__title display" data-ui="name">The Road<br />to IBSU</p>
         </div>
         <div className="preloader__enter" id="preEnter" hidden>
           <button className="btn-frame display" id="enterBtn" type="button" data-ui="enter">Enter</button>
@@ -19,7 +19,7 @@ export default function App() {
           </button>
         </div>
         <p className="preloader__count caps" id="preCount">000</p>
-        <p className="preloader__status caps" id="preStatus">Choosing</p>
+        <p className="preloader__status caps" id="preStatus">Childhood</p>
         <p className="preloader__hint caps" id="preHint" data-ui="hint" hidden>Best on a large screen. Scroll slowly.</p>
       </div>
 
@@ -32,7 +32,7 @@ export default function App() {
 
         <header className="header">
           <button className="header__about caps" type="button" id="langBtn" lang="ka" aria-label="Switch to Georgian">GE</button>
-          <a className="header__logo display" href="#top" id="logo" aria-label="Four Years at IBSU — back to start" data-ui="name">Four Years<br />at IBSU</a>
+          <a className="header__logo display" href="#top" id="logo" aria-label="The Road to IBSU — back to start" data-ui="name">The Road<br />to IBSU</a>
           <button className="sound caps" type="button" data-sound-toggle aria-pressed="true">
             <span className="sound__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <span data-sound-label>Sound [on]</span>
@@ -60,7 +60,7 @@ export default function App() {
             <span className="rail__row">
               <img className="rail__thumb" alt="" src="assets/paintings/ch1-thumb.webp" />
               <span className="rail__view" data-ui="view">Tap to view</span>
-              <span className="rail__text"><span className="rail__meta" data-ui-rail-meta>I/III — Morning</span><span className="rail__name" data-ui-rail-name>Year one<br />The choice</span></span>
+              <span className="rail__text"><span className="rail__meta" data-ui-rail-meta>I/III — Childhood</span><span className="rail__name" data-ui-rail-name>The first<br />book</span></span>
             </span>
           </button>
           <button className="rail__item" type="button" data-chapter="1">
@@ -68,7 +68,7 @@ export default function App() {
             <span className="rail__row">
               <img className="rail__thumb" alt="" src="assets/paintings/ch2-thumb.webp" />
               <span className="rail__view" data-ui="view">Tap to view</span>
-              <span className="rail__text"><span className="rail__meta" data-ui-rail-meta>II/III — Noon</span><span className="rail__name" data-ui-rail-name>The years<br />of study</span></span>
+              <span className="rail__text"><span className="rail__meta" data-ui-rail-meta>II/III — School</span><span className="rail__name" data-ui-rail-name>Desks and<br />birthdays</span></span>
             </span>
           </button>
           <button className="rail__item" type="button" data-chapter="2">
@@ -76,7 +76,7 @@ export default function App() {
             <span className="rail__row">
               <img className="rail__thumb" alt="" src="assets/paintings/ch3-thumb.webp" />
               <span className="rail__view" data-ui="view">Tap to view</span>
-              <span className="rail__text"><span className="rail__meta" data-ui-rail-meta>III/III — Evening</span><span className="rail__name" data-ui-rail-name>Graduation<br />The way out</span></span>
+              <span className="rail__text"><span className="rail__meta" data-ui-rail-meta>III/III — IBSU</span><span className="rail__name" data-ui-rail-name>Up the stairs<br />to IBSU</span></span>
             </span>
           </button>
         </nav>

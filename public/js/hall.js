@@ -68,7 +68,7 @@ export function buildHall(THREE, m) {
   }`;
   const stone = (side, extra) => triplanar(new THREE.MeshStandardMaterial({ color: 0xece4d6, roughness: 0.44, metalness: 0, side, envMapIntensity: 0.55 }), 'marble', 640, { extra, gain: 1.12, mid: 0.72, rough: 0.9, bump: 0.3 });
   const clay = stone(THREE.FrontSide), sheet = stone(THREE.DoubleSide), shaftMat = stone(THREE.FrontSide, UPLIGHT);
-  const wallMat = triplanar(new THREE.MeshStandardMaterial({ color: 0x7c6b5e, roughness: 0.9, metalness: 0, envMapIntensity: 0.4 }), 'plaster', 1500, { gain: 2, mid: 0.5, rough: 0.3, bump: 1.5 });
+  const wallMat = triplanar(new THREE.MeshStandardMaterial({ color: 0x8f7a64, roughness: 0.82, metalness: 0.05, envMapIntensity: 0.5 }), 'damask', 620, { gain: 2.9, mid: 0.34, rough: 0.35, bump: 0.8 });   // IBSU G round 4: the walls of a Baroque house, hung with Kling-made silk damask
   const darkMat = triplanar(new THREE.MeshStandardMaterial({ color: 0x57483d, roughness: 0.94, metalness: 0, envMapIntensity: 0.3 }), 'plaster', 1500, { gain: 2, mid: 0.5, rough: 0.2, bump: 1.2 });   // ceiling and the walls above the cornice
   /* Gilding, old and matt: the moulding of the frame is a strip cut from a real gilded frame (colour, relief, wear),
      run along each side; the capitals are the same gold, washed with the mottle of the plaster so it is not one flat yellow. */
@@ -402,7 +402,7 @@ export function buildHall(THREE, m) {
 
   /* ---- What arrives later: the pictures for the materials and the busts (called once they are loaded) ---- */
   function setAssets(a) {
-    for (const t of [a.marble, a.plaster, a.floor]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; t.needsUpdate = true; }
+    for (const t of [a.marble, a.plaster, a.floor, a.damask]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; t.needsUpdate = true; }
     for (const [mat, picture] of painted) mat.userData.u.tTri.value = a[picture];
     floorMat.map = a.floor; floorMat.needsUpdate = true;
     for (const t of [a.frame, a.frameNormal, a.frameArm]) { t.wrapS = THREE.RepeatWrapping; t.flipY = false; t.anisotropy = 16; t.needsUpdate = true; }   // row 0 of the strip is the edge at the canvas
