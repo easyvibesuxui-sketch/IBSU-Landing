@@ -49,11 +49,13 @@
   .rail__row { position: relative; display: block; }
   .rail__thumb { width: 100%; height: 62px; opacity: 1; }
   .rail__text { display: none; }
-  .has-card .rail__item.is-current .rail__row::after { content: ""; position: absolute; inset: 0; background: rgba(15, 11, 8, 0.2); }
+  .has-card .rail__item.is-current .rail__row::after { content: ""; position: absolute; inset: 0; background: rgba(15, 11, 8, 0.4); }
   .has-card .rail__item.is-current .rail__view {
     display: block; position: absolute; z-index: 1; left: 50%; top: 50%; transform: translate(-50%, -50%);
     font-weight: 500; font-size: 12px; line-height: 1.2; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap;
+    text-shadow: 0 0 2px rgba(10, 8, 6, 0.9), 0 0 6px rgba(10, 8, 6, 0.7);
   }
+  .is-ka .has-card .rail__item.is-current .rail__view { text-transform: none; }
 
   /* Buttons */
   .btn-frame { padding: 20px 32px; font-size: 20px; }
