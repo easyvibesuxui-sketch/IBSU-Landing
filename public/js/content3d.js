@@ -19,7 +19,7 @@ export const UI = {
     status: ['Choosing', 'Studying', 'Graduating'], failed: 'Could not load',
     scrollTo: 'Scroll to', stepInside: 'step inside', watchAgain: 'watch again',
     again: 'Watch again', site: 'Open the IBSU site', cardLabel: 'View the painting',
-    close: 'Close', view: 'Click to view', chapters: 'Chapters',
+    close: 'Close', view: 'Tap to view', chapters: 'Chapters',
     rail: [['I/III — Morning', 'Year one<br>The choice'], ['II/III — Noon', 'The years<br>of study'], ['III/III — Evening', 'Graduation<br>The way out']],
     note: 'This painting was made for this page. The film you scrolled through grows out of it.',
     touch: 'Please do not touch!', noGl: 'This page needs WebGL 2.<br>Open it in a current browser.',

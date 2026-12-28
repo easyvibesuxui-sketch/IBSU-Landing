@@ -59,7 +59,7 @@ export default function App() {
             <span className="rail__line"><i></i></span>
             <span className="rail__row">
               <img className="rail__thumb" alt="" src="assets/paintings/ch1-thumb.webp" />
-              <span className="rail__view" data-ui="view">Click to view</span>
+              <span className="rail__view" data-ui="view">Tap to view</span>
               <span className="rail__text"><span className="rail__meta" data-ui-rail-meta>I/III — Morning</span><span className="rail__name" data-ui-rail-name>Year one<br />The choice</span></span>
             </span>
           </button>
@@ -67,7 +67,7 @@ export default function App() {
             <span className="rail__line"><i></i></span>
             <span className="rail__row">
               <img className="rail__thumb" alt="" src="assets/paintings/ch2-thumb.webp" />
-              <span className="rail__view" data-ui="view">Click to view</span>
+              <span className="rail__view" data-ui="view">Tap to view</span>
               <span className="rail__text"><span className="rail__meta" data-ui-rail-meta>II/III — Noon</span><span className="rail__name" data-ui-rail-name>The years<br />of study</span></span>
             </span>
           </button>
@@ -75,7 +75,7 @@ export default function App() {
             <span className="rail__line"><i></i></span>
             <span className="rail__row">
               <img className="rail__thumb" alt="" src="assets/paintings/ch3-thumb.webp" />
-              <span className="rail__view" data-ui="view">Click to view</span>
+              <span className="rail__view" data-ui="view">Tap to view</span>
               <span className="rail__text"><span className="rail__meta" data-ui-rail-meta>III/III — Evening</span><span className="rail__name" data-ui-rail-name>Graduation<br />The way out</span></span>
             </span>
           </button>

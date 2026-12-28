@@ -148,6 +148,9 @@ img { display: block; }
   font-size: max(calc(var(--u) * 14), 11px); line-height: 1.2; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap;
 }
 
+/* The small lines sit over the film's brightest middle (sunlit clouds, the lit gates): a soft dark halo keeps them readable. */
+.body, .center { text-shadow: 0 0 1px rgba(10, 8, 6, 0.9), 0 0 4px rgba(10, 8, 6, 0.75), 0 0 12px rgba(10, 8, 6, 0.6), 0 0 28px rgba(10, 8, 6, 0.5); }
+
 /* Shared enter / exit */
 .title, .body, .center { opacity: 0; visibility: hidden; transition-property: opacity, visibility, bottom; transition-duration: var(--fade), 0s, 700ms; transition-timing-function: var(--ease); transition-delay: 0s, var(--fade), 0s; }
 .title.is-on, .body.is-on, .center.is-on { opacity: 1; visibility: visible; transition-delay: 150ms, 0s, 0s; }
@@ -162,6 +165,7 @@ img { display: block; }
 }
 .btn-frame:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .btn-frame--center {
+  background: rgba(10, 8, 6, 0.55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);   /* the finale buttons lie on the lit painting */
   position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   opacity: 0; visibility: hidden; transition: opacity var(--fade) var(--ease), visibility 0s linear var(--fade), background 300ms, color 300ms, border-color 300ms;
 }
@@ -313,7 +317,8 @@ img { display: block; }
 @font-face { font-family: "Noto Sans Georgian"; src: url("../assets/fonts/noto-sans-georgian-georgian-500-normal.woff2") format("woff2"); font-weight: 500; font-display: swap; unicode-range: U+10A0-10FF, U+1C90-1CBF, U+2D00-2D2F; }
 body { font-family: "Geist", "Noto Sans Georgian", system-ui, sans-serif; }
 .display { font-family: "Cormorant Unicase", "Noto Serif Georgian", "Cormorant Garamond", Georgia, serif; }
-.is-ka .caps, .is-ka .display, .is-ka .title__label, .is-ka .rail__meta, .is-ka .rail__name, .is-ka .overlay__note, .is-ka .body { text-transform: none; }
+.is-ka .caps, .is-ka .display, .is-ka .title__label, .is-ka .rail__meta, .is-ka .rail__name, .is-ka .overlay__note, .is-ka .body,
+.is-ka .center, .is-ka .rail__view, .is-ka .cursor__touch, .is-ka .rail__text { text-transform: none; }
 .is-ka .title__text { font-size: calc(var(--u) * 58); line-height: 1.02; letter-spacing: -0.02em; }
 .is-ka .overlay__title { font-size: calc(var(--u) * 36); line-height: 1.05; letter-spacing: 0; }
 .is-ka .header__logo, .is-ka .preloader__title { font-size: calc(var(--u) * 20); line-height: 1.15; letter-spacing: 0; }
