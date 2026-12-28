@@ -55,7 +55,9 @@
     font-weight: 500; font-size: 12px; line-height: 1.2; letter-spacing: -0.02em; text-transform: uppercase; white-space: nowrap;
     text-shadow: 0 0 2px rgba(10, 8, 6, 0.9), 0 0 6px rgba(10, 8, 6, 0.7);
   }
-  .is-ka .has-card .rail__item.is-current .rail__view { text-transform: none; }
+  .is-ka .has-card .rail__item.is-current .rail__view {   /* Mkhedruli, and on two lines: one line is wider than the thumbnail */
+    text-transform: none; white-space: normal; width: calc(100% - 8px); text-align: center; line-height: 1.15;
+  }
 
   /* Buttons */
   .btn-frame { padding: 20px 32px; font-size: 20px; }
